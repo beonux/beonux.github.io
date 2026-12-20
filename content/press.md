@@ -22,7 +22,7 @@ label_theme_light: "Light"
 label_theme_dark: "Dark"
 ui_platform: "Architecture"
 ui_solutions: "Desktop"
-ui_pricing: "Download"
+ui_pricing: "Try Beonux"
 ui_primary: "Primary"
 ui_platform_2: "Architecture"
 ui_platform_tour: "OS tour"
@@ -38,31 +38,14 @@ slug_solutions: "solutions"
 slug_pricing: "pricing"
 slug_contact: "contact"
 title: "Press & Media Kit — Beonux OS"
-description: "Official Beonux OS press kit: v0.0.1 launch press release, technical fact sheet, embargoed reviewer's guide, brand guidelines, and high-resolution screenshots."
+description: "Beonux preview facts, review notes and desktop imagery."
 keywords: "Beonux press kit, Beonux media assets, Beonux reviewer guide, Beonux brand guidelines"
 layout: "page"
 nav_press: "true"
 ---
 
-# Beonux Press & Media Kit
+# Covering Beonux
 
-Everything journalists, video reviewers, and distro directories need to cover **Beonux OS v0.0.1** (public launch: **January 1, 2027 · 00:00 UTC**).
+The [press kit](https://github.com/beonux/beonux-press/tree/feat/v0.0.1) includes the fact sheet, review guide, artwork and publication schedule for the 0.0.1 preview.
 
-## Written & Informational Artefacts
-
-- **Launch Press Release:** [2027-01-01-beonux-v0.0.1-launch.md](https://github.com/beonux/beonux-press/blob/main/press-release/2027-01-01-beonux-v0.0.1-launch.md)
-- **Product Fact Sheet & Spec Sheet:** [beonux-v0.0.1-fact-sheet.md](https://github.com/beonux/beonux-press/blob/main/fact-sheet/beonux-v0.0.1-fact-sheet.md)
-- **Embargoed Reviewer's Guide:** [beonux-v0.0.1-reviewers-guide.md](https://github.com/beonux/beonux-press/blob/main/reviewers-guide/beonux-v0.0.1-reviewers-guide.md)
-- **FAQ Document:** [beonux-faq.md](https://github.com/beonux/beonux-press/blob/main/faq/beonux-faq.md)
-- **Guided Briefing Deck:** [beonux-briefing-deck.md](https://github.com/beonux/beonux-press/blob/main/briefing-deck/beonux-briefing-deck.md)
-
-## Visual & Brand Assets
-
-- **Brand & Trademark Guidelines:** [trademark-and-asset-usage.md](https://github.com/beonux/beonux-press/blob/main/brand-guidelines/trademark-and-asset-usage.md) (Always use the plain `b` mark — never enclosed in a circle.)
-- **Full Press Repository:** [github.com/beonux/beonux-press](https://github.com/beonux/beonux-press)
-
-## Media Contact
-
-- **Press & Reviewers:** `press@beonux.com`
-- **General Inquiries:** `contact@beonux.com`
-- **Security Advisories:** `security@beonux.com`
+For a briefing or permission to use material under embargo, contact [press@beonux.com](mailto:press@beonux.com).

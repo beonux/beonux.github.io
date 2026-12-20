@@ -22,7 +22,7 @@ label_theme_light: "Light"
 label_theme_dark: "Dark"
 ui_platform: "Architecture"
 ui_solutions: "Desktop"
-ui_pricing: "Download"
+ui_pricing: "Try Beonux"
 ui_primary: "Primary"
 ui_platform_2: "Architecture"
 ui_platform_tour: "OS tour"
@@ -37,26 +37,21 @@ slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "pricing"
 slug_contact: "contact"
-title: "Download Beonux OS v0.0.1 — Live ISO"
-description: "Download Beonux OS Live ISO for x86-64-v3 (universal & Apple Intel Mac) and AMD znver4. Free, open source, and bootable from USB in 60 seconds."
+title: "Try Beonux OS 0.0.1"
+description: "Watch the desktop tour or build a live image to test in a virtual machine."
 keywords: "download Beonux OS, Beonux Live ISO, x86-64-v3 Linux, znver4 Linux, Apple Intel Mac Linux ISO"
 layout: "page"
 nav_pricing: "true"
 ---
 
-# Download Beonux OS v0.0.1
+# Take Beonux for a spin
 
-Beonux OS is **100% free and open source** ($0 / £0 / €0). Boot live from an 8 GB+ USB drive in 60 seconds without modifying your internal drive, or install cleanly with automatic A/B partitioning.
+[Watch the 4K tour](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif) to see the launcher, control centre and both themes. You can explore the desktop without downloading an operating system.
 
-## Choose Your CPU Tier
+## Build the preview
 
-| Edition | Target Hardware | Repository |
-| :--- | :--- | :--- |
-| **Beonux `x86-64-v3`** | Modern Intel/AMD PCs & Apple Intel Macs (e.g. MacBook Air 2019) | [github.com/beonux/beonux-iso](https://github.com/beonux/beonux-iso) |
-| **Beonux `znver4`** | AMD Zen 4 / Zen 5 desktops & workstations | [github.com/beonux/beonux-iso](https://github.com/beonux/beonux-iso) |
+Version 0.0.1 is available as source. Follow the [live image guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md) to build a test ISO on Arch Linux. Start in a UEFI virtual machine with no physical drives attached. The goal is a usable desktop within 60 seconds of choosing the boot entry.
 
-## Hardware Requirements
+## Before you install
 
-- **Minimum:** 3 GB RAM, 30 GB storage, 8 GB+ USB drive (64-bit UEFI)
-- **Recommended:** 8 GB+ RAM, 50 GB+ NVMe SSD, stable internet connection
-- **Flashing Tools:** `dd` (Linux/macOS), balenaEtcher, Rufus (ISO image mode), or Ventoy
+Close the installer to explore. Check your keyboard, Wi-Fi, sound and screen. **Confirming installation erases the entire selected drive.** Keep a separate backup. Check the [release tests](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) before choosing Beonux for everyday use.

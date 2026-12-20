@@ -6,6 +6,7 @@ build:
 	@cp -a images/. public/images/
 
 check: build
+	@python3 scripts/check-readme.py
 	@test -f public/index.html
 	@test -f public/press/index.html
 	@test -f public/sitemap.xml

@@ -1,6 +1,6 @@
 site_name = "Beonux"
-site_title = "Beonux OS — Fast by default. Unbreakable by design."
-site_description = "CachyOS-tuned Arch Linux in a verified, read-only A/B system with Niri scrollable tiling, beonux-shell, AppImage-native apps, and post-quantum defaults."
+site_title = "Beonux OS — Room for every window."
+site_description = "A scrollable Linux desktop with Niri, a read-only system built around the CachyOS kernel and space for your own apps."
 base_url = "https://beonux.com"
 language = "en-GB"
 
