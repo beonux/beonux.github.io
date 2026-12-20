@@ -35,3 +35,11 @@ coverage:
 .PHONY: test
 test: check
 	@python3 -m unittest discover -s tests -v
+
+.PHONY: lean
+lean:
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
+
+.PHONY: telemetry
+telemetry:
+	@python3 scripts/observability.py
