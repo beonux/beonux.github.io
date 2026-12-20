@@ -27,30 +27,31 @@
   :root,
   :root[data-theme="light"] {
     --bg: #ffffff;
-    --bg-soft: #f7f5ff;
+    --bg-soft: #f3f4f8;
     --surface: #ffffff;
-    --surface-soft: #f4f1fe;
+    --surface-soft: #f3f4f8;
 
-    --ink: #16121f;
-    --ink-soft: #2c2540;
-    --ink-muted: #494063;
+    --ink: #0d0d18;
+    --ink-soft: #222338;
+    --ink-muted: #464860;
 
-    --accent: #5b21b6;
-    --accent-hover: #4a1a94;
+    --accent: #4349c8;
+    --accent-hover: #353ab0;
     --accent-ink: #ffffff;
-    --accent-soft: #ede9fe;
-    --on-accent-soft: #4a1a94;
+    --accent-soft: #eaecfb;
+    --on-accent-soft: #353ab0;
 
-    --line: #756e90;
-    --line-soft: #e4dffb;
-    --focus: #6d28d9;
+    --line: #6d708c;
+    --line-soft: #d6d8e4;
+    --focus: #4349c8;
 
     /* Decorative only — never behind text. */
-    --wash: linear-gradient(135deg, #6517ea 0%, #4036e3 45%, #055e74 100%);
-    --wash-soft: linear-gradient(135deg, #f4f1fe 0%, #eef6ff 100%);
+    --wash: linear-gradient(135deg, #4349c8 0%, #5865f2 55%, #9ca2ff 100%);
+    --wash-soft: linear-gradient(135deg, #f3f4f8 0%, #eaecfb 100%);
+    --beonux-wall: url('/images/wallpaper-light.jpg');
 
-    --shadow-sm: 0 1px 3px rgb(22 18 31 / 8%);
-    --shadow-md: 0 10px 30px -12px rgb(22 18 31 / 22%);
+    --shadow-sm: 0 1px 3px rgb(13 13 24 / 8%);
+    --shadow-md: 0 10px 30px -12px rgb(13 13 24 / 22%);
 
     /* The generator's search trigger is `position: fixed` over the page,
        not a child of the header, so it cannot inherit the header's
@@ -67,67 +68,69 @@
      still wins on a dark OS. */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0a0812;
-      --bg-soft: #100c1c;
-      --surface: #16112a;
-      --surface-soft: #1e1838;
+      --bg: #0d0d18;
+      --bg-soft: #121222;
+      --surface: #161626;
+      --surface-soft: #1e1f33;
 
-      --ink: #f6f3ff;
-      --ink-soft: #e2dbf7;
-      --ink-muted: #b3aad3;
+      --ink: #f3f4f8;
+      --ink-soft: #d9dbe8;
+      --ink-muted: #a4a6be;
 
-      --accent: #c9b6ff;
-      --accent-hover: #ddd0ff;
-      --accent-ink: #16112a;
-      --accent-soft: #2b2350;
-      --on-accent-soft: #e5dcff;
+      --accent: #9ca2ff;
+      --accent-hover: #b8bdff;
+      --accent-ink: #0d0d18;
+      --accent-soft: #242640;
+      --on-accent-soft: #d9dcff;
 
-      --line: #6f6796;
-      --line-soft: #2b2350;
-      --focus: #a78bfa;
+      --line: #656888;
+      --line-soft: #2a2b40;
+      --focus: #9ca2ff;
 
-      --wash: linear-gradient(135deg, #6d28d9 0%, #4338ca 45%, #0b5e75 100%);
-      --wash-soft: linear-gradient(135deg, #16112a 0%, #12203a 100%);
+      --wash: linear-gradient(135deg, #4349c8 0%, #5865f2 55%, #9ca2ff 100%);
+      --wash-soft: linear-gradient(135deg, #161626 0%, #1c1e36 100%);
+      --beonux-wall: url('/images/wallpaper-dark.jpg');
 
       --shadow-sm: 0 1px 3px rgb(0 0 0 / 55%);
       --shadow-md: 0 10px 30px -12px rgb(0 0 0 / 70%);
 
       color-scheme: dark;
-        --wash-solid: #16112a;
-    --wash-solid-strong: #6d28d9;
+      --wash-solid: #161626;
+      --wash-solid-strong: #4349c8;
 }
   }
 
   /* The toggle wins in both directions. */
   :root[data-theme="dark"] {
-    --bg: #0a0812;
-    --bg-soft: #100c1c;
-    --surface: #16112a;
-    --surface-soft: #1e1838;
+    --bg: #0d0d18;
+    --bg-soft: #121222;
+    --surface: #161626;
+    --surface-soft: #1e1f33;
 
-    --ink: #f6f3ff;
-    --ink-soft: #e2dbf7;
-    --ink-muted: #b3aad3;
+    --ink: #f3f4f8;
+    --ink-soft: #d9dbe8;
+    --ink-muted: #a4a6be;
 
-    --accent: #c9b6ff;
-    --accent-hover: #ddd0ff;
-    --accent-ink: #16112a;
-    --accent-soft: #2b2350;
-    --on-accent-soft: #e5dcff;
+    --accent: #9ca2ff;
+    --accent-hover: #b8bdff;
+    --accent-ink: #0d0d18;
+    --accent-soft: #242640;
+    --on-accent-soft: #d9dcff;
 
-    --line: #6f6796;
-    --line-soft: #2b2350;
-    --focus: #a78bfa;
+    --line: #656888;
+    --line-soft: #2a2b40;
+    --focus: #9ca2ff;
 
-    --wash: linear-gradient(135deg, #6d28d9 0%, #4338ca 45%, #0b5e75 100%);
-    --wash-soft: linear-gradient(135deg, #16112a 0%, #12203a 100%);
+    --wash: linear-gradient(135deg, #4349c8 0%, #5865f2 55%, #9ca2ff 100%);
+    --wash-soft: linear-gradient(135deg, #161626 0%, #1c1e36 100%);
+    --beonux-wall: url('/images/wallpaper-dark.jpg');
 
     --shadow-sm: 0 1px 3px rgb(0 0 0 / 55%);
     --shadow-md: 0 10px 30px -12px rgb(0 0 0 / 70%);
 
     color-scheme: dark;
-    --wash-solid: #16112a;
-  --wash-solid-strong: #6d28d9;
+    --wash-solid: #161626;
+    --wash-solid-strong: #4349c8;
 }
 
   :root {
@@ -1563,3 +1566,27 @@ main :is(.hero-copy, .hero-grid, .hero-inner) h1 {
   .ap-lang { display: none; }
 }
 /* lang-switch:end */
+
+/* Beonux Dusk & Porcelain subtle wallpaper & adaptive plain 'b' logo */
+body {
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--beonux-wall);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: -1;
+}
+.brand-logo-dark { display: none; }
+.brand-logo-light { display: inline-block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo-light { display: none; }
+  :root:not([data-theme="light"]) .brand-logo-dark { display: inline-block; }
+}
+:root[data-theme="dark"] .brand-logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo-dark { display: inline-block; }

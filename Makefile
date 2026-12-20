@@ -2,6 +2,8 @@
 
 build:
 	@ssg build -f ssg.toml
+	@mkdir -p public/images
+	@cp -a images/. public/images/
 
 check: build
 	@test -f public/index.html
