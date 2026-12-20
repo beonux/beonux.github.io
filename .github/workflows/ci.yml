@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Validate ssg.toml & content pages
         run: |
-          python3 -c 'import tomllib; tomllib.loads(open("ssg.toml", "rb").read())'
+          python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
           for f in content/index.md content/platform.md content/solutions.md content/pricing.md content/press.md content/contact.md content/404.md CNAME; do
             test -f "$f"
           done
