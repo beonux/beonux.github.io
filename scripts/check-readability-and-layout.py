@@ -51,6 +51,7 @@ FR_PASSIVE_RE = re.compile(
 
 
 def count_syllables_en(word: str) -> int:
+    """Function `count_syllables_en`."""
     w = re.sub(r"[^a-z]", "", word.lower())
     if not w:
         return 0
@@ -63,6 +64,7 @@ def count_syllables_en(word: str) -> int:
 
 
 def count_syllables_fr(word: str) -> int:
+    """Function `count_syllables_fr`."""
     w = re.sub(r"[^a-zàâäéèêëîïôöùûüœæ]", "", word.lower())
     if not w:
         return 0
@@ -80,6 +82,7 @@ def count_syllables_fr(word: str) -> int:
 
 
 def split_sentences(text: str) -> list[str]:
+    """Function `split_sentences`."""
     clean = re.sub(r"\s+", " ", text).strip()
     if not clean:
         return []
@@ -97,10 +100,12 @@ def split_sentences(text: str) -> list[str]:
 
 def extract_words(text: str) -> list[str]:
     # Strip inline code-like tokens with slashes/dots only when scoring prose words
+    """Function `extract_words`."""
     return re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:[-'’][A-Za-zÀ-ÿ0-9]+)*", text)
 
 
 def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, float]:
+    """Function `reading_ease`."""
     words: list[str] = []
     max_len = 0
     passive_sents = 0
@@ -140,6 +145,7 @@ def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, fl
 # ---------------------------------------------------------------------------
 
 class PageTextExtractor(HTMLParser):
+    """Class `PageTextExtractor`."""
     def __init__(self) -> None:
         super().__init__()
         self.lang = "en"
@@ -156,6 +162,7 @@ class PageTextExtractor(HTMLParser):
         self.layout_hint = "_layouts/doc.html"
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Function `handle_starttag`."""
         attr = dict(attrs)
         cls = attr.get("class") or ""
         if tag == "html" and attr.get("lang"):
@@ -191,6 +198,7 @@ class PageTextExtractor(HTMLParser):
             self.buf = []
 
     def handle_endtag(self, tag: str) -> None:
+        """Function `handle_endtag`."""
         if tag == "main":
             self.in_main = False
             return
@@ -213,6 +221,7 @@ class PageTextExtractor(HTMLParser):
             self.buf = []
 
     def handle_data(self, data: str) -> None:
+        """Function `handle_data`."""
         if self.in_main and self.skip_depth == 0 and (self.in_p or self.in_heading):
             self.buf.append(data)
 
@@ -222,6 +231,7 @@ class PageTextExtractor(HTMLParser):
 # ---------------------------------------------------------------------------
 
 class CDPClient:
+    """Class `CDPClient`."""
     def __init__(self, ws_url: str) -> None:
         m = re.match(r"^ws://([^:/]+):(\d+)(/.*)$", ws_url)
         if not m:
@@ -300,6 +310,7 @@ class CDPClient:
                 return json.loads(chunks.decode("utf-8"))
 
     def call(self, method: str, params: dict | None = None) -> dict:
+        """Function `call`."""
         self._id += 1
         cid = self._id
         self._send_text(json.dumps({"id": cid, "method": method, "params": params or {}}))
@@ -311,6 +322,7 @@ class CDPClient:
                 return msg.get("result", {})
 
     def close(self) -> None:
+        """Function `close`."""
         try:
             self.sock.close()
         except Exception:
@@ -318,6 +330,7 @@ class CDPClient:
 
 
 def find_browser() -> str | None:
+    """Function `find_browser`."""
     candidates = [
         shutil.which("google-chrome-stable"),
         shutil.which("google-chrome"),
@@ -380,16 +393,19 @@ BROWSER_AUDIT_JS = r"""
 
 
 def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
+    """Function `run_browser_checks`."""
     browser = find_browser()
     if not browser:
         return {}
 
     # Serve public_dir on an ephemeral localhost port
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        """Class `QuietHandler`."""
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(public_dir), **kwargs)
 
         def log_message(self, format: str, *args) -> None:
+            """Function `log_message`."""
             pass
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
@@ -441,6 +457,7 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
             cdp.call("Runtime.enable")
 
             def inspect(route: str, width: int, height: int, js_enabled: bool) -> dict:
+                """Function `inspect`."""
                 cdp.call(
                     "Emulation.setDeviceMetricsOverride",
                     {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600},
@@ -474,6 +491,7 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
 
 
 def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:
+    """Function `discover_html_pages`."""
     pages: list[tuple[str, Path]] = []
     for path in sorted(public_dir.rglob("index.html")):
         rel = path.relative_to(public_dir)
@@ -488,6 +506,7 @@ def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:
 
 
 def audit_pages(public_dir: Path) -> list[dict]:
+    """Function `audit_pages`."""
     pages = discover_html_pages(public_dir)
     routes = [r for r, _ in pages]
     browser_data = run_browser_checks(public_dir, routes)
@@ -599,6 +618,7 @@ def audit_pages(public_dir: Path) -> list[dict]:
 
 
 def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
+    """Function `write_baseline_markdown`."""
     failing = [r for r in rows if r["failures"]]
     lines = [
         "# Beonux Wiki · Readability & Layout Baseline",
@@ -629,6 +649,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
 
 
 def main() -> int:
+    """Function `main`."""
     parser = argparse.ArgumentParser(description="Check Beonux Wiki EN/FR reading ease & browser layout.")
     parser.add_argument("--public", default="public", help="Built HTML directory")
     parser.add_argument("--baseline", help="Write Markdown baseline report to this path")
