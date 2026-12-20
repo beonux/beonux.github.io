@@ -37,21 +37,31 @@ slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "pricing"
 slug_contact: "contact"
-title: "Wayland Desktop — Beonux OS"
-description: "Experience Niri scrollable tiling, beonux-shell on Quickshell, and Dusk & Porcelain iconography on Beonux OS."
-keywords: "Niri Wayland, beonux-shell, Quickshell, Dusk and Porcelain, beonux-icons, Wayland desktop"
+title: "Wayland Desktop & Offline AI — Beonux OS"
+description: "Explore beonux-shell (DBar, Dock, Control Centre, Super+Space Spotlight with BeonuxAI), Niri scrollable tiling, Shift+Tab terminal suggestions, and SQLite FTS5 shared search."
+keywords: "beonux-shell, Niri Wayland, Super+Space AI launcher, Shift+Tab terminal AI, SQLite FTS5 search, llama.cpp Qwen2.5, Dusk and Porcelain"
 layout: "page"
 nav_solutions: "true"
 ---
 
 # Dusk & Porcelain Wayland Desktop
 
-Beonux ships a single, deeply integrated desktop environment built on **Niri** and **beonux-shell** (Quickshell).
+Beonux ships one cohesive desktop experience pairing **Niri** scrollable tiling with **beonux-shell** (Quickshell) and **beonux-icons**.
 
 ![Beonux OS live desktop tour](/images/beonux-demo.gif)
 
-## Highlights
+## Key Screens & Surfaces (`beonux-shell`)
 
-- **Scrollable Tiling (`Niri`):** Infinite horizontal strips that keep focus effortless across terminals, browsers, and editors.
-- **`beonux-shell`:** Custom top bar, instant keyboard launcher, Control Centre, notifications, and OSD.
-- **Unified `beonux-icons`:** Every icon and wallpaper is generated from one vector source in **Dusk** (`#0D0D18`) and **Porcelain** (`#F3F4F8`).
+| Surface | Role in the Beonux MVP |
+| :--- | :--- |
+| **Greeter & Lock (`Greeter`, `Lock`)** | Clean Dusk login & lock screen with blurred wallpaper and Niri session launch. |
+| **Top Bar & Dock (`DBar`, `Dock`)** | Adaptive Dusk (`#0D0D18`) & Porcelain (`#F3F4F8`) workspace strip, tray, and pinned app dock. |
+| **`Super+Space` AI Spotlight (`DLauncherV2` + `BeonuxAI`)** | Focused command bar: launch apps, search files via SQLite FTS5, calculate (`=`), ask offline AI (`?`), or toggle themes. |
+| **Control Centre, OSD & Notifications** | Unified audio, brightness, Wi-Fi/Bluetooth, power profiles, and non-intrusive OSDs. |
+| **Power Menu (`PowerMenuModal`)** | Hold-to-confirm Restart, Sign out, Shut down, Lock, and Sleep modal. |
+
+## Offline AI, `Shift+Tab` & Shared Search
+
+- **Shared SQLite FTS5 Search (`beonux-search`):** One `~/.local/share/beonux/search.db` full-text index shared by Files, Desktop Spotlight, Terminal, and Assistant — respecting `.aiignore` and `ai-policy.json` exclusions (`~/.ssh`, `~/.gnupg`).
+- **`Shift+Tab` Terminal Suggestions:** Type a partial command in Zsh and press `Shift+Tab` for inline `beonux-assist` command suggestions and explanations (nothing runs until `Enter`; normal `Tab` completion stays untouched).
+- **Local `llama.cpp` Loopback (`beonux-assist setup`):** On both the Live ISO and installed system, run **Setup Offline AI (Qwen 2.5)** (`beonux-assist setup`) to download the SHA-256 verified `Qwen2.5-1.5B-Instruct-Q4_K_M.gguf` model and start `beonux-ai.service` on `127.0.0.1:11434`.
