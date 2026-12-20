@@ -470,12 +470,12 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
                 return res.get("result", {}).get("value", {})
 
             for route in routes:
-                phone_js = inspect(route, 390, 844, True)
-                phone_nojs = inspect(route, 390, 844, False)
+                mobile_js = inspect(route, 390, 844, True)
+                mobile_nojs = inspect(route, 390, 844, False)
                 desktop_js = inspect(route, 1440, 900, True)
                 results[route] = {
-                    "phone": phone_js,
-                    "phone_nojs": phone_nojs,
+                    "mobile": mobile_js,
+                    "mobile_nojs": mobile_nojs,
                     "desktop": desktop_js,
                 }
             cdp.close()
@@ -569,7 +569,7 @@ def audit_pages(public_dir: Path) -> list[dict]:
         # Real-browser layout checks (phone + desktop + no-JS)
         b = browser_data.get(route)
         if b:
-            for mode in ("phone", "phone_nojs", "desktop"):
+            for mode in ("mobile", "mobile_nojs", "desktop"):
                 m = b[mode]
                 if m.get("mainCount") != 1:
                     failures.append(f"{mode}: main={m.get('mainCount')}")
@@ -589,7 +589,7 @@ def audit_pages(public_dir: Path) -> list[dict]:
                 if not m.get("h1Visible") or not m.get("leadVisible") or m.get("mainTextLen", 0) < 40:
                     failures.append(f"{mode}: unreadable")
                     responsible.add(parser.layout_hint)
-                if mode in ("phone", "phone_nojs"):
+                if mode in ("mobile", "mobile_nojs"):
                     if m.get("h1Top", -1) < 0 or m.get("h1Bottom", 9999) > 844:
                         failures.append(f"{mode}: h1-below-fold (y={m.get('h1Top')}..{m.get('h1Bottom')})")
                         responsible.add(parser.layout_hint)
@@ -630,7 +630,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
         "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |",
     ]
     for r in rows:
-        b = r["browser"].get("phone_nojs") or r["browser"].get("phone") or {}
+        b = r["browser"].get("mobile_nojs") or r["browser"].get("mobile") or {}
         fold = f"y={b.get('h1Top','?')}..{b.get('leadBottom','?')}" if b else "n/a"
         status = "PASS" if not r["failures"] else "FAIL"
         resp = ", ".join(r["responsible"]) if r["responsible"] else "—"
@@ -667,12 +667,12 @@ def main() -> int:
         write_baseline_markdown(rows, ROOT / args.baseline)
 
     for r in rows:
-        b = r["browser"].get("phone_nojs") or {}
+        b = r["browser"].get("mobile_nojs") or {}
         tag = "PASS" if not r["failures"] else "FAIL"
         print(
             f"[{tag}] {r['route']:<20} ({r['lang'].upper()}) ease={r['reading_ease']:<5} "
             f"max_sent={r['max_sentence']:<2}w para={r['max_para_sents']} open={r['opening_words']:<2}w "
-            f"passive={r['passive_pct']:<4}% phone_nojs_lead_y={b.get('leadBottom', 'n/a')}"
+            f"passive={r['passive_pct']:<4}% mobile_nojs_lead_y={b.get('leadBottom', 'n/a')}"
         )
         if r["failures"]:
             print(f"       -> {'; '.join(r['failures'])}  [responsible: {', '.join(r['responsible'])}]")
