@@ -8,12 +8,14 @@ build:
 check: build
 	@python3 scripts/check-readme.py
 	@test -f public/index.html
+	@test -f public/fr/index.html
 	@test -f public/press/index.html
 	@test -f public/sitemap.xml
 	@test -f public/robots.txt
 	@find public -name '*.html' -type f -print | while IFS= read -r page; do \
 		grep -q 'href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>' "$$page" || { echo "Missing author in $$page"; exit 1; }; \
 	done
+	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 	@echo "[check] beonux.github.io checks passed."
 
 preview: build

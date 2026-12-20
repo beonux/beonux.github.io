@@ -10,7 +10,7 @@ output_dir = "public"
 
 [i18n]
 default_locale = "en"
-locales = ["en"]
+locales = ["en", "fr"]
 url_prefix = "sub_path"
 
 [agents]

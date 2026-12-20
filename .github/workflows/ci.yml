@@ -27,7 +27,8 @@ jobs:
       - name: Validate ssg.toml & content pages
         run: |
           python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
-          for f in content/index.md content/platform.md content/solutions.md content/pricing.md content/press.md content/contact.md content/404.md CNAME; do
+          for f in content/index.md content/platform.md content/solutions.md content/pricing.md content/press.md content/contact.md content/404.md content/fr/index.md content/fr/platform.md content/fr/solutions.md content/fr/pricing.md content/fr/press.md content/fr/contact.md content/fr/404.md CNAME; do
             test -f "$f"
           done
+          python3 -m py_compile scripts/check-readme.py scripts/check-readability-and-layout.py
           echo "[check] beonux.github.io source checks passed."
