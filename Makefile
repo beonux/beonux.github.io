@@ -11,6 +11,9 @@ check: build
 	@test -f public/press/index.html
 	@test -f public/sitemap.xml
 	@test -f public/robots.txt
+	@find public -name '*.html' -type f -print | while IFS= read -r page; do \
+		grep -q 'href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>' "$$page" || { echo "Missing author in $$page"; exit 1; }; \
+	done
 	@echo "[check] beonux.github.io checks passed."
 
 preview: build

@@ -10,7 +10,7 @@ lang_change: "Language"
 schema: "page"
 changefreq: "weekly"
 copyright_year: "2026"
-form_origin: "https://beonux.com"
+form_origin: "https://github.com/beonux/beonux-src/issues/new"
 locale_path: "/"
 base_path: "/"
 site_path: "/"
@@ -46,7 +46,17 @@ nav_contact: "true"
 
 # Contact Beonux
 
-Reach the right team directly:
+## Report a problem with the system image
+
+Describe the problem in a few words. GitHub opens a draft issue for you to review before publishing. The title goes to GitHub and may appear in your browser history. Keep personal details and security reports out of this form.
+
+<form action="https://github.com/beonux/beonux-src/issues/new" method="get">
+  <label for="issue-title">Issue title</label>
+  <input id="issue-title" type="text" name="title" maxlength="120" required>
+  <button type="submit" class="btn btn-primary">Continue to GitHub</button>
+</form>
+
+## Get in touch directly
 
 - **General & Community:** `contact@beonux.com`
 - **Press & Reviewers:** `press@beonux.com` ([Press Kit](/press/))
