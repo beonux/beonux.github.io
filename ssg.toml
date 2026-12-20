@@ -1,0 +1,24 @@
+site_name = "Beonux"
+site_title = "Beonux OS — Fast by default. Unbreakable by design."
+site_description = "CachyOS-tuned Arch Linux in a verified, read-only A/B system with Niri scrollable tiling, beonux-shell, AppImage-native apps, and post-quantum defaults."
+base_url = "https://beonux.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+
+[i18n]
+default_locale = "en"
+locales = ["en"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = true
+
+[agents.mcp]
+enabled = true
+
+[edge_headers]
+targets = ["cloudflare"]
