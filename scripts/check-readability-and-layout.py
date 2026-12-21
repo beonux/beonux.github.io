@@ -617,6 +617,14 @@ def audit_pages(public_dir: Path) -> list[dict]:
     return rows
 
 
+def pixel_coordinate(metrics: dict, name: str) -> str:
+    """Format only a measured integer coordinate for release reports."""
+    value = metrics.get(name)
+    if type(value) is not int:
+        return "n/a"
+    return str(int(value))
+
+
 def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
     """Function `write_baseline_markdown`."""
     failing = [r for r in rows if r["failures"]]
@@ -631,7 +639,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
     ]
     for r in rows:
         b = r["browser"].get("mobile_nojs") or r["browser"].get("mobile") or {}
-        fold = f"y={b.get('h1Top','?')}..{b.get('leadBottom','?')}" if b else "n/a"
+        fold = f"y={pixel_coordinate(b, 'h1Top')}..{pixel_coordinate(b, 'leadBottom')}" if b else "n/a"
         status = "PASS" if not r["failures"] else "FAIL"
         resp = ", ".join(r["responsible"]) if r["responsible"] else "—"
         lines.append(
@@ -672,7 +680,7 @@ def main() -> int:
         print(
             f"[{tag}] {r['route']:<20} ({r['lang'].upper()}) ease={r['reading_ease']:<5} "
             f"max_sent={r['max_sentence']:<2}w para={r['max_para_sents']} open={r['opening_words']:<2}w "
-            f"passive={r['passive_pct']:<4}% mobile_nojs_lead_y={b.get('leadBottom', 'n/a')}"
+            f"passive={r['passive_pct']:<4}% mobile_nojs_lead_y={pixel_coordinate(b, 'leadBottom')}"
         )
         if r["failures"]:
             print(f"       -> {'; '.join(r['failures'])}  [responsible: {', '.join(r['responsible'])}]")
