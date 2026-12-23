@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate site source & ssg.toml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check README structure and links
+        run: python3 scripts/check-readme.py
+      - name: Validate ssg.toml & content pages
+        run: |
+          python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
+          for f in content/index.md content/platform.md content/solutions.md content/pricing.md content/press.md content/contact.md content/404.md content/fr/index.md content/fr/platform.md content/fr/solutions.md content/fr/pricing.md content/fr/press.md content/fr/contact.md content/fr/404.md CNAME; do
+            test -f "$f"
+          done
+          python3 -m py_compile scripts/check-readme.py scripts/check-readability-and-layout.py
+          echo "[check] beonux.github.io source checks passed."

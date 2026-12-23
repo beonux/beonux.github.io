@@ -1,0 +1,49 @@
+.PHONY: build check preview clean
+
+build:
+	@ssg build -f ssg.toml
+	@mkdir -p public/images
+	@cp -a images/. public/images/
+
+check: build
+	@python3 scripts/check-readme.py
+	@test -f public/index.html
+	@test -f public/fr/index.html
+	@test -f public/press/index.html
+	@test -f public/sitemap.xml
+	@test -f public/robots.txt
+	@find public -name '*.html' -type f -print | while IFS= read -r page; do \
+		grep -q 'href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>' "$$page" || { echo "Missing author in $$page"; exit 1; }; \
+	done
+	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
+	@echo "[check] beonux.github.io checks passed."
+
+preview: build
+	@xdg-open public/index.html >/dev/null 2>&1 &
+
+clean:
+	@rm -rf public
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh
+
+.PHONY: coverage
+coverage:
+	@bash scripts/coverage.sh
+
+.PHONY: test
+test: check
+	@python3 -m unittest discover -s tests -v
+
+.PHONY: lean
+lean:
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
+
+.PHONY: telemetry
+telemetry:
+	@python3 scripts/observability.py
+
+.PHONY: sbom
+sbom:
+	@python3 scripts/sbom.py --verify

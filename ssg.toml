@@ -1,0 +1,24 @@
+site_name = "Beonux"
+site_title = "Beonux OS — Room for every window."
+site_description = "A scrollable Linux desktop with Niri, a read-only system built around the CachyOS kernel and space for your own apps."
+base_url = "https://beonux.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+
+[i18n]
+default_locale = "en"
+locales = ["en", "fr"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = true
+
+[agents.mcp]
+enabled = true
+
+[edge_headers]
+targets = ["cloudflare"]

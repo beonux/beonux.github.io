@@ -1,0 +1,6 @@
+name = "beonuxsiteproofs"
+version = "0.0.1"
+defaultTargets = ["BeonuxSiteProofs"]
+
+[[lean_lib]]
+name = "BeonuxSiteProofs"
