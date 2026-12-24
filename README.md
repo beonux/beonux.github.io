@@ -175,7 +175,7 @@ This repository builds the public website. It cannot create an ISO, sign an imag
 make check
 ```
 
-Run `make check` and inspect the generated home page, press page, sitemap and robots file. The [desktop recording notes](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1/docs/DEMO.md) describe the capture. Check resolution with `magick identify` on the downloaded GIF. It measures image dimensions, not interactive frame rate.
+Run `make check` and inspect the generated home page, press page, sitemap and robots file. The [desktop recording notes](https://github.com/beonux/beonux-shell/tree/main/docs/DEMO.md) describe the capture. Check resolution with `magick identify` on the downloaded GIF. It measures image dimensions, not interactive frame rate.
 
 ---
 

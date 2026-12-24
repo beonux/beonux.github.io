@@ -66,4 +66,4 @@ Version 0.0.1 ships as open source across 12 repos. Follow the [live image guide
 
 Close the installer to explore safely. Test your keyboard, Wi-Fi, sound, and display first.
 
-**Confirming install erases the chosen drive.** Keep a separate backup and check our [release tests](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) before daily use.
+**Confirming install erases the chosen drive.** Keep a separate backup and check our [release tests](https://github.com/beonux/beonux-src/blob/main/docs/RELEASE-CHECKS.md) before daily use.
