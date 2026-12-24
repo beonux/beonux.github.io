@@ -70,4 +70,4 @@ The A/B plan gives a new OS build three tries to boot. The health check tests th
 
 OpenSSH prefers `mlkem768x25519-sha256` with modern servers. It blends ML-KEM-768 and X25519 for SSH key exchange. Older hosts still fall back cleanly.
 
-First-login seeding runs offline with zero web calls. Run `ss -tulnp` to inspect sockets, and note that optional local AI listens only on loopback. Read the [release checks](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) and [Beonux Wiki](https://wiki.beonux.com/architecture/).
+First-login seeding runs offline with zero web calls. Run `ss -tulnp` to inspect sockets, and note that optional local AI listens only on loopback. Read the [release checks](https://github.com/beonux/beonux-src/blob/main/docs/RELEASE-CHECKS.md) and [Beonux Wiki](https://wiki.beonux.com/architecture/).

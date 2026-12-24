@@ -336,7 +336,7 @@ def find_browser() -> str | None:
         shutil.which("google-chrome"),
         shutil.which("chromium"),
         shutil.which("chromium-browser"),
-        "/home/seb/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     ]
     for c in candidates:
         if c and Path(c).is_file():
@@ -413,12 +413,6 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
 
-    # Find free debug port
-    s = socket.socket()
-    s.bind(("127.0.0.1", 0))
-    cdp_port = s.getsockname()[1]
-    s.close()
-
     results: dict[str, dict] = {}
     with tempfile.TemporaryDirectory() as profile_dir:
         proc = subprocess.Popen(
@@ -428,27 +422,33 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
                 "--no-sandbox",
                 "--disable-gpu",
                 "--disable-dev-shm-usage",
-                f"--remote-debugging-port={cdp_port}",
+                "--remote-debugging-port=0",
                 f"--user-data-dir={profile_dir}",
                 "about:blank",
             ],
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=None,
         )
         try:
             ws_url = None
-            for _ in range(50):
+            deadline = time.monotonic() + 30
+            active_port = Path(profile_dir, "DevToolsActivePort")
+            while time.monotonic() < deadline:
+                if proc.poll() is not None:
+                    raise RuntimeError(f"Headless browser exited during startup with code {proc.returncode}")
                 try:
-                    with urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1) as resp:
-                        pages = json.loads(resp.read().decode("utf-8"))
-                        for p in pages:
-                            if p.get("type") == "page" and p.get("webSocketDebuggerUrl"):
-                                ws_url = p["webSocketDebuggerUrl"]
-                                break
-                    if ws_url:
-                        break
-                except Exception:
-                    time.sleep(0.1)
+                    port_lines = active_port.read_text().splitlines()
+                    if port_lines:
+                        cdp_port = int(port_lines[0])
+                        with urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1) as resp:
+                            pages = json.load(resp)
+                        ws_url = next((p["webSocketDebuggerUrl"] for p in pages
+                                       if p.get("type") == "page" and p.get("webSocketDebuggerUrl")), None)
+                        if ws_url:
+                            break
+                except (OSError, ValueError):
+                    pass
+                time.sleep(0.1)
             if not ws_url:
                 raise RuntimeError("Could not connect to headless Chrome CDP")
 
