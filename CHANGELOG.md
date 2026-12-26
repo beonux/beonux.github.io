@@ -30,3 +30,4 @@ All notable changes to this project will be documented in this file.
 - Load a wallpaper cut to size on upright phones, 12 to 14 KB in place of 120 to 134 KB.
 - Hold text still while Beonux Sans loads, with a system font scaled to the same width.
 - Keep and print the speed results when the release check fails.
+- Halve the fonts a first visit downloads, and offer phones a smaller opening picture.

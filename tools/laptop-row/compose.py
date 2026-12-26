@@ -14,7 +14,7 @@ SCREEN = (5120, 2880)
 GAP, RADIUS = 42, 49
 LEFT, TOP = -2560, -330
 CANVAS = (10240, 4740)
-WIDTHS = (1280, 2048, 3200)
+WIDTHS = (960, 1280, 2048, 3200)
 
 
 def rounded(size, radius):

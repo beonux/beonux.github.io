@@ -40,6 +40,26 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual({c for c in visible_text(page.read_text()) if ord(c) not in small}, set())
 
 
+class TestFontWeight(unittest.TestCase):
+    """Hold the small fonts to what the styles use, so that first visits stay light."""
+
+    LIMIT = 80_000
+
+    def test_small_fonts_stay_small(self):
+        """Alternates or unused weights nearly double these files."""
+        for font in sorted((ROOT / "fonts").glob("*-latin.woff2")):
+            with self.subTest(font=font.name):
+                self.assertLess(font.stat().st_size, self.LIMIT)
+
+    def test_styles_use_only_the_weights_the_small_fonts_have(self):
+        """A weight outside 400 to 800 would be drawn at the nearest end of the range."""
+        css = "".join(path.read_text() for path in sorted((ROOT / "styles").glob("*.css")))
+        rules = re.sub(r"@font-face\s*\{[^}]*\}", "", css)
+        weights = {int(w) for w in re.findall(r"font(?:-weight)?:\s*(\d{3})\b", rules)}
+        self.assertTrue(weights)
+        self.assertEqual({w for w in weights if not 400 <= w <= 800}, set())
+
+
 class TestStandInFont(unittest.TestCase):
     """Text must not move when Beonux Sans replaces the system font."""
 
