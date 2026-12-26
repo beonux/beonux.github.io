@@ -3,6 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
+updated: "2026-12-26"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -11,10 +12,11 @@ label_langs: "Language"
 schema: "page"
 changefreq: "weekly"
 copyright_year: "2026"
-form_origin: "https://github.com/beonux/beonux-src/issues/new"
+form_origin: "https://github.com/beonux/beonux-core/issues/new"
 locale_path: "/"
 base_path: "/"
 site_path: "/"
+share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
 site_url: "https://beonux.com/"
 en_current: " aria-current=\"true\""
 fr_current: ""
@@ -24,10 +26,10 @@ label_theme_light: "Porcelain"
 label_theme_dark: "Dusk"
 ui_skip_link: "Skip to main content"
 ui_platform: "Architecture"
-ui_solutions: "Desktop"
+ui_solutions: "Switching guide"
 ui_pricing: "Try Beonux"
-ui_press: "Press"
-ui_contact: "Contact"
+ui_press: "Project brief"
+ui_contact: "Get involved"
 ui_primary: "Primary"
 ui_platform_2: "Architecture"
 ui_platform_tour: "OS tour"
@@ -40,35 +42,69 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "MIT Licence. Official Beonux OS website."
+ui_footer_note: "Website code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
-slug_pricing: "pricing"
+slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Contact — Beonux OS"
-description: "Report an image bug on GitHub or reach Beonux press, community, and security desks."
-keywords: "contact Beonux, contact@beonux.com, security@beonux.com, press@beonux.com"
+title: "Contact Beonux | Test hardware and report issues"
+description: "Talk to the people behind Beonux. Report a bug, share a hardware result, reach us privately about security or propose a partnership."
 layout: "page"
 nav_contact: "true"
 eyebrow: "Contact"
-headline: "Contact Beonux"
-lead: "Open a system image issue on GitHub or email our press, security, or support desks."
+headline: "Tell us. We’re listening."
+lead: "A bug, an idea, a Mac that woke up without sound. A few words and your computer model are enough to start. Write by email or open an issue on GitHub."
+tour_label: "Desktop tour"
+en_path: "/contact/"
+fr_path: "/fr/contact/"
+report_link: "Report an issue"
+direct_link: "Contact the team"
+test_link: "Share a test result"
 ---
 
-## Report a problem with the image
+<section class="guide-row" id="report">
+<h2>Report a problem</h2>
+<div class="chapter-copy article-body">
 
-Describe the bug in a few clear words. GitHub opens a draft issue for your review before posting. Keep private keys and security bugs out of this form.
+<p class="tagline">Something off? Say so.</p>
 
-<form action="https://github.com/beonux/beonux-src/issues/new" method="get">
+One clear line is enough to begin. GitHub opens a draft for you to read before anything is posted. For a security problem, use the private address below.
+
+<form action="https://github.com/beonux/beonux-core/issues/new" method="get">
   <label for="issue-title">Issue title</label>
   <input id="issue-title" type="text" name="title" maxlength="120" required>
   <button type="submit" class="btn btn-primary">Continue to GitHub</button>
 </form>
 
-## Reach us directly
+</div>
+</section>
+
+<section class="guide-row" id="contact">
+<h2>Write to us</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">A real address for every question.</p>
 
 - **General & Support:** `contact@beonux.com`
-- **Press & Reviewers:** `press@beonux.com` ([media.beonux.com](https://media.beonux.com))
-- **Security Reports:** `security@beonux.com` ([Security Advisories](https://github.com/beonux/beonux-src/security/advisories/new))
-- **Handbook & Source:** [wiki.beonux.com](https://wiki.beonux.com) · [github.com/beonux](https://github.com/beonux)
+- **Press & Reviewers:** `press@beonux.com` ([Press resources](https://github.com/beonux/beonux-press/tree/cbbbfe6e1f3b533009a2b45c0b055fb24a29baaf))
+- **Security Reports:** `security@beonux.com` ([Security Advisories](https://github.com/beonux/beonux-core/security/advisories/new))
+- **Handbook & Source:** [Project handbook](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc) · [github.com/beonux](https://github.com/beonux)
+
+</div>
+</section>
+
+<section class="guide-row" id="test">
+<h2>Share a test result</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">What worked? What didn’t?</p>
+
+The best reports sound like this: “My headphones play before sleep. After waking the laptop, the sound comes from its speakers.”
+
+Add your computer model, the build and the steps you took. Remove personal details from logs. Desktop issues go to [Beonux Shell](https://github.com/beonux/beonux-shell/issues), installation issues to [Beonux ISO](https://github.com/beonux/beonux-iso/issues).
+
+For editorial, funding or hardware partnerships, write to [press@beonux.com](mailto:press@beonux.com) with a short proposal. Read the [project brief](/press/) for the current milestones.
+
+</div>
+</section>

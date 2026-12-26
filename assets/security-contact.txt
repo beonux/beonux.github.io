@@ -1,0 +1,5 @@
+Contact: mailto:security@beonux.com
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://beonux.com/.well-known/security.txt
+Policy: https://github.com/beonux/beonux.github.io/security/policy
+Preferred-Languages: en, fr

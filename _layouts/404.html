@@ -1,13 +1,7 @@
 {{#extends "base"}}
 {{#block "main"}}
-<section class="section">
-  <div class="container narrow stack text-center">
-    <p class="eyebrow">{{eyebrow}}</p>
-    <h1>{{headline}}</h1>
-    <p class="lead mx-auto">{{lead}}</p>
-    <div class="cta-row cta-row-centred">
-      <a class="btn btn-primary" href="{{locale_path}}">{{nf_cta}}</a>
-    </div>
-  </div>
-</section>
+<article class="edition-frame error-page">
+  <header class="edition-intro"><div class="intro-copy"><p class="product-label">{{eyebrow}}</p><h1>{{headline}}</h1><p class="lead">{{lead}}</p><a class="text-action" href="{{locale_path}}">{{nf_cta}}</a></div></header>
+  <p><a href="{{locale_path}}tour/">[[missing.take_the_desktop_tour]]</a> · <a href="{{locale_path}}solutions/#compare">[[missing.compare_operating_systems]]</a> · <a href="{{locale_path}}release/">[[missing.check_download_availability]]</a></p>
+</article>
 {{/block}}

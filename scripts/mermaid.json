@@ -1,0 +1,11 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#F2ECE3", "primaryTextColor": "#171620",
+    "primaryBorderColor": "#706876", "lineColor": "#807789",
+    "fontFamily": "system-ui, sans-serif"
+  },
+  "deterministicIds": true,
+  "deterministicIDSeed": "beonux-guide",
+  "flowchart": { "htmlLabels": false, "nodeSpacing": 22, "rankSpacing": 25 }
+}

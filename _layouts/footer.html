@@ -2,17 +2,22 @@
   <div class="container">
     <div class="footer-cols">
       <div>
-        <h2>{{ui_platform_2}}</h2>
+        <h2>[[footer.explore_the_system]]</h2>
         <ul>
-          <li><a href="{{locale_path}}{{slug_platform}}/">{{ui_platform_tour}}</a></li>
+          <li><a href="{{locale_path}}{{slug_platform}}/">[[footer.updates_and_recovery]]</a></li>
+          <li><a href="{{locale_path}}release/">[[footer.release_status]]</a></li>
+          <li><a href="{{locale_path}}tour/">{{tour_label}}</a></li>
           <li><a href="{{locale_path}}{{slug_pricing}}/">{{ui_pricing}}</a></li>
         </ul>
       </div>
       <div>
-        <h2>{{ui_solutions_2}}</h2>
+        <h2>[[footer.guides_and_support]]</h2>
         <ul>
-          <li><a href="{{locale_path}}{{slug_solutions}}/">{{ui_by_team}}</a></li>
-          <li><a href="{{locale_path}}{{slug_contact}}/">{{ui_talk_to_us}}</a></li>
+          <li><a href="{{locale_path}}{{slug_solutions}}/">[[footer.apps_games_and_alternatives]]</a></li>
+          <li><a href="{{locale_path}}intel-mac/">[[machine_fit.check_an_intel_mac]]</a></li>
+          <li><a href="{{locale_path}}typeface/">[[footer.try_the_typeface]]</a></li>
+          <li><a href="{{locale_path}}press/">{{ui_press}}</a></li>
+          <li><a href="{{locale_path}}{{slug_contact}}/">{{ui_contact}}</a></li>
         </ul>
       </div>
       <div>
@@ -27,16 +32,17 @@
         <h2>{{ui_built_with}}</h2>
         <ul>
           <li>
-            <a href="https://github.com/sebastienrousseau/static-site-generator" rel="noopener noreferrer">{{ui_static_site_generator}}</a>
+            <a class="made-with-ssg" href="https://github.com/sebastienrousseau/static-site-generator" rel="noopener noreferrer">{{ui_static_site_generator}}</a>
           </li>
+          <li><a href="{{locale_path}}privacy/">[[footer.privacy]]</a></li>
           <li><a href="{{site_path}}sitemap.xml">{{ui_sitemap}}</a></li>
         </ul>
       </div>
     </div>
 
     <p class="footer-note">
-      © {{copyright_year}} <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. {{ui_footer_note}}
+      [[footer.project_maintainer]] · © {{copyright_year}} <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. {{ui_footer_note}} <a href="{{locale_path}}press/#method">[[footer.how_we_prepared_these_guides]]</a>
     </p>
-    <p class="footer-credit"><a class="made-with-ssg" href="{{locale_path}}{{#if slug_made_with}}{{slug_made_with}}{{else}}made-with-static-site-generator/{{/if}}">{{#if label_made_with}}{{label_made_with}}{{else}}Made with Static Site Generator{{/if}}</a></p>
+
   </div>
 </footer>

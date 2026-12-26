@@ -1,12 +1,16 @@
 .PHONY: build check preview clean
 
-build:
+build: clean
+	@cat styles/*.css > _layouts/styles.css
 	@ssg build -f ssg.toml
-	@mkdir -p public/images
-	@cp -a images/. public/images/
+	@mkdir -p public/fonts public/captions
+	@cp -a fonts/. public/fonts/
+	@cp -a assets/captions/. public/captions/
+	@python3 scripts/build-discovery.py
 
 check: build
 	@python3 scripts/check-readme.py
+	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html
 	@test -f public/fr/index.html
 	@test -f public/press/index.html
@@ -47,3 +51,19 @@ telemetry:
 .PHONY: sbom
 sbom:
 	@python3 scripts/sbom.py --verify
+
+.PHONY: verify-website
+verify-website: build lean tools
+	@PATH="$(CURDIR)/tools/node_modules/.bin:$$PATH" python3 scripts/verify-website.py
+
+.PHONY: tools
+tools:
+	@npm ci --prefix tools --ignore-scripts --no-audit --no-fund --silent
+
+.PHONY: lint
+lint:
+	@ruff check scripts tests fuzz
+
+.PHONY: verify-images
+verify-images: build
+	@python3 scripts/cdn_assets.py verify

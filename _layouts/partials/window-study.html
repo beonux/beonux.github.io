@@ -1,0 +1,38 @@
+<section class="window-study" id="windows">
+  <div class="study-copy">
+    <h2>[[window_study.scrolling_windows]]</h2>
+    <p class="tagline">[[window_study.tagline]]</p>
+    <p>[[window_study.your_notes_fill_one_column]]</p>
+    <p>[[window_study.for_the_shortcuts_below_super]]</p>
+  </div>
+  <section class="movement" role="group" aria-labelledby="movement-title">
+    <h3 id="movement-title" class="group-title">[[window_study.try_the_window_layout]]</h3>
+    <input type="radio" name="movement" id="move-read" checked><label for="move-read">[[window_study.read_and_write]]</label>
+    <input type="radio" name="movement" id="move-shell"><label for="move-shell">[[window_study.open_a_terminal]]</label>
+    <input type="radio" name="movement" id="move-focus"><label for="move-focus">[[window_study.focus_on_the_draft]]</label>
+    <div class="movement-canvas" aria-hidden="true">
+      <div class="movement-strip">
+        <div class="paper-window notes-window">
+          <span class="paper-app">[[window_study.draft]]</span>
+          <strong>[[window_study.draft_title]]</strong><span class="file-name">~/Documents/chapter-one.md</span>
+          <div class="notebook-entry"><b>[[window_study.draft_opening]]</b><span>[[window_study.draft_opening_text]]</span></div>
+          <div class="notebook-entry"><b>[[window_study.draft_scene]]</b><span>[[window_study.draft_scene_text]]</span></div>
+        </div>
+        <div class="paper-window reference-window">
+          <span class="paper-app">[[window_study.reference]]</span>
+          <strong>[[window_study.reference_title]]</strong>
+          <ol><li>[[window_study.reference_first]]</li><li>[[window_study.reference_second]]</li><li>[[window_study.reference_third]]</li></ol>
+        </div>
+        <div class="paper-window terminal-window">
+          <span class="paper-app"><span class="brand-symbol symbol-terminal" aria-hidden="true"></span> Kitty</span><strong>[[window_study.terminal_title]]</strong>
+          <code>$ wc -w chapter-one.md</code><span class="terminal-cursor"></span>
+        </div>
+      </div>
+    </div>
+    <div class="movement-notes">
+      <p class="state-read">[[window_study.new_columns_start_at_half]]</p>
+      <p class="state-shell">[[window_study.with_the_guide_selected_super]]</p>
+      <p class="state-focus">[[window_study.select_the_draft_and_press]]</p>
+    </div>
+  </section>
+</section>

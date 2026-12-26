@@ -1,12 +1,12 @@
+<span class="header-edge" aria-hidden="true"></span>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{locale_path}}">
-      <span class="theme-mark" aria-hidden="true"><img class="brand-logo-light" src="{{site_path}}images/beonux-logo-light.svg" alt="Beonux" width="28" height="28"><img class="brand-logo-dark" src="{{site_path}}images/beonux-logo-dark.svg" alt="Beonux" width="28" height="28"></span>
-      <span class="brand-text">{{name}}</span>
+    <a aria-label="[[header.beonux_home]]" class="brand" href="{{locale_path}}">
+      <span class="brand-wordmark" aria-hidden="true"></span>
     </a>
 
     <nav class="site-nav" aria-label="{{ui_primary}}">
-      <!-- Always present; CSS hides it above 48rem. -->
+      <!-- Always present; CSS hides it on wide screens. -->
       <button
         class="nav-toggle"
         id="navToggle"
@@ -27,21 +27,12 @@
       </button>
 
       <ul class="nav-menu" id="navMenu">
-        <li>
-          <a class="nav-link" href="{{locale_path}}{{slug_platform}}/" {{#if nav_platform}}aria-current="page"{{/if}}>{{ui_platform}}</a>
-        </li>
-        <li>
-          <a class="nav-link" href="{{locale_path}}{{slug_solutions}}/" {{#if nav_solutions}}aria-current="page"{{/if}}>{{ui_solutions}}</a>
-        </li>
-        <li>
-          <a class="nav-link" href="{{locale_path}}{{slug_pricing}}/" {{#if nav_pricing}}aria-current="page"{{/if}}>{{ui_pricing}}</a>
-        </li>
-        <li>
-          <a class="nav-link" href="{{locale_path}}press/" {{#if nav_press}}aria-current="page"{{/if}}>{{ui_press}}</a>
-        </li>
-        <li>
-          <a class="nav-link" href="{{locale_path}}{{slug_contact}}/" {{#if nav_contact}}aria-current="page"{{/if}}>{{ui_contact}}</a>
-        </li>
+        <li><a class="nav-link" href="{{locale_path}}#about">[[header.about_beonux]]</a></li>
+        <li><a class="nav-link" href="{{locale_path}}tour/" {{#if nav_tour}}aria-current="page"{{/if}}>[[header.desktop_tour]]</a></li>
+        <li><a class="nav-link" href="{{locale_path}}solutions/" {{#if nav_solutions}}aria-current="page"{{/if}}>[[header.compare_systems]]</a></li>
+        <li><a class="nav-link" href="{{locale_path}}#compatibility">[[header.mac_and_pc_compatibility]]</a></li>
+        <li><a class="nav-link" href="{{locale_path}}live-usb/" {{#if nav_pricing}}aria-current="page"{{/if}}>[[header.try_from_usb]]</a></li>
+        <li><a class="nav-link" href="{{locale_path}}release/" {{#if nav_release}}aria-current="page"{{/if}}>[[header.release_status]]</a></li>
       </ul>
 
       <!-- Replaced by the generator with a real switcher on a multi-locale

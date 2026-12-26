@@ -1,0 +1,8 @@
+.ssg*
+.meta/
+CNAME
+accessibility-report.json
+quality-gate-report.json
+wcag-compliance.json
+partials/
+assets/marks/

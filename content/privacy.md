@@ -1,0 +1,106 @@
+---
+name: "Beonux"
+short_name: "BX"
+author: "Beonux"
+date: "2026-12-20"
+updated: "2026-12-26"
+news_publication_date: "2026-12-20"
+language: "en-GB"
+lang_code: "EN"
+lang_change: "Change language"
+label_langs: "Language"
+schema: "page"
+changefreq: "weekly"
+copyright_year: "2026"
+form_origin: ""
+locale_path: "/"
+base_path: "/"
+site_path: "/"
+share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
+site_url: "https://beonux.com/"
+en_current: " aria-current=\"true\""
+fr_current: ""
+label_theme: "Theme"
+label_theme_system: "System"
+label_theme_light: "Porcelain"
+label_theme_dark: "Dusk"
+ui_skip_link: "Skip to main content"
+ui_platform: "Architecture"
+ui_solutions: "Switching guide"
+ui_pricing: "Try Beonux"
+ui_press: "Project brief"
+ui_contact: "Get involved"
+ui_primary: "Primary"
+ui_platform_2: "Architecture"
+ui_platform_tour: "OS tour"
+ui_solutions_2: "Desktop"
+ui_by_team: "Hardware"
+ui_talk_to_us: "Get Beonux"
+ui_feeds: "Feeds"
+ui_json_feed: "JSON Feed"
+ui_sitemap: "Sitemap"
+ui_built_with: "Built with"
+ui_static_site_generator: "Static Site Generator"
+ui_made_with_ssg: "Made with SSG"
+ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_explore_desktop: "Explore the desktop"
+slug_platform: "platform"
+slug_solutions: "solutions"
+slug_pricing: "live-usb"
+slug_contact: "contact"
+title: "Privacy on the Beonux website"
+description: "No account and no analytics script. See what the Beonux website keeps on your device, and what leaves it when you follow a link."
+layout: "page"
+nav_platform: ""
+eyebrow: "Website privacy"
+headline: "What you search for is your business."
+lead: "No account. No analytics script. Here is the little this website keeps on your device, and what leaves it when you follow a link."
+tour_label: "Desktop tour"
+en_path: "/privacy/"
+fr_path: "/fr/privacy/"
+chapter_anchor: "search"
+chapter_cta: "Read about search"
+---
+
+<section class="guide-row" id="search">
+<h2>Search and appearance</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Your words stay in the tab.</p>
+
+Search runs in your browser. It downloads an index, then looks for your words without sending them anywhere. Close the tab and they’re gone.
+
+We remember one thing: the theme you choose, saved on your device under `theme`. Pick the system theme to clear it. For the desktop itself, read the [system guide](/platform/).
+
+</div>
+
+
+```mermaid
+flowchart TD
+    accTitle: Where a search runs
+    A["Open search"] --> B["Load the index"] --> C["Search in this tab"]
+```
+
+</section>
+
+<section class="guide-row" id="requests">
+<h2>Links you open</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">You choose what leaves.</p>
+
+To show a page, our host receives a request for its text, fonts and images. Images come from CloudCDN. The issue form sends your title to GitHub, where you can review it before posting.
+
+</div>
+</section>
+
+<section class="guide-row" id="contact">
+<h2>Your questions</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Ask us anything about your data.</p>
+
+For questions about your data, email [contact@beonux.com](mailto:contact@beonux.com). Remove account details and private files from public reports.
+
+</div>
+</section>

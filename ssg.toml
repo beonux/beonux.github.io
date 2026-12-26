@@ -1,6 +1,6 @@
 site_name = "Beonux"
 site_title = "Beonux OS — Room for every window."
-site_description = "A scrollable Linux desktop with Niri, a read-only system built around the CachyOS kernel and space for your own apps."
+site_description = "A scrollable Linux desktop with a read-only system built around the CachyOS kernel and space for your own apps."
 base_url = "https://beonux.com"
 language = "en-GB"
 
@@ -15,10 +15,10 @@ url_prefix = "sub_path"
 
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [agents.mcp]
-enabled = true
+enabled = false
 
 [edge_headers]
 targets = ["cloudflare"]

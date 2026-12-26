@@ -3,6 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
+updated: "2026-12-26"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -11,10 +12,11 @@ label_langs: "Language"
 schema: "page"
 changefreq: "weekly"
 copyright_year: "2026"
-form_origin: "https://beonux.com"
+form_origin: ""
 locale_path: "/"
 base_path: "/"
 site_path: "/"
+share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
 site_url: "https://beonux.com/"
 en_current: " aria-current=\"true\""
 fr_current: ""
@@ -24,10 +26,10 @@ label_theme_light: "Porcelain"
 label_theme_dark: "Dusk"
 ui_skip_link: "Skip to main content"
 ui_platform: "Architecture"
-ui_solutions: "Desktop"
+ui_solutions: "Switching guide"
 ui_pricing: "Try Beonux"
-ui_press: "Press"
-ui_contact: "Contact"
+ui_press: "Project brief"
+ui_contact: "Get involved"
 ui_primary: "Primary"
 ui_platform_2: "Architecture"
 ui_platform_tour: "OS tour"
@@ -40,34 +42,114 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "MIT Licence. Official Beonux OS website."
+ui_footer_note: "Website code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
-slug_pricing: "pricing"
+slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Architecture — Beonux OS"
-description: "Read-only EROFS + dm-verity /usr, writable Btrfs /home, CachyOS kernel, and post-quantum SSH."
-keywords: "Beonux architecture, EROFS dm-verity, systemd-boot A/B, CachyOS kernel, Distrobox"
+title: "Beonux Linux security | System updates and recovery"
+description: "See how Beonux keeps system files read-only, prepares each update in a second copy and gives your documents a space of their own."
 layout: "page"
 nav_platform: "true"
-eyebrow: "Architecture"
-headline: "Keep the core steady"
-lead: "Beonux pairs Arch Linux with the CachyOS kernel and locks system files read-only."
+eyebrow: "System architecture"
+headline: "Steady underneath. Free on top."
+lead: "The best system is one you rarely think about. Beonux keeps its own files read-only, puts updates in a second copy and gives your documents a space apart."
+tour_label: "Desktop tour"
+en_path: "/platform/"
+fr_path: "/fr/platform/"
+chapter_anchor: "processors"
+chapter_cta: "Inspect the system"
 ---
 
-Pick `x86-64-v3` for Intel and AMD PCs, or `znver4` for AMD Zen 4 and 5. Intel Macs need per-model testing, and Apple silicon stays out of scope.
+<nav class="chapter-nav" aria-label="On this page"><a href="#processors">Processor builds</a><a href="#storage">Storage</a><a href="#update">System updates</a><a href="#ssh">Post-quantum SSH</a><a href="#inspect">Inspect your machine</a></nav>
 
-## What changes when you save a file?
+<section class="guide-row" id="daily">
+<h2>Read-only system</h2>
+<div class="chapter-copy article-body">
 
-Your files live in a writable home folder on Btrfs. System files in `/usr` sit inside a read-only EROFS image. Linux pairs that image with `dm-verity` to verify blocks against a trusted hash.
+<p class="tagline">The system stays put. You don’t have to.</p>
 
-## A second chance to start
+Install, remove, experiment. An ordinary app can’t rewrite the protected system files, so your tools can change while the foundation holds still.
 
-The A/B plan gives a new OS build three tries to boot. The health check tests the greeter and core units before approving the slot. Full forced-failure rollback tests stay in progress, so keep separate backups.
+It can still change documents your account can edit. Keep a separate copy of anything you’d miss.
 
-## A longer view of privacy
+</div>
+</section>
 
-OpenSSH prefers `mlkem768x25519-sha256` with modern servers. It blends ML-KEM-768 and X25519 for SSH key exchange. Older hosts still fall back cleanly.
+<section class="guide-row" id="processors">
+<h2>Processor builds</h2>
+<div class="chapter-copy article-body">
 
-First-login seeding runs offline with zero web calls. Run `ss -tulnp` to inspect sockets, and note that optional local AI listens only on loopback. Read the [release checks](https://github.com/beonux/beonux-src/blob/main/docs/RELEASE-CHECKS.md) and [Beonux Wiki](https://wiki.beonux.com/architecture/).
+<p class="tagline">Two builds. One fits you.</p>
+
+Beonux uses the CachyOS kernel and comes in two builds. The x86-64-v3 build is for compatible Intel and AMD processors. The znver4 build is for AMD Zen 4 and Zen 5.
+
+We haven’t published speed results yet. When we do, they’ll name the machine and the test.
+
+</div>
+</section>
+
+<section class="guide-row" id="storage">
+<h2>Storage</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">The system here. Your life there.</p>
+
+Your photos and projects never share a space with system files. The system lives in `/usr`, a sealed, read-only image. Your files live on ordinary writable storage.
+
+As the system reads itself, the kernel checks each block against a trusted record. That’s dm-verity at work, on an EROFS image. It protects the system, so your own files still need a backup.
+
+</div>
+</section>
+
+<section class="guide-row" id="update">
+<h2>System updates</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Try the new. Keep the known.</p>
+
+An update goes into the spare slot, beside the version you use now. Start it once. If it suits you, keep it. If not, your next restart is designed to return you to where you were.
+
+A new version gets three attempts to start, with a basic health check. That check can’t hear your microphone or see your screen. Open a real file and make a call before you decide.
+
+Run `beonux-upgrade status` to see both slots. The [updater notes](https://github.com/beonux/beonux-upgrade/tree/6f2834fa15968d03453a8510fa2198b3fdb60911#configuration) list what still needs checking.
+
+Automatic fallback hasn’t been proven on real hardware yet. To test it now, use a virtual machine and keep a copy of one file outside it.
+
+</div>
+
+
+```mermaid
+flowchart TD
+    accTitle: Follow a trial boot
+    A["Stage the update"] --> B["Boot the trial slot"] --> C["Check system health"]
+```
+
+</section>
+
+<section class="guide-row" id="ssh">
+<h2>Post-quantum SSH</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Ready for tomorrow’s computers.</p>
+
+Some data needs to stay secret for years. When you connect to a compatible server over SSH, Beonux prefers `mlkem768x25519-sha256`. It pairs an established key exchange with one designed to resist quantum attacks.
+
+Both computers have to support it. It covers outgoing SSH connections, and nothing else.
+
+</div>
+</section>
+
+<section class="guide-row" id="inspect">
+<h2>Inspect your machine</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Don’t take our word for it.</p>
+
+Open a terminal and ask the system yourself. `findmnt /usr` shows that the system is read-only. `ss -tulnp` lists every service that is listening.
+
+The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) show what we’ve tested and what is still open.
+
+</div>
+</section>
