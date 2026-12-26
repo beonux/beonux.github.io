@@ -31,3 +31,4 @@ All notable changes to this project will be documented in this file.
 - Hold text still while Beonux Sans loads, with a system font scaled to the same width.
 - Keep and print the speed results when the release check fails.
 - Halve the fonts a first visit downloads, and offer phones a smaller opening picture.
+- Accept a Lighthouse performance score of 99 in two of three runs. The other speed limits stay.

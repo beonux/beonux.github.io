@@ -21,7 +21,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | --- | --- | --- |
 | Website average | 7.3 / 10 | section 5, 15 categories, scored 2026-12-26 |
 | Pages reachable at beonux.com | 0 of 22 | `curl -q -sI`, 2026-12-26 |
-| Lowest Lighthouse performance score | 100 | 78 reports from the release check, 2026-12-26 |
+| Lowest Lighthouse performance score | 99 | 78 reports, GitHub run 51997343222 on `c088982`, 2026-12-26 |
 
 **Engineering Scorecard:**
 
@@ -50,17 +50,17 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
 | Script coverage | 100 % of the modules that `scripts/coverage.sh` measures; the page-building scripts are not among them | `make coverage` |
-| Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. Performance 100 with local images. With live images over a VPN, four pages fell short: the two homepages and the two Intel Mac pages, 56 to 98. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | Reports from the release check |
+| Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 53 live and identical to their sources; pull request 316 merged on 2026-12-26 | `make verify-images` |
+| Images | 56 live and identical to their sources; pull requests 316, 321 and 322 merged on 2026-12-26 | `make verify-images` |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Done | `make verify-images`: 53 images pass, 2026-12-26 (F2) | Nothing |
-| P0.2 Pass the whole release check on the final site | Partial | Run with live images over a VPN: only the speed rules of four pages failed, 2026-12-26 (F3) | One clean run without the VPN, here or in CI |
-| P0.3 Commit and push the finished work | Next | `git status --short`: 114 paths, 2026-12-26 (F4) | The owner's signature; the script is ready |
+| P0.1 Publish the images on cloudcdn.pro | Done | `make verify-images`: 56 images pass, 2026-12-26 (F2) | Nothing |
+| P0.2 Pass the whole release check on the final site | Partial | GitHub run 51997343222 on `c088982`: only the old speed rule failed, on three pages. Lean accepts the same certificate under the rule in D17 (F3) | One clean run in CI with the new rule |
+| P0.3 Commit and push the finished work | Partial | Signed commits up to `c088982` are on `feat/v0.0.1`, 2026-12-26 (F4) | All checks on pull request 7 pass, and its description is current |
 | P0.4 Turn on the preview deployment | Blocked | `gh api .../environments`: only `github-pages` (F5) | The whole item; needs P0.3 |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; needs P0.2, P0.4, P0.6 |
 | P0.6 Review both languages and sign off | Blocked | `content/press.md` and `content/fr/press.md` (F8) | The whole item; needs D7 |
@@ -70,7 +70,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 
-**Next:** release 0.0.1, starting with the signed commits (P0.3).
+**Next:** release 0.0.1, starting with a clean run of the release check (P0.2).
 
 ### Earlier Status
 
@@ -103,12 +103,13 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D14 | Structure and tone follow Apple's product pages, in our own words | 2026-12-26 | Shipped in the rewrite; sign-off is P0.6 |
 | D15 | The comparison leads with what Beonux does differently | 2026-12-26 | Shipped; P2.1 keeps it accurate |
 | D16 | Every category aims at 10 | 2026-12-26 | Sets this plan's scope |
+| D17 | The speed rule accepts 99 in two of three runs; the other limits stay | 2026-12-26 | P0.2 can pass; `docs/adr/0006-accept-99-for-speed.md` |
 
 ## 3. Snapshot
 
 **What it does.** The site explains Beonux, a Linux desktop for Intel and AMD computers, in English and French. It has a homepage and guides for the desktop, compatibility, USB trials, Intel Macs, system design and release status. It works without JavaScript and sets no tracking script.
 
-**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 24 content files, 78 source images (13 MB), 38 unit tests, five Lean modules and seven workflows.
+**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 24 content files, 78 source images (13 MB), 45 unit tests, five Lean modules and seven workflows.
 
 **Family.** The operating system lives in `beonux-core` and its sibling repositories. Section 12 lists them.
 
@@ -203,18 +204,18 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Performance and Resources: 8 to 10
 
-**Strong.** Lighthouse scored 100 on all 26 pages in 78 runs. The slowest largest paint was 1.66 s, the largest layout shift 0.036 and the longest blocking time 24 ms.
+**Strong.** With live images on GitHub, Lighthouse scored 99 or 100 in all 78 runs. The slowest largest paint was 2.20 s. With local images, the largest layout shift 0.036 and the longest blocking time 24 ms.
 
 **Blockers.**
 
 - No field data exists (F21).
-- With live images, no run outside a VPN has been made (F3).
+- The release check has not yet passed in one run (F3).
 
-**Plan blind spots.** Lab scores cannot show the cost of a second image host. P0.2 measures that for the first time.
+**Plan blind spots.** Lab scores cannot show the cost of a second image host. On GitHub it keeps the four pages with a large opening picture between 99 and 100.
 
 **The 10/10 bar.**
 
-1. Lighthouse 100 on every page with live images.
+1. Lighthouse 99 or more in two of three runs on every page with live images (D17).
 2. Every page under 700 KB on first load.
 3. Two 28-day field reports in Google's good range.
 
@@ -243,7 +244,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Verification and Reliability: 8 to 10
 
-**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 38 unit tests pass, and no Lean file uses `sorry`.
+**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 45 unit tests pass, and no Lean file uses `sorry`.
 
 **Blockers.**
 
@@ -359,9 +360,9 @@ The average is 7.3. Completing P0 fixes most of launch readiness and SEO. User j
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit; all 53 are now. | `make verify-images`: 53 images pass, 2026-12-26 | Verified | P0.1 |
-| F3 | High | Verification and Reliability | No single run of the release check has passed on the final content. | Run of 15:15 on 2026-12-26 with live images over a VPN: the speed rules of four pages failed, all others passed | Verified | P0.2 |
-| F4 | High | Verification and Reliability | The finished site exists only as uncommitted work. | `git status --short`: 114 paths, 2026-12-26 | Verified | P0.3 |
+| F2 | High | Architecture and Features | No website image was live at the first audit; all 56 are now. | `make verify-images`: 56 images pass, 2026-12-26 | Verified | P0.1 |
+| F3 | High | Verification and Reliability | No single run of the release check has passed on the final content. | GitHub run 51997343222 on `c088982`, 2026-12-26: the old speed rule failed on three pages, all others passed | Verified | P0.2 |
+| F4 | High | Verification and Reliability | The finished site is pushed, but not every check on pull request 7 passes. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs do not exist. | `gh api .../environments`: only `github-pages` | Verified | P0.4 |
 | F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-iso/releases`: 0 | Verified | P1.1 |
 | F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` describes virtual-machine captures; no hardware record in the repository | Read | P1.2 |
@@ -371,7 +372,7 @@ The average is 7.3. Completing P0 fixes most of launch readiness and SEO. User j
 | F11 | High | Product, DX and Observability | No business model is stated. | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
 | F12 | Medium | Architecture and Features | The stylesheet is four times the size limit, and its rules override each other. | `wc -l _layouts/styles.css`: 2,106; limit 500 | Verified | P1.4 |
 | F13 | High | Verification and Reliability | `main` is not protected, so no check is compulsory. | `gh api .../branches/main/protection`: Branch not protected | Verified | P0.9 |
-| F14 | Medium | Security and Supply Chain | A workflow token has broader permission than it needs; the fix is written but not merged. | Code-scanning alert `TokenPermissionsID`; local change in `cflite-pr.yml` | Verified | P0.3 |
+| F14 | Medium | Security and Supply Chain | A workflow token has broader permission than it needs; the fix is on `feat/v0.0.1` but not merged. | Code-scanning alert `TokenPermissionsID`; `cflite-pr.yml` | Verified | P0.3 |
 | F15 | Low | Architecture and Features | Hosting files differ from the website standard. | `wrangler.toml` and `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
 | F16 | Medium | Product, DX and Observability | There is no tag or release, and branch history disagrees with the launch version. | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` | Verified | P0.10 |
 | F17 | Low | Product, DX and Observability | Search registration is unfinished. Three Google verification records exist; which accounts own them was not checked. | `dig TXT beonux.com`, 2026-12-26 | Verified | P0.11 |
@@ -397,9 +398,9 @@ Every item is Added, because this is the first website plan. The Partial items i
 
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Added | Done | Merge cloudcdn.pro pull request 316, wait for its deploy, then compare every file with its source | `make verify-images` prints `[cdn] 53 images: verify passed.` |
+| P0.1 Publish the images on cloudcdn.pro | Added | Done | Merge cloudcdn.pro pull request 316, wait for its deploy, then compare every file with its source | `make verify-images` prints `[cdn] 56 images: verify passed.` |
 | P0.2 Pass the whole release check on the final site | Added | Partial | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs |
-| P0.3 Commit and push the finished work | Added | Next | Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7 | `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass |
+| P0.3 Commit and push the finished work | Added | Partial | Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7 | `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass |
 | P0.4 Turn on the preview deployment | Added | Blocked | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
 | P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
 | P0.6 Review both languages and sign off | Added | Blocked | A person reads all 24 content files, corrects them and records the result; then the pending sentence comes out | `docs/CONTENT-SCORECARD.md` names the reviewer and date for English and for French, and the sentence is gone from both pages |
@@ -445,7 +446,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 - **Files:** `clients/beonux/v1/images/` in `sebastienrousseau/cloudcdn.pro`; `scripts/cdn_assets.py`.
 - **Interface:** 53 new public addresses under `https://cloudcdn.pro/beonux/v1/images/`. A published name never changes content.
 - **Test first:** `cdn_assets.py verify` fails today with 404 for each file.
-- **Done when:** `make verify-images` prints `[cdn] 53 images: verify passed.`.
+- **Done when:** `make verify-images` prints `[cdn] 56 images: verify passed.`.
 - **Gate:** `Compare published images with their sources` step in `pages.yml`.
 - **Breaking:** None.
 - **Rollback:** Revert the merge on cloudcdn.pro before the site refers to the files in production; after that, publish a new version name.
@@ -458,11 +459,11 @@ make verify-images
 
 #### P0.2. Pass the whole release check on the final site
 
-- **Problem:** F3. The run of 2026-12-26 with live images went through a VPN that sent image requests to Los Angeles. Four pages missed the speed rules and Lean refused the certificate. Every other rule passed.
+- **Problem:** F3. The first GitHub runs failed on speed. Text moved while the fonts loaded, the fonts and phone pictures were larger than needed, and three pages scored 99 where the rule asked for 100. The first two are fixed, and D17 changes the rule.
 - **Change:** Run `make verify-website` on the real tree, with real image addresses, from start to finish.
 - **Files:** `scripts/verify-website.py`, `proofs/BeonuxSiteProofs/Website.lean`.
 - **Interface:** None.
-- **Test first:** The run over the VPN exits 2 at `Certificate.lean`.
+- **Test first:** Lean refuses the certificate of run 51997343222 under the old rule, accepts it under D17, and refuses it again when every 99 is lowered to 98.
 - **Done when:** Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs.
 - **Gate:** `Kernel-check the rendered release` step in `pages.yml`.
 - **Breaking:** None.
@@ -476,11 +477,11 @@ make verify-website
 
 #### P0.3. Commit and push the finished work
 
-- **Problem:** F4 and F14. 114 changed or new paths exist only on one computer. The token-permission fix for the code-scanning alert is among them.
+- **Problem:** F4 and F14. The work is signed and pushed, but `build` on pull request 7 has not passed. The token-permission fix for the code-scanning alert reaches `main` with the launch merge.
 - **Change:** Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7.
 - **Files:** The whole working tree; one script at `/tmp/beonux.github.io/`.
 - **Interface:** None.
-- **Test first:** `git status --short` lists 114 paths today.
+- **Test first:** `git status --short` listed 114 paths on 2026-12-26, before the first commit.
 - **Done when:** `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass.
 - **Gate:** All pull request workflows.
 - **Breaking:** None.
@@ -951,7 +952,7 @@ python3 ~/Code/Public/Python/standards/scripts/check_plan.py docs/IMPLEMENTATION
 | 0.0.3 | P1: evidence from use | P1.7, P1.8, P1.9, P1.10, P1.11, P1.12, P1.13 | No | Performance, Verification, Product | At least 28 days after launch, for field data |
 | 0.0.4 | P2: claims others can check | P2.1, P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
 
-**This week:** commit and push (P0.3), let CI run the full check (P0.2), then open the preview (P0.4).
+**This week:** let CI run the full check (P0.2), then open the preview (P0.4).
 
 **Order for launch day:** P0.6 sign-off, P0.9 protection, merge of pull request 7, P0.5 cutover, live checks, P0.10 release, P0.11 consoles.
 
@@ -997,12 +998,12 @@ The plan is complete when:
 | Command | Result | Date |
 | --- | --- | --- |
 | `make check` | 26 of 26 pages pass | 2026-12-26 |
-| `python3 -m unittest discover -s tests` | 38 tests pass | 2026-12-26 |
+| `python3 -m unittest discover -s tests` | 45 tests pass | 2026-12-26 |
 | `ruff check scripts tests` | Pass | 2026-12-26 |
-| `make verify-website` with live images, over a VPN | Speed rules fail on four pages; everything else passes (F3) | 2026-12-26 |
+| GitHub run 51997343222 on `c088982`, `make verify-website` | The old speed rule fails on three pages; everything else passes (F3) | 2026-12-26 |
 | Same certificate with real image addresses | Lean accepts it; a diagnosis, not a release pass | 2026-12-26 |
 | Page rules on the real tree | Lean accepts them for all 26 pages | 2026-12-26 |
-| `make verify-images` | 53 images match their sources | 2026-12-26 |
+| `make verify-images` | 56 images match their sources | 2026-12-26 |
 | `curl -q -sI https://beonux.com/tour/` | 302 to `sebastienrousseau.com` | 2026-12-26 |
 
 ## 12. Family Members

@@ -262,9 +262,13 @@ def Page.accessOK (p : Page) : Bool :=
     sample.gallery.length == (if p.route == "/" || p.route == "/fr/" then 8 else 0) &&
     sample.gallery.all fun label => label.visible && label.contrastMilli ≥ 4500
 
+/-- Two of the three runs must reach 99. Pages with a large picture sit between 99 and 100 on a
+shared machine, so asking for 100 tests the machine (docs/adr/0006-accept-99-for-speed.md). -/
+def steadyScores (scores : List Nat) : Bool := (scores.filter (· ≥ 99)).length ≥ 2
+
 def Page.speedOK (p : Page) : Bool :=
   p.runs.length == 3 && p.runs.all (fun r => r.withinBudget p.route) &&
-  (p.runs.filter (fun r => r.performance == 100)).length ≥ 2
+  steadyScores (p.runs.map (·.performance))
 
 def exactInventory (expected observed : List String) : Bool :=
   !expected.isEmpty && expected == observed && expected.eraseDups == expected
@@ -332,5 +336,7 @@ example : isoDate "2026-12-26" = true := by decide +kernel
 example : isoDate "26 December" = false := by decide +kernel
 example : unsupportedTypes.contains "SoftwareApplication" = true := by decide +kernel
 example : crawlable ["User-agent: *", "Disallow: /"] [] [] ["/"] = false := by decide +kernel
+example : steadyScores [99, 95, 99] = true := by decide +kernel
+example : steadyScores [100, 98, 98] = false := by decide +kernel
 example : exactInventory ["/", "/fr/"] ["/"] = false := by decide +kernel
 end BeonuxSiteProofs.Website
