@@ -27,3 +27,6 @@ All notable changes to this project will be documented in this file.
 - Answer the browser's keep-alive pings and restart it between batches of the layout check.
 - Wait for the browser's helper processes to stop before deleting its profile, so the release check no longer fails at random.
 - Record the decisions made in `docs/adr/` and the launch checks in `docs/WEBSITE-RUNBOOK.md`.
+- Load a wallpaper cut to size on upright phones, 12 to 14 KB in place of 120 to 134 KB.
+- Hold text still while Beonux Sans loads, with a system font scaled to the same width.
+- Keep and print the speed results when the release check fails.

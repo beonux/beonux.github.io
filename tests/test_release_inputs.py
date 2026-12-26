@@ -40,6 +40,34 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual({c for c in visible_text(page.read_text()) if ord(c) not in small}, set())
 
 
+class TestStandInFont(unittest.TestCase):
+    """Text must not move when Beonux Sans replaces the system font."""
+
+    def test_scaled_stand_in_comes_before_the_system_font(self):
+        """Both weights are scaled, and every text role falls back to them first."""
+        css = (ROOT / "styles/1-foundation.css").read_text()
+        faces = re.findall(r'@font-face \{\s*font-family: "Beonux Sans Fallback";[^}]+\}', css)
+        self.assertEqual(len(faces), 2)
+        for face in faces:
+            for setting in ("size-adjust", "ascent-override", "descent-override", "line-gap-override"):
+                self.assertIn(setting, face)
+        for role in ("sans", "display"):
+            self.assertIn(f'--font-{role}: "Beonux Sans", "Beonux Sans Fallback", system-ui', css)
+
+
+class TestWallpaper(unittest.TestCase):
+    """Phones load a wallpaper cut to their size."""
+
+    def test_each_theme_names_the_phone_crop_of_its_own_wallpaper(self):
+        """A theme without its crop would leave phones with a blank or mismatched background."""
+        css = (ROOT / "styles/1-foundation.css").read_text()
+        full = re.findall(r"--page-fold: url\(\"[^\"]+/beonux-fold-(\w+)-0\.0\.1\.webp\"\)", css)
+        phone = re.findall(r"--page-fold-phone: url\(\"[^\"]+/beonux-fold-(\w+)-phone-0\.0\.1\.webp\"\)", css)
+        self.assertEqual(full, ["light", "dark", "dark"])
+        self.assertEqual(phone, full)
+        self.assertIn("background-image: var(--page-fold-phone);", css)
+
+
 class TestSources(unittest.TestCase):
     """Hold the source files to the portfolio limits."""
 

@@ -13,6 +13,27 @@
   font-display: swap;
 }
 
+/* Stand-ins shown until Beonux Sans arrives: Arial, scaled to take the same space so that no line moves.
+   size-adjust is the average width of the site's own text in Beonux Sans over its width in Arial. */
+@font-face {
+  font-family: "Beonux Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 599;
+  size-adjust: 105.5%;
+  ascent-override: 91.8%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Beonux Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 95.9%;
+  ascent-override: 101%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+}
+
 /* Beonux Design Guidelines 0.0.4, colour tokens and type roles. */
 
 @layer reset, tokens, base, layout, components, utilities;
@@ -20,6 +41,7 @@
   :root, :root[data-theme="light"] {
     --bg: #F2ECE3;
     --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-0.0.1.webp");
+    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-phone-0.0.1.webp");
     --fold-opacity: .08;
     --bg-soft: #FBF8F3;
     --surface: #FBF8F3;
@@ -48,6 +70,7 @@
     :root:not([data-theme="light"]) {
     --bg: #0D0D18;
     --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp");
+    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
     --fold-opacity: .23;
     --bg-soft: #16172A;
     --surface: #16172A;
@@ -76,6 +99,7 @@
   :root[data-theme="dark"] {
     --bg: #0D0D18;
     --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp");
+    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
     --fold-opacity: .23;
     --bg-soft: #16172A;
     --surface: #16172A;
@@ -115,8 +139,8 @@
     --gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
     --section-y: clamp(3rem, 2rem + 5vw, 6rem);
 
-    --font-sans: "Beonux Sans", system-ui, sans-serif;
-    --font-display: "Beonux Sans", system-ui, sans-serif;
+    --font-sans: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
+    --font-display: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-mono: "Beonux Sans Mono", ui-monospace, monospace;
   }
 }
@@ -202,6 +226,11 @@
     pointer-events: none;
     background: var(--page-fold) center / cover no-repeat;
     opacity: var(--fold-opacity);
+  }
+
+  /* An upright phone shows only the middle of the wallpaper, so it loads that part alone. */
+  @media (max-width: 50rem) and (max-aspect-ratio: 2/3) {
+    body::before { background-image: var(--page-fold-phone); }
   }
 
   @media print, (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
