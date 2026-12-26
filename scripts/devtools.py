@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -182,6 +183,33 @@ def wait_for_page(proc: subprocess.Popen, profile_dir: str) -> str:
     raise RuntimeError("Could not connect to headless Chrome CDP")
 
 
+def group_alive(pgid: int) -> bool:
+    """Say whether a process group still has a running member."""
+    try:
+        os.killpg(pgid, 0)
+    except (ProcessLookupError, PermissionError):  # macOS answers EPERM once only zombies are left
+        return False
+    return True
+
+
+def stop_browser(proc: subprocess.Popen) -> None:
+    """Stop Chrome and its helpers, which outlive it and keep writing to the profile.
+
+    The process must lead its own group (`start_new_session=True`).
+    """
+    proc.terminate()
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        proc.wait(timeout=3)
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(proc.pid, signal.SIGKILL)
+    proc.wait()
+    deadline = time.monotonic() + 10
+    while group_alive(proc.pid):
+        if time.monotonic() > deadline:
+            raise RuntimeError("Chrome's helper processes did not stop")
+        time.sleep(0.02)
+
+
 @contextlib.contextmanager
 def headless_page(browser: str):
     """Start Chrome with a throwaway profile and yield a client for its first page."""
@@ -191,6 +219,7 @@ def headless_page(browser: str):
              "--remote-debugging-port=0", f"--user-data-dir={profile_dir}", "about:blank"],
             stdout=subprocess.DEVNULL,
             stderr=None,
+            start_new_session=True,
         )
         try:
             cdp = CDPClient(wait_for_page(proc, profile_dir))
@@ -199,8 +228,4 @@ def headless_page(browser: str):
             yield cdp
             cdp.close()
         finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                proc.kill()
+            stop_browser(proc)

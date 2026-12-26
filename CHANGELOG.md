@@ -25,4 +25,5 @@ All notable changes to this project will be documented in this file.
 - Keep every page on the small font files, so no first visit downloads a full font.
 - Lock the audit and deploy tools in `tools/`, and move the hosting settings to `wrangler.jsonc`.
 - Answer the browser's keep-alive pings and restart it between batches of the layout check.
+- Wait for the browser's helper processes to stop before deleting its profile, so the release check no longer fails at random.
 - Record the decisions made in `docs/adr/` and the launch checks in `docs/WEBSITE-RUNBOOK.md`.
