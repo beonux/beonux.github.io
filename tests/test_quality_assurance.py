@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import ast
 import glob
-import os
 import re
 import sys
 import unittest
@@ -15,15 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "fuzz"))
 
-import fuzz_i18n_and_manifest  # noqa: E402
-import i18n_catalog  # noqa: E402
+import fuzz_i18n_and_manifest
+import i18n_catalog
 
 
 class TestQualityAssurance(unittest.TestCase):
     """Verify localization accuracy, fuzz invariants, Lean 4 proofs, CI pinning, and 100% docs."""
 
-    def test_six_locale_i18n_completeness_and_placeholder_parity(self):
-        """Verify all 6 locales have non-empty translations with identical placeholders."""
+    def test_tool_message_locales_and_placeholder_parity(self):
+        """Verify the 6 locales of the command-line messages (not the site) have non-empty translations with identical placeholders."""
         self.assertEqual(len(i18n_catalog.LOCALES), 6)
         self.assertEqual(i18n_catalog.resolve_locale(None), "en-GB")
         self.assertEqual(i18n_catalog.resolve_locale("C"), "en-GB")

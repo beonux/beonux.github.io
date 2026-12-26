@@ -20,7 +20,7 @@ def list_tracked_files(root: Path) -> list[Path]:
     """Return sorted regular tracked files (falling back to tree scan)."""
     git_bin = shutil.which("git")
     if git_bin:
-        res = subprocess.run(  # noqa: S603
+        res = subprocess.run(
             [git_bin, "-C", str(root), "ls-files", "-z"],
             capture_output=True,
             check=False,

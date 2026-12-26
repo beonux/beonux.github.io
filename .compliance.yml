@@ -1,0 +1,3 @@
+tier: L2 # L1, L2, or L3
+criticality: standard # incubator, standard, or core
+owner: sebastienrousseau

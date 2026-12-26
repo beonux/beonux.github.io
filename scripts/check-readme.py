@@ -21,12 +21,12 @@ EXPECTED = ['Contents',
  'Stability guarantees',
  'License']
 text = Path("README.md").read_text(encoding="utf-8")
-if re.findall(r"^## (.+)$", text, re.M) != EXPECTED:
+if re.findall(r"^## (.+)$", text, re.MULTILINE) != EXPECTED:
     raise SystemExit("Check the heading order against README-TEMPLATE.md")
 if re.search(r"{{[A-Z0-9_]+}}", text):
     raise SystemExit("Unfilled template field")
 anchors = {re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
-           for title in re.findall(r"^#+ (.+)$", text, re.M)}
+           for title in re.findall(r"^#+ (.+)$", text, re.MULTILINE)}
 for url in re.findall(r'(?:\]\(|href=")([^")]+)', text):
     if url.startswith(("https://", "http://127.0.0.1:")):
         continue

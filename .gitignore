@@ -2,3 +2,8 @@ public/
 *.swp
 .DS_Store
 proofs/.lake/
+.wrangler/
+.lighthouseci/
+.site-audit/
+_layouts/styles.css
+tools/node_modules/

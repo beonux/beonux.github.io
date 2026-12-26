@@ -15,9 +15,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import i18n_catalog  # noqa: E402
-import observability  # noqa: E402
-import sbom  # noqa: E402
+import i18n_catalog
+import observability
+import sbom
 
 
 class TestObservabilityAndSupplyChain(unittest.TestCase):
