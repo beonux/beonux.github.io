@@ -23,7 +23,7 @@ flowchart TD
 
 ## Core Components
 
-- **Domain Boundary:** Markdown content sources, static site generator templates, generated HTML/CSP assets, and GitHub Pages deployment.
+- **Domain Boundary:** Markdown content sources, static site generator templates, generated HTML/CSP assets, and Cloudflare Workers static asset deployment.
 - **Formal Specification (`proofs/BeonuxSiteProofs`):** Lean 4.37.1 proofs
   verifying version monotonicity, 6-locale i18n totality, domain invariants,
   and formal security properties (`Security.lean`) with zero `sorry`/`admit`/`axiom`.
@@ -32,6 +32,11 @@ flowchart TD
 - **Localization (`scripts/i18n_catalog.py` or `src/i18n.rs`):** Zero-dependency
   6-locale catalog (`en-GB` default, `en-US`, `fr-FR`, `de-DE`, `es-ES`, `ja-JP`)
   with verified placeholder parity.
+- **Interface text (`i18n/`, `scripts/site_messages.py`):** One catalogue per
+  site language. The build fills `[[section.key]]` placeholders in the templates
+  and rejects catalogues whose keys differ.
+- **Images (`images/`, `scripts/cdn_assets.py`):** Sources stay here. Visitors
+  load versioned copies from cloudcdn.pro, and CI compares the two before a deploy.
 - **Supply Chain & Observability (`scripts/sbom.py`, `scripts/observability.py`):**
   Deterministic SPDX 2.3 JSON SBOM generation, REUSE 3.3 licensing metadata, and
   structured `beonux.telemetry.v1` JSON output.
