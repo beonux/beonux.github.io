@@ -55,6 +55,20 @@ def axe_path(lhci):
     return subprocess.check_output(["node", "-e", command, str(Path(lhci).resolve().parent)], text=True).strip()
 
 
+def announce_evidence(run_dir):
+    """Tell the workflow where the evidence is before anything can fail, so a failed run keeps it."""
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as actions:
+            actions.write(f"evidence={run_dir.relative_to(ROOT)}\n")
+
+
+def speed_table(pages):
+    """List each page's performance score and largest paint, run by run."""
+    rows = [f"{page['route']:<18}" + "  ".join(f"{r['performance']:>3} {r['lcpMs']:>5} ms" for r in page["runs"])
+            for page in pages]
+    return "\n".join(["Speed: performance score and largest paint, three runs", *rows])
+
+
 def run():
     """Generate fresh observations and stop publication whenever any proof or collection fails."""
     lhci = shutil.which("lhci")
@@ -63,6 +77,7 @@ def run():
     AUDITS.mkdir(exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="release-", dir=AUDITS))
     print(f"Measuring the release into {run_dir}", flush=True)
+    announce_evidence(run_dir)
     digest = public_digest()
     expected = inventory()
     subprocess.run([sys.executable, ROOT / "scripts/check-readability-and-layout.py",
@@ -72,6 +87,7 @@ def run():
     if sorted(reports) != expected:
         raise ValueError("Lighthouse coverage does not match the site inventory")
     pages = collect_pages(PUBLIC, json.loads((run_dir / "layout.json").read_text()), reports)
+    print(speed_table(pages), flush=True)
     data = {"public_sha256": digest, "expected_routes": expected, "pages": pages}
     (run_dir / "measurements.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     certificate = run_dir / "Certificate.lean"
@@ -88,9 +104,6 @@ def run():
               "public_sha256": digest, "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest()}
     (run_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
-    if output := os.environ.get("GITHUB_OUTPUT"):
-        with open(output, "a", encoding="utf-8") as actions:
-            actions.write(f"evidence={run_dir.relative_to(ROOT)}\n")
 
 
 if __name__ == "__main__":

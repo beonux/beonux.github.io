@@ -37,6 +37,7 @@ jobs:
           export CHROME_PATH
           make verify-website
       - name: Retain the replayable release evidence
+        if: ${{ !cancelled() && steps.proof.outputs.evidence != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: website-lean-certificate
