@@ -88,6 +88,19 @@ class TestWallpaper(unittest.TestCase):
         self.assertIn("background-image: var(--page-fold-phone);", css)
 
 
+class TestTables(unittest.TestCase):
+    """A screen reader announces a table by its caption."""
+
+    def test_every_table_has_a_name(self):
+        """Markdown tables cannot have a caption, so pages write tables in HTML."""
+        pages = sorted((ROOT / "public").rglob("index.html"))
+        self.assertTrue(pages, "build the site first")
+        for page in pages:
+            for table in re.findall(r"<table.*?</table>", page.read_text(), re.DOTALL):
+                with self.subTest(page=str(page.relative_to(ROOT))):
+                    self.assertRegex(table, r"<caption[^>]*>\s*[^<\s]")
+
+
 class TestSources(unittest.TestCase):
     """Hold the source files to the portfolio limits."""
 

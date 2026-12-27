@@ -77,17 +77,21 @@ Envie d’aller plus loin ? Prenez une machine virtuelle, puis un PC de test. L
 </div>
 </section>
 
-<section class="guide-row" id="hardware">
+<section class="guide-row comparison" id="hardware">
 <h2>Configuration requise</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Trouvez la bonne version.</p>
 
-| Profil | Matériel visé | À vérifier |
-| --- | --- | --- |
-| x86-64-v3 | PC Intel ou AMD compatible | Fonctions du CPU et UEFI |
-| znver4 | AMD Zen 4 et Zen 5 | Modèle exact et partie graphique |
-| [Mac Intel](/fr/intel-mac/) | Essai selon le modèle | Démarrage externe, clavier, stockage, Wi-Fi et son |
+<table>
+<caption>Quelle image USB pour votre ordinateur</caption>
+<thead><tr><th scope="col">Profil</th><th scope="col">Matériel visé</th><th scope="col">À vérifier</th></tr></thead>
+<tbody>
+<tr><th scope="row">x86-64-v3</th><td>PC Intel ou AMD compatible</td><td>Fonctions du CPU et UEFI</td></tr>
+<tr><th scope="row">znver4</th><td>AMD Zen 4 et Zen 5</td><td>Modèle exact et partie graphique</td></tr>
+<tr><th scope="row"><a href="/fr/intel-mac/">Mac Intel</a></th><td>Essai selon le modèle</td><td>Démarrage externe, clavier, stockage, Wi-Fi et son</td></tr>
+</tbody>
+</table>
 
 Un processeur compatible est un bon signe, pas une promesse. Les Mac T2 demandent des pilotes en plus. Les puces Apple demandent un système conçu pour une autre architecture.
 

@@ -100,7 +100,7 @@ class TestLinks(unittest.TestCase):
     def test_pages_do_not_link_to_release_branches(self):
         """Guides link to main or to a fixed commit."""
         for folder in ("content", "_layouts", "i18n"):
-            for path in sorted((ROOT / folder).rglob("*.*")):
+            for path in sorted((ROOT / folder).rglob("[!.]*.*")):
                 self.assertIsNone(re.search(r"github\.com/\S+/(?:blob|tree)/feat/", path.read_text()), path)
 
 

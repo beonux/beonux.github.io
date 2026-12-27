@@ -24,6 +24,7 @@ body { line-height:var(--reading-leading); }
 .comparison .chapter-copy :is(th, td) { vertical-align: top; padding: .8em clamp(.25rem, 1.4vw, 1.25rem); }
 .comparison .chapter-copy :is(th, td):first-child { padding-inline-start: 0; }
 .comparison th { white-space: nowrap; }
+@media (max-width: 22.5rem) { .comparison thead th { white-space: normal; } }
 .comparison tbody th { width: 1%; }
 .comparison td { overflow-wrap: break-word; }
 

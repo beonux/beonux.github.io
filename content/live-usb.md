@@ -77,17 +77,21 @@ Ready for the real thing? Begin with a virtual machine, then a spare PC. A live 
 </div>
 </section>
 
-<section class="guide-row" id="hardware">
+<section class="guide-row comparison" id="hardware">
 <h2>Hardware requirements</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Find your match.</p>
 
-| Profile | Intended hardware | Check first |
-| --- | --- | --- |
-| x86-64-v3 | Compatible Intel and AMD PCs | CPU features and UEFI boot |
-| znver4 | AMD Zen 4 and Zen 5 | Exact CPU model and graphics |
-| [Intel Mac](/intel-mac/) | Model-specific test | External boot, storage, keyboard, Wi-Fi and sound |
+<table>
+<caption>Which USB image fits your computer</caption>
+<thead><tr><th scope="col">Profile</th><th scope="col">Intended hardware</th><th scope="col">Check first</th></tr></thead>
+<tbody>
+<tr><th scope="row">x86-64-v3</th><td>Compatible Intel and AMD PCs</td><td>CPU features and UEFI boot</td></tr>
+<tr><th scope="row">znver4</th><td>AMD Zen 4 and Zen 5</td><td>Exact CPU model and graphics</td></tr>
+<tr><th scope="row"><a href="/intel-mac/">Intel Mac</a></th><td>Model-specific test</td><td>External boot, storage, keyboard, Wi-Fi and sound</td></tr>
+</tbody>
+</table>
 
 A supported processor is a good sign, not a promise. T2 Macs need extra drivers, and Apple silicon needs a system built for another architecture.
 

@@ -32,3 +32,4 @@ All notable changes to this project will be documented in this file.
 - Keep and print the speed results when the release check fails.
 - Halve the fonts a first visit downloads, and offer phones a smaller opening picture.
 - Accept a Lighthouse performance score of 99 in two of three runs. The other speed limits stay.
+- Name the hardware table on the USB page for screen readers.
