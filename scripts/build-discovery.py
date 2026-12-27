@@ -155,6 +155,14 @@ def write_retired_pages():
         legacy.write_text(rewrites.hide_from_search(page_file(prefix + "live-usb/").read_text()))
 
 
+def drop_folder_copies():
+    """Keep one robots file, feed and sitemap at the root. The generator adds empty copies to every folder."""
+    for name in ("robots.txt", "rss.xml", "sitemap.xml", "news-sitemap.xml"):
+        for copy in PUBLIC.glob(f"**/{name}"):
+            if copy.parent != PUBLIC:
+                copy.unlink()
+
+
 def copy_static_files():
     """Place the domain, contact and Worker configuration files, and drop unused discovery files."""
     shutil.copyfile(ROOT / "CNAME", PUBLIC / "CNAME")
@@ -163,6 +171,7 @@ def copy_static_files():
         shutil.copyfile(ROOT / "assets/security-contact.txt", PUBLIC / name)
     for name in ("news-sitemap.xml", ".well-known/ai-plugin.json", ".well-known/mcp.json"):
         (PUBLIC / name).unlink(missing_ok=True)
+    drop_folder_copies()
     shutil.copyfile(PUBLIC / "404/index.html", PUBLIC / "404.html")
     for source, target in (("headers", "_headers"), ("ignore", ".assetsignore"), ("redirects", "_redirects")):
         shutil.copyfile(ROOT / "assets" / f"worker-{source}", PUBLIC / target)

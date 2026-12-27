@@ -52,7 +52,7 @@ jobs:
             ${{ steps.proof.outputs.evidence }}/.lighthouseci/lhr-*.json
       - name: Package the tested website
         run: |
-          tar -czf website.tar.gz public wrangler.jsonc tools/package.json tools/package-lock.json
+          tar -czf website.tar.gz public wrangler.jsonc tools/package.json tools/package-lock.json scripts/check_live_speed.py
           sha256sum website.tar.gz > website.sha256
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -94,3 +94,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Measure the deployed preview
+        if: github.event_name == 'pull_request'
+        run: |
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
+          python3 scripts/check_live_speed.py --origin https://beonux-website-preview.team-rousseau-account.workers.dev --out speed
+      - name: Keep the speed reports
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: deployed-speed
+          path: speed
