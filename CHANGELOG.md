@@ -37,3 +37,7 @@ All notable changes to this project will be documented in this file.
 - Show the cut x of Beonux Display in large titles, from a font file under 1 KB.
 - Redraw the 16 guide diagrams with icons, light and dark versions, captions, legends and terms.
 - Follow release v0.0.27 of the standards, and check every diagram against it.
+- Load the main picture and the styles without waiting for the theme script.
+- Remove 92 stray robots, feed and sitemap copies from the page folders.
+- Measure the speed of the deployed preview, and record who approved the text.
+- Compare the site with Apple, Google, Ubuntu and CachyOS in `docs/SITE-COMPARISON.md`.

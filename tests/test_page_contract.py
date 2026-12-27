@@ -117,6 +117,18 @@ class TestReleaseNotice(unittest.TestCase):
             self.assertIn("beonux-iso/releases)", notice)
 
 
+class TestEditorialSignOff(unittest.TestCase):
+    """Keep a named person behind the text of each language."""
+
+    def test_each_language_names_its_reviewer(self):
+        """A page may drop its pending note only when the record names a reviewer and a day."""
+        record = (ROOT / "docs/CONTENT-SCORECARD.md").read_text(encoding="utf-8")
+        for language, page, pending in (("English", "content/press.md", "is pending before publication"),
+                                        ("French", "content/fr/press.md", "reste à faire avant publication")):
+            signed = re.search(rf"^\| {language} \| \w[^|]+ \| \d{{4}}-\d\d-\d\d \| `\w{{7}}` \|$", record, re.MULTILINE)
+            self.assertNotEqual(bool(signed), pending in (ROOT / page).read_text(encoding="utf-8"), language)
+
+
 class TestAccessibilityRecord(unittest.TestCase):
     """Keep a person's screen reader test recent."""
 

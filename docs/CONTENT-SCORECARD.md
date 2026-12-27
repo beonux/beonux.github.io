@@ -2,6 +2,15 @@
 
 Reviewed on 26 December 2026 for the local 0.0.1 preview. The question was whether a Mac or PC owner can decide to try, defer or rule out a switch. The sample covers all the desktop projects named in the brief, plus Fedora Silverblue, Arch and Bazzite. Dux Desktop is a shell reference. Fedora Workstation and Silverblue address different adoption decisions.
 
+## Editorial sign-off
+
+A person read the whole site on the preview and approved its text, diagrams' captions included.
+
+| Language | Reviewer | Date | Revision |
+| --- | --- | --- | --- |
+| English | Sebastien Rousseau | 2026-12-27 | `39b7d37` |
+| French | Sebastien Rousseau | 2026-12-27 | `39b7d37` |
+
 ## How the grades work
 
 The editorial grades are judgments of the linked entry pages and their immediate paths. They use five equally weighted criteria. A 10 answers the question in specific, usable terms with evidence. An 8 gives a clear answer but leaves a material question for another guide or a test. A 6 leaves the reader to infer a step. The mean is out of ten. Operating-system quality, market share and brand reputation carry no weight.

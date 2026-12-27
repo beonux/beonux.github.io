@@ -143,7 +143,7 @@ L’image d’ouverture vient d’une autre session, avec un roman d’exemple, 
 
 Ces vues montrent les commandes du bureau. Pour savoir si le Wi-Fi ou le son fonctionne sur votre ordinateur, consultez le [guide d’essai USB](/fr/live-usb/). Le [protocole de capture](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) détaille le matériel virtuel et le rendu.
 
-[Sebastien Rousseau](https://sebastienrousseau.com/) assure la maintenance du projet. La rédaction de ces guides a bénéficié d’une aide par IA. La relecture humaine de cette révision reste à faire avant publication.
+[Sebastien Rousseau](https://sebastienrousseau.com/) assure la maintenance du projet. La rédaction de ces guides a bénéficié d’une aide par IA.
 
 </div>
 </section>

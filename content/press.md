@@ -143,7 +143,7 @@ The opening picture shows a separate session, with a sample novel, a file manage
 
 The pictures show how the controls work. To find out whether Wi-Fi or sound works on your Mac or PC, use the [USB test guide](/live-usb/). The [capture notes](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) list the setup and render steps.
 
-[Sebastien Rousseau](https://sebastienrousseau.com/) maintains the project. AI assisted with drafting these guides from the project sources and vendor documentation. Human editorial review of this revision is pending before publication.
+[Sebastien Rousseau](https://sebastienrousseau.com/) maintains the project. AI assisted with drafting these guides from the project sources and vendor documentation.
 
 </div>
 </section>

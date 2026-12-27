@@ -11,7 +11,7 @@ This page takes beonux.com from its temporary redirect to the website on 1 Janua
 
 ## Before 1 January
 
-1. The owner reads both languages and signs off. The sentence "Human editorial review of this revision is pending" then leaves both press pages (P0.6).
+1. Done on 27 December 2026: the owner read both languages and signed off (P0.6).
 2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
 
 3. Done on 27 December 2026: in Cloudflare, under beonux.com, Rules, Redirect Rules, three rules sit **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet. Plain HTTP already reaches the rules, and all three were tested that way.
@@ -51,6 +51,7 @@ It checks every published file byte for byte, the retired addresses, `www`, `htt
 1. Protect `main`, so that the checks are compulsory (P0.9).
 2. Tag and publish release 0.0.1 (P0.10).
 3. Submit the sitemap to Google, Bing and Ahrefs (P0.11).
-4. After a week without a fault, delete the temporary rule. Until then it is the way back.
+4. Measure the live site: `npm ci --prefix tools --ignore-scripts`, then `python3 scripts/check_live_speed.py --origin https://beonux.com --out /tmp/beonux-speed`.
+5. After a week without a fault, delete the temporary rule. Until then it is the way back.
 
 A later release that goes wrong is undone in Cloudflare: Workers, `beonux-website`, Deployments, then roll back to the previous version. The first release has no previous version, so its way back is the temporary rule.
