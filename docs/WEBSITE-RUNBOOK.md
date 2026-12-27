@@ -22,9 +22,9 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [ ] Full (strict), TLS >= 1.2, TLS 1.3, Always HTTPS, HTTPS rewrites. TLS 1.0 and 1.1 are refused and http redirects to https (2026-12-26). Owner: confirm the SSL mode and rewrites.
 - [ ] HSTS 12 months, includeSubDomains, preload; preload list submitted. The header is present (2026-12-26). Owner: decide on the preload list after launch.
 - [ ] Redirect 1: retired paths (`/pricing/`, `/fr/pricing/`), ordered first. Published in `_redirects`; the zone sends every path to another site until launch.
-- [ ] Redirect 2: www to apex, one hop, both schemes. Owner, on launch day.
-- [ ] Redirect 3: /index.html to directory. Owner, on launch day.
-- [ ] Redirect 4: trailing slash. Owner, on launch day.
+- [ ] Redirect 2: www to apex, one hop, both schemes. The rule exists and works over http (2026-12-27); https follows when the temporary redirect goes off.
+- [ ] Redirect 3: /index.html to directory. As redirect 2.
+- [ ] Redirect 4: trailing slash. As redirect 2.
 - [ ] Security headers rule, CSP covering every third-party host. Open decision: the repository sets these in `_headers`, while the standard asks for a zone rule.
 - [ ] Cache rule for fingerprinted assets. Owner.
 - [ ] WAF managed rules and the scanner/method block rule. Owner.

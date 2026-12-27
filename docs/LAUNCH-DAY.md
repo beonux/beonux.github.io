@@ -14,7 +14,7 @@ This page takes beonux.com from its temporary redirect to the website on 1 Janua
 1. The owner reads both languages and signs off. The sentence "Human editorial review of this revision is pending" then leaves both press pages (P0.6).
 2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
 
-3. In Cloudflare, open beonux.com, Rules, Redirect Rules. Create three rules **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet.
+3. Done on 27 December 2026: in Cloudflare, under beonux.com, Rules, Redirect Rules, three rules sit **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet. Plain HTTP already reaches the rules, and all three were tested that way.
 
 | Rule | When | Go to |
 | --- | --- | --- |

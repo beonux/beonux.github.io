@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -119,7 +119,7 @@ On a laptop, pull out the charger. Close the lid, make a coffee and open it agai
 
 An ISO is a complete system in one file. A USB writing tool turns it into a stick your computer can start from. Writing it erases everything on that stick.
 
-There is no signed image yet. You can [build a test image](https://github.com/beonux/beonux-iso/blob/d101b9e877a793cf053efbadc510e531155a547d/docs/LIVE-ISO.md) on Linux, or watch the [release page](https://github.com/beonux/beonux-iso/releases) for the first one.
+There is no signed image yet. [Tell me when it’s ready](/release/#notify). On Linux, you can also [build a test image](https://github.com/beonux/beonux-iso/blob/d101b9e877a793cf053efbadc510e531155a547d/docs/LIVE-ISO.md) now.
 
 When it arrives, [check its signature](/release/#verify). In Fedora Media Writer, choose the image file and pick your stick by its size. Unplug other drives first.
 

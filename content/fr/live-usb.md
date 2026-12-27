@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -119,7 +119,7 @@ Sur un portable, débranchez le chargeur. Fermez le capot, prenez un café, rouv
 
 Une image ISO contient un système complet dans un seul fichier. Un outil la copie sur une clé, et votre ordinateur peut démarrer dessus. Cette opération efface toute la clé.
 
-Il n’y a pas encore d’image signée. Vous pouvez [créer une image de test](https://github.com/beonux/beonux-iso/blob/d101b9e877a793cf053efbadc510e531155a547d/docs/LIVE-ISO.md) sous Linux, ou surveiller la [page des versions](https://github.com/beonux/beonux-iso/releases).
+Il n’y a pas encore d’image signée. [Me prévenir quand c’est prêt](/fr/release/#notify). Sous Linux, vous pouvez aussi [créer une image de test](https://github.com/beonux/beonux-iso/blob/d101b9e877a793cf053efbadc510e531155a547d/docs/LIVE-ISO.md) dès maintenant.
 
 Le moment venu, [vérifiez sa signature](/fr/release/#verify). Dans Fedora Media Writer, choisissez le fichier image, puis votre clé d’après sa taille. Débranchez d’abord les autres disques.
 

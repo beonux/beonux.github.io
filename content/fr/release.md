@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -72,9 +72,21 @@ chapter_cta: "Consulter les profils"
 
 Nous ne vous demanderons pas d’installer ce dont nous ne sommes pas sûrs. La première image sortira une fois signée et testée. [Découvrez le bureau dès maintenant](/fr/tour/), sans téléchargement.
 
-Pour l’apprendre en premier, suivez le [flux des versions](https://github.com/beonux/beonux-iso/releases.atom) dans un lecteur de flux. La [page des versions](https://github.com/beonux/beonux-iso/releases) liste chaque image publiée.
-
 Choisissez x86-64-v3 pour un PC Intel ou AMD compatible. Choisissez znver4 pour AMD Zen 4 ou Zen 5. [Vérifier mon matériel](/fr/live-usb/#hardware).
+
+</div>
+</section>
+
+<section class="guide-row" id="notify">
+<h2>Me prévenir quand c’est prêt</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Vous le saurez. Sans vous présenter.</p>
+
+Il y a deux façons d’apprendre la sortie de la première image. Aucune ne nous donne votre adresse e-mail.
+
+- **Dans un lecteur de flux :** ajoutez le [flux des versions](https://github.com/beonux/beonux-iso/releases.atom).
+- **Sur GitHub :** connectez-vous, ouvrez la [page des versions](https://github.com/beonux/beonux-iso/releases), puis choisissez Watch, Custom et Releases. GitHub vous préviendra.
 
 </div>
 </section>

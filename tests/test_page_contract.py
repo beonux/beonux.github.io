@@ -104,6 +104,19 @@ class TestSearchMetadata(unittest.TestCase):
         self.assertIn('property="og:locale" content="fr_FR"', head)
 
 
+class TestReleaseNotice(unittest.TestCase):
+    """Give a reader who likes Beonux one way to hear about the first image."""
+
+    def test_opening_and_usb_pages_lead_to_the_notice(self):
+        """Both languages offer the action, and it lands on the release feed."""
+        self.assertIn('href="{{locale_path}}release/#notify"', (ROOT / "_layouts/index.html").read_text())
+        for folder, prefix in (("content", ""), ("content/fr", "/fr")):
+            self.assertIn(f"]({prefix}/release/#notify)", (ROOT / folder / "live-usb.md").read_text())
+            notice = (ROOT / folder / "release.md").read_text().split('id="notify"')[1].split("</section>")[0]
+            self.assertIn("releases.atom", notice)
+            self.assertIn("beonux-iso/releases)", notice)
+
+
 class TestAccessibilityRecord(unittest.TestCase):
     """Keep a person's screen reader test recent."""
 

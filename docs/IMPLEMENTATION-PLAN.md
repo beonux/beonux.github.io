@@ -65,7 +65,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; needs P0.2, P0.4, P0.6 |
 | P0.6 Review both languages and sign off | Blocked | `content/press.md` and `content/fr/press.md` (F8) | The whole item; needs D7 |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
-| P0.8 Offer one way to hear about the first image | Open | Opening, release and USB pages in `public/` (F10) | The whole item; needs D4 |
+| P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
@@ -84,7 +84,6 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | --- | --- | --- | --- | --- |
 | D1 | Where does this plan live? | A: keep it as a separate website plan. B: review it here, then join it to `beonux - Plan` | B: the standard allows one plan per family, and joining it before launch would delay review | P2.4 |
 | D3 | What does the site offer on launch day? | A: hold the launch for a signed image. B: launch as a source preview and add the image when it is ready | B: no image has been released and the launch is six days away. The copy already says so | P1.1 |
-| D4 | How do readers hear about the image? | A: release feed and GitHub notifications. B: an email list with a provider. C: nothing | A now. An email list collects personal data and adds a supplier | P0.8 |
 | D5 | How does the project earn money? | A: sponsorship. B: paid support for organisations. C: hardware partners. D: a personal project with no revenue | Choose A or D for launch, and test B only after the signed image. No revenue figure is assumed here | P1.3 |
 | D6 | What is the first picture? | A: the Beonux desktop alone. B: the desktop on a current PC. C: keep the 2019 MacBook Air | A: it shows the product, needs no hardware claim and does not age with a laptop | P1.10 |
 | D7 | Who signs off English and French? | A: the owner for both. B: the owner for English and a fluent reviewer for French | B, unless the owner prefers to sign both | P0.6 |
@@ -104,6 +103,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D15 | The comparison leads with what Beonux does differently | 2026-12-26 | Shipped; P2.1 keeps it accurate |
 | D16 | Every category aims at 10 | 2026-12-26 | Sets this plan's scope |
 | D17 | The speed rule accepts 99 in two of three runs; the other limits stay | 2026-12-26 | P0.2 can pass; `docs/adr/0006-accept-99-for-speed.md` |
+| D4 | Readers hear about the image through the release feed and GitHub notifications | 2026-12-27 | P0.8 is done; `docs/adr/0008-release-feed-and-github-notices.md` |
 | D18 | Launch without the NVDA test and do it afterwards | 2026-12-27 | P0.7 no longer holds the launch; `docs/adr/0007-launch-before-the-windows-screen-reader-test.md` |
 
 ## 3. Snapshot
@@ -271,7 +271,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 **Blockers.**
 
 - The domain redirects (F1) and nothing reported it (F20).
-- No image, hardware result or way to be notified (F6, F7, F10).
+- No image or hardware result (F6, F7).
 - No business model (F11).
 - No reviewed copy and no observed reader (F8, F23).
 
@@ -368,7 +368,7 @@ The average is 7.3. Completing P0 fixes most of launch readiness and SEO. User j
 | F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` describes virtual-machine captures; no hardware record in the repository | Read | P1.2 |
 | F8 | High | Product, DX and Observability | No person has signed off the copy in either language. | `content/press.md` and `content/fr/press.md` | Read | P0.6 |
 | F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
-| F10 | Medium | Product, DX and Observability | An interested reader has no way to be told when an image is ready. | Opening, release and USB pages in `public/` | Read | P0.8 |
+| F10 | Medium | Product, DX and Observability | An interested reader had no way to be told when an image is ready. Fixed on 2026-12-27. | Opening, release and USB pages in `public/` | Read | P0.8 |
 | F11 | High | Product, DX and Observability | No business model is stated. | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
 | F12 | Medium | Architecture and Features | The stylesheet is four times the size limit, and its rules override each other. | `wc -l _layouts/styles.css`: 2,106; limit 500 | Verified | P1.4 |
 | F13 | High | Verification and Reliability | `main` is not protected, so no check is compulsory. | `gh api .../branches/main/protection`: Branch not protected | Verified | P0.9 |
@@ -405,7 +405,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
 | P0.6 Review both languages and sign off | Added | Blocked | A person reads all 24 content files, corrects them and records the result; then the pending sentence comes out | `docs/CONTENT-SCORECARD.md` names the reviewer and date for English and for French, and the sentence is gone from both pages |
 | P0.7 Test with a screen reader and a real reading mode | Added | Partial | Follow a short written script in VoiceOver with Safari, NVDA with Firefox, Safari Reader and Firefox Reader View | Six tasks pass in each tool in both languages: find the release status, search, change theme, use the window demo, read the comparison table, open a page in reading mode |
-| P0.8 Offer one way to hear about the first image | Added | Open | Add a "Tell me when it is ready" action to the opening, release and USB pages | The action is on all six pages, works without JavaScript, and announces the image within a day of its release |
+| P0.8 Offer one way to hear about the first image | Added | Done | Add a "Tell me when it is ready" action to the opening, release and USB pages | The action is on all six pages, works without JavaScript, and announces the image within a day of its release |
 | P0.9 Make the checks compulsory on main | Added | Open | Protect `main`: the site build, CI, Lean and CodeQL must pass; no force-push or deletion | The command lists the required checks, and Scorecard's Branch-Protection check rises above 0 |
 | P0.10 Publish the first tagged release | Added | Open | Tag `v0.0.1` on the launch commit, with the tested package, its checksum, the SBOM and the Lean certificate attached | The release lists the package, checksum, SBOM and certificate; the live files match the package |
 | P0.11 Register the site with Google, Bing and Ahrefs | Added | Open | Confirm the domain property, submit one sitemap to each console and run the first Ahrefs audit | Google and Bing report the sitemap read with 22 pages and no error; Ahrefs reports no error; counts are in the runbook |
