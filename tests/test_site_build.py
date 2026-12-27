@@ -104,5 +104,17 @@ class TestLinks(unittest.TestCase):
                 self.assertIsNone(re.search(r"github\.com/\S+/(?:blob|tree)/feat/", path.read_text()), path)
 
 
+class TestLaptopScene(unittest.TestCase):
+    """Let the laptop, the main picture of the Intel Mac pages, load before the hidden screens."""
+
+    def test_only_the_hidden_screens_load_later(self):
+        """The laptop and the first screen load at once. The two screens behind it wait."""
+        scene = (ROOT / "_layouts/partials/device-scene.html").read_text()
+        images = re.findall(r"<img [^>]*>", scene)
+        lazy = re.findall(r'shot-(\w+)"[^>]*><img [^>]*loading="lazy"', scene)
+        self.assertEqual((len(images), lazy), (4, ["desktop", "light"]))
+        self.assertEqual(scene.count('loading="lazy"'), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
