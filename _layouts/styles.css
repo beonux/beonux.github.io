@@ -141,6 +141,7 @@
 
     --font-sans: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-display: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
+    --font-title: "Beonux Display X", "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-mono: "Beonux Sans Mono", ui-monospace, monospace;
   }
 }
@@ -1542,7 +1543,7 @@ body, .edition-frame :is(.lead, .chapter-copy, .study-copy p, .story-copy p, .re
   font: 400 var(--reading-size)/var(--reading-line) var(--font-sans);
 }
 main .edition-frame :is(h1, h2):not(.pilot-sheet h2) {
-  font: 600 var(--headline-size)/var(--headline-line) var(--font-display);
+  font: 600 var(--headline-size)/var(--headline-line) var(--font-title);
   font-synthesis: none;
   letter-spacing: -.02em;
 }
@@ -1704,6 +1705,7 @@ main .edition-frame.home-story .portal-copy h2 { font-size: clamp(2.5rem, 6vw, 6
 .brand-symbol { display:inline-block; width: 3rem; height:3rem; background: center/contain no-repeat; }
 .symbol-laptop { background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/laptop-0.0.1.svg"); }
 .symbol-terminal { width:1.5rem; height:1.5rem; background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/terminal-0.0.1.svg"); }
+@font-face { font-family: "Beonux Display X"; src: url("/fonts/beonux-display-x.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+58, U+78, U+1E8A-1E8D; }
 @font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+01C5, U+1E8A-1E8D; }
 @font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+01C5, U+1E8A-1E8D; }
 @font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+01C5, U+1E8A-1E8D; }
@@ -1778,7 +1780,7 @@ body { line-height:var(--reading-leading); }
 .question > p { margin: 0 0 1rem; max-width: 46ch; color: var(--ink-soft); }
 
 /* Section taglines, homepage highlights and the visible breadcrumb. */
-.edition-frame p.tagline { margin: 0; max-width: 24ch; color: var(--ink); font: 600 clamp(1.5rem, 2.6vw, 2.5rem)/1.2 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.edition-frame p.tagline { margin: 0; max-width: 24ch; color: var(--ink); font: 600 clamp(1.5rem, 2.6vw, 2.5rem)/1.2 var(--font-title); letter-spacing: -.025em; text-wrap: balance; }
 .start-guide .tagline { margin-top: .75rem; }
 .edition-frame .question h3 { font-size: 1.0625rem; line-height: 1.5rem; }
 .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem var(--edition-gap); margin-top: clamp(2rem, 6svh, 4rem); }
@@ -1795,7 +1797,7 @@ body { line-height:var(--reading-leading); }
 main .edition-frame :is(.guide-row, .tour-chapter, .study-copy, .start-guide) > h2:not(.pilot-sheet h2) { max-width: none; font: 600 1.25rem/1.625rem var(--font-display); letter-spacing: -.015em; color: var(--accent); }
 .edition-frame p.tagline { max-width: 22ch; font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.12; }
 .portal-copy .portal-keys { color: var(--ink-soft); font-size: 1.0625rem; }
-.edition-frame .product-stage .lead { max-width: none; font: 600 clamp(1.5rem, 2.6vw, 2.75rem)/1.12 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.edition-frame .product-stage .lead { max-width: none; font: 600 clamp(1.5rem, 2.6vw, 2.75rem)/1.12 var(--font-title); letter-spacing: -.025em; text-wrap: balance; }
 main .edition-frame .opening-note h2 { font: 600 1.25rem/1.625rem var(--font-display); letter-spacing: -.015em; color: var(--accent); }
 .opening-note p.tagline { margin-top: .5rem; max-width: none; font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -.04em; }
 .opening-note > div > p:not(.tagline) { max-width: none; text-wrap: pretty; }
@@ -1804,7 +1806,7 @@ main .edition-frame .opening-note h2 { font: 600 1.25rem/1.625rem var(--font-dis
 .edition-frame .detail-card h4 { font-size: 1.5rem; letter-spacing: -.02em; }
 .detail-card figcaption p, .movement-notes p, .boot-study > p { max-width: 72ch; text-wrap: pretty; }
 .more-details .highlights { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 1.5rem; }
-.more-details h3 { font: 600 clamp(1.5rem, 2.4vw, 2.25rem)/1.15 var(--font-display); letter-spacing: -.025em; }
+.more-details h3 { font: 600 clamp(1.5rem, 2.4vw, 2.25rem)/1.15 var(--font-title); letter-spacing: -.025em; }
 .window-study > .study-copy { grid-template-columns: minmax(0, 1fr); }
 .window-study > .study-copy > * { grid-column: 1; }
 .window-study > .study-copy > p:not(.tagline) { max-width: 72ch; text-wrap: pretty; }

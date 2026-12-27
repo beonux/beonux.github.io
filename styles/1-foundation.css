@@ -141,6 +141,7 @@
 
     --font-sans: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-display: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
+    --font-title: "Beonux Display X", "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-mono: "Beonux Sans Mono", ui-monospace, monospace;
   }
 }

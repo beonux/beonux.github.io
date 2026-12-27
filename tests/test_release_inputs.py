@@ -92,6 +92,24 @@ class TestTextLetters(unittest.TestCase):
                     self.assertEqual(outlines(font, letter), 1)
 
 
+class TestTitleLetters(unittest.TestCase):
+    """Large titles take the cut x, and nothing else, from Beonux Display."""
+
+    def test_title_font_holds_only_the_x_and_stays_tiny(self):
+        """A full title font takes the homepage below the speed rule."""
+        css = "".join(path.read_text() for path in sorted((ROOT / "styles").glob("*.css")))
+        face = re.search(r'@font-face \{ font-family: "Beonux Display X";[^}]+\}', css).group()
+        ranges = re.search(r"unicode-range: ([^;]+);", face).group(1)
+        self.assertEqual(covered(ranges), set(map(ord, "XxẊẋẌẍ")))
+        self.assertLess((ROOT / "fonts/beonux-display-x.woff2").stat().st_size, 2_000)
+
+    def test_small_labels_keep_the_whole_x(self):
+        """At 20 pixels the gaps in the x are too fine to see."""
+        css = (ROOT / "styles/7-reading.css").read_text()
+        small = re.findall(r"font: 600 1\.25rem/1\.625rem var\(--font-(\w+)\)", css)
+        self.assertEqual(small, ["display", "display"])
+
+
 class TestStandInFont(unittest.TestCase):
     """Text must not move when Beonux Sans replaces the system font."""
 
@@ -103,6 +121,7 @@ class TestStandInFont(unittest.TestCase):
         for face in faces:
             for setting in ("size-adjust", "ascent-override", "descent-override", "line-gap-override"):
                 self.assertIn(setting, face)
+        self.assertIn('--font-title: "Beonux Display X", "Beonux Sans", "Beonux Sans Fallback", system-ui', css)
         for role in ("sans", "display"):
             self.assertIn(f'--font-{role}: "Beonux Sans", "Beonux Sans Fallback", system-ui', css)
 

@@ -105,6 +105,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D17 | The speed rule accepts 99 in two of three runs; the other limits stay | 2026-12-26 | P0.2 can pass; `docs/adr/0006-accept-99-for-speed.md` |
 | D4 | Readers hear about the image through the release feed and GitHub notifications | 2026-12-27 | P0.8 is done; `docs/adr/0008-release-feed-and-github-notices.md` |
 | D18 | Launch without the NVDA test and do it afterwards | 2026-12-27 | P0.7 no longer holds the launch; `docs/adr/0007-launch-before-the-windows-screen-reader-test.md` |
+| D19 | Large titles show the cut x; text shows a whole one | 2026-12-27 | Shipped; `docs/adr/0009-cut-x-in-large-titles.md` |
 
 ## 3. Snapshot
 

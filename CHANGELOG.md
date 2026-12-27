@@ -34,3 +34,4 @@ All notable changes to this project will be documented in this file.
 - Accept a Lighthouse performance score of 99 in two of three runs. The other speed limits stay.
 - Name the hardware table on the USB page for screen readers.
 - Draw the x of Beonux Sans in one piece, and correct the typeface page.
+- Show the cut x of Beonux Display in large titles, from a font file under 1 KB.

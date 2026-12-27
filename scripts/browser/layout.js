@@ -73,7 +73,7 @@
     columns: [...document.querySelectorAll('.guide-row')].map(row =>
       getComputedStyle(row).gridTemplateColumns.split(/\s+/).map(px => Math.round(parseFloat(px) * 100))),
 
-    usesSystemType: !!h1 && getComputedStyle(h1).fontFamily.split(',')[0].replace(/["']/g, '').trim() === 'Beonux Sans'
+    usesSystemType: !!h1 && getComputedStyle(h1).fontFamily.replace(/["']/g, '').startsWith('Beonux Display X, Beonux Sans, ')
       && Math.abs(parseFloat(getComputedStyle(h1).fontSize) - expectedTitleSize) < .1
       && getComputedStyle(h1).fontWeight === '600',
     stableDeviceView,
