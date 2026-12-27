@@ -1013,6 +1013,7 @@ The plan is complete when:
 | `beonux/beonux.github.io` | Website | None | This plan |
 | `beonux/beonux-core` | System source, lead | None | `beonux - Plan` |
 | `beonux/beonux-ai` | Offline assistant, off until turned on | None | Not listed yet |
+| `beonux/beonux-makiniri` | Scrolling window manager for the Mac | None | Not listed yet |
 | `beonux/beonux-decisions` | Update and rollback rules, in Rust | None | Not listed yet |
 | `beonux/beonux-iso` | Image; P1.1 depends on it | None | Family plan, to refresh |
 | `beonux/beonux-shell` | Desktop | None | `beonux - Plan` |
