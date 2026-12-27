@@ -111,10 +111,22 @@ Arrêtez-vous si la signature ou la somme échoue. [Préparer la clé USB](/fr/l
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: De l’image à la clé USB
-    A["Obtenir l’ISO"] --> B["Vérifier la signature"] --> C["Écrire sur la clé"]
+    download["<b>Obtenir l’ISO</b><br/>Gardez les .sha256 et .sig"]:::ingress
+    shield["<b>Vérifier la signature</b><br/>En cas d’échec, arrêtez"]:::security
+    usb["<b>Écrire sur la clé</b><br/>Cette étape efface la clé"]:::control
+    download --> shield --> usb
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. De l’image à la clé USB - vérifiez la signature avant d’écrire sur la clé, et arrêtez-vous si elle échoue.
+
+**Légende :** bleu : ce que vous téléchargez; vert : un contrôle; ambre : une étape qui modifie la clé; trait plein : l’ordre.
+
+**Termes et unités :** ISO : un fichier qui contient tout un système. SHA-256 : une empreinte du fichier. .sig : le fichier de notre signature. USB : la clé qui démarre votre ordinateur.
 
 </section>
 

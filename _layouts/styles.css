@@ -1720,9 +1720,33 @@ main .edition-frame.home-story .portal-copy h2 { font-size: clamp(2.5rem, 6vw, 6
 .tour-film { display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--edition-radius); background:var(--bg); }
 .brand-wordmark { display:block; width:clamp(90px,9vw,112px); aspect-ratio:112/23; background:var(--ink); mask:url("https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg") center/contain no-repeat; }
 @media (forced-colors:active) { .brand-wordmark { background:CanvasText; forced-color-adjust:none; } }
-.guide-diagram { grid-column:-2/-1; margin-block:1rem; }
-.guide-diagram summary { color:var(--ink); cursor:pointer; padding:.6rem 0; }
-.guide-diagram img { width:min(100%,20rem); height:auto; display:block; margin:1rem auto; }
+/* Diagrams after DIAGRAM-STANDARD.md: one tint behind each, no inner frame, 7:1 text in both themes. */
+.mermaid-figure { --tint:#FDFBF7; --words:#0F172A; --ingress:#1D4ED8; --control:#9A4A00; --security:#166534; --storage:#334155; --alert:#B42318; --rule:#475569;
+  grid-column:-2/-1; margin:1.5rem 0 0; padding:2.5rem 2rem 1.75rem; border-radius:var(--edition-radius); background:var(--tint); color:var(--words); }
+.mermaid-figure img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.mermaid-figure .for-dark { display:none; }
+.edition-frame .mermaid-caption { max-width:62ch; margin:2rem auto 0; color:var(--words); font-size:.9375rem; line-height:1.55; }
+.mermaid-caption p { margin:.75rem 0 0; color:inherit; font-size:inherit; line-height:inherit; }
+.mermaid-caption .legend-name { font-weight:700; }
+.mermaid-legend { display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; margin:.35rem 0 0; padding:0; list-style:none; }
+.mermaid-legend li { display:flex; align-items:center; gap:.5rem; margin:0; }
+.swatch { flex:none; width:.875rem; height:.875rem; border-radius:.25rem; background:var(--rule); }
+.swatch.ingress { background:var(--ingress); }
+.swatch.control { background:var(--control); }
+.swatch.security { background:var(--security); }
+.swatch.storage { background:var(--storage); }
+.swatch.alert { background:var(--alert); }
+.swatch:is(.solid,.dotted) { width:1.75rem; height:0; border-radius:0; background:none; border-top:2px solid var(--rule); }
+.swatch.dotted { border-top-style:dotted; }
+@media (max-width:40rem) { .mermaid-figure { padding:1.5rem 1rem 1.25rem; } }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --alert:#F5978E; --rule:#B6C2D2; }
+  :root:not([data-theme="light"]) .mermaid-figure .for-light { display:none; }
+  :root:not([data-theme="light"]) .mermaid-figure .for-dark { display:block; }
+}
+:root[data-theme="dark"] .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --alert:#F5978E; --rule:#B6C2D2; }
+:root[data-theme="dark"] .mermaid-figure .for-light { display:none; }
+:root[data-theme="dark"] .mermaid-figure .for-dark { display:block; }
 .type-specimen section { padding-block:clamp(2rem,5vw,5rem); border-top:1px solid var(--line); }
 .type-specimen .controls { display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; }
 .type-specimen :is(select,input) { display:block; font:inherit; accent-color:var(--ink); }

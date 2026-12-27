@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -121,10 +121,34 @@ Le retour automatique n’a pas encore fait ses preuves sur du vrai matériel. P
 
 
 ```mermaid
-flowchart TD
-    accTitle: Suivre un démarrage de test
-    A["Préparer la mise à jour"] --> B["Démarrer le slot de test"] --> C["Contrôler le système"]
+stateDiagram-v2
+    accTitle: Une mise à jour à l’essai
+    state "<b>Nouvelle version</b><br/>À côté de l’actuelle" as spare
+    state "<b>Démarrage d’essai</b><br/>Trois essais au plus" as trial
+    state "<b>Elle reste</b><br/>Pour vos démarrages" as kept
+    state "<b>Version connue</b><br/>Celle d’avant l’essai" as back
+    state check <<choice>>
+    [*] --> spare
+    spare --> trial: Vous redémarrez
+    trial --> check: Contrôle de base
+    check --> kept: Vous la gardez
+    check --> back: Sinon
+    kept --> [*]
+    back --> [*]
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
+    class spare control
+    class trial control
+    class kept security
+    class back storage
 ```
+
+Figure 1. Une mise à jour à l’essai - la nouvelle version attend à côté de l’ancienne, et vous décidez ensuite.
+
+**Légende :** ambre : une version à l’essai; vert : le contrôle, et la version gardée; gris : la version d’avant; trait plein : la suite.
+
+**Termes et unités :** Version : une copie complète du système. Contrôle de base : un test simple du démarrage.
 
 </section>
 

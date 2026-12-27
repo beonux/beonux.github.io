@@ -13,4 +13,4 @@ One Worker serves the preview and one serves beonux.com. Both are defined in `wr
 
 ## Consequences
 
-GitHub Pages stays as the fallback until one release has shipped. The owner holds the deploy token.
+GitHub Pages is not a fallback: the owner had the old site unpublished on 2026-12-27, before launch (D21). To go back, redeploy an earlier Worker version. The owner holds the deploy token.

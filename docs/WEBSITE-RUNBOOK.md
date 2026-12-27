@@ -11,7 +11,7 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [x] not_found_handling 404-page; html_handling auto-trailing-slash. Set for both environments in `wrangler.jsonc` (2026-12-26).
 - [x] Deploy workflow: preview on pull requests, production from main. `.github/workflows/pages.yml` (2026-12-26). It has not deployed yet.
 - [ ] Deploy token created by the owner and stored as a secret. Owner: the `preview` and `production` environments do not exist; `gh api repos/beonux/beonux.github.io/environments` lists only `github-pages`.
-- [x] GitHub Pages kept as fallback until one release has shipped. `build_type` is `workflow` (2026-12-26).
+- [x] GitHub Pages off. The old site was unpublished on 2026-12-27 (D21). GitHub refuses to disable Pages for a repository with this name, so its settings page still exists.
 
 ## 2. Cloudflare zone
 

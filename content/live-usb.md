@@ -140,10 +140,22 @@ Leave your internal drives unmounted. Beonux includes a hardware check for sound
 
 
 ```mermaid
-flowchart TD
-    accTitle: The first live boot
-    A["Boot from USB"] --> B["Try the desktop"] --> C["Shut down"]
+flowchart TB
+    accTitle: The first live session
+    power["<b>Boot from USB</b><br/>Pick it in the startup menu"]:::ingress
+    desktop["<b>Try the desktop</b><br/>Open an app, play a song"]:::control
+    note["<b>Write down the gaps</b><br/>Sound, Wi-Fi, light and sleep"]:::storage
+    power --> desktop --> note
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. The first live session - start from the stick, try the desktop and write down what is missing.
+
+**Legend:** blue: where you start; amber: what you do; grey: what you keep; solid line: the order.
+
+**Terms & units:** Boot: to start a computer. USB: the stick your computer starts from. Wi-Fi: your wireless network.
 
 </section>
 

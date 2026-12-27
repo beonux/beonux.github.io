@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -79,10 +79,23 @@ Le MacBook Air 13 pouces de 2019, [MacBookAir8,2](https://support.apple.com/fr-f
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Vérifier un Mac Intel
-    A["Identifier le Mac"] --> B["Vérifier le CPU et la puce T2"] --> C["Tester les périphériques"]
+    laptop["<b>Identifier le Mac</b><br/>Menu Apple, À propos"]:::ingress
+    chip["<b>Vérifier le processeur</b><br/>Intel, avec x86-64-v3"]:::security
+    lock["<b>Chercher une puce T2</b><br/>Elle autorise le démarrage"]:::security
+    sound["<b>Tester chaque appareil</b><br/>Wi-Fi, son et veille"]:::control
+    laptop --> chip --> lock --> sound
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Vérifier un Mac Intel - trouvez le modèle, vérifiez ses deux puces, puis testez chaque appareil.
+
+**Légende :** bleu : le point de départ; vert : un contrôle; ambre : un test à faire; trait plein : l’ordre.
+
+**Termes et unités :** x86-64-v3 : les instructions du processeur dont Beonux a besoin. T2 : la puce Apple qui autorise le démarrage. Wi-Fi : votre réseau sans fil.
 
 </section>
 

@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -89,10 +89,22 @@ Choisissez quelqu’un qui garde beaucoup de fenêtres ouvertes. Donnez-lui une 
 
 
 ```mermaid
-flowchart TD
-    accTitle: Préparer un essai
-    A["Choisir une machine"] --> B["Tester une tâche"] --> C["Noter le résultat"]
+flowchart TB
+    accTitle: Préparer un pilote
+    laptop["<b>Choisir une machine</b><br/>Une personne, une machine"]:::ingress
+    window["<b>Tester une tâche</b><br/>Une tâche de tous les jours"]:::control
+    note["<b>Noter le résultat</b><br/>Notez chaque hésitation"]:::storage
+    laptop --> window --> note
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Préparer un pilote - une personne essaie une tâche de tous les jours, et vous notez ses hésitations.
+
+**Légende :** bleu : le point de départ; ambre : ce que la personne fait; gris : ce que vous gardez; trait plein : l’ordre.
+
+**Termes et unités :** Pilote : un petit essai avant un déploiement.
 
 </section>
 

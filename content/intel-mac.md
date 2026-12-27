@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -79,10 +79,23 @@ The 13-inch MacBook Air from 2019, [MacBookAir8,2](https://support.apple.com/en-
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Check an Intel Mac
-    A["Identify the Mac"] --> B["Check CPU and T2"] --> C["Test each device"]
+    laptop["<b>Identify the Mac</b><br/>Apple menu, About This Mac"]:::ingress
+    chip["<b>Check the processor</b><br/>Intel, with x86-64-v3"]:::security
+    lock["<b>Look for a T2 chip</b><br/>It controls what can start"]:::security
+    sound["<b>Test each device</b><br/>Wi-Fi, sound and sleep"]:::control
+    laptop --> chip --> lock --> sound
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Check an Intel Mac - find the model, check its two chips, then test each device.
+
+**Legend:** blue: where you start; green: a check; amber: a test you do; solid line: the order.
+
+**Terms & units:** x86-64-v3: the processor instructions that Beonux needs. T2: the Apple chip that controls what can start the Mac. Wi-Fi: your wireless network.
 
 </section>
 

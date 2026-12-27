@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -205,10 +205,22 @@ chmod u+x "$HOME/Applications/Editor.AppImage"
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Lancer une AppImage
-    A["Vérifier la provenance"] --> B["Autoriser l’exécution"] --> C["Ouvrir l’appli"]
+    person["<b>Vérifier la provenance</b><br/>Un fichier de confiance"]:::security
+    key["<b>Autoriser l’exécution</b><br/>Avec chmod u+x"]:::control
+    window["<b>Ouvrir l’appli</b><br/>Elle a tous vos droits"]:::ingress
+    person --> key --> window
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Lancer une AppImage - vérifiez d’où vient le fichier avant d’autoriser son exécution.
+
+**Légende :** vert : un contrôle; ambre : un droit que vous donnez; bleu : l’appli que vous ouvrez; trait plein : l’ordre.
+
+**Termes et unités :** AppImage : une appli entière dans un seul fichier. chmod u+x : la commande qui autorise votre compte à lancer un fichier.
 
 </section>
 

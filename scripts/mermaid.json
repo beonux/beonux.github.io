@@ -1,11 +1,8 @@
 {
   "theme": "base",
-  "themeVariables": {
-    "primaryColor": "#F2ECE3", "primaryTextColor": "#171620",
-    "primaryBorderColor": "#706876", "lineColor": "#807789",
-    "fontFamily": "system-ui, sans-serif"
-  },
   "deterministicIds": true,
   "deterministicIDSeed": "beonux-guide",
-  "flowchart": { "htmlLabels": false, "nodeSpacing": 22, "rankSpacing": 25 }
+  "flowchart": { "htmlLabels": true, "padding": 8, "nodeSpacing": 48, "rankSpacing": 48 },
+  "state": { "htmlLabels": true, "nodeSpacing": 20, "rankSpacing": 48 },
+  "sequence": { "actorMargin": 12, "width": 104, "messageMargin": 34, "mirrorActors": false }
 }

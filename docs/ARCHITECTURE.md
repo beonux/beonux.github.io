@@ -9,17 +9,36 @@ deterministically with zero unapproved third-party dependencies.
 ## System Boundaries
 
 ```mermaid
-flowchart TD
-    SRC["Repository Sources & Configs"] --> TEST["Unit & Automation Tests (100% Coverage Gate)"]
-    SRC --> LEAN["Lean 4 Kernel Proofs (proofs/)"]
-    SRC --> FUZZ["ClusterFuzzLite Fuzzers (fuzz/)"]
-    SRC --> SBOM["SPDX 2.3 SBOM & SHA-256 Manifest"]
-    TEST --> TELE["beonux.telemetry.v1 JSON"]
-    LEAN --> TELE
-    FUZZ --> TELE
-    SBOM --> TELE
-    TELE --> CI["SHA-Pinned CI, CodeQL & OpenSSF Scorecard"]
+%%{init: {"flowchart": {"nodeSpacing": 48, "rankSpacing": 76}}}%%
+flowchart TB
+    SRC["<b>Sources</b><br/>Pages, styles and scripts"]:::ingress
+    TEST["<b>Tests and fuzzing</b><br/>tests/ and fuzz/"]:::security
+    PAGE["<b>Page checks</b><br/>Browser, axe and Lighthouse"]:::security
+    LEAN["<b>Release certificate</b><br/>Lean must accept it"]:::security
+    PACK["<b>Tested website</b><br/>One package, one checksum"]:::storage
+    LIVE["<b>Cloudflare Workers</b><br/>Preview, or production"]:::control
+    SRC --> TEST
+    SRC --> PAGE
+    TEST --> LEAN
+    PAGE --> LEAN
+    LEAN --> PACK
+    PACK --> LIVE
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. From source to live site - tests and page checks run on every pull
+request, Lean must accept the results, and only that package is deployed.
+
+**Legend:** blue is what goes in, green is a check, grey is what is kept, amber
+is what serves the site. A solid line shows the order.
+
+**Terms & units:** axe: a program that tests accessibility. Fuzzing: running code
+on made-up input to find faults. Lean: a language in which a program checks a
+proof. Lighthouse: a program that scores the speed of a page. Checksum: a
+fingerprint of a file.
 
 ## Core Components
 
@@ -29,9 +48,9 @@ flowchart TD
   and formal security properties (`Security.lean`) with zero `sorry`/`admit`/`axiom`.
 - **Fuzzing (`fuzz/`):** ClusterFuzzLite targets with deterministic seed corpora
   for continuous PR and batch fuzzing.
-- **Localization (`scripts/i18n_catalog.py` or `src/i18n.rs`):** Zero-dependency
-  6-locale catalog (`en-GB` default, `en-US`, `fr-FR`, `de-DE`, `es-ES`, `ja-JP`)
-  with verified placeholder parity.
+- **Report messages (`scripts/i18n_catalog.py`):** Messages for the checks in six
+  locales, with verified placeholder parity. The website itself is in English and
+  French only.
 - **Interface text (`i18n/`, `scripts/site_messages.py`):** One catalogue per
   site language. The build fills `[[section.key]]` placeholders in the templates
   and rejects catalogues whose keys differ.

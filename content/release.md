@@ -111,10 +111,22 @@ Stop if the checksum or signature fails. [Prepare the USB stick](/live-usb/#usb)
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: From download to USB
-    A["Get the ISO"] --> B["Check the signature"] --> C["Write the USB"]
+    download["<b>Get the ISO</b><br/>Keep its .sha256 and .sig files"]:::ingress
+    shield["<b>Check the signature</b><br/>If it fails, stop here"]:::security
+    usb["<b>Write the USB</b><br/>This erases the stick"]:::control
+    download --> shield --> usb
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. From download to USB - check the signature before you write the stick, and stop if it fails.
+
+**Legend:** blue: what you download; green: a check; amber: a step that changes the stick; solid line: the order.
+
+**Terms & units:** ISO: one file that holds a whole system. SHA-256: a fingerprint of the file. .sig: the file with our signature. USB: the stick your computer starts from.
 
 </section>
 

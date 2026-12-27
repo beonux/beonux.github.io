@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -121,10 +121,34 @@ Automatic fallback hasn’t been proven on real hardware yet. To test it now, us
 
 
 ```mermaid
-flowchart TD
-    accTitle: Follow a trial boot
-    A["Stage the update"] --> B["Boot the trial slot"] --> C["Check system health"]
+stateDiagram-v2
+    accTitle: An update on trial
+    state "<b>New version</b><br/>In the spare slot" as spare
+    state "<b>Trial start</b><br/>Up to three attempts" as trial
+    state "<b>New version stays</b><br/>Your next starts use it" as kept
+    state "<b>Known version</b><br/>As it was before" as back
+    state check <<choice>>
+    [*] --> spare
+    spare --> trial: You restart
+    trial --> check: Basic health check
+    check --> kept: You keep it
+    check --> back: If not
+    kept --> [*]
+    back --> [*]
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
+    class spare control
+    class trial control
+    class kept security
+    class back storage
 ```
+
+Figure 1. An update on trial - the new version waits beside the one you know, and you decide after the trial.
+
+**Legend:** amber: a version on trial; green: the check, and the version you keep; grey: the version you had before; solid line: what comes next.
+
+**Terms & units:** Slot: one of two places that hold a system version. Health check: a basic test that the system has started.
 
 </section>
 

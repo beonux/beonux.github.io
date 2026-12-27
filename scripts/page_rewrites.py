@@ -96,16 +96,36 @@ def modified_date(head):
     return re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})"', head)[1]
 
 
+DIAGRAM = re.compile(r'<pre class="highlight language-mermaid">(.*?)</pre>\s*<p>(Figure \d+\. )(.*?)</p>\s*'
+                     r"<p><strong>(L[eé]gende? ?:)</strong> (.*?)\.</p>\s*<p><strong>(Term[^<]+:)</strong> (.*?)</p>", re.DOTALL)
+SWATCHES = {"blue": "ingress", "bleu": "ingress", "amber": "control", "ambre": "control", "green": "security", "vert": "security",
+            "grey": "storage", "gris": "storage", "red": "alert", "rouge": "alert", "solid line": "solid", "trait plein": "solid",
+            "dotted line": "dotted", "trait pointillé": "dotted"}
+
+
+def legend(items):
+    """Turn "blue: a check; green: …" into a list with a swatch before each entry."""
+    entries = [re.split(r"\s?:\s", item, maxsplit=1) for item in items.split("; ")]
+    return "".join(f'<li><span class="swatch {SWATCHES[name.strip()]}" aria-hidden="true"></span>{meaning}</li>' for name, meaning in entries)
+
+
 def render_diagram(match):
-    """Use the pre-rendered vector matching this exact fenced diagram."""
-    diagram = unescape(re.sub(r"<[^>]+>", "", match[1])).strip()
-    digest = sha256(diagram.encode()).hexdigest()[:16]
-    if not (ROOT / f"images/diagrams/{digest}.svg").is_file():
-        raise ValueError(f"Refresh diagram {digest} with scripts/render-diagrams.py")
-    title = escape(re.search(r"accTitle: (.+)", diagram)[1])
-    steps = escape(" → ".join(re.findall(r'\["([^"]+)"\]', diagram)), quote=True)
-    return (f'<details class="guide-diagram"><summary>{title}</summary>'
-            f'<img src="{IMAGES}diagrams/{digest}.svg" loading="lazy" width="320" height="240" alt="{steps}"></details>')
+    """Show the drawings of this exact fenced diagram, light and dark, with its caption, legend and terms."""
+    source = unescape(re.sub(r"<[^>]+>", "", match[1])).strip()
+    drawing = f"images/diagrams/{sha256(source.encode()).hexdigest()[:16]}"
+    words = re.findall(r"<b>([^<]+)</b><br/>([^<\"]+)", source) or [(m,) for m in re.findall(r">>\w+: (.+)", source)]
+    steps = escape("; ".join(": ".join(step) for step in words), quote=True)
+    pictures = ""
+    for theme in ("light", "dark"):
+        if not (ROOT / f"{drawing}-{theme}.svg").is_file():
+            raise ValueError(f"Refresh {drawing} with scripts/render-diagrams.py")
+        width, height = re.search(r'width="([\d.]+)" height="([\d.]+)"', (ROOT / f"{drawing}-{theme}.svg").read_text()).groups()
+        pictures += (f'<img class="for-{theme}" src="{IMAGES}{drawing.removeprefix("images/")}-{theme}.svg" loading="lazy" decoding="async" '
+                     f'width="{round(float(width))}" height="{round(float(height))}" alt="{steps}">')
+    _, number, title, legend_name, items, terms_name, terms = match.groups()
+    return (f'<figure class="mermaid-figure">{pictures}<figcaption class="mermaid-caption"><p><strong>{number}</strong>{title}</p>'
+            f'<p class="legend-name">{legend_name}</p><ul class="mermaid-legend">{legend(items)}</ul>'
+            f"<p><strong>{terms_name}</strong> {terms}</p></figcaption></figure>")
 
 
 def insert_type_specimen(body, french):
@@ -128,9 +148,9 @@ def rewrite_body(body, name, route):
     """Draw the diagrams, keep code keyboard-scrollable and use the site's own search dialog."""
     if name == "typeface":
         body = insert_type_specimen(body, route.startswith("/fr/"))
-    body = re.sub(r'<pre class="highlight language-mermaid">(.*?)</pre>', render_diagram, body, flags=re.DOTALL)
-    if name in DIAGRAM_GUIDES and 'class="guide-diagram"' not in body:
-        raise ValueError(f"Missing translated guide diagram in {route}")
+    body = DIAGRAM.sub(render_diagram, body)
+    if "language-mermaid" in body or (name in DIAGRAM_GUIDES and 'class="mermaid-figure"' not in body):
+        raise ValueError(f"A diagram in {route} is missing, or lacks its caption, legend or terms")
     body = re.sub(r'(<p class="tagline">)([^<]+)(</p>)', group_beats, body)
     # Code samples can scroll horizontally on small displays.
     body = re.sub(r'<pre(?![^>]*tabindex=)(?=[\s>])', '<pre tabindex="0"', body)

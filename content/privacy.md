@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -76,10 +76,30 @@ We remember one thing: the theme you choose, saved on your device under `theme`.
 
 
 ```mermaid
-flowchart TD
+sequenceDiagram
     accTitle: Where a search runs
-    A["Open search"] --> B["Load the index"] --> C["Search in this tab"]
+    autonumber
+    %% you: ingress
+    %% tab: security
+    %% site: storage
+    participant you as You
+    participant tab as This tab
+    participant site as beonux.com
+    you->>tab: Open search
+    activate tab
+    tab->>site: Get the index
+    site-->>tab: Send it
+    you->>tab: Type a word
+    tab->>tab: Look for it
+    tab-->>you: Show pages
+    deactivate tab
 ```
+
+Figure 1. Where a search runs - your words stay in this tab, and only the index comes from the site.
+
+**Legend:** blue: you; green: your browser tab; grey: our website; solid line: a request; dotted line: a reply.
+
+**Terms & units:** Index: the list of words and pages that search reads. Tab: the page open in your browser.
 
 </section>
 

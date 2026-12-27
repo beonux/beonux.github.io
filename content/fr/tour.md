@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -81,10 +81,22 @@ fr_path: "/fr/tour/"
 <section class="tour-chapter" id="launcher"><h2>Lanceur d’applis</h2><p class="tagline">Pensez-y. C’est ouvert.</p><p>Appuyez sur Super + Espace, tapez quelques lettres et validez avec Entrée. Inutile de retenir où se cache une appli.</p><p>Il trouve plus que des applis. Tapez ? pour un réglage, ou cb pour fouiller vos copies. Pour vos fichiers, Super + E ouvre Yazi, qui se pilote au clavier.</p><details class="capture-disclosure"><summary>Examiner le lanceur en 5K</summary><figure class="capture"><a href="https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp" aria-label="Le lanceur et sa liste d’applications"><img src="https://cloudcdn.pro/beonux/v1/images/tour/launcher-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/tour/launcher-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-2560-0.0.1.webp 2560w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-3840-0.0.1.webp 3840w, https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp 5120w" sizes="(max-width: 900px) 96vw, (max-width: 1680px) 90vw, (max-width: 1727px) 1500px, (max-width: 4266px) 90vw, 3840px" width="5120" height="2880" alt="Le lanceur et sa liste d’applications" loading="lazy" decoding="async"></a><figcaption>Le lanceur et sa liste d’applications · Ouvrir en 5K</figcaption></figure></details>
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Ouvrir une appli
-    A["Appuyer sur Super + Espace"] --> B["Saisir le nom"] --> C["Valider avec Entrée"]
+    keyboard["<b>Super + Espace</b><br/>Super est ⌘ sur un Mac"]:::ingress
+    search["<b>Taper quelques lettres</b><br/>Ou ? pour un réglage"]:::control
+    enter["<b>Valider avec Entrée</b><br/>L’appli s’ouvre"]:::security
+    keyboard --> search --> enter
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Ouvrir une appli - trois gestes au clavier mènent de n’importe quelle fenêtre à l’appli voulue.
+
+**Légende :** bleu : le point de départ; ambre : ce que vous tapez; vert : l’appli est ouverte; trait plein : l’ordre.
+
+**Termes et unités :** Super : la touche Windows sur un PC, ou ⌘ sur un clavier Apple.
 
 </section>
 

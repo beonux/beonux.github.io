@@ -106,6 +106,8 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D4 | Readers hear about the image through the release feed and GitHub notifications | 2026-12-27 | P0.8 is done; `docs/adr/0008-release-feed-and-github-notices.md` |
 | D18 | Launch without the NVDA test and do it afterwards | 2026-12-27 | P0.7 no longer holds the launch; `docs/adr/0007-launch-before-the-windows-screen-reader-test.md` |
 | D19 | Large titles show the cut x; text shows a whole one | 2026-12-27 | Shipped; `docs/adr/0009-cut-x-in-large-titles.md` |
+| D20 | All diagrams meet DIAGRAM-STANDARD.md before launch, not after | 2026-12-27 | Shipped in 0.0.1; `docs/adr/0010-draw-diagrams-before-publishing.md` |
+| D21 | Take the old GitHub Pages site offline before launch | 2026-12-27 | Unpublished on 2026-12-27; `docs/adr/0003-workers-static-assets.md` |
 
 ## 3. Snapshot
 

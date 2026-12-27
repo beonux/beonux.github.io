@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -76,10 +76,30 @@ Nous retenons une seule chose : le thème choisi, gardé sur votre appareil sou
 
 
 ```mermaid
-flowchart TD
+sequenceDiagram
     accTitle: Où se déroule la recherche
-    A["Ouvrir la recherche"] --> B["Charger l’index"] --> C["Chercher dans cet onglet"]
+    autonumber
+    %% you: ingress
+    %% tab: security
+    %% site: storage
+    participant you as Vous
+    participant tab as Cet onglet
+    participant site as beonux.com
+    you->>tab: Ouvrir
+    activate tab
+    tab->>site: Lire l’index
+    site-->>tab: L’envoyer
+    you->>tab: Taper un mot
+    tab->>tab: Le chercher
+    tab-->>you: Les pages
+    deactivate tab
 ```
+
+Figure 1. Où se déroule la recherche - vos mots restent dans cet onglet, et seul l’index vient du site.
+
+**Légende :** bleu : vous; vert : l’onglet de votre navigateur; gris : notre site; trait plein : une demande; trait pointillé : une réponse.
+
+**Termes et unités :** Index : la liste des mots et des pages où l’on cherche. Onglet : la page ouverte dans votre navigateur.
 
 </section>
 

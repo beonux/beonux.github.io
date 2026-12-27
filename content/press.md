@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -89,10 +89,22 @@ Pick someone who keeps a lot of windows open. Give them one machine and one task
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Plan a pilot
-    A["Choose a machine"] --> B["Test one task"] --> C["Record the result"]
+    laptop["<b>Choose a machine</b><br/>One person, one machine"]:::ingress
+    window["<b>Test one task</b><br/>Something they do every day"]:::control
+    note["<b>Record the result</b><br/>Write down where they pause"]:::storage
+    laptop --> window --> note
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Plan a pilot - one person tries one daily task, and you write down where they pause.
+
+**Legend:** blue: where you start; amber: what they do; grey: what you keep; solid line: the order.
+
+**Terms & units:** Pilot: a small trial before a rollout.
 
 </section>
 

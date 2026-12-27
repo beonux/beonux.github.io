@@ -10,6 +10,7 @@ build: clean
 
 check: build
 	@python3 scripts/check-readme.py
+	@python3 scripts/check-diagrams.py
 	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html
 	@test -f public/fr/index.html

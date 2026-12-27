@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -81,10 +81,22 @@ fr_path: "/fr/tour/"
 <section class="tour-chapter" id="launcher"><h2>App launcher</h2><p class="tagline">Think of it. Open it.</p><p>Press Super + Space, type a few letters and press Enter. You never have to remember where an app lives.</p><p>It finds more than apps. Type ? to jump to a setting, or cb to search what you’ve copied. For your files, Super + E opens Yazi, which you drive from the keyboard.</p><details class="capture-disclosure"><summary>Inspect the launcher in 5K</summary><figure class="capture"><a href="https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp" aria-label="The launcher with its search field and list of apps"><img src="https://cloudcdn.pro/beonux/v1/images/tour/launcher-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/tour/launcher-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-2560-0.0.1.webp 2560w, https://cloudcdn.pro/beonux/v1/images/tour/launcher-3840-0.0.1.webp 3840w, https://cloudcdn.pro/beonux-shell/v1/images/launcher-0.0.1.webp 5120w" sizes="(max-width: 900px) 96vw, (max-width: 1680px) 90vw, (max-width: 1727px) 1500px, (max-width: 4266px) 90vw, 3840px" width="5120" height="2880" alt="The launcher with its search field and list of apps" loading="lazy" decoding="async"></a><figcaption>The launcher with its search field and list of apps · Open in 5K</figcaption></figure></details>
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Open an app
-    A["Press Super + Space"] --> B["Type the app name"] --> C["Press Enter"]
+    keyboard["<b>Press Super + Space</b><br/>Super is ⌘ on a Mac"]:::ingress
+    search["<b>Type a few letters</b><br/>Or ? to find a setting"]:::control
+    enter["<b>Press Enter</b><br/>The app opens"]:::security
+    keyboard --> search --> enter
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Open an app - three steps on the keyboard take you from any window to the app you want.
+
+**Legend:** blue: where you start; amber: what you type; green: the app is open; solid line: the order.
+
+**Terms & units:** Super: the Windows key on a PC, or ⌘ on an Apple keyboard.
 
 </section>
 

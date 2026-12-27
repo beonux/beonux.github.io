@@ -140,10 +140,22 @@ Laissez vos disques internes démontés. Beonux contient un contrôle du son, du
 
 
 ```mermaid
-flowchart TD
-    accTitle: Le premier démarrage live
-    A["Démarrer sur la clé"] --> B["Essayer le bureau"] --> C["Éteindre"]
+flowchart TB
+    accTitle: La première session live
+    power["<b>Démarrer sur la clé</b><br/>Dans le menu de démarrage"]:::ingress
+    desktop["<b>Essayer le bureau</b><br/>Une appli, un morceau"]:::control
+    note["<b>Noter ce qui manque</b><br/>Son, Wi-Fi, lumière et veille"]:::storage
+    power --> desktop --> note
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. La première session live - démarrez sur la clé, essayez le bureau et notez ce qui manque.
+
+**Légende :** bleu : le point de départ; ambre : ce que vous faites; gris : ce que vous gardez; trait plein : l’ordre.
+
+**Termes et unités :** Live : un système qui tourne depuis la clé. Wi-Fi : votre réseau sans fil.
 
 </section>
 

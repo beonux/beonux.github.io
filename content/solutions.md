@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -205,10 +205,22 @@ chmod u+x "$HOME/Applications/Editor.AppImage"
 
 
 ```mermaid
-flowchart TD
+flowchart TB
     accTitle: Run an AppImage
-    A["Check the publisher"] --> B["Allow execution"] --> C["Open the app"]
+    person["<b>Check the publisher</b><br/>Only run what you trust"]:::security
+    key["<b>Allow it to run</b><br/>With chmod u+x"]:::control
+    window["<b>Open the app</b><br/>It can do what you can"]:::ingress
+    person --> key --> window
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
 ```
+
+Figure 1. Run an AppImage - check who made the file before you allow it to run.
+
+**Legend:** green: a check; amber: a permission you give; blue: the app you open; solid line: the order.
+
+**Terms & units:** AppImage: a whole app in one file. chmod u+x: the command that lets your account run a file.
 
 </section>
 
