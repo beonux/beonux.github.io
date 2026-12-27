@@ -64,13 +64,13 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.4 Turn on the preview deployment | Done | The preview answers 200 with `X-Robots-Tag: noindex, nofollow`, 2026-12-26 (F5) | Nothing |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; needs P0.2, P0.4, P0.6 |
 | P0.6 Review both languages and sign off | Blocked | `content/press.md` and `content/fr/press.md` (F8) | The whole item; needs D7 |
-| P0.7 Test with a screen reader and a real reading mode | Open | `docs/WEBSITE-VERIFICATION.md`; the Lean rule models Firefox's published behaviour (F9) | The whole item |
+| P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Open | Opening, release and USB pages in `public/` (F10) | The whole item; needs D4 |
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 
-**Next:** release 0.0.1, starting with a person's screen reader test (P0.7) and the owner's sign-off (P0.6).
+**Next:** release 0.0.1, starting with the owner's sign-off (P0.6). The Windows screen reader test (P0.7) follows the launch (D18).
 
 ### Earlier Status
 
@@ -104,6 +104,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D15 | The comparison leads with what Beonux does differently | 2026-12-26 | Shipped; P2.1 keeps it accurate |
 | D16 | Every category aims at 10 | 2026-12-26 | Sets this plan's scope |
 | D17 | The speed rule accepts 99 in two of three runs; the other limits stay | 2026-12-26 | P0.2 can pass; `docs/adr/0006-accept-99-for-speed.md` |
+| D18 | Launch without the NVDA test and do it afterwards | 2026-12-27 | P0.7 no longer holds the launch; `docs/adr/0007-launch-before-the-windows-screen-reader-test.md` |
 
 ## 3. Snapshot
 
@@ -166,7 +167,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 | Work | Idea | Use in beonux.github.io | Mark |
 | --- | --- | --- | --- |
 | Lean 4 theorem prover | A small kernel checks each proof | Page, search and crawler rules; live rules next | Kept, P2.2 |
-| WCAG 2.2, W3C | Testable accessibility criteria | Automated today; people next | Kept, P0.7 |
+| WCAG 2.2, W3C | Testable accessibility criteria | Automated, and tested by a person with VoiceOver | Kept, P0.7 |
 | Google helpful-content guidance | Judge a page by its use and evidence | Reader test and claims register | Added, P1.11, P2.1 |
 | Core Web Vitals, Google | Speed as visitors experience it | Lab limits today; field report next | Kept, P1.9 |
 
@@ -293,7 +294,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | No. | Category | Now | What 10 Takes | Items | Outside Our Control |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Performance | 9.5 | Field data from real visitors; two lighter pages | P0.1, P1.7, P1.9 | Needs enough visits for Google to report speed |
-| 2 | Accessibility | 9 | A person completes six tasks with each screen reader | P0.7 | Needs a person |
+| 2 | Accessibility | 9 | A person completes six tasks with each screen reader | P0.7 | Done with VoiceOver; NVDA needs a Windows PC |
 | 3 | Testing and Lean | 9 | One clean full run, compulsory checks, then proof of the live site | P0.2, P0.9, P2.2 | None |
 | 4 | Security and privacy | 9 | Locked tools, live headers verified, token fix merged | P0.3, P0.4, P1.5, P1.6 | None |
 | 5 | Copy and messaging | 8.5 | Sign-off, then four of five readers can explain the difference | P0.6, P1.10, P1.11 | Needs people |
@@ -366,7 +367,7 @@ The average is 7.3. Completing P0 fixes most of launch readiness and SEO. User j
 | F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-iso/releases`: 0 | Verified | P1.1 |
 | F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` describes virtual-machine captures; no hardware record in the repository | Read | P1.2 |
 | F8 | High | Product, DX and Observability | No person has signed off the copy in either language. | `content/press.md` and `content/fr/press.md` | Read | P0.6 |
-| F9 | Medium | Verification and Reliability | No screen reader or real reading mode has been used. | `docs/WEBSITE-VERIFICATION.md`; the Lean rule models Firefox's published behaviour | Read | P0.7 |
+| F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
 | F10 | Medium | Product, DX and Observability | An interested reader has no way to be told when an image is ready. | Opening, release and USB pages in `public/` | Read | P0.8 |
 | F11 | High | Product, DX and Observability | No business model is stated. | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
 | F12 | Medium | Architecture and Features | The stylesheet is four times the size limit, and its rules override each other. | `wc -l _layouts/styles.css`: 2,106; limit 500 | Verified | P1.4 |
@@ -403,7 +404,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P0.4 Turn on the preview deployment | Added | Done | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
 | P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
 | P0.6 Review both languages and sign off | Added | Blocked | A person reads all 24 content files, corrects them and records the result; then the pending sentence comes out | `docs/CONTENT-SCORECARD.md` names the reviewer and date for English and for French, and the sentence is gone from both pages |
-| P0.7 Test with a screen reader and a real reading mode | Added | Open | Follow a short written script in VoiceOver with Safari, NVDA with Firefox, Safari Reader and Firefox Reader View | Six tasks pass in each tool in both languages: find the release status, search, change theme, use the window demo, read the comparison table, open a page in reading mode |
+| P0.7 Test with a screen reader and a real reading mode | Added | Partial | Follow a short written script in VoiceOver with Safari, NVDA with Firefox, Safari Reader and Firefox Reader View | Six tasks pass in each tool in both languages: find the release status, search, change theme, use the window demo, read the comparison table, open a page in reading mode |
 | P0.8 Offer one way to hear about the first image | Added | Open | Add a "Tell me when it is ready" action to the opening, release and USB pages | The action is on all six pages, works without JavaScript, and announces the image within a day of its release |
 | P0.9 Make the checks compulsory on main | Added | Open | Protect `main`: the site build, CI, Lean and CodeQL must pass; no force-push or deletion | The command lists the required checks, and Scorecard's Branch-Protection check rises above 0 |
 | P0.10 Publish the first tagged release | Added | Open | Tag `v0.0.1` on the launch commit, with the tested package, its checksum, the SBOM and the Lean certificate attached | The release lists the package, checksum, SBOM and certificate; the live files match the package |
@@ -946,12 +947,12 @@ python3 ~/Code/Public/Python/standards/scripts/check_plan.py docs/IMPLEMENTATION
 
 | Release | Phase | Items | Breaking | Categories Lifted | Target |
 | --- | --- | --- | --- | --- | --- |
-| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.7, P0.8, P0.9, P0.10, P0.11 | Yes: the old redirect ends | All five | 2027-01-01 |
-| 0.0.2 | P1: proof and structure | P1.1, P1.2, P1.3, P1.4, P1.5, P1.6 | No | Architecture, Security, Product | After the signed image; P1.4 to P1.6 can ship first |
+| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.8, P0.9, P0.10, P0.11 | Yes: the old redirect ends | All five | 2027-01-01 |
+| 0.0.2 | P1: proof and structure | P0.7, P1.1, P1.2, P1.3, P1.4, P1.5, P1.6 | No | Architecture, Security, Product | After the signed image; P1.4 to P1.6 can ship first |
 | 0.0.3 | P1: evidence from use | P1.7, P1.8, P1.9, P1.10, P1.11, P1.12, P1.13 | No | Performance, Verification, Product | At least 28 days after launch, for field data |
 | 0.0.4 | P2: claims others can check | P2.1, P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
 
-**This week:** test the preview with a screen reader (P0.7), then sign it off (P0.6).
+**This week:** sign off the preview (P0.6).
 
 **Order for launch day:** P0.6 sign-off, P0.9 protection, merge of pull request 7, P0.5 cutover, live checks, P0.10 release, P0.11 consoles.
 

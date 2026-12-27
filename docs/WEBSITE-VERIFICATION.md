@@ -31,6 +31,6 @@ To replay a saved certificate from the same website revision, run `lake build` i
 
 ## What still needs people and a live site
 
-The reader-mode rules follow the public behaviour of Firefox Reader View and are a model of it. Open a page in Safari Reader or Firefox before a release. Lean proves that measured values meet the rules above. It cannot prove that a sentence is true or well written.
+The reader-mode rules follow the public behaviour of Firefox Reader View and are a model of it. Open a page in Safari Reader or Firefox before a release. The [accessibility record](ACCESSIBILITY-RECORD.md) says what a person has tested with a screen reader and a reading mode, and how to repeat it. Lean proves that measured values meet the rules above. It cannot prove that a sentence is true or well written.
 
 The browser, parsers and audit tools supply observations to Lean. Editorial accuracy, artistic preference, screen-reader usability during real tasks, search rankings and public field performance each require separate evidence. Body leading and desktop guide columns are the specific dimensions that use the golden ratio. Screen captures retain their native aspect ratios.

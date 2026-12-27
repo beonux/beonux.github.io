@@ -1,6 +1,8 @@
 """Tests for the page facts handed to Lean: each detector must find the mistake it is named after."""
+import re
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +102,16 @@ class TestSearchMetadata(unittest.TestCase):
         self.assertEqual(head.count('property="og:type"'), 1)
         self.assertNotIn("article", head)
         self.assertIn('property="og:locale" content="fr_FR"', head)
+
+
+class TestAccessibilityRecord(unittest.TestCase):
+    """Keep a person's screen reader test recent."""
+
+    def test_record_is_under_90_days_old(self):
+        """The record names the day of the last test, which is neither old nor in the future."""
+        record = (ROOT / "docs/ACCESSIBILITY-RECORD.md").read_text(encoding="utf-8")
+        tested = date.fromisoformat(re.search(r"^Last tested: (\S+)$", record, re.MULTILINE)[1])
+        self.assertIn((date.today() - tested).days, range(90), "Repeat docs/ACCESSIBILITY-RECORD.md")
 
 
 if __name__ == "__main__":

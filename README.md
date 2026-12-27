@@ -208,6 +208,7 @@ Use [beonux.github.io security policy](SECURITY.md) for vulnerability reports. K
 - [Desktop tour](content/tour.md)
 - [Launch research and editorial decisions](docs/LAUNCH-RESEARCH.md)
 - [Whole-site Lean verification and evidence](docs/WEBSITE-VERIFICATION.md)
+- [Accessibility record](docs/ACCESSIBILITY-RECORD.md)
 - [Press page](content/press.md)
 - [Contributing](CONTRIBUTING.md)
 - [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action)
