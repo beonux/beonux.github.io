@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -58,6 +59,37 @@ class TestFontWeight(unittest.TestCase):
         weights = {int(w) for w in re.findall(r"font(?:-weight)?:\s*(\d{3})\b", rules)}
         self.assertTrue(weights)
         self.assertEqual({w for w in weights if not 400 <= w <= 800}, set())
+
+
+def outlines(path, character):
+    """Count the separate outlines of one character in a TrueType file."""
+    data = path.read_bytes()
+    tables = {}
+    for i in range(struct.unpack_from(">H", data, 4)[0]):
+        tag, _, offset, _ = struct.unpack_from(">4sIII", data, 12 + 16 * i)
+        tables[tag] = offset
+    cmap, glyph = tables[b"cmap"], None
+    for i in range(struct.unpack_from(">H", data, cmap + 2)[0]):
+        start = cmap + struct.unpack_from(">I", data, cmap + 8 + 8 * i)[0]
+        if struct.unpack_from(">H", data, start)[0] == 12:
+            groups = struct.iter_unpack(">III", data[start + 16:start + 16 + 12 * struct.unpack_from(">I", data, start + 12)[0]])
+            glyph = next(g + ord(character) - first for first, last, g in groups if first <= ord(character) <= last)
+    wide = struct.unpack_from(">h", data, tables[b"head"] + 50)[0]
+    place = struct.unpack_from(">I" if wide else ">H", data, tables[b"loca"] + glyph * (4 if wide else 2))[0]
+    return struct.unpack_from(">h", data, tables[b"glyf"] + (place if wide else 2 * place))[0]
+
+
+class TestTextLetters(unittest.TestCase):
+    """The cut in the x belongs to titles, so text fonts draw it whole."""
+
+    def test_x_is_one_piece_in_every_text_font(self):
+        """The earlier drawing had a separate arm, so two outlines."""
+        fonts = sorted((ROOT / "fonts").glob("beonux-sans*.ttf"))
+        self.assertEqual(len(fonts), 6)
+        for font in fonts:
+            for letter in "xX":
+                with self.subTest(font=font.name, letter=letter):
+                    self.assertEqual(outlines(font, letter), 1)
 
 
 class TestStandInFont(unittest.TestCase):

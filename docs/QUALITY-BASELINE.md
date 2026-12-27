@@ -18,7 +18,7 @@ Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
 | `/fr/release/` | FR | 86.8 | 15w | 3 | 28w | 0.0% | y=276..504 | **PASS** | — |
 | `/fr/solutions/` | FR | 84.8 | 19w | 4 | 27w | 2.6% | y=276..468 | **PASS** | — |
 | `/fr/tour/` | FR | 93.7 | 16w | 4 | 28w | 1.0% | y=276..434 | **PASS** | — |
-| `/fr/typeface/` | FR | 83.9 | 16w | 3 | 26w | 3.8% | y=276..432 | **PASS** | — |
+| `/fr/typeface/` | FR | 85.5 | 15w | 3 | 26w | 3.8% | y=276..432 | **PASS** | — |
 | `/` | EN | 87.3 | 18w | 4 | 9w | 2.0% | y=552..645 | **PASS** | — |
 | `/intel-mac/` | EN | 86.9 | 16w | 3 | 26w | 0.0% | y=276..468 | **PASS** | — |
 | `/live-usb/` | EN | 86.9 | 15w | 4 | 31w | 0.0% | y=276..432 | **PASS** | — |
@@ -29,4 +29,4 @@ Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
 | `/release/` | EN | 86.7 | 18w | 3 | 27w | 3.4% | y=276..468 | **PASS** | — |
 | `/solutions/` | EN | 87.9 | 18w | 4 | 27w | 1.3% | y=276..468 | **PASS** | — |
 | `/tour/` | EN | 87.7 | 17w | 4 | 29w | 1.1% | y=276..434 | **PASS** | — |
-| `/typeface/` | EN | 82.2 | 16w | 3 | 24w | 3.8% | y=276..406 | **PASS** | — |
+| `/typeface/` | EN | 83.4 | 16w | 3 | 24w | 3.8% | y=276..406 | **PASS** | — |

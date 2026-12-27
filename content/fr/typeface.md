@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -71,7 +71,7 @@ nav_type: "true"
 
 Tapez un mot que vous voyez partout, comme « Écran » ou « Réseau ». Choisissez la taille d’un menu et reculez dans votre fauteuil. Les lettres doivent rester ouvertes et faciles à distinguer.
 
-Beonux Sans part d’Inter, avec son propre X et des formes qui s’adaptent à la taille. Retrouvez-la dans la [visite du bureau](/fr/tour/).
+Beonux Sans part d’Inter, et ses formes s’adaptent à la taille. Retrouvez-la dans la [visite du bureau](/fr/tour/).
 
 </div>
 </section>

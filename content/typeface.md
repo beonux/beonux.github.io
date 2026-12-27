@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-26"
+updated: "2026-12-27"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -71,7 +71,7 @@ nav_type: "true"
 
 Type a word you see everywhere, such as “Display” or “Wi-Fi”. Set it to menu size and sit back in your chair. The letters should stay open and easy to tell apart.
 
-Beonux Sans is based on Inter, with its own X and shapes that adjust to size. See it at work in the [desktop tour](/tour/).
+Beonux Sans is based on Inter, and its shapes adjust to size. See it at work in the [desktop tour](/tour/).
 
 </div>
 </section>
