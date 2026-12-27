@@ -421,7 +421,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P1.5 Use one hosting file and one source of headers | Added | Partial | Move `wrangler.toml` to `wrangler.jsonc`, and keep security headers in one agreed place | A dry run lists the same routes and assets as before, and each security header appears exactly once on the live site |
 | P1.6 Lock the audit tools | Added | Partial | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
 | P1.7 Make the typeface pages lighter | Added | Partial | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
-| P1.8 Check the live site every day | Added | Open | A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links | It passes for 28 days, and a deliberate fault on the preview opens one issue |
+| P1.8 Check the live site every day | Added | Partial | A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links | It passes for 28 days, and a deliberate fault on the preview opens one issue |
 | P1.9 Report real speed and search results every 28 days | Added | Open | Record field Core Web Vitals, clicks, impressions and indexed pages in one dated table | Two reports in a row show all measured pages in Google's good range and no indexing error, or say plainly that traffic is too low to measure |
 | P1.10 Put the product, not an old laptop, first | Added | Partial | Replace the 2019 MacBook Air in the opening with the Beonux desktop itself | The opening shows a real capture, the main text loads within 1.7 s in the lab, and four of five readers in P1.11 can say what Beonux is |
 | P1.11 Watch five people use the site | Added | Open | Ask five PC or Mac owners to decide whether Beonux is for them, without help | Four of five can explain what is different about Beonux, find the release status in under a minute and name their next step. Each failure becomes a finding |
@@ -514,7 +514,7 @@ gh api repos/beonux/beonux.github.io/environments --jq '[.environments[].name]'
 #### P0.5. Point beonux.com at the site
 
 - **Problem:** F1. `https://beonux.com/` and every path under it answer 302 to `sebastienrousseau.com`. Nothing on this site can be crawled, ranked or visited at its own address.
-- **Change:** On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path.
+- **Change:** On launch day, merge pull request 7, deploy the production Worker and turn off the redirect that catches every path. `docs/LAUNCH-DAY.md` gives the order.
 - **Files:** Cloudflare zone rules for beonux.com; `docs/RUNBOOK.md`; `wrangler` production route.
 - **Interface:** `https://beonux.com/*` starts to serve the site. `www` moves to the apex in one 301.
 - **Test first:** Answers `302` with `location: https://sebastienrousseau.com/`.
@@ -766,8 +766,8 @@ make verify-website
 #### P1.8. Check the live site every day
 
 - **Problem:** F20. Nothing watches the domain. A redirect replaced the whole site and no check in this repository reported it.
-- **Change:** A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links.
-- **Files:** New `scripts/check_live.py`, `.github/workflows/live.yml`, `docs/RUNBOOK.md`.
+- **Change:** `scripts/check_live.py` compares the live files, redirects and headers with the tested build; it exists since 2026-12-27. Still to do: a scheduled job that also reads the certificate, images and outbound links.
+- **Files:** `scripts/check_live.py`, new `.github/workflows/live.yml`, `docs/RUNBOOK.md`.
 - **Interface:** None.
 - **Test first:** The script reports the 302 on every page today.
 - **Done when:** It passes for 28 days, and a deliberate fault on the preview opens one issue.

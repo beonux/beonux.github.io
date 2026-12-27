@@ -1,0 +1,56 @@
+# Launch day
+
+This page takes beonux.com from its temporary redirect to the website on 1 January 2027, and back again if something is wrong. The owner makes every change in Cloudflare and GitHub, or approves it. Cloudflare's settings were read on 27 December 2026.
+
+## How things stand before launch
+
+- One Cloudflare redirect rule, "Temporary redirect for unlaunched domain to sebastienrousseau.com", sends every HTTPS address on the domain to the personal site with a 302.
+- `beonux.com` points to a placeholder (192.0.2.1). Only the website's Worker can answer there, so **the redirect must stay on until the Worker is deployed**.
+- No Worker route exists yet. The first production deploy adds `beonux.com/*`.
+- The rule also covers other names. After launch, `calendar`, `docs`, `drive`, `groups`, `mail`, `sites` and `start` go to Google again. `doc` points to the placeholder, so rule A below covers it.
+
+## Before 1 January
+
+1. The owner reads both languages and signs off. The sentence "Human editorial review of this revision is pending" then leaves both press pages (P0.6).
+2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
+
+3. In Cloudflare, open beonux.com, Rules, Redirect Rules. Create three rules **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet.
+
+| Rule | When | Go to |
+| --- | --- | --- |
+| A. Other names to the main address | `http.host in {"www.beonux.com" "doc.beonux.com"}` | `concat("https://beonux.com", http.request.uri.path)` |
+| B. Remove index.html | `http.host eq "beonux.com" and ends_with(http.request.uri.path, "/index.html")` | `concat("https://beonux.com", substring(http.request.uri.path, 0, -10))` |
+| C. Add the final slash | `http.host eq "beonux.com" and not ends_with(http.request.uri.path, "/") and not http.request.uri.path contains "." and not starts_with(http.request.uri.path, "/cdn-cgi/") and not http.request.uri.path in {"/pricing" "/fr/pricing" "/fonts/specimen" "/fonts/specimen-fr"}` | `concat("https://beonux.com", http.request.uri.path, "/")` |
+
+Rule C leaves four retired addresses to the Worker, which sends each to its replacement in one step.
+
+## On 1 January
+
+| Step | Who | What | How to know it worked | How to undo it |
+| --- | --- | --- | --- | --- |
+| 1 | Owner | Merge pull request 7 with a merge commit, which keeps the signed commits | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
+| 2 | GitHub | Test and deploy to production, in about 15 minutes | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Remove the route. The redirect still answers |
+| 3 | Owner | Turn off the temporary redirect rule. Do not delete it | `https://beonux.com/` shows the website | **Turn the rule on again** |
+| 4 | Claude | Run the live check below | It reports no fault | Step 3's undo, then fix |
+| 5 | Owner | Open the homepage, French homepage, tour and Availability on a phone and a computer | They look like the preview | Step 3's undo |
+
+If step 2 fails on the speed score alone, run the failed job again before changing anything. If it fails twice, stop: the redirect is still on and visitors see no difference.
+
+Step 4 compares the live site with the package that run tested, never with a new local build. `RUN` is the number of the production run:
+
+```sh
+gh run download RUN -n tested-website -D /tmp/beonux-live
+tar -xzf /tmp/beonux-live/website.tar.gz -C /tmp/beonux-live
+python3 scripts/check_live.py --public /tmp/beonux-live/public
+```
+
+It checks every published file byte for byte, the retired addresses, `www`, `http`, the final slash, the 404 page and the security headers. It also checks that search engines may list the site.
+
+## After the switch
+
+1. Protect `main`, so that the checks are compulsory (P0.9).
+2. Tag and publish release 0.0.1 (P0.10).
+3. Submit the sitemap to Google, Bing and Ahrefs (P0.11).
+4. After a week without a fault, delete the temporary rule. Until then it is the way back.
+
+A later release that goes wrong is undone in Cloudflare: Workers, `beonux-website`, Deployments, then roll back to the previous version. The first release has no previous version, so its way back is the temporary rule.

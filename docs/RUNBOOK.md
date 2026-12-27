@@ -52,6 +52,8 @@ verifies double-run byte identity via `--verify`.
 
 ## Website launch on beonux.com
 
+[Launch day](LAUNCH-DAY.md) lists the steps for 1 January 2027 in order, with the way back from each.
+
 The build packages the tested site and the Wrangler configuration together. Deployment verifies the artifact checksum before unpacking it. The feature branch is the v0.0.1 launch candidate. Keep the production merge for the agreed launch date.
 
 Configure separate GitHub environments named `preview` and `production`. Each needs a scoped `CLOUDFLARE_API_TOKEN` secret and a `CLOUDFLARE_ACCOUNT_ID` variable. Enable the account's workers.dev subdomain for preview. The production route needs a proxied DNS record for beonux.com. Remove any conflicting redirect to the founder's website during cutover. Check the previous Worker version and DNS settings before changing traffic.
