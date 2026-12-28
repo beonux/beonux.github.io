@@ -10,10 +10,12 @@ Measured on 27 December 2026 by Claude, who also did much of the work on this si
 | Search signals | 10 | 9 | 9 | 8 | 5 | Ten checks |
 | Privacy and security | 10 | 7.1 | 2.9 | 5.7 | 7.1 | Seven checks |
 | Works for everyone | 10 | 6.7 | 3.3 | 0 | 3.3 | Three checks |
-| Speed | 9.7 | 7.4 | 9.6 | 6.8 | 9.8 | Median of three runs, out of ten |
+| Speed | 10 | 7.4 | 9.6 | 6.8 | 9.8 | Median of three runs, out of ten; ours was measured again, see below |
 | Content | 8.8 | 9.0 | 9.4 | 9.2 | 8.6 | Judgement, from [the content scorecard](CONTENT-SCORECARD.md) |
 | Design | 8 | 9 | 8 | 7 | 8 | Judgement; ours stops at 8 until outside readers confirm it |
 | Ready to use | 2 | 10 | 10 | 10 | 10 | Can a visitor reach the site at its address and get the system today? |
+
+The Beonux speed score is not measured like the other four. On 27 December, from the same computer as the others, Beonux scored 9.7. That run led to a fix. On 28 December GitHub measured the deployed preview at `df394a0`: 100, 100 and 100 on the English homepage. GitHub's network is closer to the servers. The other sites were not measured again, so 10 against 9.8 does not show that Beonux is faster than CachyOS.
 
 Ready to use gives Beonux 2 for its working preview. The site has no public address until 1 January 2027, and no signed image exists.
 
@@ -21,7 +23,7 @@ Ready to use gives Beonux 2 for its working preview. The site has no public addr
 
 | Measure | Beonux | Apple | Google | Ubuntu | CachyOS |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Lighthouse speed, three runs | 96, 97, 99 | 73, 75, 74 | 96, 97, 94 | 68, 67, 91 | 98, 96, 98 |
+| Lighthouse speed, three runs on 27 December | 96, 97, 99 | 73, 75, 74 | 96, 97, 94 | 68, 67, 91 | 98, 96, 98 |
 | Largest picture or text, median | 2.46 s | 4.21 s | 1.48 s | 4.71 s | 1.67 s |
 | Downloaded, median | 267 KB | 1,782 KB | 1,048 KB | 624 KB | 521 KB |
 | Kinds of axe fault, WCAG 2.2 AA | 0 | 4 | 2 | 0 | 0 |
@@ -46,14 +48,13 @@ Lighthouse 13.9.0 loaded each page as a phone three times, taking the sites in t
 ## What the comparison changed
 
 - The theme script stood above the security policy and held up the picture and the styles by a full round trip. It now comes after them.
-- The release check measured a copy on the same machine. A new step measures the deployed preview from GitHub with the same rule.
+- The release check measured a copy on the same machine. A new step measures the deployed preview from GitHub with the same rule. Its first load on a new machine is a warm-up, which is shown but not judged. On 28 December that load scored 77, and the 12 judged loads scored 99 or 100.
 - The generator left 92 robots, feed and sitemap copies in page folders. They are gone.
 
 ## What still stands between Beonux and 10
 
 | Category | What 10 takes | Who or what it needs |
 | --- | --- | --- |
-| Speed | 99 or more on the deployed site in two of three runs | The next preview run |
 | Content | A signed image, results on named machines, and four of five readers who can explain the difference | P1.1, P1.2, P1.11 |
 | Design | Outside readers who confirm it | P1.11 |
 | Ready to use | The launch, then a signed image | P0.5, P1.1 |
