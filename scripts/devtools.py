@@ -42,9 +42,11 @@ class CDPClient:
         while b"\r\n\r\n" not in resp:
             chunk = self.sock.recv(4096)
             if not chunk:
+                self.close()
                 raise RuntimeError("WebSocket handshake failed")
             resp += chunk
         if b"101 " not in resp.split(b"\r\n", 1)[0]:
+            self.close()
             raise RuntimeError(f"WebSocket upgrade rejected: {resp[:120]!r}")
         self._buf = resp.split(b"\r\n\r\n", 1)[1]
         self._id = 0
@@ -155,6 +157,7 @@ def serve(directory: Path):
         yield f"http://127.0.0.1:{server.server_address[1]}"
     finally:
         server.shutdown()
+        server.server_close()
 
 
 def page_socket(profile_dir: str) -> str | None:
