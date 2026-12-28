@@ -91,10 +91,10 @@ main .edition-frame :is(h1, h2):not(.pilot-sheet h2) {
   font: 600 1.25rem/1.625rem var(--font-sans);
   letter-spacing: -.015em;
 }
-.site-nav .nav-link, .edition-frame :is(.btn, .text-action, .chapter-nav a, fieldset label, [role="group"] label), .site-footer a {
+.site-nav .nav-link, .edition-frame :is(.btn, .text-action, .chapter-nav a, fieldset label, [role="group"] label) {
   font: 550 var(--control-size)/1.25rem var(--font-sans);
 }
-.edition-frame :is(figcaption, .machine-caption, .product-label), .site-footer .footer-note {
+.edition-frame :is(figcaption, .machine-caption, .product-label) {
   font-size: .875rem;
   line-height: 1.25rem;
 }
@@ -140,7 +140,9 @@ body { font-optical-sizing: auto; }
 @font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 
 @font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
-main .edition-frame :is(figcaption, .machine-caption, .product-label), .footer-note { font-family: "Beonux Sans Caption", var(--font-sans); }
+main .edition-frame :is(figcaption, .machine-caption, .product-label) { font-family: "Beonux Sans Caption", var(--font-sans); }
+.site-footer :is(h2, p, a) { font: 400 .9375rem/1.375rem var(--font-sans); letter-spacing: 0; text-transform: none; }
+.site-footer h2 { font-weight: 600; }
 @media (max-width: 74.999rem) { .site-nav .nav-link { font-family: "Beonux Sans Compact", var(--font-sans); } }
 
 .home-story { --masthead: 4.0625rem; --stage-height: calc(100svh - var(--masthead)); }

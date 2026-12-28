@@ -3,7 +3,7 @@
     <div class="footer-cols">
       <div>
         <h2>[[footer.explore_the_system]]</h2>
-        <ul>
+        <ul role="list">
           <li><a href="{{locale_path}}{{slug_platform}}/">[[footer.updates_and_recovery]]</a></li>
           <li><a href="{{locale_path}}release/">[[footer.release_status]]</a></li>
           <li><a href="{{locale_path}}tour/">{{tour_label}}</a></li>
@@ -12,37 +12,39 @@
       </div>
       <div>
         <h2>[[footer.guides_and_support]]</h2>
-        <ul>
+        <ul role="list">
           <li><a href="{{locale_path}}{{slug_solutions}}/">[[footer.apps_games_and_alternatives]]</a></li>
           <li><a href="{{locale_path}}intel-mac/">[[machine_fit.check_an_intel_mac]]</a></li>
           <li><a href="{{locale_path}}typeface/">[[footer.try_the_typeface]]</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>[[header.about_beonux]]</h2>
+        <ul role="list">
           <li><a href="{{locale_path}}press/">{{ui_press}}</a></li>
+          <li><a href="{{locale_path}}press/#method">[[footer.how_we_prepared_these_guides]]</a></li>
           <li><a href="{{locale_path}}{{slug_contact}}/">{{ui_contact}}</a></li>
         </ul>
       </div>
       <div>
         <h2>{{ui_feeds}}</h2>
-        <ul>
+        <ul role="list">
           <li><a href="{{site_path}}rss.xml">RSS</a></li>
           <li><a href="{{site_path}}atom.xml">Atom</a></li>
           <li><a href="{{site_path}}feed.json">{{ui_json_feed}}</a></li>
         </ul>
       </div>
-      <div>
-        <h2>{{ui_built_with}}</h2>
-        <ul>
-          <li>
-            <a class="made-with-ssg" href="https://github.com/sebastienrousseau/static-site-generator" rel="noopener noreferrer">{{ui_static_site_generator}}</a>
-          </li>
-          <li><a href="{{locale_path}}privacy/">[[footer.privacy]]</a></li>
-          <li><a href="{{site_path}}sitemap.xml">{{ui_sitemap}}</a></li>
-        </ul>
-      </div>
     </div>
 
-    <p class="footer-note">
-      [[footer.project_maintainer]] · © {{copyright_year}} <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. {{ui_footer_note}} <a href="{{locale_path}}press/#method">[[footer.how_we_prepared_these_guides]]</a>
-    </p>
+    <div class="footer-legal">
+      <p>© Copyright {{copyright_year}} - <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. [[footer.all_rights_reserved]]</p>
+      <p>{{ui_footer_note}}</p>
+      <ul role="list">
+        <li><a href="{{locale_path}}privacy/">[[footer.privacy]]</a></li>
+        <li><a href="{{site_path}}sitemap.xml">{{ui_sitemap}}</a></li>
+        <li><a class="made-with-ssg" href="https://github.com/sebastienrousseau/static-site-generator" rel="noopener noreferrer">{{ui_built_with}} {{ui_static_site_generator}}</a></li>
+      </ul>
+    </div>
 
   </div>
 </footer>

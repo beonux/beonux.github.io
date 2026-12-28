@@ -300,32 +300,47 @@
   }
 
   .footer-cols h2 {
-    font-size: var(--step--1);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
     margin-block-end: 0.6rem;
+    color: var(--ink);
   }
 
-  .footer-cols a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--ink-soft);
+  .site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer li a {
+    color: var(--ink-muted);
     text-decoration: none;
   }
 
-  .footer-cols a:hover {
-    color: var(--accent);
+  .site-footer li a:hover {
+    color: var(--ink);
     text-decoration: underline;
   }
 
-  .footer-note {
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem var(--gap);
     margin-block-start: var(--gap);
     padding-block-start: var(--gap);
     border-block-start: 1px solid var(--line-soft);
     color: var(--ink-muted);
-    font-size: var(--step--1);
+  }
+
+  .footer-legal p {
+    margin: 0;
+  }
+
+  .footer-legal ul {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
   }
 
   /* ---- forms ---- */

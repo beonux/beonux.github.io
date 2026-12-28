@@ -38,6 +38,7 @@ All notable changes to this project will be documented in this file.
 - Redraw the 16 guide diagrams with icons, light and dark versions, captions, legends and terms.
 - Follow release v0.0.27 of the standards, and check every diagram against it.
 - Load the main picture and the styles without waiting for the theme script.
+- Lay out the footer in plain columns with one copyright line, 2026 - 2027, on every page.
 - Remove 92 stray robots, feed and sitemap copies from the page folders.
 - Measure the speed of the deployed preview, and record who approved the text.
 - Compare the site with Apple, Google, Ubuntu and CachyOS in `docs/SITE-COMPARISON.md`.
