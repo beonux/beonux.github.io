@@ -38,6 +38,7 @@ class TestCheckLinks(unittest.TestCase):
         context.wrap_socket.return_value.__enter__.return_value.getpeercert.return_value = {"notAfter": ends}
         with mock.patch.object(links.socket, "create_connection"):
             self.assertEqual(links.certificate_days("a.test", context=context), 20)
+        self.assertEqual(context.minimum_version, links.ssl.TLSVersion.TLSv1_2)
 
     def test_a_certificate_that_ends_soon_or_is_refused_is_a_fault(self):
         """Fourteen days pass. Thirteen days, and an untrusted certificate, do not."""

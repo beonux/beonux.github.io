@@ -5,7 +5,7 @@ Published files are immutable: change an image and it needs a new version in its
 
     cdn_assets.py check        every CDN image in public/ has a source, and none is self-hosted
     cdn_assets.py stage DIR    copy the referenced sources to DIR under their published names
-    cdn_assets.py verify       compare each published file with its source
+    cdn_assets.py verify [DIR]  compare each published file with its source, for the site in DIR
 """
 import re
 import shutil
@@ -73,6 +73,8 @@ def compare_published(name):
 
 def verify(public):
     """Compare every referenced file with the copy visitors receive."""
+    if not referenced(public):
+        return [f"{public}: no published image is used there"]
     with ThreadPoolExecutor(8) as pool:
         return [problem for problem in pool.map(compare_published, referenced(public)) if problem]
 
@@ -84,6 +86,9 @@ def main(arguments):
         case ["check"]:
             problems = check(public)
         case ["verify"]:
+            problems = verify(public)
+        case ["verify", directory]:
+            public = Path(directory)
             problems = verify(public)
         case ["stage", directory]:
             problems = check(public)

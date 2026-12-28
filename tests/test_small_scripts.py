@@ -186,6 +186,13 @@ class TestImageCommands(unittest.TestCase):
         code, printed = self.run_command("verify", answer=urllib.error.URLError("no answer"))
         self.assertEqual((code, "no answer" in printed), (1, True))
 
+    def test_a_site_in_another_folder_is_compared(self):
+        """The daily check keeps the site apart. A folder without pictures is a mistake, not a pass."""
+        (self.root / "public").rename(self.root / "tested")
+        self.assertEqual(self.run_command("verify", str(self.root / "tested")), (0, "[cdn] 1 images: verify passed."))
+        code, printed = self.run_command("verify")
+        self.assertEqual((code, "no published image is used there" in printed), (1, True))
+
     def test_pictures_are_staged_only_when_the_site_is_right(self):
         """The copy gets its published name. A missing source stages nothing."""
         self.assertEqual(self.run_command("stage", str(self.root / "cdn"))[0], 0)

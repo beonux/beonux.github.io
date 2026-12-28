@@ -44,6 +44,7 @@ def status(url):
 def certificate_days(host, port=443, context=None):
     """Return the days left on a certificate that a browser would trust."""
     context = context or ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
     with socket.create_connection((host, port), timeout=20) as plain, context.wrap_socket(plain, server_hostname=host) as secure:
         ends = ssl.cert_time_to_seconds(secure.getpeercert()["notAfter"])
     return int((ends - time.time()) // 86400)

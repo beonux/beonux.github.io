@@ -31,7 +31,9 @@ jobs:
       - name: Fetch the package that was tested and published last
         run: |
           run="$(gh run list --workflow pages.yml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
-          gh run download "$run" --name tested-website
+          # Kept apart from the code, so nothing in the package can replace a script.
+          gh run download "$run" --name tested-website --dir "$RUNNER_TEMP/tested"
+          cd "$RUNNER_TEMP/tested"
           sha256sum -c website.sha256
           tar -xzf website.tar.gz public
       - name: Compare the live site, its images, certificate and links
@@ -39,9 +41,9 @@ jobs:
         run: |
           code=0
           {
-            python3 scripts/check_live.py || code=1
-            python3 scripts/cdn_assets.py verify || code=1
-            python3 scripts/check_links.py || code=1
+            python3 scripts/check_live.py --public "$RUNNER_TEMP/tested/public" || code=1
+            python3 scripts/cdn_assets.py verify "$RUNNER_TEMP/tested/public" || code=1
+            python3 scripts/check_links.py --public "$RUNNER_TEMP/tested/public" || code=1
           } > report.txt 2>&1
           cat report.txt
           exit "$code"
