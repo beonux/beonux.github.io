@@ -39,6 +39,9 @@ All notable changes to this project will be documented in this file.
 - Follow release v0.0.27 of the standards, and check every diagram against it.
 - Load the main picture and the styles without waiting for the theme script.
 - Lay out the footer in plain columns with one copyright line, 2026 - 2027, on every page.
+- Give each statement about another product a source and the day it was read, and stop the build after 90 days.
+- Check the live site, its images, certificate and links every day, and open one issue when something is wrong.
+- Use the new Periwinkle, `#ACB2FF`, as the accent in the dark theme.
 - Remove 92 stray robots, feed and sitemap copies from the page folders.
 - Measure the speed of the deployed preview, and record who approved the text.
 - Compare the site with Apple, Google, Ubuntu and CachyOS in `docs/SITE-COMPARISON.md`.

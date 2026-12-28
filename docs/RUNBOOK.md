@@ -105,3 +105,17 @@ In the verified Search Console property, submit the production sitemap once. Ins
 On the first working day of each month, compare the latest complete 28 days with the preceding 28. Split queries containing Beonux (including common spelling variants) from other searches. Group results by page, language and device. Record clicks, impressions, CTR and average position. Investigate pages with falling clicks and queries at positions 8–15 with substantial impressions. Inspect the actual search intent before changing a title or adding a section. Annotate the change date and recheck the next month.
 
 Use field Core Web Vitals when enough visits accrue. Record missing data as such. At the first quarterly review in April 2027, revisit compatibility, published images, recovery results and game guidance. Assign a named reviewer and the next review date in the project issue.
+
+## Daily Check of the Live Website
+
+`.github/workflows/live.yml` runs every day at 06:15 UTC once it is on `main`. It compares beonux.com with the last published package, and checks the redirects, headers, images, certificate and links to other sites. When something is wrong it opens one issue, or adds to the open one. Close the issue once the check passes again.
+
+A link that answers 404 or 410 is a fault. A site that refuses automatic visits is listed as not checked, so open that link by hand. To run the check now: `gh workflow run live.yml`.
+
+## Renew the Statements About Other Products
+
+`data/claims.toml` lists what the site says about other products, where we read it and when. `make check` stops 90 days after the oldest date, first on 2027-03-29.
+
+1. Open each source and compare it with the sentence in both languages.
+2. If the sentence is still true, change `checked` to today. If not, correct both pages and the record.
+3. Run `make check`.

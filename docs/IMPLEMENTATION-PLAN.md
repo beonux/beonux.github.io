@@ -7,7 +7,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | Field | Value |
 | --- | --- |
 | Status | Draft, for the owner's review |
-| As of | 2026-12-26 |
+| As of | 2026-12-28 |
 | Baseline | `beonux/beonux.github.io` at `d3f59f4` on `feat/v0.0.1`, plus uncommitted work; no release |
 | Family | beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
@@ -38,9 +38,9 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ## 1. Status
 
-### Status on 2026-12-26
+### Status on 2026-12-28
 
-The rewrite is finished in English and French, and all 26 pages pass the content rules. The images are live. The site is not: the work is not committed, and beonux.com redirects to another site. The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is finished in English and French, signed off, committed and shown on a preview that search engines cannot list. beonux.com still redirects to another site. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -49,12 +49,12 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the 22 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
+| Script coverage | Tests run every counted line of the 24 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
 | Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 56 live and identical to their sources; pull requests 316, 321 and 322 merged on 2026-12-26 | `make verify-images` |
+| Images | 74 live and identical to their sources | `make verify-images`, GitHub run 52266583672, 2026-12-28 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
@@ -69,11 +69,13 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
+| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 16 statements, 2026-12-28 (F26) | Read each source again within 90 days |
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
 ### Earlier Status
 
+- 2026-12-26, evening: the rewrite was finished and the images were live; the work was not yet committed.
 - 2026-12-26, morning: first audit. It stated 6.6, but its 15 scores average 6.3.
 
 ## 2. Decisions
@@ -84,7 +86,6 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | --- | --- | --- | --- | --- |
 | D1 | Where does this plan live? | A: keep it as a separate website plan. B: review it here, then join it to `beonux - Plan` | B: the standard allows one plan per family, and joining it before launch would delay review | P2.4 |
 | D5 | How does the project earn money? | A: sponsorship. B: paid support for organisations. C: hardware partners. D: a personal project with no revenue | Choose A or D for launch, and test B only after the signed image. No revenue figure is assumed here | P1.3 |
-| D6 | What is the first picture? | A: the Beonux desktop alone. B: the desktop on a current PC. C: keep the 2019 MacBook Air | A: it shows the product, needs no hardware claim and does not age with a laptop | P1.10 |
 | D8 | How is `main` protected with one maintainer? | A: require checks, no second review. B: require a review as well | A now. B would block every merge until a second maintainer joins | P0.9 |
 | D9 | How is use measured? | A: Search Console, field speed and Cloudflare totals. B: an analytics script | A: it keeps the privacy page true and adds no script | P1.9 |
 | D10 | Which version launches? | A: 0.0.1, as `AGENTS.md` says, noting the earlier `feat/v0.0.2` merge. B: 0.0.3 | A: nothing was ever tagged, so 0.0.1 is free | P0.10 |
@@ -107,6 +108,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D20 | All diagrams meet DIAGRAM-STANDARD.md before launch, not after | 2026-12-27 | Shipped in 0.0.1; `docs/adr/0010-draw-diagrams-before-publishing.md` |
 | D21 | Take the old GitHub Pages site offline before launch | 2026-12-27 | Unpublished on 2026-12-27; `docs/adr/0003-workers-static-assets.md` |
 | D3 | Hold the launch until the signed image is ready, with no date | 2026-12-28 | P1.1 comes before P0.5 and joins 0.0.1; `docs/adr/0011-hold-the-launch-for-the-signed-image.md` |
+| D6 | The first picture keeps the plain laptop behind the row of windows | 2026-12-28 | P1.10 waits only for the reader test; `docs/adr/0012-keep-the-laptop-in-the-first-picture.md` |
 | D7 | The owner signs off both English and French | 2026-12-27 | `docs/CONTENT-SCORECARD.md` |
 
 ## 3. Snapshot
@@ -302,7 +304,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | 4 | Security and privacy | 9 | Locked tools, live headers verified, token fix merged | P0.3, P0.4, P1.5, P1.6 | None |
 | 5 | Copy and messaging | 9 | Signed off; four of five readers can explain the difference | P1.10, P1.11 | Needs people |
 | 6 | Content depth | 8.5 | Hardware results and a dated source for every claim | P1.1, P1.2, P2.1 | Needs machines |
-| 7 | Design and brand | 8 | The product replaces the 2019 laptop; readers confirm it | P1.10, P1.11 | Needs people |
+| 7 | Design and brand | 8 | Readers confirm that the opening picture explains Beonux | P1.10, P1.11 | Needs people |
 | 8 | User journey | 5.5 | A real download and a way to be told about it | P0.8, P1.1, P1.11 | Needs a signed image |
 | 9 | SEO | 8 | Live, registered, and error-free in three consoles | P0.5, P0.11, P1.9 | Ranking is Google's decision |
 | 10 | English and French | 10 | Named reviewer for each language, held by a test | P0.6 | Done on 2026-12-27 |
@@ -384,11 +386,11 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F19 | Low | Performance and Resources | Two typeface pages are much heavier than the rest. | Lighthouse: 1,184,183 bytes against a median of 448,334 | Verified | P1.7 |
 | F20 | High | Product, DX and Observability | Nothing watches the live domain. | No scheduled live check in `.github/workflows/` | Read | P1.8 |
 | F21 | Medium | Performance and Resources | There is no speed or search data from real visitors. | The site is not live at its domain (F1) | Verified | P1.9 |
-| F22 | Medium | Product, DX and Observability | The opening picture shows an ageing niche machine. | `_layouts/index.html:8`, `macbook-air-2019-0.0.1.webp` | Read | P1.10 |
+| F22 | Medium | Product, DX and Observability | The opening picture showed an ageing niche machine. Replaced on 2026-12-26 by a row of windows on a plain laptop. | `_layouts/index.html:8`, `laptop-row-2048-0.0.1.webp` | Read | P1.10 |
 | F23 | Medium | Product, DX and Observability | No outside reader has been observed. | No record in `docs/` | Read | P1.11 |
 | F24 | Low | Architecture and Features | Decision records, tier declaration and the standard runbook are missing. | `ls docs/adr .compliance.yml`: not found | Verified | P1.12 |
 | F25 | Low | Security and Supply Chain | The OpenSSF passing badge is not held. | Scorecard 6.9 on 2026-12-23: CII-Best-Practices 0 | Verified | P1.13 |
-| F26 | Medium | Product, DX and Observability | Statements about other systems carry no checked date. | `content/solutions.md`, ten rows | Read | P2.1 |
+| F26 | Medium | Product, DX and Observability | Statements about other systems carried no checked date. Fixed on 2026-12-28. | `data/claims.toml`, 16 records | Read | P2.1 |
 | F27 | Medium | Verification and Reliability | Lean proves the build, not the site visitors receive. | `proofs/BeonuxSiteProofs/Website.lean`; `scripts/verify-website.py` | Read | P2.2 |
 | F28 | Medium | Product, DX and Observability | There is no outside evidence of use. | GitHub: 0 stars, 0 forks, 2026-12-26 | Verified | P2.3 |
 | F29 | Low | Architecture and Features | Two plans now exist for one product family. | `beonux-core/docs/IMPLEMENTATION-PLAN.md`, 2026-12-19 | Verified | P2.4 |
@@ -427,7 +429,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P1.7 Make the typeface pages lighter | Added | Partial | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
 | P1.8 Check the live site every day | Added | Partial | A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links | It passes for 28 days, and a deliberate fault on the preview opens one issue |
 | P1.9 Report real speed and search results every 28 days | Added | Open | Record field Core Web Vitals, clicks, impressions and indexed pages in one dated table | Two reports in a row show all measured pages in Google's good range and no indexing error, or say plainly that traffic is too low to measure |
-| P1.10 Put the product, not an old laptop, first | Added | Partial | Replace the 2019 MacBook Air in the opening with the Beonux desktop itself | The opening shows a real capture, the main text loads within 1.7 s in the lab, and four of five readers in P1.11 can say what Beonux is |
+| P1.10 Put the product, not an old laptop, first | Added | Partial | Replace the 2019 MacBook Air in the opening with real Beonux windows on a plain laptop | The opening shows a real capture, the main text loads within 1.7 s in the lab, and four of five readers in P1.11 can say what Beonux is |
 | P1.11 Watch five people use the site | Added | Open | Ask five PC or Mac owners to decide whether Beonux is for them, without help | Four of five can explain what is different about Beonux, find the release status in under a minute and name their next step. Each failure becomes a finding |
 | P1.12 Record decisions and the site runbook | Added | Partial | Add decision records, `.compliance.yml` and the standard's website runbook | Each made decision in section 2 has a record, and every runbook tick cites a command and its result |
 | P1.13 Earn the OpenSSF passing badge | Added | Open | Complete the public questionnaire from repository evidence | The badge shows passing and the alert closes on the next scan |
@@ -436,7 +438,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
-| P2.1 Keep every claim tied to its source | Added | Open | List each factual claim with its source and date, and fail the build when one is too old | All comparison rows and hardware statements have a source and date, and an expired one stops the build |
+| P2.1 Keep every claim tied to its source | Added | Done | List each factual claim with its source and date, and fail the build when one is too old | All comparison rows and hardware statements have a source and date, and an expired one stops the build |
 | P2.2 Prove the live site, not only the build | Added | Open | Feed the daily live observations into a Lean certificate | The certificate covers status, headers, redirects and file identity for every public page, and a changed byte on the preview makes it fail |
 | P2.3 Show who uses it and where to talk | Added | Open | Choose one community home, publish named accounts with permission, and list contributors | Five people outside the project have reported results that anyone can open |
 | P2.4 Join the family plan | Added | Open | Move this plan into `beonux - Plan` as its website part, and refresh that plan's members | One plan covers the family, this one links to it, and the index lists it |
@@ -770,8 +772,8 @@ make verify-website
 #### P1.8. Check the live site every day
 
 - **Problem:** F20. Nothing watches the domain. A redirect replaced the whole site and no check in this repository reported it.
-- **Change:** `scripts/check_live.py` compares the live files, redirects and headers with the tested build; it exists since 2026-12-27. Still to do: a scheduled job that also reads the certificate, images and outbound links.
-- **Files:** `scripts/check_live.py`, new `.github/workflows/live.yml`, `docs/RUNBOOK.md`.
+- **Change:** `scripts/check_live.py` compares the live files, redirects and headers with the tested build; `scripts/check_links.py` reads the certificate and outbound links. `.github/workflows/live.yml` runs both and the image check every day, and starts by itself when it reaches `main`. Still to do after launch: a deliberate fault, and 28 days without one.
+- **Files:** `scripts/check_live.py`, `scripts/check_links.py`, `.github/workflows/live.yml`, `docs/RUNBOOK.md`.
 - **Interface:** None.
 - **Test first:** The script reports the 302 on every page today.
 - **Done when:** It passes for 28 days, and a deliberate fault on the preview opens one issue.
@@ -805,8 +807,8 @@ make check
 
 #### P1.10. Put the product, not an old laptop, first
 
-- **Problem:** F22. The first picture is an illustrated 2019 Intel MacBook Air. It suggests a project for old Macs, while the main audience owns a PC.
-- **Change:** Replace the 2019 MacBook Air in the opening with the Beonux desktop itself.
+- **Problem:** F22. The first picture was an illustrated 2019 Intel MacBook Air. It suggested a project for old Macs, while the main audience owns a PC. A row of windows on a plain laptop replaced it on 2026-12-26; the reader test is left.
+- **Change:** Replace the 2019 MacBook Air in the opening with real Beonux windows on a plain laptop.
 - **Files:** `_layouts/index.html`, `_layouts/partials/device-scene.html`, `images/`, `_layouts/styles/`.
 - **Interface:** New versioned image names on cloudcdn.pro.
 - **Test first:** The page-contract test for the new opening picture fails.
@@ -879,11 +881,11 @@ gh api 'repos/beonux/beonux.github.io/code-scanning/alerts?state=open' --jq leng
 
 - **Problem:** F26. The comparison describes ten other systems that change without notice. Their links work, but no date shows when each sentence was last checked.
 - **Change:** List each factual claim with its source and date, and fail the build when one is too old.
-- **Files:** New `data/claims.toml`, `scripts/page_contract.py`, `proofs/BeonuxSiteProofs/Website.lean`.
+- **Files:** `data/claims.toml`, `scripts/check-claims.py`, `tests/test_claims.py`, `Makefile`.
 - **Interface:** None.
-- **Test first:** A Lean rule that every comparison row has a claim under 90 days old fails.
+- **Test first:** `tests/test_claims.py` refuses a changed sentence, a missing source and a record over 90 days old.
 - **Done when:** All comparison rows and hardware statements have a source and date, and an expired one stops the build.
-- **Gate:** Lean certificate.
+- **Gate:** `make check`, which every pull request runs.
 - **Breaking:** None.
 - **Rollback:** Extend a date only after re-reading the source.
 - **Website categories lifted:** Trust; Content; Testing.
@@ -951,10 +953,10 @@ python3 ~/Code/Public/Python/standards/scripts/check_plan.py docs/IMPLEMENTATION
 
 | Release | Phase | Items | Breaking | Categories Lifted | Target |
 | --- | --- | --- | --- | --- | --- |
-| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.8, P0.9, P0.10, P0.11, P1.1 | Yes: the old redirect ends | All five | When the signed image is ready; no date |
+| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.8, P0.9, P0.10, P0.11, P1.1, P2.1 | Yes: the old redirect ends | All five | When the signed image is ready; no date |
 | 0.0.2 | P1: proof and structure | P0.7, P1.2, P1.3, P1.4, P1.5, P1.6 | No | Architecture, Security, Product | After launch |
 | 0.0.3 | P1: evidence from use | P1.7, P1.8, P1.9, P1.10, P1.11, P1.12, P1.13 | No | Performance, Verification, Product | At least 28 days after launch, for field data |
-| 0.0.4 | P2: claims others can check | P2.1, P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
+| 0.0.4 | P2: claims others can check | P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
 
 **This week:** nothing new; the sign-off is done (P0.6).
 
@@ -1041,3 +1043,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | Plan Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-26 | First website plan, from the audit and the rewrite of the same day |
+| 1 | 2026-12-28 | Status refreshed, claims register added (P2.1), first picture decided (P1.10, D6) |
