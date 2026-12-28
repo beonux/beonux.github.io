@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Zero-dependency 100.00% AST-verified Python coverage gate for beonux/beonux.github.io.
+# Fail when a statement in scripts/*.py is run by no test. Standard library only.
+# Imports, docstrings and the `if __name__ == "__main__"` guard are not counted.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
@@ -8,6 +9,7 @@ PY_CMD=(python3)
 "${PY_CMD[@]}" - <<'PY'
 import ast
 import sys
+import threading
 import trace
 import unittest
 from pathlib import Path
@@ -42,17 +44,18 @@ def _run_traced():
     loader = unittest.TestLoader()
     suite = loader.discover("tests")
     return unittest.TextTestRunner(verbosity=1).run(suite)
+threading.settrace(tracer.globaltrace)  # some scripts work in threads
 result = tracer.runfunc(_run_traced)
 if not result.wasSuccessful():
     sys.exit(1)
 
 counts = tracer.results().counts
-mods = ["scripts/i18n_catalog.py", "scripts/observability.py", "scripts/sbom.py"]
+mods = sorted(str(p) for p in Path("scripts").glob("*.py"))
+if not mods:
+    sys.exit("[coverage] FAIL: no scripts found")
 all_ok = True
 for mod in mods:
     p = Path(mod)
-    if not p.exists():
-        continue
     resolved = p.resolve()
     hit_lines = {ln for (fn, ln), c in counts.items() if Path(fn).resolve() == resolved and c > 0}
     req_lines = executable_lines(p)
@@ -65,5 +68,5 @@ for mod in mods:
         all_ok = False
 if not all_ok:
     sys.exit(1)
-print("[coverage] PASS: 100.00% line coverage across all owned Python modules.")
+print(f"[coverage] PASS: tests run every counted line of the {len(mods)} modules in scripts/. Browser JavaScript and shell are not measured.")
 PY

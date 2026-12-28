@@ -22,6 +22,8 @@ jobs:
           version: 2026.12.10
       - name: Test release output
         run: make test
+      - name: Refuse a script line that no test runs
+        run: make coverage
       - name: Compare published images with their sources
         run: make verify-images
       - name: Install Lean and compile the website contracts

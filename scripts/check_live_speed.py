@@ -42,9 +42,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    found = []
+    origin, found = args.origin.rstrip("/"), []
+    # The first start of Chrome on a new machine is slow whatever the page. Show that load, and judge the next ones.
+    score, picture = measure(origin + PAGES[0], args.out / "warm-up.json")
+    print(f"{'(warm-up)':16}{score:3} {picture:5} ms, not judged", flush=True)
     for number, page in enumerate(PAGES):
-        runs = [measure(args.origin.rstrip("/") + page, args.out / f"live-{number}-{run}.json") for run in range(RUNS)]
+        runs = [measure(origin + page, args.out / f"live-{number}-{run}.json") for run in range(RUNS)]
         print(f"{page:16}" + "  ".join(f"{score:3} {picture:5} ms" for score, picture in runs), flush=True)
         found += faults(page, runs)
     for fault in found:
