@@ -20,7 +20,7 @@ h2 { font-size: 2rem; }
 p { max-width: 63ch; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; margin: 1.5rem 0; }
 label, .caption, footer { font-size: .9375rem; }
-select, input { display: block; font: inherit; accent-color: light-dark(#4549ac, #9ca2ff); }
+select, input { display: block; font: inherit; accent-color: light-dark(#4549ac, #acb2ff); }
 select { padding: .3rem; }
 #sample { font-size: 40px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; padding-block: .35em; margin: .5em 0; }
 .signature { font: 700 3rem/1.25 "Beonux Sans", sans-serif; }
