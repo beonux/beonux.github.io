@@ -49,7 +49,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | 100 % of the modules that `scripts/coverage.sh` measures; the page-building scripts are not among them | `make coverage` |
+| Script coverage | Tests run every counted line of the 22 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
 | Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |

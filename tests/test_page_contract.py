@@ -28,6 +28,31 @@ class TestReader(unittest.TestCase):
         self.assertEqual((facts["articles"], facts["paragraphs"], facts["outsideWords"]), (1, 1, 0))
         self.assertEqual((facts["linkHeavy"], facts["hiddenProse"]), ([], []))
 
+    def test_a_short_linked_line_is_not_a_block_of_prose(self):
+        """Eight words make a line that a reading mode should have kept."""
+        for count, found in ((7, 0), (8, 1)):
+            block = f'<ul><li><a href="/x/">{"word " * count}</a></li></ul>'
+            self.assertEqual(len(contract.reader_facts(main_of(f"<article>{block}</article>"))["linkHeavy"]), found, count)
+
+    def test_link_limits_follow_the_kind_of_block(self):
+        """A plain block may be a fifth links, and one named as content half. A link within the page weighs less."""
+        def share(kind, linked, href="/x/"):
+            """Measure a block of 100 letters."""
+            words = ("word " * 20)[:99] + "s"
+            block = f'<div class="{kind}"><p><a href="{href}">{words[:linked]}</a>{words[linked:]}</p></div>'
+            return contract.reader_facts(main_of(f"<article>{block}</article>"))["linkHeavy"]
+
+        for kind, limit in (("routes", 20), ("content", 50)):
+            found = [linked for linked in range(4, 100, 5) if share(kind, linked)]
+            with self.subTest(kind=kind):
+                self.assertTrue(limit <= found[0] <= limit + 5, found)
+        self.assertEqual(share("routes", 100, "#top"), ["routes 30%"])
+
+    def test_an_unclosed_element_ends_with_its_parent(self):
+        """Text after the paragraph is not part of it."""
+        main = main_of("<article><p>One <b>two</p>Three</article>")
+        self.assertEqual((main.find("p")[0].text(), main.text()), ("One two", "One two Three"))
+
     def test_text_outside_the_article_is_counted(self):
         """Words beside the article are lost in a reading mode."""
         self.assertEqual(contract.reader_facts(main_of(f"<article><p>{PROSE}</p></article><p>Two words</p>"))["outsideWords"], 2)
@@ -53,6 +78,10 @@ class TestVoice(unittest.TestCase):
         section = '<section class="guide-row"><h2>Vos questions</h2><div><p class="tagline">Une idée ? Écrivez.</p></div></section>'
         self.assertEqual(contract.story_sections(main_of(section)), [
             {"name": "Vos questions", "nameWords": 2, "tagline": "Une idée ? Écrivez.", "taglineWords": 3, "beats": 2}])
+
+    def test_other_blocks_with_a_heading_are_left_alone(self):
+        """Only the story blocks carry a tagline."""
+        self.assertEqual(contract.story_sections(main_of('<section class="other"><h2>A</h2></section>')), [])
 
     def test_missing_tagline_is_visible_to_lean(self):
         """A section without a tagline is recorded with zero words."""
@@ -95,6 +124,16 @@ class TestSearchMetadata(unittest.TestCase):
         head = page_rewrites.add_breadcrumbs(self.HEAD, trail, "https://beonux.com/", "https://beonux.com/a/")
         self.assertIn('"name": "Mac & PC", "item": "https://beonux.com/a/"', head)
         self.assertEqual(page_rewrites.add_breadcrumbs(self.HEAD, "", "h", "c"), self.HEAD)
+
+    def test_search_facts_name_each_mistake(self):
+        """Read the tags by either attribute, and list plain http links and images without words."""
+        root = contract.Tree('<head><title>T</title><meta name="description" content="D"><meta property="og:type" content="website"><meta property="og:type"></head>'
+                             '<main><a href="http://a.test/">a</a><a href="https://b.test/">b</a><a>c</a><img src="x.png"><img><img src="y.png" alt="Y"></main>').root
+        schema = {"@graph": [{"@type": "WebPage", "datePublished": "1", "dateModified": "2"}]}
+        facts = contract.search_facts(root, schema, [])
+        self.assertEqual((facts["ogTypes"], contract.contents(root, "description")), (["website", ""], ["D"]))
+        self.assertEqual((facts["insecureLinks"], facts["imagesWithoutAlt"]), (["http://a.test/"], ["x.png", ""]))
+        self.assertEqual((facts["titlesAgree"], facts["crumbs"], facts["visibleTrail"]), (False, [], ""))
 
     def test_social_metadata_replaces_the_generated_type(self):
         """One type and one locale remain."""

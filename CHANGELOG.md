@@ -41,3 +41,7 @@ All notable changes to this project will be documented in this file.
 - Remove 92 stray robots, feed and sitemap copies from the page folders.
 - Measure the speed of the deployed preview, and record who approved the text.
 - Compare the site with Apple, Google, Ubuntu and CachyOS in `docs/SITE-COMPARISON.md`.
+- Test every line of the Python scripts, and refuse a new line without a test in CI.
+- Keep reading a page after a picture inside skipped content, so the writing check cannot miss the rest.
+- Close the sockets of the test server and of a refused browser connection.
+- Show the first load on a new machine as a warm-up in the deployed speed check, and judge the next three.
