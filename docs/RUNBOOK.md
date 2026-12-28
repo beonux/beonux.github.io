@@ -52,9 +52,9 @@ verifies double-run byte identity via `--verify`.
 
 ## Website launch on beonux.com
 
-[Launch day](LAUNCH-DAY.md) lists the steps for 1 January 2027 in order, with the way back from each.
+[Launch day](LAUNCH-DAY.md) lists the steps in order, with the way back from each.
 
-The build packages the tested site and the Wrangler configuration together. Deployment verifies the artifact checksum before unpacking it. The feature branch is the v0.0.1 launch candidate. Keep the production merge for the agreed launch date.
+The build packages the tested site and the Wrangler configuration together. Deployment verifies the artifact checksum before unpacking it. The feature branch is the v0.0.1 launch candidate. Keep the production merge until the signed image is ready and the owner agrees.
 
 Configure separate GitHub environments named `preview` and `production`. Each needs a scoped `CLOUDFLARE_API_TOKEN` secret and a `CLOUDFLARE_ACCOUNT_ID` variable. Enable the account's workers.dev subdomain for preview. The production route needs a proxied DNS record for beonux.com. Remove any conflicting redirect to the founder's website during cutover. Check the previous Worker version and DNS settings before changing traffic.
 
@@ -73,7 +73,7 @@ The release workflow runs `make verify-website` against every rendered page. It 
 
 ### Editorial review for the 0.0.1 launch
 
-The 1 January 2027 publication target depends on maintainer approval. Both languages use the same route structure. The signed image announcement depends on published release evidence. Check it independently of the website launch.
+Publication waits for the signed image and for the owner's approval. Both languages use the same route structure. The image announcement depends on published release evidence. Check that evidence before the website launch.
 
 | Page (English and French) | Reader’s question | Evidence to review |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Launch day
 
-This page takes beonux.com from its temporary redirect to the website on 1 January 2027, and back again if something is wrong. The owner makes every change in Cloudflare and GitHub, or approves it. Cloudflare's settings were read on 27 December 2026.
+This page takes beonux.com from its temporary redirect to the website, and back again if something is wrong. Launch day has no date yet: it comes when the signed image is ready ([decision 11](adr/0011-hold-the-launch-for-the-signed-image.md)). The owner makes every change in Cloudflare and GitHub, or approves it. Cloudflare's settings were read on 27 December 2026.
 
 ## How things stand before launch
 
@@ -9,7 +9,7 @@ This page takes beonux.com from its temporary redirect to the website on 1 Janua
 - No Worker route exists yet. The first production deploy adds `beonux.com/*`.
 - The rule also covers other names. After launch, `calendar`, `docs`, `drive`, `groups`, `mail`, `sites` and `start` go to Google again. `doc` points to the placeholder, so rule A below covers it.
 
-## Before 1 January
+## Before launch day
 
 1. Done on 27 December 2026: the owner read both languages and signed off (P0.6).
 2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
@@ -24,7 +24,9 @@ This page takes beonux.com from its temporary redirect to the website on 1 Janua
 
 Rule C leaves four retired addresses to the Worker, which sends each to its replacement in one step.
 
-## On 1 January
+4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
+
+## On launch day
 
 | Step | Who | What | How to know it worked | How to undo it |
 | --- | --- | --- | --- | --- |

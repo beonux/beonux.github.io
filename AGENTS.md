@@ -1,6 +1,6 @@
 # Beonux Website (`beonux.github.io` / `beonux.com`) Agent Instructions
 
-Until the January 1, 2027 launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. Do not increment the release version or merge the launch PR before then.
+Until the launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. The launch waits for the signed Beonux image and has no date (`docs/adr/0011-hold-the-launch-for-the-signed-image.md`). Do not increment the release version, and do not merge the launch PR until the owner says so.
 
 This repository follows `sebastienrousseau/standards`.
 - **Versioning:** Starts at `0.0.1` and increments by `0.0.1`.

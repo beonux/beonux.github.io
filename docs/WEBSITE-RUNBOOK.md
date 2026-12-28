@@ -58,7 +58,7 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 
 ## 6. Release
 
-- [ ] `feat/v0.0.1` pull request, preview checked, merged by the owner on or after 2027-01-01.
+- [ ] `feat/v0.0.1` pull request, preview checked, merged by the owner once the signed image is ready.
 
 ## 7. Verification (live domain, after deploy)
 

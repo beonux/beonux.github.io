@@ -17,7 +17,7 @@ Measured on 27 December 2026 by Claude, who also did much of the work on this si
 
 The Beonux speed score is not measured like the other four. On 27 December, from the same computer as the others, Beonux scored 9.7. That run led to a fix. On 28 December GitHub measured the deployed preview at `df394a0`: 100, 100 and 100 on the English homepage. GitHub's network is closer to the servers. The other sites were not measured again, so 10 against 9.8 does not show that Beonux is faster than CachyOS.
 
-Ready to use gives Beonux 2 for its working preview. The site has no public address until 1 January 2027, and no signed image exists.
+Ready to use gives Beonux 2 for its working preview. The site has no public address until launch, and launch waits for a signed image. None exists yet.
 
 ## What was measured
 
@@ -57,6 +57,6 @@ Lighthouse 13.9.0 loaded each page as a phone three times, taking the sites in t
 | --- | --- | --- |
 | Content | A signed image, results on named machines, and four of five readers who can explain the difference | P1.1, P1.2, P1.11 |
 | Design | Outside readers who confirm it | P1.11 |
-| Ready to use | The launch, then a signed image | P0.5, P1.1 |
+| Ready to use | A signed image, then the launch | P1.1, P0.5 |
 
 Accessibility holds its 10 on automated checks and a VoiceOver test. Nobody has tested NVDA on Windows yet (P0.7).

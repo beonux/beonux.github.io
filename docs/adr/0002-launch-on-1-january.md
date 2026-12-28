@@ -1,6 +1,6 @@
 # 2. Launch on 2027-01-01 from feat/v0.0.1
 
-Status: accepted
+Status: replaced by [decision 11](0011-hold-the-launch-for-the-signed-image.md) on 2026-12-28
 Date: Recorded in `AGENTS.md`
 
 ## Context

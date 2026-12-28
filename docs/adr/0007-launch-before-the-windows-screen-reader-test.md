@@ -1,6 +1,6 @@
 # 7. Launch before the Windows screen reader test
 
-Status: accepted
+Status: accepted; the launch date was dropped by [decision 11](0011-hold-the-launch-for-the-signed-image.md)
 Date: 2026-12-27
 
 ## Context

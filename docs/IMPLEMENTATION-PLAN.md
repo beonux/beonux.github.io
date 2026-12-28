@@ -40,7 +40,7 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ### Status on 2026-12-26
 
-The rewrite is finished in English and French, and all 26 pages pass the content rules. The images are live. The site is not: the work is not committed, and beonux.com redirects to another site. The launch is set for 2027-01-01.
+The rewrite is finished in English and French, and all 26 pages pass the content rules. The images are live. The site is not: the work is not committed, and beonux.com redirects to another site. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.2 Pass the whole release check on the final site | Done | GitHub run 52001593603 on `12b1109`, 2026-12-26: 26 pages, 78 layouts, 104 accessibility runs and 78 Lighthouse runs pass (F3) | Nothing |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Done | The preview answers 200 with `X-Robots-Tag: noindex, nofollow`, 2026-12-26 (F5) | Nothing |
-| P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for 2027-01-01 |
+| P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-27; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
@@ -70,7 +70,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 
-**Next:** release 0.0.1 on 2027-01-01, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
+**Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
 ### Earlier Status
 
@@ -83,7 +83,6 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
 | D1 | Where does this plan live? | A: keep it as a separate website plan. B: review it here, then join it to `beonux - Plan` | B: the standard allows one plan per family, and joining it before launch would delay review | P2.4 |
-| D3 | What does the site offer on launch day? | A: hold the launch for a signed image. B: launch as a source preview and add the image when it is ready | B: no image has been released and the launch is six days away. The copy already says so | P1.1 |
 | D5 | How does the project earn money? | A: sponsorship. B: paid support for organisations. C: hardware partners. D: a personal project with no revenue | Choose A or D for launch, and test B only after the signed image. No revenue figure is assumed here | P1.3 |
 | D6 | What is the first picture? | A: the Beonux desktop alone. B: the desktop on a current PC. C: keep the 2019 MacBook Air | A: it shows the product, needs no hardware claim and does not age with a laptop | P1.10 |
 | D8 | How is `main` protected with one maintainer? | A: require checks, no second review. B: require a review as well | A now. B would block every merge until a second maintainer joins | P0.9 |
@@ -95,7 +94,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 
 | ID | Decision | Date | Effect on the Plan |
 | --- | --- | --- | --- |
-| D2 | Launch on 2027-01-01; all work stays on `feat/v0.0.1` until then | Recorded in `AGENTS.md`, read 2026-12-26 | P0.5 waits for launch day |
+| D2 | All work stays on `feat/v0.0.1` until launch. The first date, 2027-01-01, was dropped by D3 | Recorded in `AGENTS.md`, read 2026-12-26 | P0.5 waits for launch day |
 | D12 | Images are served only from cloudcdn.pro, and a published name never changes | Portfolio rule, read 2026-12-26 | P0.1 comes first |
 | D13 | The site runs on Cloudflare Workers static assets | Portfolio rule, read 2026-12-26 | P0.4, P0.5 |
 | D14 | Structure and tone follow Apple's product pages, in our own words | 2026-12-26 | Shipped in the rewrite; sign-off is P0.6 |
@@ -107,6 +106,7 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | D19 | Large titles show the cut x; text shows a whole one | 2026-12-27 | Shipped; `docs/adr/0009-cut-x-in-large-titles.md` |
 | D20 | All diagrams meet DIAGRAM-STANDARD.md before launch, not after | 2026-12-27 | Shipped in 0.0.1; `docs/adr/0010-draw-diagrams-before-publishing.md` |
 | D21 | Take the old GitHub Pages site offline before launch | 2026-12-27 | Unpublished on 2026-12-27; `docs/adr/0003-workers-static-assets.md` |
+| D3 | Hold the launch until the signed image is ready, with no date | 2026-12-28 | P1.1 comes before P0.5 and joins 0.0.1; `docs/adr/0011-hold-the-launch-for-the-signed-image.md` |
 | D7 | The owner signs off both English and French | 2026-12-27 | `docs/CONTENT-SCORECARD.md` |
 
 ## 3. Snapshot
@@ -136,8 +136,8 @@ The rewrite is finished in English and French, and all 26 pages pass the content
 | --- | --- |
 | What | A desktop with scrolling windows on a read-only system. The site's job is to let a PC or Mac owner decide whether to try it. No paid tier is defined. |
 | Why us | The desktop, its typeface, icons and release checks are built together, and the site can prove its own measurements. Few projects publish that. |
-| Why now | Windows 10 left standard support on 2025-10-14, so many working PCs need a decision. The launch is set for 2027-01-01. |
-| Why this investment | The site is ahead of the product. After launch, a day spent on a signed image or a hardware test raises more scores than a day spent on design. |
+| Why now | Windows 10 left standard support on 2025-10-14, so many working PCs need a decision. The launch follows the signed image. |
+| Why this investment | The site is ahead of the product. From here, a day spent on a signed image or a hardware test raises more scores than a day spent on design. |
 | Expected returns | Undecided (D5). First measures: pages indexed, completed USB trials, outside hardware reports. A revenue target follows the decision. |
 
 **Not in scope commercially:** selling reader data, advertising, paid placement in the comparison, and any claim of support that nobody staffs.
@@ -518,7 +518,7 @@ gh api repos/beonux/beonux.github.io/environments --jq '[.environments[].name]'
 #### P0.5. Point beonux.com at the site
 
 - **Problem:** F1. `https://beonux.com/` and every path under it answer 302 to `sebastienrousseau.com`. Nothing on this site can be crawled, ranked or visited at its own address.
-- **Change:** On launch day, merge pull request 7, deploy the production Worker and turn off the redirect that catches every path. `docs/LAUNCH-DAY.md` gives the order.
+- **Change:** On launch day, once the signed image is offered (P1.1), merge pull request 7, deploy the production Worker and turn off the redirect that catches every path. `docs/LAUNCH-DAY.md` gives the order.
 - **Files:** Cloudflare zone rules for beonux.com; `docs/RUNBOOK.md`; `wrangler` production route.
 - **Interface:** `https://beonux.com/*` starts to serve the site. `www` moves to the apex in one 301.
 - **Test first:** Answers `302` with `location: https://sebastienrousseau.com/`.
@@ -527,7 +527,7 @@ gh api repos/beonux/beonux.github.io/environments --jq '[.environments[].name]'
 - **Breaking:** Yes: visitors who used beonux.com to reach the personal site stop being redirected.
 - **Rollback:** Restore the redirect rule; the previous state returns at once.
 - **Website categories lifted:** Launch readiness; SEO; Security.
-- **Effort:** M · **Depends on:** P0.2, P0.4, P0.6 · **Owner:** Sebastien Rousseau (zone, merge), Claude (checks)
+- **Effort:** M · **Depends on:** P0.2, P0.4, P0.6, P1.1 · **Owner:** Sebastien Rousseau (zone, merge), Claude (checks)
 
 ```sh
 curl -q -sI --max-redirs 0 https://beonux.com/tour/
@@ -653,7 +653,7 @@ dig +short TXT beonux.com @1.1.1.1
 - **Breaking:** None.
 - **Rollback:** Return to the status note and withdraw the release.
 - **Website categories lifted:** User journey; Trust; Content.
-- **Effort:** L · **Depends on:** D3; the image work in `beonux-iso` · **Owner:** Sebastien Rousseau (image, signing), Claude (pages)
+- **Effort:** L · **Depends on:** the image work in `beonux-iso` · **Owner:** Sebastien Rousseau (image, signing), Claude (pages)
 
 ```sh
 gh api repos/beonux/beonux-iso/releases --jq length
@@ -951,20 +951,20 @@ python3 ~/Code/Public/Python/standards/scripts/check_plan.py docs/IMPLEMENTATION
 
 | Release | Phase | Items | Breaking | Categories Lifted | Target |
 | --- | --- | --- | --- | --- | --- |
-| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.8, P0.9, P0.10, P0.11 | Yes: the old redirect ends | All five | 2027-01-01 |
-| 0.0.2 | P1: proof and structure | P0.7, P1.1, P1.2, P1.3, P1.4, P1.5, P1.6 | No | Architecture, Security, Product | After the signed image; P1.4 to P1.6 can ship first |
+| 0.0.1 | P0: launch | P0.1, P0.2, P0.3, P0.4, P0.5, P0.6, P0.8, P0.9, P0.10, P0.11, P1.1 | Yes: the old redirect ends | All five | When the signed image is ready; no date |
+| 0.0.2 | P1: proof and structure | P0.7, P1.2, P1.3, P1.4, P1.5, P1.6 | No | Architecture, Security, Product | After launch |
 | 0.0.3 | P1: evidence from use | P1.7, P1.8, P1.9, P1.10, P1.11, P1.12, P1.13 | No | Performance, Verification, Product | At least 28 days after launch, for field data |
 | 0.0.4 | P2: claims others can check | P2.1, P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
 
 **This week:** nothing new; the sign-off is done (P0.6).
 
-**Order for launch day:** P0.6 sign-off, P0.9 protection, merge of pull request 7, P0.5 cutover, live checks, P0.10 release, P0.11 consoles.
+**Order for launch day:** P1.1 signed image, P0.6 sign-off of the changed text, P0.9 protection, merge of pull request 7, P0.5 cutover, live checks, P0.10 release, P0.11 consoles.
 
 ## 8. Risks and Trade-offs
 
 | Risk or Trade-off | Likelihood | Impact | Mitigation | Trigger to Act |
 | --- | --- | --- | --- | --- |
-| The launch date arrives before the owner's steps are done | High | High | P0 lists them in order; nothing else is needed for launch | Any P0 item still blocked on 2026-12-30 |
+| The signed image takes long, and a finished site stays offline | Medium | High | The preview stays current; `beonux-core` owns the image work | No signed image by the next review of this plan |
 | Visitors expect a download and leave | High | Medium | Status in the opening; a way to be told (P0.8) | Readers in P1.11 miss the status |
 | The cutover exposes a wrong zone rule | Medium | High | Preview first; the redirect can be restored | Any failed check in P0.5 |
 | Image host outage leaves pages without pictures | Low | Medium | Text and layout work without images; daily check | P1.8 reports an image fault |
