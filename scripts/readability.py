@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 
+from page_contract import VOID
+
 EN_VOWELS = "aeiouy"
 FR_VOWELS = "aeiouyàâäéèêëîïôöùûüœæ"
 
@@ -149,7 +151,7 @@ class PageTextExtractor(HTMLParser):
         if tag == "h1":
             self.h1_count += 1
         if self.skip_depth > 0 or tag in SKIPPED_TAGS or SKIPPED_CLASSES.intersection(classes):
-            self.skip_depth += 1
+            self.skip_depth += tag not in VOID  # an image has no end tag to count back down
         elif tag == "p":
             self.in_p = True
             self.p_class = cls
