@@ -176,3 +176,10 @@ page = "platform"
 en = "Open System Settings, General, then Updates."
 fr = "Ouvrez Paramètres système, Général, puis Mises à jour."
 needs = "a person installs, tries, keeps and undoes a real new version from System Settings (unit tests cover the buttons and an image test the command, but no version has been released yet)"
+
+[[statement]]
+id = "wallpapers"
+page = "tour"
+en = "Four photographs come with Beonux, each with a day and a night version. Switch, and the picture changes with the light."
+fr = "Quatre photos accompagnent Beonux, chacune en version jour et en version nuit. Changez de mode, et l’image suit la lumière."
+needs = "the final image: the four photographs on the desktop, each changing with the light and dark mode (both sides were seen on test image 0.0.1-dev.177)"

@@ -51,20 +51,26 @@ class TestBench(unittest.TestCase):
         root = folder(self).resolve()
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", "-C", str(root)]
         steps = {name: {"command": [sys.executable, f"{name}.py"]} for name in ("same", "slower")}
-        write(root / "same.py", "import time; time.sleep(0.1)")
-        write(root / "slower.py", "import time; time.sleep(0.1)")
+        write(root / "same.py", "print(100)")
+        write(root / "slower.py", "print(100)")
         (root / "data").mkdir()
         write(root / "data/bench.json", json.dumps(steps))
         for words in (["init", "-q"], ["add", "."], ["commit", "-q", "--no-verify", "-m", "one"]):
             bench.subprocess.run([*git, *words], check=True)
-        write(root / "slower.py", "import time; time.sleep(0.9)")
-        write(root / "data/bench.json", json.dumps({**steps, "new": {"command": ["true"]}}))
+        write(root / "slower.py", "print(900)")
+        write(root / "data/bench.json", json.dumps({**steps, "new": {"command": [sys.executable, "-c", "print(40)"]}}))
+
+        def told(command, place=None):
+            """Each step says how long it took, so that a busy computer cannot change the answer."""
+            done = bench.subprocess.run(command, cwd=place or root, check=True, capture_output=True, text=True)
+            return int(done.stdout) / 1000
+
         said = io.StringIO()
-        with mock.patch.multiple(bench, ROOT=root, RECORD=root / "data/bench.json", RUNS=3), \
+        with mock.patch.multiple(bench, ROOT=root, RECORD=root / "data/bench.json", RUNS=3, timed=told), \
                 contextlib.redirect_stdout(said):
             self.assertEqual(bench.main(["since", "HEAD"]), 1)
         self.assertIn("Clearly slower: slower\n", said.getvalue())
-        self.assertRegex(said.getvalue(), r"new: \d+ ms, nothing earlier")
+        self.assertRegex(said.getvalue(), r"new: 40 ms, nothing earlier")
         left = bench.subprocess.run([*git, "worktree", "list"], capture_output=True, text=True, check=True).stdout
         self.assertEqual(len(left.splitlines()), 1)
 
