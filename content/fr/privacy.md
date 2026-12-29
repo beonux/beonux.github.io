@@ -125,7 +125,7 @@ Cette page parle du site. Le bureau va aussi en ligne.
 - **Heure :** il la demande à Cloudflare et à deux services publics, en Allemagne et en Suède.
 - **Noms des sites :** votre box cherche leurs adresses. Pour une recherche chiffrée chez Cloudflare, activez « Private lookups » dans les Réglages Système. Coupez-la pour la page de connexion du Wi-Fi d’un hôtel.
 - **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord.
-- **Météo :** elle vient d’Open-Meteo, pour Londres tant que vous n’avez pas choisi votre lieu. D’autres services trouvent votre lieu sur la carte.
+- **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
 - **Applis :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque appli a ses propres connexions.
 

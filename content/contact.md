@@ -102,7 +102,7 @@ One clear line is enough to begin. GitHub opens a draft for you to read before a
 
 The best reports sound like this: “My headphones play before sleep. After waking the laptop, the sound comes from its speakers.”
 
-Add your computer model, the build and the steps you took. Remove personal details from logs. Desktop issues go to [Beonux Shell](https://github.com/beonux/beonux-shell/issues), installation issues to [Beonux ISO](https://github.com/beonux/beonux-iso/issues).
+Add your computer model, the build and the steps you took. Remove personal details from logs. Desktop issues go to [Beonux Shell](https://github.com/beonux/beonux-shell/issues), installation issues to [Beonux Core](https://github.com/beonux/beonux-core/issues).
 
 For editorial, funding or hardware partnerships, write to [press@beonux.com](mailto:press@beonux.com) with a short proposal. The [press page](/press/) has the key facts.
 

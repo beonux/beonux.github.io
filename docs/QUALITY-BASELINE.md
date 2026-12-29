@@ -21,7 +21,7 @@ Measured **34** built pages (17 EN, 17 FR). Failing pages: **0**.
 | `/fr/release/` | FR | 90.1 | 19w | 4 | 21w | 7.3% | y=296..426 | **PASS** | — |
 | `/fr/scrolling-windows/` | FR | 86.1 | 18w | 3 | 27w | 4.3% | y=296..488 | **PASS** | — |
 | `/fr/solutions/` | FR | 84.2 | 18w | 4 | 20w | 3.6% | y=296..462 | **PASS** | — |
-| `/fr/tour/` | FR | 96.3 | 15w | 4 | 10w | 4.1% | y=332..494 | **PASS** | — |
+| `/fr/tour/` | FR | 96.4 | 15w | 4 | 10w | 4.1% | y=332..494 | **PASS** | — |
 | `/fr/typeface/` | FR | 85.5 | 15w | 3 | 26w | 3.8% | y=296..452 | **PASS** | — |
 | `/fr/windows-10/` | FR | 91.7 | 14w | 3 | 28w | 0.0% | y=296..488 | **PASS** | — |
 | `/go-back/` | EN | 82.9 | 19w | 4 | 25w | 0.0% | y=296..462 | **PASS** | — |

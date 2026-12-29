@@ -168,7 +168,7 @@ On those systems, Steam runs many Windows games through Proton. Some online game
 <tbody>
 <tr><th scope="row"><a href="/release/">Beonux</a></th><td>Choose Beonux if you live in many windows and can keep a second computer. It is a first release, with no support period yet.</td></tr>
 <tr><th scope="row"><a href="https://www.microsoft.com/en-us/windows/">Windows 11</a></th><td>Keep Windows if a work app, Excel add-in or multiplayer game requires it. Test the exact file or game with your usual teammates before switching.</td></tr>
-<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>If your projects depend on Mac apps, test a copy in a Linux app first. Beonux runs on Intel Macs, not on Apple silicon. <a href="/intel-mac/">Check an Intel Mac</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>If your projects depend on Mac apps, test a copy in a Linux app first. Beonux should run on Intel Macs, but we haven’t tried one yet. It can’t run on Apple silicon. <a href="/intel-mac/">Check an Intel Mac</a>.</td></tr>
 <tr><th scope="row"><a href="https://chromeos.google/products/chromeos-flex/">ChromeOS Flex</a></th><td>Consider Flex if most of your work runs in a browser. Check Google’s certified models for the Mac or PC you want to reuse.</td></tr>
 </tbody>
 </table>

@@ -74,12 +74,12 @@ chapter_cta: "Choose your version"
 <caption>Which file to download</caption>
 <thead><tr><th scope="col">Version</th><th scope="col">Choose it for</th></tr></thead>
 <tbody>
-<tr><th scope="row">x86-64-v3</th><td>A PC with an Intel Core chip from 2013 or later, a PC with an AMD Ryzen, or an <a href="/intel-mac/">Intel Mac</a> from late 2013 or later</td></tr>
+<tr><th scope="row">x86-64-v3</th><td>A PC with an Intel Core chip from 2013 or later, a PC with an AMD Ryzen, or an <a href="/intel-mac/">Intel Mac</a> from late 2013 or later (not tried yet)</td></tr>
 <tr><th scope="row">znver4</th><td>A PC with an AMD Zen 4 or Zen 5 chip</td></tr>
 </tbody>
 </table>
 
-[Download from GitHub](https://github.com/beonux/beonux-iso/releases/latest). Each version comes with a .sha256 and a .sig file. Download all three.
+[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Each version comes with a .sha256 and a .sig file. Download all three.
 
 Not sure which AMD chip you have? The x86-64-v3 version works on both. [See what your computer needs](/live-usb/#hardware).
 
@@ -105,8 +105,8 @@ If something doesn’t work, [tell us](/contact/). If you want to leave, see [ho
 
 <p class="tagline">Two ways, and neither gives us your email.</p>
 
-- **In a feed reader:** add the [release feed](https://github.com/beonux/beonux-iso/releases.atom).
-- **On GitHub:** sign in, open the [release page](https://github.com/beonux/beonux-iso/releases), then choose Watch, Custom and Releases. GitHub will notify you.
+- **In a feed reader:** add the [release feed](https://github.com/beonux/beonux-core/releases.atom).
+- **On GitHub:** sign in, open the [release page](https://github.com/beonux/beonux-core/releases), then choose Watch, Custom and Releases. GitHub will notify you.
 
 </div>
 </section>

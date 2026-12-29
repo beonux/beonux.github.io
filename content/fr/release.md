@@ -74,12 +74,12 @@ chapter_cta: "Choisir ma version"
 <caption>Quel fichier télécharger</caption>
 <thead><tr><th scope="col">Version</th><th scope="col">À choisir pour</th></tr></thead>
 <tbody>
-<tr><th scope="row">x86-64-v3</th><td>Un PC avec une puce Intel Core de 2013 ou plus récente, un PC avec un AMD Ryzen, ou un <a href="/fr/intel-mac/">Mac Intel</a> de fin 2013 ou plus récent</td></tr>
+<tr><th scope="row">x86-64-v3</th><td>Un PC avec une puce Intel Core de 2013 ou plus récente, un PC avec un AMD Ryzen, ou un <a href="/fr/intel-mac/">Mac Intel</a> de fin 2013 ou plus récent (pas encore essayé)</td></tr>
 <tr><th scope="row">znver4</th><td>Un PC avec une puce AMD Zen 4 ou Zen 5</td></tr>
 </tbody>
 </table>
 
-[Télécharger depuis GitHub](https://github.com/beonux/beonux-iso/releases/latest). Chaque version vient avec un fichier .sha256 et un fichier .sig. Téléchargez les trois.
+[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest). Chaque version vient avec un fichier .sha256 et un fichier .sig. Téléchargez les trois.
 
 Un doute sur votre puce AMD ? La version x86-64-v3 marche dans les deux cas. [Voyez ce qu’il faut à votre ordinateur](/fr/live-usb/#hardware).
 
@@ -105,8 +105,8 @@ Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voye
 
 <p class="tagline">Deux façons, sans nous donner votre e-mail.</p>
 
-- **Dans un lecteur de flux :** ajoutez le [flux des versions](https://github.com/beonux/beonux-iso/releases.atom).
-- **Sur GitHub :** connectez-vous, ouvrez la [page des versions](https://github.com/beonux/beonux-iso/releases), puis choisissez Watch, Custom et Releases. GitHub vous préviendra.
+- **Dans un lecteur de flux :** ajoutez le [flux des versions](https://github.com/beonux/beonux-core/releases.atom).
+- **Sur GitHub :** connectez-vous, ouvrez la [page des versions](https://github.com/beonux/beonux-core/releases), puis choisissez Watch, Custom et Releases. GitHub vous préviendra.
 
 </div>
 </section>

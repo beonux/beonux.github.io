@@ -168,7 +168,7 @@ Sur ces systèmes, Steam lance de nombreux jeux Windows grâce à Proton. L’an
 <tbody>
 <tr><th scope="row"><a href="/fr/release/">Beonux</a></th><td>Choisissez Beonux si vous vivez entouré de fenêtres et gardez un second ordinateur. C’est une première version, sans durée de suivi pour l’instant.</td></tr>
 <tr><th scope="row"><a href="https://www.microsoft.com/en-us/windows/">Windows 11</a></th><td>Gardez Windows si un logiciel métier, un complément Excel ou un jeu en ligne l’exige. Testez votre fichier ou une partie avec vos amis avant de changer.</td></tr>
-<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>Si vos projets dépendent d’applis Mac, essayez-en une copie dans une appli Linux. Beonux fonctionne sur les Mac Intel, pas sur les puces Apple. <a href="/fr/intel-mac/">Vérifier un Mac Intel</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>Si vos projets dépendent d’applis Mac, essayez-en une copie dans une appli Linux. Beonux devrait fonctionner sur les Mac Intel, mais nous n’en avons pas encore essayé. Il ne marche pas sur les puces Apple. <a href="/fr/intel-mac/">Vérifier un Mac Intel</a>.</td></tr>
 <tr><th scope="row"><a href="https://chromeos.google/products/chromeos-flex/">ChromeOS Flex</a></th><td>Pensez à Flex si vous travaillez surtout dans le navigateur. Cherchez votre modèle de Mac ou de PC dans la liste des modèles certifiés par Google.</td></tr>
 </tbody>
 </table>

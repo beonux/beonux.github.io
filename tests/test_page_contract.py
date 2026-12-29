@@ -153,7 +153,7 @@ class TestReleaseNotice(unittest.TestCase):
             self.assertIn(f'<a href="{prefix}/release/#notify">', (ROOT / folder / "live-usb.md").read_text())
             notice = (ROOT / folder / "release.md").read_text().split('id="notify"')[1].split("</section>")[0]
             self.assertIn("releases.atom", notice)
-            self.assertIn("beonux-iso/releases)", notice)
+            self.assertIn("beonux-core/releases)", notice)
 
 
 class TestEditorialSignOff(unittest.TestCase):
