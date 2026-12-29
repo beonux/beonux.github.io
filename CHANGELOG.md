@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release, code name Prodigy.
-- Open the homepage with one line, “The Linux desktop that never runs out of space”, a summary of Beonux and the 18-second film.
+- Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
 - Open with a real row of windows that carries on past the screen, in place of the laptop picture.
 - Centre the film on the homepage and in the tour, and let text use the width it has.
@@ -36,6 +36,7 @@ All notable changes to this project will be documented in this file.
 - Draw the x of Beonux Sans in one piece, and correct the typeface page.
 - Show the cut x of Beonux Display in large titles, from a font file under 1 KB.
 - Redraw the 16 guide diagrams with icons, light and dark versions, captions, legends and terms.
+- Wait when the picture server is busy, and ask again. The check of the published pictures took "too many requests" for a missing picture.
 - Follow release v0.0.28 of the standards, and check every diagram against it.
 - Load the main picture and the styles without waiting for the theme script.
 - Lay out the footer in plain columns with one copyright line, 2026 - 2027, on every page.

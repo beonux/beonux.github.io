@@ -7,8 +7,8 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | Field | Value |
 | --- | --- |
 | Status | Draft, for the owner's review |
-| As of | 2026-12-28 |
-| Baseline | `beonux/beonux.github.io` at `d3f59f4` on `feat/v0.0.1`, plus uncommitted work; no release |
+| As of | 2026-12-29 |
+| Baseline | `beonux/beonux.github.io` at `e1ccded` on `feat/v0.0.1`; no release |
 | Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-02 |
@@ -38,9 +38,9 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ## 1. Status
 
-### Status on 2026-12-28
+### Status on 2026-12-29
 
-The site is finished in English and French, signed off, committed and shown on a preview that search engines cannot list. beonux.com still redirects to another site. The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. It is not live: beonux.com still redirects to another site, and the preview answers 404. 64 new picture, film and diagram files are not on cloudcdn.pro, so the site build fails on GitHub. The pictures and films wait for the signed image, because the final ones are taken on it. The launch waits for the same image and has no date (D3, 2026-12-28).
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -49,19 +49,19 @@ The site is finished in English and French, signed off, committed and shown on a
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the 25 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
+| Script coverage | Tests run every counted line of the 32 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-29 |
 | Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 74 live and identical to their sources | `make verify-images`, GitHub run 52266583672, 2026-12-28 |
+| Images | 64 files answer 404 on cloudcdn.pro | `make verify-images`, 2026-12-29 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Done | `make verify-images`: 56 images pass, 2026-12-26 (F2) | Nothing |
-| P0.2 Pass the whole release check on the final site | Done | GitHub run 52001593603 on `12b1109`, 2026-12-26: 26 pages, 78 layouts, 104 accessibility runs and 78 Lighthouse runs pass (F3) | Nothing |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `make verify-images`: 64 files answer 404, 2026-12-29 (F2) | 56 homepage pictures and films, after the signed image; 8 diagram files |
+| P0.2 Pass the whole release check on the final site | Partial | GitHub run 52283300157 passed on `aaebe50`, 2026-12-28; the rewritten site stops at the missing pictures (F3) | A full run on the final site, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
-| P0.4 Turn on the preview deployment | Done | The preview answers 200 with `X-Robots-Tag: noindex, nofollow`, 2026-12-26 (F5) | Nothing |
+| P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 on 2026-12-29, Cloudflare error 1042 (F5) | Find the cause; the next deployment needs P0.1 |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
@@ -69,14 +69,15 @@ The site is finished in English and French, signed off, committed and shown on a
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
-| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 18 statements, 2026-12-28 (F26) | Read each source again within 90 days |
+| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 18 statements, 2026-12-29 (F26) | Read each source again within 90 days |
 
-The pages are written for launch day. `data/launch-proof.toml` lists the 21 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
+The pages are written for launch day. `data/launch-proof.toml` lists the 26 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
 ### Earlier Status
 
+- 2026-12-28: the site was finished, signed off and shown on a working preview, with every picture live. The homepage was then rewritten and got new pictures.
 - 2026-12-26, evening: the rewrite was finished and the images were live; the work was not yet committed.
 - 2026-12-26, morning: first audit. It stated 6.6, but its 15 scores average 6.3.
 
@@ -311,7 +312,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | 9 | SEO | 8 | Live, registered, and error-free in three consoles | P0.5, P0.11, P1.9 | Ranking is Google's decision |
 | 10 | English and French | 10 | Named reviewer for each language, held by a test | P0.6 | Done on 2026-12-27 |
 | 11 | Trust and proof | 5 | Signed image, three machines, five outside reports | P1.1, P1.2, P2.1, P2.3 | Earned over time |
-| 12 | Launch readiness | 7 | Images and preview are live; cutover, release and daily check remain | P0.5, P0.10, P1.8 | Needs the owner's accounts |
+| 12 | Launch readiness | 7 | New pictures, the preview, the cutover and the release remain | P0.1, P0.4, P0.5, P0.10, P1.8 | Needs the owner's accounts |
 | 13 | Code quality | 8 | Every source file within limits; tools locked | P0.3, P1.4, P1.6 | None |
 | 14 | Own standards | 7.5 | All standard files, runbook, protection and one family plan | P0.9, P1.5, P1.12, P1.13, P2.4 | Code review needs a second maintainer |
 | 15 | Business | 2 | A chosen model with a first target that is met | P1.3, P2.3 | Needs a decision, then customers or sponsors |
@@ -368,8 +369,8 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit; all 56 are now. | `make verify-images`: 56 images pass, 2026-12-26 | Verified | P0.1 |
-| F3 | High | Verification and Reliability | No single run of the release check had passed on the final content; one has now. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 64 newer files are missing. | `make verify-images`, 2026-12-29 | Verified | P0.1 |
+| F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
 | F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-iso/releases`: 0 | Verified | P1.1 |
@@ -406,10 +407,10 @@ Every item is Added, because this is the first website plan. The Partial items i
 
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Added | Done | Merge cloudcdn.pro pull request 316, wait for its deploy, then compare every file with its source | `make verify-images` prints `[cdn] 56 images: verify passed.` |
-| P0.2 Pass the whole release check on the final site | Added | Done | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs |
+| P0.1 Publish the images on cloudcdn.pro | Modified | Partial | Merge cloudcdn.pro pull request 316, wait for its deploy, then compare every file with its source | `make verify-images` prints `[cdn] 56 images: verify passed.` |
+| P0.2 Pass the whole release check on the final site | Modified | Partial | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs |
 | P0.3 Commit and push the finished work | Added | Done | Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7 | `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass |
-| P0.4 Turn on the preview deployment | Added | Done | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
+| P0.4 Turn on the preview deployment | Modified | Partial | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
 | P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
 | P0.6 Review both languages and sign off | Added | Done | A person reads all 24 content files, corrects them and records the result; then the pending sentence comes out | `docs/CONTENT-SCORECARD.md` names the reviewer and date for English and for French, and the sentence is gone from both pages |
 | P0.7 Test with a screen reader and a real reading mode | Added | Partial | Follow a short written script in VoiceOver with Safari, NVDA with Firefox, Safari Reader and Firefox Reader View | Six tasks pass in each tool in both languages: find the release status, search, change theme, use the window demo, read the comparison table, open a page in reading mode |
@@ -1046,3 +1047,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | --- | --- | --- |
 | 1 | 2026-12-26 | First website plan, from the audit and the rewrite of the same day |
 | 1 | 2026-12-28 | Status refreshed, claims register added (P2.1), first picture decided (P1.10, D6) |
+| 1 | 2026-12-29 | Status refreshed: pictures, release check and preview are open again (P0.1, P0.2, P0.4) |
