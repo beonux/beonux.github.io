@@ -66,3 +66,4 @@ All notable changes to this project will be documented in this file.
 - Print every page on A4, in the golden ratio, without menus, buttons or demonstrations. The homepage takes 4 sheets instead of 16.
 - Say that Beonux should run on most Intel Macs, and that nobody has tried one yet.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
+- Show the page for lost visitors in French below `/fr/`.

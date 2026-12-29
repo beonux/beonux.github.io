@@ -141,7 +141,9 @@ class TestBuild(SmallSite):
             self.assertFalse((self.public / stray).exists(), stray)
         self.assertEqual([self.read(name) for name in ("CNAME", "_headers", ".assetsignore", "_redirects")],
                          ["beonux.com", "headers", "ignore", "redirects"])
-        self.assertEqual(self.read("404.html"), self.read("404/index.html"))
+        for language in ("", "fr/"):
+            self.assertEqual(self.read(f"{language}404.html"), self.read(f"{language}404/index.html"))
+        self.assertNotEqual(self.read("404.html"), self.read("fr/404.html"))
         self.assertIn("noindex", self.read("fr/pricing/index.html"))
         self.assertEqual(json.loads(self.read("manifest.json"))["short_name"], "Beonux")
 

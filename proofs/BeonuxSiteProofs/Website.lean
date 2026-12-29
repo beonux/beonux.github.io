@@ -276,10 +276,10 @@ def exactInventory (expected observed : List String) : Bool :=
 def translated (paths : List String) : Bool :=
   paths.all fun p => paths.contains (if p.startsWith "/fr/" then (p.drop 3).toString else "/fr" ++ p)
 
-/-- Physical HTML served by Workers, including the root error document and legacy specimens. -/
+/-- Physical HTML served by Workers, including the error document of each language and legacy specimens. -/
 def htmlCovered (routes files : List String) : Bool :=
   let expected := routes.map (· ++ "index.html") ++
-    ["/404.html", "/fonts/specimen.html", "/fonts/specimen-fr.html"]
+    ["/404.html", "/fr/404.html", "/fonts/specimen.html", "/fonts/specimen-fr.html"]
   expected.length == files.length && files.eraseDups == files && expected.all files.contains
 
 structure Redirect where

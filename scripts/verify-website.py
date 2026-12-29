@@ -40,10 +40,12 @@ def inventory():
     for name, target in {**aliases, "pricing/": "/live-usb/", "fr/pricing/": "/fr/live-usb/"}.items():
         if redirects.get("/" + name) != [target, "301"] or target not in paths:
             raise ValueError(f"Missing permanent redirect for {name}")
-    if (PUBLIC / "404.html").read_bytes() != (PUBLIC / "404/index.html").read_bytes():
-        raise ValueError("Root error document differs from the audited error page")
+    errors = {"404.html", "fr/404.html"}
+    for name in errors:
+        if (PUBLIC / name).read_bytes() != (PUBLIC / name.replace(".html", "/index.html")).read_bytes():
+            raise ValueError(f"The error document {name} differs from the audited error page")
     actual = {p.relative_to(PUBLIC).as_posix() for p in PUBLIC.rglob("*.html")}
-    expected = files | set(aliases) | {"404.html"}
+    expected = files | set(aliases) | errors
     if actual != expected:
         raise ValueError(f"Unaccounted HTML in release: {sorted(actual ^ expected)}")
     return sorted(paths)

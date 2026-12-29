@@ -210,8 +210,8 @@ def routing_certificate(public, routes, destination):
             source, target, status = line.split()
             redirects.append({"source": source, "target": target, "status": int(status)})
     crawler = site_files(public, sitemap_dates(public))
-    root_error = sha256((public / "404.html").read_bytes()).hexdigest()
-    page_error = sha256((public / "404/index.html").read_bytes()).hexdigest()
+    served, audited = ([sha256((public / name).read_bytes()).hexdigest() for name in names]
+                       for names in (("404.html", "fr/404.html"), ("404/index.html", "fr/404/index.html")))
     destination.write_text("\n".join([
         "import BeonuxSiteProofs.Website", "open BeonuxSiteProofs.Website",
         "set_option maxRecDepth 100000", "set_option maxHeartbeats 8000000",
@@ -220,5 +220,5 @@ def routing_certificate(public, routes, destination):
         f"theorem permanent_redirects : redirectPolicy {lean_literal(redirects)} routes = true := by decide +kernel",
         (f"theorem crawler_files_agree : crawlable {lean_literal(crawler['robots'])} {lean_literal(crawler['sitemap'])} "
          f"{lean_literal(crawler['feed'])} routes = true := by decide +kernel"),
-        f"theorem error_document_digest_matches : {lean_literal(root_error)} = {lean_literal(page_error)} := by decide +kernel",
+        f"theorem error_document_digests_match : {lean_literal(served)} = {lean_literal(audited)} := by decide +kernel",
     ]) + "\n")
