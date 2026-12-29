@@ -26,6 +26,7 @@ body { line-height:var(--reading-leading); }
 .comparison th { white-space: nowrap; }
 @media (max-width: 22.5rem) { .comparison thead th { white-space: normal; } }
 .comparison tbody th { width: 1%; }
+#credits :is(th, td) a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .comparison td { overflow-wrap: break-word; }
 
 .start-guide { padding-block: var(--edition-pad); border-bottom: 1px solid var(--line-soft); }

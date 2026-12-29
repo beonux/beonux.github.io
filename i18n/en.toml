@@ -42,6 +42,7 @@ go_back = "Go back to Windows or macOS"
 scrolling_windows = "How scrolling windows work"
 privacy = "Privacy"
 how_we_prepared_these_guides = "How we prepared these guides"
+photo_credits = "Photo credits"
 
 [guide_intro]
 check_these_during_the_live = "Check these during your trial"

@@ -2,7 +2,7 @@
 
 The photos in the homepage windows and in `holiday.mp4` are CC0 1.0: the authors gave up their rights worldwide.
 Each was published on Unsplash before it left CC0 in June 2017, and its Wikimedia Commons page keeps an archived copy as proof.
-No credit is required. `holiday.mp4` is our own film, made from four of these photos.
+No credit is required. We give it on the press page, under Photo credits: change both together. `holiday.mp4` is our own film, made from four of these photos.
 
 | Photo | Author | Used in |
 | :--- | :--- | :--- |
@@ -12,9 +12,8 @@ No credit is required. `holiday.mp4` is our own film, made from four of these ph
 | [Hot air balloon (Unsplash)](https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg) | Sebastien Gabriel sgabriel | browser page, film |
 | [Desert Dunes (Unsplash)](https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg) | Joe Mania joemania | browser page |
 | [Solo Adventures in the Desert (Unsplash)](https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg) | Elaine Casap ecasap | browser page |
-| [Pink sunset couple (Unsplash)](https://commons.wikimedia.org/wiki/File:Pink_sunset_couple_%28Unsplash%29.jpg) | Harli Marten harlimarten | photos |
 
-The other five pictures in the Photos window are the Beonux wallpapers: boat, bay, peak, balloon and golden light.
+The six pictures in the Photos window are the Beonux wallpapers: boat, jetty, peacock, peak, balloon and golden light.
 Their sources and proofs are in [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers/blob/feat/v0.0.1/data/wallpapers.toml). They are CC0 1.0 too.
 The dark window shows the dark wallpapers, the light window the light ones.
 

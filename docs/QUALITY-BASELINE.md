@@ -15,7 +15,7 @@ Measured **34** built pages (17 EN, 17 FR). Failing pages: **0**.
 | `/fr/intel-mac/` | FR | 84.3 | 19w | 4 | 31w | 0.0% | y=296..514 | **PASS** | — |
 | `/fr/live-usb/` | FR | 82.0 | 18w | 4 | 27w | 3.1% | y=296..488 | **PASS** | — |
 | `/fr/platform/` | FR | 88.9 | 19w | 4 | 31w | 1.6% | y=296..488 | **PASS** | — |
-| `/fr/press/` | FR | 85.5 | 18w | 3 | 20w | 7.7% | y=296..462 | **PASS** | — |
+| `/fr/press/` | FR | 86.1 | 18w | 4 | 20w | 6.4% | y=296..462 | **PASS** | — |
 | `/fr/pricing/` | FR | 82.0 | 18w | 4 | 27w | 3.1% | y=296..488 | **PASS** | — |
 | `/fr/privacy/` | FR | 88.5 | 17w | 4 | 26w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/release/` | FR | 90.1 | 19w | 4 | 21w | 7.3% | y=296..426 | **PASS** | — |
@@ -29,7 +29,7 @@ Measured **34** built pages (17 EN, 17 FR). Failing pages: **0**.
 | `/intel-mac/` | EN | 85.4 | 18w | 4 | 28w | 2.1% | y=296..488 | **PASS** | — |
 | `/live-usb/` | EN | 85.0 | 18w | 4 | 31w | 1.5% | y=296..488 | **PASS** | — |
 | `/platform/` | EN | 82.0 | 19w | 4 | 28w | 1.7% | y=296..488 | **PASS** | — |
-| `/press/` | EN | 88.5 | 19w | 3 | 21w | 0.0% | y=296..426 | **PASS** | — |
+| `/press/` | EN | 86.7 | 19w | 4 | 21w | 0.0% | y=296..426 | **PASS** | — |
 | `/pricing/` | EN | 85.0 | 18w | 4 | 31w | 1.5% | y=296..488 | **PASS** | — |
 | `/privacy/` | EN | 84.5 | 19w | 4 | 24w | 0.0% | y=296..462 | **PASS** | — |
 | `/release/` | EN | 87.1 | 17w | 4 | 23w | 0.0% | y=296..426 | **PASS** | — |

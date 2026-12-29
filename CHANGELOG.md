@@ -68,5 +68,6 @@ All notable changes to this project will be documented in this file.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
 - Show the page for lost visitors in French below `/fr/`.
 - Send the three remaining security headers that the website standard asks for.
-- Show the five Beonux wallpapers in the Photos window of the homepage, the window row and the film.
+- Show the six Beonux wallpapers in the Photos window of the homepage, the window row and the film.
+- Name the eleven photographers on the press page, with a link in every footer.
 - Keep the moving picture of the opening, the films and the captures whole in every window, from a large display to a small phone. A check measures it.
