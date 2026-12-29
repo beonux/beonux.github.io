@@ -24,10 +24,12 @@ body { line-height:var(--reading-leading); }
 .comparison .chapter-copy :is(th, td) { vertical-align: top; padding: .8em clamp(.25rem, 1.4vw, 1.25rem); }
 .comparison .chapter-copy :is(th, td):first-child { padding-inline-start: 0; }
 .comparison th { white-space: nowrap; }
-@media (max-width: 22.5rem) { .comparison thead th { white-space: normal; } }
+@media (max-width: 28rem) { #credits .chapter-copy table { font-size: .875rem; } }
+@media (max-width: 24rem) { .comparison .chapter-copy table { font-size: .875rem; } .comparison th { white-space: normal; } }
 .comparison tbody th { width: 1%; }
+#credits :is(th, td) { vertical-align: middle; padding-block: .25em; }
 #credits :is(th, td) a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-.comparison td { overflow-wrap: break-word; }
+.comparison :is(th, td, td a, th a) { overflow-wrap: break-word; }
 
 .start-guide { padding-block: var(--edition-pad); border-bottom: 1px solid var(--line-soft); }
 .question-list { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .25rem var(--edition-gap); }

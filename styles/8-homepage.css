@@ -60,11 +60,12 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 :root[data-theme="dark"] .look-light { display: none; }
 :root[data-theme="dark"] .look-dark { display: block; }
 
-.motion-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.motion-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .motion-toggle[hidden], .reel-controls[hidden] { display: none; }
 .motion-toggle .when-paused, .motion-toggle[aria-pressed="true"] .when-moving { display: none; }
 .motion-toggle[aria-pressed="true"] .when-paused { display: inline; }
-.machines .motion-toggle { position: absolute; right: 0; bottom: 0; }
+.machines .motion-toggle { position: absolute; right: 0; bottom: 0; z-index: 1; }
+@container (max-height: 7rem) { .machines .motion-toggle { right: -48px; } }
 
 .edition-frame .machines .press { position: absolute; right: 56px; bottom: 0; height: 44px; display: flex; align-items: center; gap: .4rem; margin: 0; }
 .press kbd { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: .5rem; font: 550 1rem/1 var(--font-sans); color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--line); }
@@ -109,6 +110,7 @@ main .edition-frame.home-story .card-private p + h3 { margin-top: clamp(1.5rem, 
 .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--ink-soft); transition: width 300ms; }
 .dots button[aria-current]::before { width: 40px; background: var(--ink); }
 .dots button[aria-current] { padding-inline: 6px; }
+@media (max-width: 24rem) { .reel-controls { gap: .25rem; } .dots { padding-inline: 0; } .dots button[aria-current]::before { width: 24px; } }
 
 .gallery-heading { align-items: end; }
 main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25rem/1.625rem var(--font-display); color: var(--accent); }

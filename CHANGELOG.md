@@ -71,3 +71,4 @@ All notable changes to this project will be documented in this file.
 - Show the six Beonux wallpapers in the Photos window of the homepage, the window row and the film.
 - Name the eleven photographers on the press page, with a link in every footer.
 - Keep the moving picture of the opening, the films and the captures whole in every window, from a large display to a small phone. A check measures it.
+- Keep every word whole and every button in reach on a 320-pixel phone, and check it on each page.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a finger cannot use a page: small targets, hover-only parts, sideways scrolling."""
+"""Fail when a finger cannot use a page: small targets, hover-only parts, broken words, sideways scrolling."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from devtools import CDPClient, find_browser, headless_page, serve, wait_until_l
 
 ROOT = Path(__file__).resolve().parents[1]
 TOUCH_JS = (Path(__file__).resolve().parent / "browser/touch.js").read_text(encoding="utf-8")
-SCREENS = {"phone": (390, 844), "tablet": (820, 1180)}
+SCREENS = {"small phone": (320, 568), "phone": (390, 844), "tablet": (820, 1180)}
 # Headless Chrome 159 on macOS exits by itself after about 31 seconds, so each browser takes few pages.
 BATCH = 4
 BROWSERS = 3
@@ -42,6 +42,8 @@ def faults(seen: dict) -> list[str]:
     return ([f"under 44x44: {target}" for target in seen["small"]]
             + [f"shown only on hover: {rule}" for rule in seen["hoverOnly"]]
             + [f"film without a stop button: {film}" for film in seen["endless"]]
+            + [f"cut off at the edge: {target}" for target in seen["cut"]]
+            + [f"a word is broken in two: {word}" for word in seen["broken"]]
             + ["the page scrolls sideways"] * seen["sideways"])
 
 
@@ -69,7 +71,7 @@ def check(public_dir: Path) -> int:
     for line in wrong:
         print(f"[touch] {line}")
     total = sum(seen["checked"] for _where, seen in results)
-    print(f"[touch] {len(pages)} pages, {total} targets on a phone and a tablet, {len(wrong)} faults.")
+    print(f"[touch] {len(pages)} pages, {total} targets on two phones and a tablet, {len(wrong)} faults.")
     return 1 if wrong else 0
 
 
