@@ -69,3 +69,4 @@ All notable changes to this project will be documented in this file.
 - Show the page for lost visitors in French below `/fr/`.
 - Send the three remaining security headers that the website standard asks for.
 - Show the five Beonux wallpapers in the Photos window of the homepage, the window row and the film.
+- Keep the moving picture of the opening, the films and the captures whole in every window, from a large display to a small phone. A check measures it.
