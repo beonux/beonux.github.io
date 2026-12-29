@@ -17,7 +17,7 @@ def read(inner, lang="en"):
 class TestScores(unittest.TestCase):
     """Count syllables, sentences and passive verbs."""
 
-    def test_syllables(self):
+    def test_silent_endings_add_no_syllable(self):
         """Silent endings do not count, and no word has fewer than one."""
         for count, words in ((readability.count_syllables_en, {"": 0, "42": 0, "the": 1, "table": 2, "gate": 1, "computer": 3, "started": 1, "yellow": 2, "area": 2, "eye": 1}),
                              (readability.count_syllables_fr, {"": 0, "42": 0, "une": 1, "duo": 1, "parlent": 1, "tables": 1, "bureau": 2, "système": 2, "simple": 1, "données": 2, "cent": 1, "idée": 2, "amie": 2, "duel": 1, "essuient": 2})):
@@ -88,7 +88,7 @@ class TestWritingBudget(unittest.TestCase):
                 self.assertIn(name, reported)
         self.assertIn("opening-answer 0w", str(AUDIT.copy_failures(AUDIT.measure_copy(read("")), "en")))
 
-    def test_the_limits_themselves_are_allowed(self):
+    def test_copy_on_the_limit_passes_and_beyond_it_fails(self):
         """Each limit is tried on both sides."""
         copy = {"reading_ease": 60.0, "max_sentence": 19, "long_sents": [], "max_para_sents": 4, "opening_words": 50, "passive_pct": 15.0}
         self.assertEqual(AUDIT.copy_failures(copy | {"opening_words": 1}, "en") + AUDIT.copy_failures(copy, "en"), [])

@@ -23,7 +23,7 @@ class TestCheckLinks(unittest.TestCase):
         write(site / "fr/index.html", '<a href="https://a.test/x">A</a>')
         self.assertEqual(links.outbound(site, "beonux.com"), ["https://a.test/?p=1&q=2", "https://a.test/x"])
 
-    def test_status_of_a_page_a_missing_page_and_a_silent_host(self):
+    def test_a_silent_host_has_status_zero_and_a_missing_page_404(self):
         """A real server answers 200 and 404. A closed port answers nothing."""
         site = folder(self)
         write(site / "index.html", "home")

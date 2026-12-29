@@ -92,20 +92,20 @@ class TestSession(unittest.TestCase):
 
     def test_a_group_is_alive_while_one_member_runs(self):
         """The test itself is running. A group that never existed is not."""
-        self.assertTrue(devtools.group_alive(os.getpgrp()))
+        self.assertTrue(devtools.group_is_alive(os.getpgrp()))
         with mock.patch.object(devtools.os, "killpg", side_effect=ProcessLookupError):
-            self.assertFalse(devtools.group_alive(1))
+            self.assertFalse(devtools.group_is_alive(1))
 
     def test_the_wait_ends_when_the_last_helper_stops(self):
         """Two looks find a helper, and the third finds none."""
-        with (mock.patch.object(devtools, "group_alive", side_effect=[True, True, False]) as looks, mock.patch.object(devtools.os, "killpg"),
+        with (mock.patch.object(devtools, "group_is_alive", side_effect=[True, True, False]) as looks, mock.patch.object(devtools.os, "killpg"),
               mock.patch.object(devtools.time, "sleep") as pause):
             devtools.stop_browser(mock.Mock(pid=1))
         self.assertEqual((looks.call_count, pause.call_count), (3, 2))
 
     def test_helpers_that_do_not_stop_are_reported(self):
         """The profile would still be in use."""
-        with (mock.patch.object(devtools, "group_alive", return_value=True), mock.patch.object(devtools.os, "killpg"),
+        with (mock.patch.object(devtools, "group_is_alive", return_value=True), mock.patch.object(devtools.os, "killpg"),
               mock.patch.object(devtools.time, "monotonic", side_effect=[0, 5, 11]), mock.patch.object(devtools.time, "sleep"),
               self.assertRaisesRegex(RuntimeError, "helper processes did not stop")):
             devtools.stop_browser(mock.Mock(pid=1))

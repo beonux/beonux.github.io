@@ -55,7 +55,7 @@ class TestClaims(unittest.TestCase):
             page = row("Debian changes little.") + extra
             self.assertIn("has no matching record", "".join(claims.faults([CLAIM], self.site(page), DAY)))
 
-    def test_command_reports_and_stops(self):
+    def test_the_claims_command_counts_or_stops_at_a_fault(self):
         """The command prints the count, or stops and names the fault."""
         root = self.site(row("Debian changes little."))
         write(root / "data/claims.toml", '[[claim]]\npage = "solutions"\nsystem = "Debian"\nen = "Debian changes little."\n'

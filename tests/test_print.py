@@ -11,7 +11,7 @@ SHEET = (210, 297)
 class TestPaper(unittest.TestCase):
     """The sheet, its margins and what stays off it."""
 
-    def test_golden_page(self) -> None:
+    def test_text_and_margins_follow_the_golden_ratio(self) -> None:
         """Text block and margins follow the golden ratio on an A4 sheet."""
         found = re.search(r"@page \{\s*size: A4 portrait;\s*margin: ([\d.]+)mm ([\d.]+)mm ([\d.]+)mm;", CSS)
         self.assertIsNotNone(found)

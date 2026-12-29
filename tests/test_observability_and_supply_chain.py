@@ -23,7 +23,7 @@ import sbom
 class TestObservabilityAndSupplyChain(unittest.TestCase):
     """Verify 100% of observability, SBOM, i18n, and governance contracts."""
 
-    def test_telemetry_and_governance_complete(self) -> None:
+    def test_the_repository_has_every_file_its_telemetry_names(self) -> None:
         """Verify all Tier-10 telemetry fields are true for this repository."""
         data = observability.collect_telemetry(ROOT)
         self.assertEqual(data["schema"], "beonux.telemetry.v1")
@@ -51,7 +51,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         with self.assertRaises(ValueError):
             observability.parse_telemetry_json('{"schema": "invalid"}')
 
-    def test_observability_negative_branches(self) -> None:
+    def test_missing_or_unpinned_workflows_are_reported(self) -> None:
         """Cover sorry/unpinned/missing-permissions branches in observability.py."""
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
@@ -70,7 +70,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
             (pdir / "Bad.lean").write_text("theorem bad : True := sorry\n", encoding="utf-8")
             self.assertEqual(observability.count_lean_theorems(tmp), (1, False))
 
-    def test_sbom_determinism_and_cli_branches(self) -> None:
+    def test_two_builds_of_the_parts_list_are_equal_or_fail(self) -> None:
         """Cover 100% of scripts/sbom.py including fallback scan and failure branch."""
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
@@ -102,7 +102,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
             self.assertEqual(sbom.main(["--verify"]), 1)
         self.assertIn("FAIL", err_buf.getvalue())
 
-    def test_i18n_catalog_complete(self) -> None:
+    def test_each_locale_resolves_and_bad_file_lists_are_refused(self) -> None:
         """Cover 100% of scripts/i18n_catalog.py locales, formatting, and manifest validation."""
         self.assertEqual(len(i18n_catalog.LOCALES), 6)
         self.assertEqual(i18n_catalog.resolve_locale("en_US.UTF-8"), "en-US")
