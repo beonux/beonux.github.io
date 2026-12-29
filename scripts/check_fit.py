@@ -71,6 +71,8 @@ def misplaced(seen: list[float] | None, size: tuple[int, int]) -> list[str]:
 
 def measure(cdp: CDPClient, url: str) -> list[str]:
     """Open one page and look at it in every window."""
+    # Linux draws a bar beside the page, a Mac over it. Without it both measure the same page.
+    cdp.call("Emulation.setScrollbarsHidden", {"hidden": True})
     wrong = []
     for number, (width, height) in enumerate(sorted({*WINDOWS, *PLACES}, reverse=True)):
         cdp.call("Emulation.setDeviceMetricsOverride",

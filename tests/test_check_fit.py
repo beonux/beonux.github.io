@@ -55,12 +55,12 @@ class TestFit(unittest.TestCase):
         self.assertIn("/tour/ at 390 by 664: capture is 60 px too tall", report)
 
     def test_an_opening_out_of_place_is_named(self):
-        """A title that starts lower than on the other sites, and nothing else, is a fault."""
+        """A title that starts lower than on the other sites, and nothing else, is a fault. A scroll bar is not."""
         def opening(title):
             """An opening whose title starts at this height."""
-            return ('<style>.opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
+            return ('<style>::-webkit-scrollbar {width:15px} body {height:3000px} .opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
                     f'<h1 style="top:{title}px;font-size:20px">Title</h1><a class="btn" style="top:344px">Go</a>'
-                    '<div class="machines" style="left:275px;top:412px;width:890px;height:100px"></div></div>')
+                    '<div class="machines" style="left:calc(50% - 445px);top:412px;width:890px;height:100px"></div></div>')
         header = '<header class="site-header" style="height:65px"><a class="brand" style="position:absolute;left:79px">B</a></header>'
         places = {(1440, 900): check_fit.PLACES[1440, 900]}
         with mock.patch.object(check_fit, "PLACES", places), mock.patch.object(check_fit, "WINDOWS", ()), \
