@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release, code name Prodigy.
+- Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
 - Open with a real row of windows that carries on past the screen, in place of the laptop picture.

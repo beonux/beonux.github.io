@@ -9,7 +9,7 @@ Measured **36** built pages (18 EN, 18 FR). Failing pages: **0**.
 | `/everyday-problems/` | EN | 91.3 | 18w | 3 | 25w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/404/` | FR | 69.7 | 13w | 2 | 18w | 0.0% | y=272..402 | **PASS** | — |
 | `/fr/contact/` | FR | 80.3 | 16w | 3 | 28w | 0.0% | y=296..452 | **PASS** | — |
-| `/fr/everyday-problems/` | FR | 90.2 | 18w | 3 | 25w | 0.0% | y=296..462 | **PASS** | — |
+| `/fr/everyday-problems/` | FR | 89.9 | 17w | 3 | 25w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/go-back/` | FR | 81.7 | 18w | 4 | 26w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/` | FR | 95.1 | 16w | 4 | 4w | 5.6% | y=257..461 | **PASS** | — |
 | `/fr/intel-mac/` | FR | 84.3 | 19w | 4 | 31w | 0.0% | y=296..514 | **PASS** | — |
