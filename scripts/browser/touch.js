@@ -44,7 +44,18 @@
     const place = element.closest('header, footer, nav, dialog, main')?.tagName.toLowerCase() || 'body';
     return `${place} ${kind} "${(element.getAttribute('aria-label') || element.textContent || element.id).trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
   };
-  const small = new Map();
+  // Part of it lies past the edge of the screen, and no row can be swiped to bring it in.
+  const swiped = element => {
+    for (let part = element.parentElement; part; part = part.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(part).overflowX) && part.scrollWidth > part.clientWidth) return true;
+    }
+    return false;
+  };
+  const cutOff = element => {
+    const {left, right} = element.getBoundingClientRect();
+    return (right > innerWidth + 1 || left < -1) && right > 0 && left < innerWidth && !swiped(element);
+  };
+  const small = new Map(), cut = new Set();
   let checked = 0;
   const seen = new Set();
   const look = state => {
@@ -54,6 +65,7 @@
       if (!shown(target) || inSentence(element)) continue;
       seen.add(element);
       checked += 1;
+      if (cutOff(target)) cut.add(name(element));
       if (!bigEnough(target)) {
         const {width, height} = target.getBoundingClientRect();
         small.set(element, `${name(element)} ${Math.round(width)}x${Math.round(height)}${state}`);
@@ -85,7 +97,21 @@
   for (const sheet of document.styleSheets) visit(sheet.cssRules);
   const endless = [...document.querySelectorAll('video')].filter(film => shown(film) && !film.controls
     && !film.closest('figure, section, div')?.querySelector('button')).map(name);
+  // A word that a narrow column cuts in two. File names and addresses may break.
+  const broken = new Set();
+  const texts = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
+  for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+    const holder = text.parentElement;
+    if (!shown(holder) || holder.closest('pre, code, svg')) continue;
+    for (const word of text.data.matchAll(/(?<![^\s(«“"‘])\p{L}{4,}(?![^\s.,;:!?)»”"’…]|\.\p{L})/gu)) {
+      const range = document.createRange();
+      range.setStart(text, word.index);
+      range.setEnd(text, word.index + word[0].length);
+      const lines = [...range.getClientRects()];
+      if (lines.some(line => line.top > lines[0].top + lines[0].height / 2)) broken.add(word[0]);
+    }
+  }
   scrollTo(0, 0);
-  return {checked, small: [...small.values()], hoverOnly, endless,
+  return {checked, small: [...small.values()], hoverOnly, endless, broken: [...broken], cut: [...cut],
           sideways: document.documentElement.scrollWidth > innerWidth + 1};
 })()

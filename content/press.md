@@ -172,3 +172,33 @@ The pictures show how the controls work. To find out whether Wi-Fi or sound work
 
 </div>
 </section>
+<section class="guide-row comparison" id="credits">
+<h2>Photo credits</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Thank you to the photographers.</p>
+
+Eleven photographers gave the photos on this website to everyone. The licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), asks for no credit. We name them because the work is theirs.
+
+<table>
+<caption>Who took the photos</caption>
+<thead><tr><th scope="col">Photographer</th><th scope="col">Photo</th><th scope="col">Where you see it</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://unsplash.com/@teddykelley">Teddy Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Dog_Adventures_in_Nature_%28Unsplash%29.jpg">Dog Adventures in Nature</a></td><td>Wallpaper: Boat</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@jplenio">Johannes Plenio</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Johannes_Plenio_2017-05-24_%28Unsplash_qkfxBc2NQ18%29.jpg">Photo without a title</a></td><td>Wallpaper: Jetty</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@hannes_wolf">Hannes Wolf</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Peacocking_%28Unsplash%29.jpg">Peacocking</a></td><td>Wallpaper: Peacock</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@brisch27">Brigitta Schneiter</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Morning_mood_1_%28Unsplash%29.jpg">Morning mood</a></td><td>Wallpaper: Peak</td></tr>
+<tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/">Blue umbrella parachute</a></td><td>Wallpaper: Balloon</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@danielacuevas">Daniela Cuevas</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Cappadocia,_Turkey,_2015-06-09_%28Unsplash%29.jpg">Cappadocia</a></td><td>Browser window and film</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@vingtcent">Vincent Guth</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Vincent_Guth_2016_%28Unsplash%29.jpg">Vincent Guth 2016</a></td><td>Film in the video player</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@thkelley">Thomas Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_mountains_%28Unsplash%29.jpg">Hot air balloon in mountains</a></td><td>Film in the video player</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@sgabriel">Sebastien Gabriel</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg">Hot air balloon</a></td><td>Browser window and film</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@joemania">Joe Mania</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg">Desert Dunes</a></td><td>Browser window</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@ecasap">Elaine Casap</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg">Solo Adventures in the Desert</a></td><td>Browser window</td></tr>
+</tbody>
+</table>
+
+We cropped and coloured the wallpapers. The photographers have no part in Beonux and do not endorse it. The sixth wallpaper, Golden light, is our own drawing. The [full record](https://github.com/beonux/beonux-wallpapers/blob/d917b37918f9ed52d228e29c0875e0812085318f/CREDITS.md) has the date and the proof for each wallpaper.
+
+</div>
+</section>

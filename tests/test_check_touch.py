@@ -23,6 +23,11 @@ CHOICE = """<label style="display:inline-block;width:90px;height:44px"><input ty
 HOVER = "<style>.tip{opacity:0}.card:hover .tip{opacity:1}.card:hover .word,.card:focus .word{opacity:1}@media print{a:hover{display:none}}</style>"
 FILM = '<div><video width="200" height="100"></video></div>'
 WIDE = '<div style="width:2000px;height:10px"></div>'
+CUT = """<div style="overflow:clip"><button style="margin-left:300px;width:60px;height:44px">Pause</button></div>
+<div style="overflow-x:auto;white-space:nowrap"><a href="/" style="display:inline-block;width:300px;height:44px">Card</a>
+<a href="/" style="display:inline-block;width:300px;height:44px">Swipe</a></div>"""
+BROKEN = """<table style="width:60px;table-layout:fixed;overflow-wrap:anywhere"><tr><td>Peacocking<td>Boat</table>
+<p style="width:60px;overflow-wrap:anywhere">averylongfilename.toml</p>"""
 OPENED = """<button aria-expanded="false" style="width:60px;height:44px" onclick="const o=this.ariaExpanded==='true';
 this.ariaExpanded=String(!o);document.querySelector('#menu').hidden=o">Menu</button><div id="menu" hidden><a href="/">Inside</a></div>"""
 
@@ -52,13 +57,16 @@ class TestTouch(unittest.TestCase):
 
     def test_each_fault_is_named(self):
         """Every kind of fault fails the check with its page and screen."""
-        code, report = self.run_check({"small": SMALL, "hover": HOVER, "film": FILM, "wide": WIDE, "menu": OPENED})
+        code, report = self.run_check({"small": SMALL, "hover": HOVER, "film": FILM, "wide": WIDE, "word": BROKEN, "cut": CUT, "menu": OPENED})
         self.assertEqual(code, 1)
         for line in ('/small/ on a phone: under 44x44: nav a.tiny "Tiny"', "/small/ on a tablet: under 44x44",
                      "/hover/ on a phone: shown only on hover: .card:hover .tip", "/film/ on a phone: film without a stop button",
-                     "/wide/ on a phone: the page scrolls sideways", '/menu/ on a phone: under 44x44: body a "Inside"'):
+                     "/wide/ on a phone: the page scrolls sideways", "/word/ on a phone: a word is broken in two: Peacocking",
+                     '/cut/ on a small phone: cut off at the edge: body button "Pause"', '/menu/ on a phone: under 44x44: body a "Inside"'):
             self.assertIn(line, report)
         self.assertNotIn(".word", report)
+        self.assertNotIn("averylong", report)
+        self.assertNotIn("Swipe", report)
 
     def test_nothing_to_check_is_a_failure(self):
         """No page, or no Chrome, never counts as a pass."""

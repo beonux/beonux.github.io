@@ -1,11 +1,11 @@
 /* The homepage: a dark opening where the windows move, a reel, and sections that rise into view. */
-.home-story .prologue { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: clamp(1rem, 2.6svh, 2.5rem);
+.home-story .prologue { box-sizing: border-box; display: grid; justify-items: center; gap: clamp(1rem, 2.6svh, 2.5rem);
   margin-inline: calc((100% - 100cqi) / 2); padding: clamp(1.25rem, 3svh, 4.5rem) 0 1.75rem; overflow: clip;
   isolation: isolate; color: var(--ink); background: var(--bg-soft); }
 /* The header joins the opening for as long as it sits over it. */
 body:has(.prologue) .site-header:not(.over-content), .site-header.on-stage { background: var(--bg-soft); border-color: transparent; }
 .prologue-copy { display: grid; justify-items: center; gap: .6rem; padding-inline: 1.25rem; text-align: center; }
-main .edition-frame.home-story .prologue h1 { margin: 0; max-width: 18ch; font: 600 clamp(2.75rem, 6.4vw, 6rem)/1.02 var(--font-title); letter-spacing: -.045em; color: var(--ink); text-wrap: balance; }
+main .edition-frame.home-story .prologue h1 { margin: 0; max-width: 18ch; font: 600 clamp(2.75rem, min(6.4vw, 10svh), 6rem)/1.02 var(--font-title); letter-spacing: -.045em; color: var(--ink); text-wrap: balance; }
 .prologue .name { display: block; margin-bottom: .6rem; font: 600 clamp(1.25rem, 1.7vw, 1.6rem)/1.3 var(--font-display); letter-spacing: -.01em; }
 @media (min-width: 50.001rem) { main .edition-frame.home-story .prologue h1 { max-width: none; } }
 main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: var(--font-sans); letter-spacing: 0; margin: .35rem 0 0; max-width: 44ch; font-size: clamp(1.0625rem, 1.35vw, 1.35rem); line-height: 1.45; color: var(--ink-soft); text-wrap: balance; }
@@ -14,9 +14,14 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 .edition-frame .prologue .stage-note { max-width: none; margin: 0; padding-inline: 1.25rem; font-size: .9375rem; line-height: 1.5rem; text-align: center; color: var(--ink-soft); }
 .edition-frame .prologue .stage-note + .stage-note { margin-top: calc(-1 * clamp(1rem, 2.6svh, 2.5rem) + .25rem); }
 
+/* The opening is as tall as the window under the header. The words take what they need, and the computers take the
+   rest, so the moving picture is never cut off. scripts/check_fit.py measures it at common window sizes. */
+.opening { --free: calc(100svh - 4.125rem - clamp(1.25rem, 3svh, 4.5rem) - .75rem); box-sizing: border-box; width: 100%; display: grid; grid-template-rows: auto minmax(6rem, 1fr); justify-items: center; gap: clamp(.75rem, 2.6svh, 2.5rem);
+  height: min(var(--free), 26rem + max(61.8cqi, min(94cqi, 34rem)) / 1.875); }
+.room { container-type: size; width: 100%; display: grid; place-items: center; }
 /* Seen straight on: the laptop is the display divided by the golden ratio, stands in front of its
    lower corner on the same ground, and the pair takes the golden share of the page. */
-.machines { position: relative; width: min(61.8cqi, 187svh - 46.5rem, 100rem); min-width: min(94cqi, 34rem); aspect-ratio: 4444 / 2370; margin: 0; }
+.machines { position: relative; width: min(max(61.8cqw, min(94cqw, 34rem)), 187.5cqh, 100rem); aspect-ratio: 4444 / 2370; margin: 0; }
 .machines::after { content: ""; position: absolute; inset: auto 3% -1.6% 1%; height: 3.4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(30 22 14 / .3), transparent); z-index: -1; }
 .machine { position: absolute; bottom: 0; isolation: isolate; }
 .machine.display { left: 29.34%; width: 70.66%; }
@@ -55,15 +60,17 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 :root[data-theme="dark"] .look-light { display: none; }
 :root[data-theme="dark"] .look-dark { display: block; }
 
-.motion-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.motion-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .motion-toggle[hidden], .reel-controls[hidden] { display: none; }
 .motion-toggle .when-paused, .motion-toggle[aria-pressed="true"] .when-moving { display: none; }
 .motion-toggle[aria-pressed="true"] .when-paused { display: inline; }
-.machines .motion-toggle { position: absolute; right: 0; bottom: 0; }
+.machines .motion-toggle { position: absolute; right: 0; bottom: 0; z-index: 1; }
+@container (max-height: 7rem) { .machines .motion-toggle { right: -48px; } }
 
 .edition-frame .machines .press { position: absolute; right: 56px; bottom: 0; height: 44px; display: flex; align-items: center; gap: .4rem; margin: 0; }
 .press kbd { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: .5rem; font: 550 1rem/1 var(--font-sans); color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--line); }
 @media (max-width: 62rem) { .edition-frame .machines .press { display: none; } }
+@container (max-height: 18rem) { .edition-frame .machines .press { display: none; } }
 
 .statement { width: var(--edition-width); margin-inline: auto; padding-block: clamp(6rem, 20svh, 14rem); }
 main .edition-frame.home-story .statement h2 { margin: 0 0 1rem; font: 600 1.25rem/1.625rem var(--font-display); color: var(--accent); }
@@ -76,7 +83,7 @@ main .edition-frame.home-story .statement h2 { margin: 0 0 1rem; font: 600 1.25r
 main .edition-frame.home-story .reel h2 { width: var(--edition-width); margin: 0 auto clamp(1.5rem, 4svh, 3rem); max-width: none; font: 600 clamp(2rem, 4.4vw, 4rem)/1.05 var(--font-title); letter-spacing: -.04em; }
 .reel-track { position: relative; display: flex; gap: clamp(.75rem, 1.4vw, 1.25rem); overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc((100cqi - var(--edition-width)) / 2); }
 .reel-track::-webkit-scrollbar { display: none; }
-.reel-card { position: relative; flex: 0 0 var(--edition-width); container-type: inline-size; box-sizing: border-box; height: clamp(30rem, 74svh, 46rem); overflow: hidden; border-radius: 1.75rem; scroll-snap-align: center;
+.reel-card { position: relative; flex: 0 0 var(--edition-width); container-type: inline-size; box-sizing: border-box; height: min(clamp(30rem, 74svh, 46rem), max(30rem, 100svh - 5rem)); overflow: hidden; border-radius: 1.75rem; scroll-snap-align: center;
   --ink: #f4f3fa; --ink-soft: #cfccdc; color: var(--ink); background: #101019 url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp") center/cover; }
 .card-copy { position: relative; z-index: 1; padding: clamp(1.75rem, 4cqi, 3.5rem); }
 main .edition-frame.home-story .reel-card h3 { margin: 0; max-width: 18ch; font: 600 clamp(2rem, 4.6cqi, 4rem)/1.04 var(--font-title); letter-spacing: -.04em; color: var(--ink); }
@@ -103,6 +110,7 @@ main .edition-frame.home-story .card-private p + h3 { margin-top: clamp(1.5rem, 
 .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--ink-soft); transition: width 300ms; }
 .dots button[aria-current]::before { width: 40px; background: var(--ink); }
 .dots button[aria-current] { padding-inline: 6px; }
+@media (max-width: 24rem) { .reel-controls { gap: .25rem; } .dots { padding-inline: 0; } .dots button[aria-current]::before { width: 24px; } }
 
 .gallery-heading { align-items: end; }
 main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25rem/1.625rem var(--font-display); color: var(--accent); }
@@ -120,12 +128,20 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
 .home-film { padding-bottom: clamp(3rem, 8svh, 6rem); }
 
 @media (max-width: 50rem) {
-  .home-story .prologue { min-height: 0; padding-top: 2rem; }
-  .machines { width: 94cqi; }
-  .reel-card { height: 34rem; }
+  .home-story .prologue { min-height: 0; }
+  .machines { width: min(94cqw, 187.5cqh); }
+  .reel-card { height: min(34rem, 100svh - 5rem); }
   .card-row > img { width: 583%; left: -128%; }
   .card-find > img { transform: none; translate: 0 34%; object-position: 31% 50%; }
   .card-quiet > img { width: 150%; left: 6%; translate: 0; bottom: 12%; }
+}
+/* A phone on its side: words on the left, computers on the right. */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .opening { height: auto; grid-template: auto / 1fr 1fr; align-items: center; }
+  .room { height: var(--free); align-self: start; }
+  .machines { width: min(94cqw, 187.5cqh); }
+  main .edition-frame.home-story .prologue h1 { font-size: 1.75rem; }
+  main .edition-frame.home-story .prologue .lead { font-size: 1rem; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   /* Option, Command and right arrow, five times: the laptop's row moves to its last window, the next press goes

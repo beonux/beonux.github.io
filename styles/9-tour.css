@@ -1,6 +1,6 @@
 /* The desktop tour: one idea, one large line and one picture at a time. */
 .tour-guide .tour-opening { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 1.25rem; padding-block: clamp(3rem, 9svh, 6rem) 0; border: 0; text-align: center; }
-main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: clamp(2.75rem, min(6.4vw, 10svh), 6rem); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
 .tour-guide .tour-opening .crumbs { justify-content: center; }
 .tour-guide .tour-opening .lead { max-width: 34ch; text-wrap: balance; }
 .tour-guide .tour-chapter { grid-template-columns: minmax(0,1fr); justify-items: center; row-gap: 1.1rem; padding-block: clamp(4rem, 14svh, 9rem); border: 0; text-align: center; }
@@ -9,6 +9,8 @@ main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: cl
 .edition-frame.tour-guide .tour-chapter > p.tagline, .edition-frame.tour-guide .window-study p.tagline { max-width: 21ch; font-size: clamp(2.25rem, 5.4vw, 5rem); line-height: 1.04; letter-spacing: -.04em; }
 .tour-guide .tour-chapter > .btn { justify-self: center; margin-top: .75rem; }
 .tour-guide .tour-chapter > .capture { margin-top: clamp(1.5rem, 5svh, 3.5rem); }
+/* A capture and its caption fit under the header, like the film. */
+@media screen { .tour-guide .tour-chapter .capture { width: min(100%, (100svh - 9rem) * 16 / 9); min-width: min(100%, 20rem); margin-inline: auto; } }
 .tour-guide .control-detail img { border-radius: 1.25rem; }
 .tour-guide .capture-disclosure { width: 100%; }
 .tour-guide .capture-disclosure ol { display: inline-block; max-width: 60ch; text-align: start; }

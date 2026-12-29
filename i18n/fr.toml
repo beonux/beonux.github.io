@@ -42,6 +42,7 @@ go_back = "Revenir à Windows ou à macOS"
 scrolling_windows = "Comprendre les fenêtres défilantes"
 privacy = "Vie privée"
 how_we_prepared_these_guides = "Sources et rédaction des guides"
+photo_credits = "Crédits photo"
 
 [guide_intro]
 check_these_during_the_live = "À vérifier pendant l’essai"

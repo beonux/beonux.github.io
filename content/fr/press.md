@@ -172,3 +172,33 @@ Ces vues montrent les commandes du bureau. Pour savoir si le Wi-Fi ou le son fon
 
 </div>
 </section>
+<section class="guide-row comparison" id="credits">
+<h2>Crédits photo</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Merci aux photographes.</p>
+
+Onze photographes ont offert à tous les photos de ce site. La licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), ne demande aucune mention. Nous les nommons parce que ce travail est le leur.
+
+<table>
+<caption>Qui a pris les photos</caption>
+<thead><tr><th scope="col">Photographe</th><th scope="col">Photo</th><th scope="col">Où la voir</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://unsplash.com/@teddykelley">Teddy Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Dog_Adventures_in_Nature_%28Unsplash%29.jpg" lang="en">Dog Adventures in Nature</a></td><td>Fond d’écran : Barque</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@jplenio">Johannes Plenio</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Johannes_Plenio_2017-05-24_%28Unsplash_qkfxBc2NQ18%29.jpg">Photo sans titre</a></td><td>Fond d’écran : Ponton</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@hannes_wolf">Hannes Wolf</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Peacocking_%28Unsplash%29.jpg" lang="en">Peacocking</a></td><td>Fond d’écran : Paon</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@brisch27">Brigitta Schneiter</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Morning_mood_1_%28Unsplash%29.jpg" lang="en">Morning mood</a></td><td>Fond d’écran : Sommet</td></tr>
+<tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/" lang="en">Blue umbrella parachute</a></td><td>Fond d’écran : Ballon</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@danielacuevas">Daniela Cuevas</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Cappadocia,_Turkey,_2015-06-09_%28Unsplash%29.jpg" lang="en">Cappadocia</a></td><td>Fenêtre du navigateur et film</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@vingtcent">Vincent Guth</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Vincent_Guth_2016_%28Unsplash%29.jpg" lang="en">Vincent Guth 2016</a></td><td>Film du lecteur vidéo</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@thkelley">Thomas Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_mountains_%28Unsplash%29.jpg" lang="en">Hot air balloon in mountains</a></td><td>Film du lecteur vidéo</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@sgabriel">Sebastien Gabriel</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg" lang="en">Hot air balloon</a></td><td>Fenêtre du navigateur et film</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@joemania">Joe Mania</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg" lang="en">Desert Dunes</a></td><td>Fenêtre du navigateur</td></tr>
+<tr><th scope="row"><a href="https://unsplash.com/@ecasap">Elaine Casap</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg" lang="en">Solo Adventures in the Desert</a></td><td>Fenêtre du navigateur</td></tr>
+</tbody>
+</table>
+
+Nous avons recadré et recoloré les fonds d’écran. Les photographes ne participent pas à Beonux et ne le recommandent pas. Le sixième fond, Lumière dorée, est notre propre dessin. Le [registre complet](https://github.com/beonux/beonux-wallpapers/blob/d917b37918f9ed52d228e29c0875e0812085318f/CREDITS.md) donne la date et la preuve pour chaque fond.
+
+</div>
+</section>
