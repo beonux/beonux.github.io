@@ -41,7 +41,9 @@ class TestBench(unittest.TestCase):
         """The time comes from the step itself, and a step that fails stops the measurement."""
         with mock.patch.object(bench, "RUNS", 3):
             quick, slow = (bench.measure([sys.executable, "-c", f"import time; time.sleep({pause})"]) for pause in (0, 0.4))
-        self.assertGreater(slow["ms"], quick["ms"] + 300)
+        # A busy computer makes both longer. The slow step is never shorter than its pause.
+        self.assertGreaterEqual(slow["ms"], 400)
+        self.assertGreater(slow["ms"], quick["ms"])
         self.assertGreater(slow["yardsticks"], quick["yardsticks"])
         with self.assertRaises(bench.subprocess.CalledProcessError):
             bench.run([sys.executable, "-c", "raise SystemExit(3)"])
