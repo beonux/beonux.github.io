@@ -1,5 +1,6 @@
 """The check on the names of functions and tests."""
 import contextlib
+import importlib
 import io
 import runpy
 import subprocess
@@ -11,7 +12,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import check_names
+check_names = importlib.import_module("check_names")
 
 FOUND = (
     (".py", "def width():\n    async def reads(): ...\ndef test_a_b_c(): ...", ["width", "reads"], ["test_a_b_c"]),
