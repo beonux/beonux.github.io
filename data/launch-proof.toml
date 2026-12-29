@@ -1,0 +1,178 @@
+# Launch-day statements that depend on the image. Production stays closed until each has evidence:
+# add proof = "https://..." (a run or a report naming the model and image) and checked = the date.
+# scripts/check-launch-proof.py checks the words in both languages on every build.
+
+[[statement]]
+id = "download"
+page = "release"
+en = "[Download from GitHub](https://github.com/beonux/beonux-iso/releases/latest)"
+fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-iso/releases/latest)"
+needs = "a published, signed image at this address (a preview release does not appear there), in both versions, each with its .sha256 and .sig file (beonux-core P0.7)"
+
+[[statement]]
+id = "signature"
+page = "release"
+en = "Two minutes to know the file is ours."
+fr = "Deux minutes pour savoir qu’elle vient de nous."
+needs = "the published key, and the commands on the page run against the published files (beonux-core P0.7)"
+
+[[statement]]
+id = "t2-drivers"
+page = "intel-mac"
+en = "Beonux includes the drivers these Macs need for the keyboard, trackpad and sound."
+fr = "Beonux contient les pilotes qu’il faut à ces Mac pour le clavier, le pavé tactile et le son."
+needs = "an installed system on a named Mac with a T2 chip: keyboard, trackpad and sound (beonux-core P1.38 and P1.39, tests 2 and 4)"
+
+[[statement]]
+id = "t2-wifi"
+page = "intel-mac"
+en = "You copy them from your own macOS"
+fr = "Vous les copiez depuis votre propre macOS"
+needs = "the copy steps written down and followed on a named Mac with a T2 chip (beonux-core P1.39, test 3)"
+
+[[statement]]
+id = "intel-mac"
+page = "live-usb"
+en = "Should run on most models from late 2013 to 2020. We haven’t tried one yet."
+fr = "Devrait marcher sur la plupart des modèles de fin 2013 à 2020. Nous n’en avons encore essayé aucun."
+needs = "one named Intel Mac without a T2 chip, started from USB and from its own disk (beonux-core P1.39, test 1)"
+
+[[statement]]
+id = "sound"
+page = "live-usb"
+en = "Built in for laptops, desktop PCs and Intel Macs"
+fr = "Inclus pour les portables, les PC de bureau et les Mac Intel"
+needs = "sound and microphone on a named recent laptop, a desktop PC and an Intel Mac (beonux-core P1.38 and P1.39, test 4)"
+
+[[statement]]
+id = "wireless"
+page = "live-usb"
+en = "Built in for the most common makes."
+fr = "Inclus pour les marques les plus courantes."
+needs = "Wi-Fi and Bluetooth on named Intel and AMD computers (beonux-core P1.39, test 3)"
+
+[[statement]]
+id = "printing"
+page = "live-usb"
+en = "Modern printers work over USB or the network, with no driver to install."
+fr = "Les imprimantes récentes marchent en USB ou par le réseau, sans pilote à installer."
+needs = "one real page printed over USB and one over the network, with the printer named (beonux-core P1.39, test 6)"
+
+[[statement]]
+id = "webcam"
+page = "live-usb"
+en = "Most USB and laptop cameras"
+fr = "La plupart des caméras USB et de portable"
+needs = "a USB camera and a laptop camera, each in a call (beonux-core P1.39, test 4)"
+
+[[statement]]
+id = "sleep"
+page = "live-usb"
+en = "The screen locks before the computer sleeps."
+fr = "L’écran se verrouille avant la mise en veille."
+needs = "sleep and wake on named computers, with the lock seen first (beonux-core P1.39, test 5)"
+
+[[statement]]
+id = "encryption"
+page = "live-usb"
+en = "The installer can protect your disk with a passphrase."
+fr = "L’installateur peut protéger le disque par une phrase secrète."
+needs = "an encrypted disk on a named computer, opened with the passphrase and with the recovery key, after the start screen shows its question (beonux-core P0.6 and P1.39, test 8)"
+
+[[statement]]
+id = "disk"
+page = "live-usb"
+en = "At least 30 GB, on a drive you can erase"
+fr = "Au moins 30 Go, sur un disque que vous pouvez effacer"
+needs = "an installation on a disk of this size, and the least memory added to this table (beonux-core P1.39, tests 1 and 11)"
+
+[[statement]]
+id = "install"
+page = "live-usb"
+en = "The installer takes over an entire drive and erases what’s on it."
+fr = "L’installateur prend tout un disque et efface son contenu."
+needs = "an installation from the published image to a real computer’s own disk, then a start from it (beonux-core P1.39, test 1)"
+
+[[statement]]
+id = "fallback"
+page = "platform"
+en = "Beonux then starts the old version, with your files as they were."
+fr = "Beonux lance alors l’ancienne, avec vos fichiers intacts."
+needs = "an update that can’t start, tried with --try-once on a real computer, then the old version after switching off and on, with the files unchanged (beonux-core P1.39, test 7)"
+
+[[statement]]
+id = "go-back"
+page = "platform"
+en = "If not, restart and you are back where you were."
+fr = "Sinon, redémarrez : vous retrouvez la version d’avant."
+needs = "an update tried once, kept, refused and undone with these commands on a real computer (beonux-core P1.39, test 7)"
+
+[[statement]]
+id = "test-list"
+page = "release"
+en = "list every test of this version, with the ones still open."
+fr = "montre chaque test de cette version, et ceux qui restent ouverts."
+needs = "the link on the release, system and press pages moved from the 0.0.1 draft to the test list of the released version"
+
+[[statement]]
+id = "mac-table"
+page = "intel-mac"
+en = "If yours is in the last column, you [change one setting first](#t2)."
+fr = "Si le vôtre est dans la dernière colonne, [changez d’abord un réglage](#t2)."
+needs = "a start from USB on named Macs from this table, with the tested ones marked in it"
+
+[[statement]]
+id = "app-store"
+page = "solutions"
+en = "For other apps, open Bazaar, the app store, and search"
+fr = "Pour les autres applis, ouvrez Bazaar, la boutique, et cherchez"
+needs = "LibreOffice and Firefox installed from Bazaar without a command"
+
+[[statement]]
+id = "press-kit"
+page = "press"
+en = "has the facts, the logo and a guide for reviewers."
+fr = "contient les faits, le logo et un guide de test."
+needs = "the link moved to the released press kit, which no longer says source preview"
+
+[[statement]]
+id = "connections"
+page = "privacy"
+en = "This list may not be complete yet."
+fr = "Cette liste n’est peut-être pas encore complète."
+needs = "one hour of network traffic from a fresh system, then a complete list in place of this sentence (beonux-core P1.39, test 10)"
+
+[[statement]]
+id = "name-lookups"
+page = "privacy"
+en = "your router looks up their addresses."
+fr = "votre box cherche leurs adresses."
+needs = "a recording of the first hour of an image with the new default, showing no lookup at Cloudflare, and the switch in System Settings seen working"
+
+[[statement]]
+id = "shortcuts"
+page = "scrolling-windows"
+en = "**⌥ ⌘ + F:** give a window the full width."
+fr = "**⌥ ⌘ + F :** lui donner toute la largeur."
+needs = "every shortcut on the homepage, the tour and this page pressed on the final image, with its number"
+
+[[statement]]
+id = "solved"
+page = "everyday-problems"
+en = "Four solved, four in part, two not yet."
+fr = "Quatre réglés, quatre en partie, deux pas encore."
+needs = "an image number for each of the four problems marked solved"
+
+[[statement]]
+id = "recording"
+page = "privacy"
+en = "We also recorded two test versions, for about an hour each."
+fr = "Nous avons aussi enregistré deux versions d’essai, environ une heure chacune."
+needs = "the recording repeated on the final image, with the store closed, open and in use"
+
+[[statement]]
+id = "update-settings"
+page = "platform"
+en = "Open System Settings, General, then Updates."
+fr = "Ouvrez Paramètres système, Général, puis Mises à jour."
+needs = "a person installs, tries, keeps and undoes a real new version from System Settings (unit tests cover the buttons and an image test the command, but no version has been released yet)"

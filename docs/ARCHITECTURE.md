@@ -69,4 +69,6 @@ fingerprint of a file.
 3. **Zero Listening Ports:** No runtime component opens an unauthenticated
    network listener.
 4. **100% Verification Discipline:** Automated tests, formal proofs, fuzzing,
-   linting, and benchmarks run as blocking CI gates.
+   linting and benchmarks run as blocking CI gates. CI measures each change
+   against the version before it, on one computer. `make bench` compares with
+   the record of the maintainer's computer, and shows a slow drift.

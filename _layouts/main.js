@@ -15,6 +15,92 @@
     }
   }
 
+  /* A button that holds moving pictures still, and remembers that it was asked to. */
+  function pauseButton(button, onChange) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      onChange(paused);
+    });
+  }
+
+  /* One motion drives both screens; it rests when nobody can see it. */
+  function enableStage(stage) {
+    var held = false;
+    var seen = false;
+    var film = stage.querySelector('video');
+    function settle() {
+      var paused = held || !seen;
+      stage.classList.toggle('paused', paused);
+      if (paused) film.pause(); else film.play().catch(function () { /* The still stays in its place. */ });
+    }
+    pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
+    stage.classList.add('moving');
+  }
+
+  function enableReel(reel, still) {
+    var track = reel.querySelector('.reel-track');
+    var cards = Array.from(track.children);
+    var controls = reel.querySelector('.reel-controls');
+    var toggle = controls.querySelector('.motion-toggle');
+    var current = 0;
+    var held = still;
+    var seen = false;
+    function show(index) {
+      var card = cards[index];
+      track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: still ? 'instant' : 'smooth' });
+    }
+    function mark(index) {
+      current = index;
+      cards.forEach(function (card, i) { card.classList.toggle('current', i === index); });
+      dots.forEach(function (dot, i) { if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+    }
+    function hold(value) {
+      held = value;
+      toggle.setAttribute('aria-pressed', String(value));
+      reel.classList.toggle('paused', value);
+    }
+    var dots = cards.map(function (card, index) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', controls.dataset.label + ' ' + (index + 1));
+      dot.addEventListener('click', function () { hold(true); show(index); });
+      controls.querySelector('.dots').appendChild(dot);
+      return dot;
+    });
+    controls.hidden = false;
+    mark(0);
+    if (still) toggle.hidden = true; else pauseButton(toggle, hold);
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (name) {
+      track.addEventListener(name, function (event) {
+        /* Scrolling down the page is not a touch of the reel. */
+        if (name !== 'wheel' || Math.abs(event.deltaX) > Math.abs(event.deltaY)) hold(true);
+      }, { passive: true });
+    });
+    track.addEventListener('scroll', function () {
+      var middle = track.scrollLeft + track.clientWidth / 2;
+      var index = cards.findIndex(function (card) { return card.offsetLeft + card.offsetWidth + 20 > middle; });
+      if (index >= 0 && index !== current) mark(index);
+    }, { passive: true });
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }, { threshold: .5 }).observe(track);
+    if (!still) setInterval(function () { if (seen && !held) show((current + 1) % cards.length); }, 6500);
+  }
+
+  function enableHomepage() {
+    if (!('IntersectionObserver' in window)) return;
+    var still = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    var stage = document.querySelector('[data-stage]');
+    var reel = document.querySelector('.reel');
+    var opening = document.querySelector('.prologue');
+    if (opening) new IntersectionObserver(function (entries) {
+      document.querySelector('.site-header').classList.toggle('on-stage', entries[0].isIntersecting);
+    }, { rootMargin: '0px 0px -95% 0px' }).observe(opening);
+    if (stage && !still) enableStage(stage);
+    if (reel) enableReel(reel, still);
+  }
+
   ready(function () {
     var root = document.documentElement;
 
@@ -40,6 +126,7 @@
     }
 
     enableSearch();
+    enableHomepage();
 
     var track = document.getElementById('desktop-gallery');
     if (track) {
@@ -47,7 +134,8 @@
       var previous = controls.querySelector('[data-direction="-1"]');
       var next = controls.querySelector('[data-direction="1"]');
       function updateGallery() {
-        previous.disabled = track.scrollLeft <= 2;
+        /* The first card rests a few pixels in, where the scroll snaps. */
+        previous.disabled = track.scrollLeft <= 6;
         next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 2;
       }
       controls.hidden = false;
@@ -137,8 +225,8 @@
       var order = ['system', 'light', 'dark'];
       var labels = {
         system: modeState.textContent.trim(),
-        light: mode.getAttribute('data-label-light') || 'Light',
-        dark: mode.getAttribute('data-label-dark') || 'Dark'
+        light: mode.getAttribute('data-label-light'),
+        dark: mode.getAttribute('data-label-dark')
       };
 
       var current = function () {

@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -42,19 +42,19 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_footer_note: "Code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Beonux project brief | Desktop evidence and pilot tests"
-description: "Beonux in brief: what the Linux desktop does today, what still needs proof, real 5K captures, the press kit and how to run a pilot."
+title: "Beonux press kit | Facts, pictures and who makes it"
+description: "Facts for journalists and partners: what the Beonux Linux desktop is, who makes it, its price and licences, real 5K captures and the press kit."
 layout: "page"
 nav_press: "true"
-eyebrow: "Project brief"
-headline: "Look closely. That’s the point."
-lead: "Beonux is a Linux desktop built around the person using it. Here is what runs today, what we still have to prove and everything you need to tell the story."
+eyebrow: "Press and partners"
+headline: "The facts about Beonux."
+lead: "What it is, who makes it, what it costs and where to find real pictures. Everything here is free to quote."
 tour_label: "Desktop tour"
 en_path: "/press/"
 fr_path: "/fr/press/"
@@ -62,15 +62,40 @@ chapter_anchor: "preview"
 chapter_cta: "Explore the project"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#preview">The running desktop</a><a href="#pilot">A small pilot</a><a href="#milestones">Before a rollout</a><a href="#partners">Press and partners</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#facts">Key facts</a><a href="#preview">The running desktop</a><a href="#pilot">A first test</a><a href="#milestones">Before a rollout</a><a href="#partners">Press and partners</a></nav>
+
+<section class="guide-row comparison" id="facts">
+<h2>Key facts</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Beonux in one minute.</p>
+
+<table>
+<caption>Beonux at a glance</caption>
+<thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><th scope="row">What is it?</th><td>A Linux desktop where windows sit in one long row and keep their width</td></tr>
+<tr><th scope="row">Who is it for?</th><td>People who keep many windows open, on a PC or an Intel Mac</td></tr>
+<tr><th scope="row">Price</th><td>Free</td></tr>
+<tr><th scope="row">Version</th><td>0.0.1, named Prodigy</td></tr>
+<tr><th scope="row">Maker</th><td><a href="https://sebastienrousseau.com/">Sebastien Rousseau</a>, who maintains the project</td></tr>
+<tr><th scope="row">Licence</th><td>MIT or Apache-2.0 for our own code. The icons are ours, all rights reserved. Fonts and bundled software keep their own licences.</td></tr>
+<tr><th scope="row">Built on</th><td>Arch Linux packages, the CachyOS kernel and our own window manager, whose scrolling row follows <a href="https://github.com/niri-wm/niri">niri</a></td></tr>
+<tr><th scope="row">Support period</th><td>Not set yet</td></tr>
+<tr><th scope="row">Press contact</th><td><a href="mailto:press@beonux.com">press@beonux.com</a></td></tr>
+</tbody>
+</table>
+
+</div>
+</section>
 
 <section class="guide-row" id="preview">
 <h2>The running desktop</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Real pixels. Real desktop.</p>
+<p class="tagline">Real captures, at full size.</p>
 
-Every picture of the desktop is a capture of Beonux running, not a mock-up. Open them at full size and look around. Start with the [tour](/tour/) or the [4K demo](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif).
+The full-size captures show Beonux running. The moving windows on the homepage and in the tour film are drawn, so please print the captures instead. Start with the [tour](/tour/) or the [4K demo](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif).
 
 The [source code](https://github.com/beonux) is public, from the image to the icons. You can also read [how we recorded the captures](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md).
 
@@ -78,10 +103,10 @@ The [source code](https://github.com/beonux) is public, from the image to the ic
 </section>
 
 <section class="guide-row" id="pilot">
-<h2>A small pilot</h2>
+<h2>A first test</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">One person. One real day.</p>
+<p class="tagline">Try it with one person first.</p>
 
 Pick someone who keeps a lot of windows open. Give them one machine and one task they do every day. Then watch, and write down where they pause.
 
@@ -112,9 +137,9 @@ Figure 1. Plan a pilot - one person tries one daily task, and you write down whe
 <h2>Before a rollout</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Ask for proof. We do.</p>
+<p class="tagline">What to check before a team uses it.</p>
 
-Before you give Beonux to a team, look for a signed image and results from your exact hardware. Neither exists yet.
+Before you give Beonux to a team, test it on your exact hardware. This is a first release, and it has no support period yet.
 
 Then test the thing that matters most. Save a file, install an update, go back and open the file again. The [release checklist](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) covers each step.
 
@@ -125,9 +150,9 @@ Then test the thing that matters most. Save a file, install an update, go back a
 <h2>Press and partners</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Everything for your story.</p>
+<p class="tagline">The logo, the facts and a guide for reviewers.</p>
 
-The [press kit](https://github.com/beonux/beonux-press/tree/cbbbfe6e1f3b533009a2b45c0b055fb24a29baaf) has the facts, the logo and a guide for reviewers. Want to test Beonux on your hardware? [Write to us](/contact/) and tell us what you’d like to learn.
+The [press kit](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9) has the facts, the logo and a guide for reviewers. Want to test Beonux on your hardware? [Write to us](/contact/) and tell us what you’d like to learn.
 
 </div>
 </section>
@@ -135,11 +160,11 @@ The [press kit](https://github.com/beonux/beonux-press/tree/cbbbfe6e1f3b533009a2
 <h2>How we made this</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Real captures. Clear limits.</p>
+<p class="tagline">How we took the pictures and wrote the guides.</p>
 
 The six 5,120 × 2,880 captures came from a software-rendered Linux arm64 session. The launcher showed sample app entries. The session had no network or audio devices.
 
-The opening picture shows a separate session, with a sample novel, a file manager and an added editor. The laptop is drawn and is no real model. Its screen is one real capture. The windows outside the screen are captures too, placed where the row puts them.
+The moving windows on the homepage and in the tour film are drawn. They hold sample text, and photos and a film that anyone may reuse. The laptop and the display are drawn too, and are no real models.
 
 The pictures show how the controls work. To find out whether Wi-Fi or sound works on your Mac or PC, use the [USB test guide](/live-usb/). The [capture notes](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) list the setup and render steps.
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from devtools import CDPClient, find_browser, headless_page, serve
+from devtools import CDPClient, find_browser, headless_page, serve, wait_until_loaded
 
 SCRIPTS = Path(__file__).resolve().parent / "browser"
 LAYOUT_JS = (SCRIPTS / "layout.js").read_text(encoding="utf-8")
@@ -45,17 +45,6 @@ def verify_local_search(cdp: CDPClient, route: str) -> dict:
     if isinstance(observation, dict):
         return observation
     raise RuntimeError(f"Search regression on {route}: {result['result']}")
-
-
-def wait_until_loaded(cdp: CDPClient, url: str, timeout: float = 15) -> None:
-    """Poll for the load event, which also works on a page whose own scripts are off."""
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
-        state = cdp.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True})
-        if state.get("result", {}).get("value") == "complete":
-            return
-        time.sleep(0.02)
-    raise RuntimeError(f"{url} did not finish loading in {timeout} seconds")
 
 
 def inspect(cdp: CDPClient, url: str, width: int, height: int, js_enabled: bool = True) -> dict:

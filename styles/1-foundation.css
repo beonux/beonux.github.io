@@ -314,38 +314,5 @@
     width: min(100% - 2rem, 72rem);
     margin-inline: auto;
   }
-
-  .section:where(:not(pre *)) {
-    padding-block: var(--section-y);
-  }
-
-  .stack > * + * {
-    margin-block-start: var(--gap);
-  }
-
-  .prose {
-    max-width: var(--measure);
-  }
-
-  .prose > * + * {
-    margin-block-start: 1em;
-  }
-
-  /* 1.4.8 Visual Presentation (AAA): paragraph spacing at least 1.5x line
-     spacing. The `> * + *` rule above cannot deliver it - ssg wraps rendered
-     Markdown in its own element, so that selector matches the wrapper and
-     every paragraph inside it stays at 0. Lucid hit this first; these are the
-     same themes' version of it, found when the browser gate was widened from
-     three themes to nine. `lh` states the requirement exactly; the em value is
-     the fallback and clears 1.5x line-height for this theme's own metrics. */
-  .prose :where(p, ul, ol, pre, blockquote, table, dl, figure)
-    + :where(p, ul, ol, pre, blockquote, table, dl, figure) {
-    margin-block-start: 2.7em;
-    margin-block-start: 1.6lh;
-  }
-
-  .prose h2 {
-    margin-block-start: 1.8em;
-  }
 }
 

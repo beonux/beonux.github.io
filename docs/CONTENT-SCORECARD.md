@@ -4,12 +4,12 @@ Reviewed on 26 December 2026 for the local 0.0.1 preview. The question was wheth
 
 ## Editorial sign-off
 
-A person read the whole site on the preview and approved its text, diagrams' captions included.
+The owner approved the English and French text of every page on 29 December 2026, from an A4 copy of the site. The text describes launch day; `data/launch-proof.toml` lists what still needs evidence.
 
 | Language | Reviewer | Date | Revision |
 | --- | --- | --- | --- |
-| English | Sebastien Rousseau | 2026-12-27 | `39b7d37` |
-| French | Sebastien Rousseau | 2026-12-27 | `39b7d37` |
+| English | Sebastien Rousseau | 2026-12-28 | `0000000` |
+| French | Sebastien Rousseau | 2026-12-28 | `0000000` |
 
 ## How the grades work
 

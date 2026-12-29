@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -42,7 +42,7 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_footer_note: "Code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
@@ -53,69 +53,36 @@ description: "See how Beonux keeps system files read-only, prepares each update 
 layout: "page"
 nav_platform: "true"
 eyebrow: "System architecture"
-headline: "Steady underneath. Free on top."
-lead: "The best system is one you rarely think about. Beonux keeps its own files read-only, puts updates in a second copy and gives your documents a space apart."
+headline: "Change your mind. Your system won’t mind."
+lead: "Beonux keeps its own files read-only and puts each update in a second copy. If an update goes wrong, you go back. Your documents stay where they are."
 tour_label: "Desktop tour"
 en_path: "/platform/"
 fr_path: "/fr/platform/"
-chapter_anchor: "processors"
-chapter_cta: "Inspect the system"
+chapter_anchor: "update"
+chapter_cta: "See how an update works"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#processors">Processor builds</a><a href="#storage">Storage</a><a href="#update">System updates</a><a href="#ssh">Post-quantum SSH</a><a href="#inspect">Inspect your machine</a></nav>
-
-<section class="guide-row" id="daily">
-<h2>Read-only system</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">The system stays put. You don’t have to.</p>
-
-Install, remove, experiment. An ordinary app can’t rewrite the protected system files, so your tools can change while the foundation holds still.
-
-It can still change documents your account can edit. Keep a separate copy of anything you’d miss.
-
-</div>
-</section>
-
-<section class="guide-row" id="processors">
-<h2>Processor builds</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Two builds. One fits you.</p>
-
-Beonux uses the CachyOS kernel and comes in two builds. The x86-64-v3 build is for compatible Intel and AMD processors. The znver4 build is for AMD Zen 4 and Zen 5.
-
-We haven’t published speed results yet. When we do, they’ll name the machine and the test.
-
-</div>
-</section>
-
-<section class="guide-row" id="storage">
-<h2>Storage</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">The system here. Your life there.</p>
-
-Your photos and projects never share a space with system files. The system lives in `/usr`, a sealed, read-only image. Your files live on ordinary writable storage.
-
-As the system reads itself, the kernel checks each block against a trusted record. That’s dm-verity at work, on an EROFS image. It protects the system, so your own files still need a backup.
-
-</div>
-</section>
+<nav class="chapter-nav" aria-label="On this page"><a href="#update">System updates</a><a href="#daily">Read-only system</a><a href="#storage">Storage</a><a href="#processors">Processor builds</a><a href="#ssh">Post-quantum SSH</a><a href="#inspect">Inspect your machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>System updates</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Try the new. Keep the known.</p>
+<p class="tagline">Don’t like the update? Go back.</p>
 
-An update goes into the spare slot, beside the version you use now. Start it once. If it suits you, keep it. If not, your next restart is designed to return you to where you were.
+An update goes beside the version you use now, and nothing changes until you restart. Beonux installs one only when you ask.
 
-A new version gets three attempts to start, with a basic health check. That check can’t hear your microphone or see your screen. Open a real file and make a call before you decide.
+1. Open System Settings, General, then Updates. Choose Look now, then Install. Restart to try the new version.
+2. Open a real file, play a song and close the lid.
+3. Happy? In the same place, choose Keep it. If not, restart and you are back where you were.
 
-Run `beonux-upgrade status` to see both slots. The [updater notes](https://github.com/beonux/beonux-upgrade/tree/6f2834fa15968d03453a8510fa2198b3fdb60911#configuration) list what still needs checking.
+If the new version can’t start, turn the computer off and on. Beonux then starts the old version, with your files as they were. Beonux can’t check your sound or your screens, so listen and look before you keep an update.
 
-Automatic fallback hasn’t been proven on real hardware yet. To test it now, use a virtual machine and keep a copy of one file outside it.
+Changed your mind after keeping it? Choose Go back in the same place.
+
+Prefer a terminal? `beonux-update --try-once` tries the new version, `--keep` keeps it and `--return-previous` goes back.
+
+This undoes a Beonux update. To leave Beonux altogether, see [how to go back to Windows or macOS](/go-back/).
 
 </div>
 
@@ -124,13 +91,13 @@ Automatic fallback hasn’t been proven on real hardware yet. To test it now, us
 stateDiagram-v2
     accTitle: An update on trial
     state "<b>New version</b><br/>In the spare slot" as spare
-    state "<b>Trial start</b><br/>Up to three attempts" as trial
+    state "<b>Trial start</b><br/>It starts once" as trial
     state "<b>New version stays</b><br/>Your next starts use it" as kept
     state "<b>Known version</b><br/>As it was before" as back
     state check <<choice>>
     [*] --> spare
     spare --> trial: You restart
-    trial --> check: Basic health check
+    trial --> check: You try it
     check --> kept: You keep it
     check --> back: If not
     kept --> [*]
@@ -146,21 +113,60 @@ stateDiagram-v2
 
 Figure 1. An update on trial - the new version waits beside the one you know, and you decide after the trial.
 
-**Legend:** amber: a version on trial; green: the check, and the version you keep; grey: the version you had before; solid line: what comes next.
+**Legend:** amber: a version on trial; green: your choice, and the version you keep; grey: the version you had before; solid line: what comes next.
 
-**Terms & units:** Slot: one of two places that hold a system version. Health check: a basic test that the system has started.
+**Terms & units:** Slot: one of two places that hold a system version.
 
+</section>
+
+<section class="guide-row" id="daily">
+<h2>Read-only system</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Experiment. The system stays put.</p>
+
+Install, remove, experiment. An ordinary app can’t rewrite the protected system files, so your tools can change while the foundation holds still.
+
+It can still change documents your account can edit. Keep a separate copy of anything you’d miss.
+
+</div>
+</section>
+
+<section class="guide-row" id="storage">
+<h2>Storage</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">System files here. Your files there.</p>
+
+Your photos and projects never share a space with system files. The system lives in one read-only place, and your files live in another. Beonux checks its own files each time it reads them, and refuses any that were changed. Experts call such a system immutable, or atomic.
+
+This protects the system, not your documents. Keep a backup of those. For specialists: the system is an EROFS image in `/usr`, checked by dm-verity.
+
+</div>
+</section>
+
+<section class="guide-row" id="processors">
+<h2>Processor builds</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">One made for your processor.</p>
+
+Beonux comes in two versions. The standard one, x86-64-v3, is for Intel Core chips from 2013 on and for AMD Ryzen. The other, znver4, is for AMD Zen 4 and Zen 5.
+
+Both use the kernel from CachyOS. The kernel is the core of the system: it shares out processor time between your apps. We make no speed claim, because we haven’t published a test.
+
+</div>
 </section>
 
 <section class="guide-row" id="ssh">
 <h2>Post-quantum SSH</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Ready for tomorrow’s computers.</p>
+<p class="tagline">Stronger keys for remote connections.</p>
 
-Some data needs to stay secret for years. When you connect to a compatible server over SSH, Beonux prefers `mlkem768x25519-sha256`. It pairs an established key exchange with one designed to resist quantum attacks.
+SSH is a way to work on another computer from a distance. When the other computer supports it, Beonux picks a key exchange designed to resist future quantum computers. It covers outgoing SSH connections, and nothing else.
 
-Both computers have to support it. It covers outgoing SSH connections, and nothing else.
+For specialists: the method is `mlkem768x25519-sha256`.
 
 </div>
 </section>
@@ -171,9 +177,9 @@ Both computers have to support it. It covers outgoing SSH connections, and nothi
 
 <p class="tagline">Don’t take our word for it.</p>
 
-Open a terminal and ask the system yourself. `findmnt /usr` shows that the system is read-only. `ss -tulnp` lists every service that is listening.
+Two commands show it. Open a terminal in Beonux. `findmnt /usr` shows that the system is read-only. `ss -tulnp` lists every service that is listening.
 
-The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) show what we’ve tested and what is still open.
+The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) list what we test before a release, and what each test must show.
 
 </div>
 </section>

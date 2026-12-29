@@ -121,8 +121,8 @@ found = "An operating system for gamers that comes with Steam installed."
 [[claim]]
 page = "solutions"
 system = "Steam"
-en = "Steam runs many Windows games on Linux through Proton."
-fr = "Steam lance de nombreux jeux Windows sous Linux grâce à Proton."
+en = "Steam runs many Windows games through Proton."
+fr = "Steam lance de nombreux jeux Windows grâce à Proton."
 sources = ["https://partner.steamgames.com/doc/steamhardware/proton"]
 checked = 2026-12-28
 found = "Proton runs Windows games on Linux. Anti-cheat works only where the developer turns it on, so some games stay blocked."
@@ -144,3 +144,21 @@ fr = "Le MacBook Air 13 pouces de 2019, [MacBookAir8,2]"
 sources = ["https://support.apple.com/en-gb/102869", "https://support.apple.com/fr-fr/102869"]
 checked = 2026-12-28
 found = "Apple lists the MacBook Air (Retina, 13-inch, 2019) with the model identifier MacBookAir8,2."
+
+[[claim]]
+page = "solutions"
+system = "Omarchy"
+en = "Omarchy is an Arch desktop you drive from the keyboard. It fits windows to the screen, and a scrolling mode is one key away."
+fr = "Omarchy est un bureau Arch qui se pilote au clavier. Il ajuste les fenêtres à l’écran, et une touche active un mode défilant."
+sources = ["https://omarchy.org/"]
+checked = 2026-12-28
+found = "Arch with Hyprland tiling. Its manual lists a key that switches a workspace to a scrolling layout."
+
+[[claim]]
+page = "solutions"
+system = "Zirconium"
+en = "Zirconium already pairs niri with a read-only Fedora system."
+fr = "Zirconium associe déjà niri à un système Fedora en lecture seule."
+sources = ["https://github.com/zirconium-dev/zirconium"]
+checked = 2026-12-28
+found = "A Fedora bootc image with niri."

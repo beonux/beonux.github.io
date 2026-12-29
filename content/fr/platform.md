@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -42,7 +42,7 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
@@ -53,69 +53,36 @@ description: "Découvrez comment Beonux protège les fichiers du système, prép
 layout: "page"
 nav_platform: "true"
 eyebrow: "Architecture système"
-headline: "Solide en dessous. Libre au-dessus."
-lead: "Le meilleur système est celui qu’on oublie. Beonux garde ses fichiers en lecture seule et prépare les mises à jour dans une seconde copie. Vos documents ont leur propre espace."
+headline: "Changez d’avis. Le système suivra."
+lead: "Beonux garde ses fichiers en lecture seule et installe chaque mise à jour dans une seconde copie. Si elle se passe mal, vous revenez en arrière. Vos documents ne bougent pas."
 tour_label: "Visite guidée"
 en_path: "/platform/"
 fr_path: "/fr/platform/"
-chapter_anchor: "processors"
-chapter_cta: "Examiner le système"
+chapter_anchor: "update"
+chapter_cta: "Voir comment se passe une mise à jour"
 ---
 
-<nav class="chapter-nav" aria-label="Sur cette page"><a href="#processors">Profils de processeur</a><a href="#storage">Stockage</a><a href="#update">Mises à jour du système</a><a href="#ssh">SSH post-quantique</a><a href="#inspect">Examinez votre machine</a></nav>
-
-<section class="guide-row" id="daily">
-<h2>Système en lecture seule</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Le système tient bon. À vous de bouger.</p>
-
-Installez, supprimez, essayez. Une appli ordinaire ne peut pas réécrire les fichiers protégés du système. Vos outils changent, les fondations restent.
-
-Elle peut toujours modifier les documents de votre compte. Gardez une copie de tout ce qui compte.
-
-</div>
-</section>
-
-<section class="guide-row" id="processors">
-<h2>Profils de processeur</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Deux versions. Une pour vous.</p>
-
-Beonux utilise le noyau CachyOS et existe en deux versions. La version x86-64-v3 vise les processeurs Intel et AMD compatibles. La version znver4 vise AMD Zen 4 et Zen 5.
-
-Nous n’avons pas encore publié de mesures de vitesse. Le jour venu, elles nommeront la machine et le test.
-
-</div>
-</section>
-
-<section class="guide-row" id="storage">
-<h2>Stockage</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Le système ici. Votre vie là.</p>
-
-Vos photos et vos projets ne partagent jamais l’espace du système. Celui-ci vit dans `/usr`, une image scellée en lecture seule. Vos fichiers vivent sur un stockage ordinaire.
-
-À chaque lecture, le noyau compare les blocs du système à une empreinte de confiance. C’est le rôle de dm-verity, sur une image EROFS. Vos propres fichiers, eux, ont toujours besoin d’une sauvegarde.
-
-</div>
-</section>
+<nav class="chapter-nav" aria-label="Sur cette page"><a href="#update">Mises à jour du système</a><a href="#daily">Système en lecture seule</a><a href="#storage">Stockage</a><a href="#processors">Versions par processeur</a><a href="#ssh">SSH post-quantique</a><a href="#inspect">Examinez votre machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>Mises à jour du système</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Essayez le neuf. Gardez le connu.</p>
+<p class="tagline">La mise à jour ne vous plaît pas ? Revenez.</p>
 
-La mise à jour s’installe à côté de la version que vous utilisez. Démarrez-la une fois. Si elle vous convient, gardez-la. Sinon, le redémarrage suivant est conçu pour vous ramener où vous étiez.
+La mise à jour s’installe à côté de la version que vous utilisez. Rien ne change avant le redémarrage. Beonux n’en installe une que si vous le demandez.
 
-Une nouvelle version a trois essais pour démarrer, avec un contrôle de base. Ce contrôle n’entend pas votre micro et ne voit pas votre écran. Ouvrez un vrai fichier et passez un appel avant de décider.
+1. Ouvrez Paramètres système, Général, puis Mises à jour. Choisissez Chercher maintenant, puis Installer. Redémarrez pour essayer la nouvelle version.
+2. Ouvrez un vrai fichier, lancez un morceau et fermez le capot.
+3. Tout va bien ? Au même endroit, choisissez La garder. Sinon, redémarrez : vous retrouvez la version d’avant.
 
-Lancez `beonux-upgrade status` pour voir les deux copies. Les [notes de mise à jour](https://github.com/beonux/beonux-upgrade/tree/6f2834fa15968d03453a8510fa2198b3fdb60911#configuration) précisent ce qui reste à vérifier.
+Si la nouvelle version ne démarre pas, éteignez puis rallumez l’ordinateur. Beonux lance alors l’ancienne, avec vos fichiers intacts. Il ne contrôle ni le son ni les écrans : écoutez et regardez avant de garder une mise à jour.
 
-Le retour automatique n’a pas encore fait ses preuves sur du vrai matériel. Pour l’essayer, prenez une machine virtuelle et gardez une copie de votre fichier à l’extérieur.
+Vous changez d’avis après l’avoir gardée ? Choisissez Revenir en arrière au même endroit.
+
+Vous préférez un terminal ? `beonux-update --try-once` essaie la nouvelle version, `--keep` la garde et `--return-previous` revient à l’ancienne.
+
+Cela annule une mise à jour de Beonux. Pour quitter Beonux, voyez [comment revenir à Windows ou à macOS](/fr/go-back/).
 
 </div>
 
@@ -124,13 +91,13 @@ Le retour automatique n’a pas encore fait ses preuves sur du vrai matériel. P
 stateDiagram-v2
     accTitle: Une mise à jour à l’essai
     state "<b>Nouvelle version</b><br/>À côté de l’actuelle" as spare
-    state "<b>Démarrage d’essai</b><br/>Trois essais au plus" as trial
+    state "<b>Démarrage d’essai</b><br/>Un seul démarrage" as trial
     state "<b>Elle reste</b><br/>Pour vos démarrages" as kept
     state "<b>Version connue</b><br/>Celle d’avant l’essai" as back
     state check <<choice>>
     [*] --> spare
     spare --> trial: Vous redémarrez
-    trial --> check: Contrôle de base
+    trial --> check: Vous l’essayez
     check --> kept: Vous la gardez
     check --> back: Sinon
     kept --> [*]
@@ -146,21 +113,60 @@ stateDiagram-v2
 
 Figure 1. Une mise à jour à l’essai - la nouvelle version attend à côté de l’ancienne, et vous décidez ensuite.
 
-**Légende :** ambre : une version à l’essai; vert : le contrôle, et la version gardée; gris : la version d’avant; trait plein : la suite.
+**Légende :** ambre : une version à l’essai; vert : votre choix, et la version gardée; gris : la version d’avant; trait plein : la suite.
 
-**Termes et unités :** Version : une copie complète du système. Contrôle de base : un test simple du démarrage.
+**Termes et unités :** Version : une copie complète du système.
 
+</section>
+
+<section class="guide-row" id="daily">
+<h2>Système en lecture seule</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Essayez tout. Le système ne bouge pas.</p>
+
+Installez, supprimez, essayez. Une appli ordinaire ne peut pas réécrire les fichiers protégés du système. Vos outils changent, les fondations restent.
+
+Elle peut toujours modifier les documents de votre compte. Gardez une copie de tout ce qui compte.
+
+</div>
+</section>
+
+<section class="guide-row" id="storage">
+<h2>Stockage</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Le système ici. Vos fichiers là.</p>
+
+Vos photos et vos projets ne partagent jamais l’espace du système. Celui-ci vit dans un endroit en lecture seule, et vos fichiers dans un autre. Beonux contrôle ses propres fichiers à chaque lecture, et refuse ceux qui ont été modifiés. Les spécialistes parlent de système immuable, ou atomique.
+
+Cela protège le système, pas vos documents. Gardez-en une sauvegarde. Pour les spécialistes : le système est une image EROFS dans `/usr`, contrôlée par dm-verity.
+
+</div>
+</section>
+
+<section class="guide-row" id="processors">
+<h2>Versions par processeur</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Une version pour votre processeur.</p>
+
+Beonux existe en deux versions. La version standard, x86-64-v3, convient aux puces Intel Core à partir de 2013 et aux AMD Ryzen. L’autre, znver4, est faite pour AMD Zen 4 et Zen 5.
+
+Toutes deux utilisent le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos applis. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
+
+</div>
 </section>
 
 <section class="guide-row" id="ssh">
 <h2>SSH post-quantique</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Prêt pour les ordinateurs de demain.</p>
+<p class="tagline">Des clés plus solides pour travailler à distance.</p>
 
-Certaines données doivent rester secrètes longtemps. Avec un serveur SSH compatible, Beonux préfère `mlkem768x25519-sha256`. Ce mode associe un échange de clés éprouvé à un autre, conçu pour résister aux attaques quantiques.
+SSH permet de travailler sur un autre ordinateur à distance. Quand cet ordinateur le permet, Beonux choisit un échange de clés conçu pour résister aux futurs ordinateurs quantiques. Il protège vos connexions SSH sortantes, et rien d’autre.
 
-Les deux ordinateurs doivent le prendre en charge. Il protège vos connexions SSH sortantes, et rien d’autre.
+Pour les spécialistes : la méthode est `mlkem768x25519-sha256`.
 
 </div>
 </section>
@@ -171,9 +177,9 @@ Les deux ordinateurs doivent le prendre en charge. Il protège vos connexions SS
 
 <p class="tagline">Ne nous croyez pas sur parole.</p>
 
-Ouvrez un terminal et interrogez le système. `findmnt /usr` montre qu’il est en lecture seule. `ss -tulnp` liste tous les services à l’écoute.
+Deux commandes le montrent. Ouvrez un terminal dans Beonux. `findmnt /usr` montre que le système est en lecture seule. `ss -tulnp` liste tous les services à l’écoute.
 
-La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) montre ce qui est vérifié et ce qui reste ouvert.
+La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) dit ce que nous testons avant une sortie, et ce que chaque test doit montrer.
 
 </div>
 </section>

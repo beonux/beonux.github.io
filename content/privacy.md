@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -42,7 +42,7 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_footer_note: "Code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
@@ -110,6 +110,28 @@ Figure 1. Where a search runs - your words stay in this tab, and only the index 
 <p class="tagline">You choose what leaves.</p>
 
 To show a page, our host receives a request for its text, fonts and images. Images come from CloudCDN. The issue form sends your title to GitHub, where you can review it before posting.
+
+</div>
+</section>
+
+<section class="guide-row" id="desktop">
+<h2>The Beonux desktop</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">What your computer connects to.</p>
+
+This page is about the website. The desktop goes online too.
+
+- **Clock:** it asks Cloudflare and two public time services, in Germany and Sweden.
+- **Website names:** your router looks up their addresses. For encrypted lookups at Cloudflare, turn on Private lookups in System Settings. Turn it off for a hotel’s Wi-Fi sign-in page.
+- **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so.
+- **Weather:** it comes from Open-Meteo, for London until you choose your place. Finding your place on the map uses other services.
+- **Music:** the player card can fetch cover pictures from Apple Music, iTunes and YouTube.
+- **Apps:** Bazaar gets them, and their pictures, from Flathub. It also contacts its own site, usebazaar.org. Each app makes its own connections.
+
+We also recorded two test versions, for about an hour each. They contacted the clock services, Open-Meteo and GitHub. With the app store open, they contacted Flathub and usebazaar.org too. When we looked at apps in the store, their pictures came from imgproxy.flathub.org.
+
+These records can’t show everything. We didn’t install an app, and some pictures may come from elsewhere. This list may not be complete yet.
 
 </div>
 </section>

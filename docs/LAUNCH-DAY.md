@@ -11,7 +11,7 @@ This page takes beonux.com from its temporary redirect to the website, and back 
 
 ## Before launch day
 
-1. Done on 27 December 2026: the owner read both languages and signed off (P0.6).
+1. Done on 28 December 2026: the owner read both languages, written for launch day, and signed off (P0.6).
 2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
 
 3. Done on 27 December 2026: in Cloudflare, under beonux.com, Rules, Redirect Rules, three rules sit **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet. Plain HTTP already reaches the rules, and all three were tested that way.
@@ -25,6 +25,7 @@ This page takes beonux.com from its temporary redirect to the website, and back 
 Rule C leaves four retired addresses to the Worker, which sends each to its replacement in one step.
 
 4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
+5. Every statement in `data/launch-proof.toml` has a link to its evidence and a date. Until then the production build stops at its first step. See what is missing with `python3 scripts/check-launch-proof.py --production`.
 
 ## On launch day
 

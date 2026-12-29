@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -42,48 +42,68 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_footer_note: "Code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Beonux 0.0.1 | USB images and release status"
-description: "Beonux 0.0.1 is a source preview. See when the first signed USB image arrives, which build fits your processor and how to verify it."
+title: "Download Beonux 0.0.1 | Free Linux desktop for USB"
+description: "Download Beonux 0.0.1, a free Linux desktop for PCs and Intel Macs. Choose the version for your processor, check its signature and try it from USB."
 software: "true"
 layout: "page"
 nav_release: "true"
 nav_platform: ""
 eyebrow: "Version 0.0.1 (Prodigy)"
-headline: "The source is here. The download isn’t yet."
-lead: "Beonux 0.0.1 is a source preview. The first download will arrive when it’s signed and tested. Until then, take the full tour in your browser."
+headline: "Download Beonux."
+lead: "It is free. Choose the version for your processor and check that the file is ours. Then write it to a USB stick."
 tour_label: "Desktop tour"
 en_path: "/release/"
 fr_path: "/fr/release/"
 chapter_anchor: "media"
-chapter_cta: "Check image availability"
+chapter_cta: "Choose your version"
 ---
 
-<section class="guide-row" id="media">
-<h2>USB images</h2>
+<section class="guide-row comparison" id="media">
+<h2>Choose your version</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Good things are signed first.</p>
+<p class="tagline">Two files. Your processor decides.</p>
 
-We won’t ask you to install something we can’t stand behind. The first image comes out when it’s signed and tested. [Explore the desktop now](/tour/), with nothing to download.
+<table>
+<caption>Which file to download</caption>
+<thead><tr><th scope="col">Version</th><th scope="col">Choose it for</th></tr></thead>
+<tbody>
+<tr><th scope="row">x86-64-v3</th><td>A PC with an Intel Core chip from 2013 or later, a PC with an AMD Ryzen, or an <a href="/intel-mac/">Intel Mac</a> from late 2013 or later</td></tr>
+<tr><th scope="row">znver4</th><td>A PC with an AMD Zen 4 or Zen 5 chip</td></tr>
+</tbody>
+</table>
 
-Choose x86-64-v3 for a compatible Intel or AMD PC. Choose znver4 for AMD Zen 4 or Zen 5. [Check your hardware](/live-usb/#hardware).
+[Download from GitHub](https://github.com/beonux/beonux-iso/releases/latest). Each version comes with a .sha256 and a .sig file. Download all three.
+
+Not sure which AMD chip you have? The x86-64-v3 version works on both. [See what your computer needs](/live-usb/#hardware).
+
+</div>
+</section>
+
+<section class="guide-row" id="support">
+<h2>Support</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Free, and brand new. Keep a second computer.</p>
+
+Version 0.0.1 (Prodigy) is our first release. We haven’t set a support period yet, so don’t rely on Beonux as your only computer.
+
+If something doesn’t work, [tell us](/contact/). If you want to leave, see [how to go back](/live-usb/#return).
 
 </div>
 </section>
 
 <section class="guide-row" id="notify">
-<h2>Tell me when it’s ready</h2>
+<h2>Hear about new versions</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">You’ll know. We won’t know you.</p>
-
-There are two ways to hear about the first image. Neither gives us your email address.
+<p class="tagline">Two ways, and neither gives us your email.</p>
 
 - **In a feed reader:** add the [release feed](https://github.com/beonux/beonux-iso/releases.atom).
 - **On GitHub:** sign in, open the [release page](https://github.com/beonux/beonux-iso/releases), then choose Watch, Custom and Releases. GitHub will notify you.
@@ -95,11 +115,13 @@ There are two ways to hear about the first image. Neither gives us your email ad
 <h2>Verify a download</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Make sure it’s really ours.</p>
+<p class="tagline">Two minutes to know the file is ours.</p>
 
-A signature proves that nobody changed the file on its way to you. Keep the ISO, its .sha256 file and its .sig file together. Confirm our key’s fingerprint somewhere other than the download page.
+First, see that the file arrived whole. Compare its SHA-256 with the checksum on the download page. On Windows, type `Get-FileHash` and the name of the file in PowerShell. On a Mac, type `shasum -a 256` and its name in Terminal.
 
-On Linux, open the [ISO repository](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Set ISO to the image path and KEY to the trusted public key path.
+That does not show who made it. A signature proves that nobody changed the file on its way to you. Keep the ISO, its .sha256 file and its .sig file together. Confirm our key’s fingerprint somewhere other than the download page.
+
+On Linux, open the [ISO repository](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Replace ISO with the path of your download, and KEY with the path of our public key.
 
 ```sh
 bash scripts/verify-iso.sh "$ISO" --sig "$ISO.sig" --pubkey "$KEY"
@@ -134,11 +156,11 @@ Figure 1. From download to USB - check the signature before you write the stick,
 <h2>What has been tested</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">What we know. What we don’t.</p>
+<p class="tagline">See what passed, and what is still open.</p>
 
-The desktop runs. Every [capture on this site](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) comes from a live session at 5K. The laptop around it is an illustration.
+The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) list every test of this version, with the ones still open.
 
-We haven’t published results from real computers, and we haven’t proven the automatic return after a failed update. The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) show each open test.
+The [5K captures](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) come from a running desktop. The moving windows on the homepage and in the tour film are drawn, with sample content.
 
 </div>
 </section>

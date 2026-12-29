@@ -7,11 +7,15 @@ build: clean
 	@cp -a fonts/. public/fonts/
 	@cp -a assets/captions/. public/captions/
 	@python3 scripts/build-discovery.py
+	@python3 scripts/name_tables.py public
+	@python3 scripts/french_spaces.py public
 
 check: build
 	@python3 scripts/check-readme.py
+	@python3 scripts/check-name.py
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-claims.py
+	@python3 scripts/check-launch-proof.py
 	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html
 	@test -f public/fr/index.html
@@ -22,6 +26,7 @@ check: build
 		grep -q 'href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>' "$$page" || { echo "Missing author in $$page"; exit 1; }; \
 	done
 	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
+	@python3 scripts/check_touch.py public
 	@echo "[check] beonux.github.io checks passed."
 
 preview: build
@@ -32,11 +37,12 @@ clean:
 
 .PHONY: bench
 bench:
-	@bash scripts/bench.sh
+	@python3 scripts/bench.py
 
 .PHONY: coverage
-coverage:
-	@bash scripts/coverage.sh
+coverage: build
+	@python3 scripts/coverage.py
+	@python3 scripts/browser_coverage.py
 
 .PHONY: test
 test: check

@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "en-GB"
 lang_code: "EN"
@@ -42,51 +42,116 @@ ui_sitemap: "Sitemap"
 ui_built_with: "Built with"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Made with SSG"
-ui_footer_note: "Website code under MIT or Apache-2.0."
+ui_footer_note: "Code under MIT or Apache-2.0."
 ui_explore_desktop: "Explore the desktop"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Beonux vs Windows, macOS and Linux | Compare desktops"
-description: "Compare Beonux with Windows, macOS, ChromeOS Flex, Ubuntu and nine other Linux desktops. See what changes, what stays and how to try it safely."
+description: "Compare Beonux with Windows, macOS, ChromeOS Flex, Ubuntu and eleven other Linux desktops. See when each one fits, and how to go back if you try it."
 layout: "page"
 nav_solutions: "true"
 eyebrow: "Switching guide"
 headline: "Keep your computer. Change how it feels."
-lead: "You already have the machine. Give it a desktop where windows keep their size and tools keep to their own space. Trying it doesn’t mean starting over."
+lead: "You can try Beonux without giving anything up. Here’s who it suits, who should wait, and how it compares."
 tour_label: "Desktop tour"
 en_path: "/solutions/"
 fr_path: "/fr/solutions/"
-chapter_anchor: "compare"
-chapter_cta: "Plan your move"
+chapter_anchor: "why"
+chapter_cta: "See if it suits you"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#why">Why Beonux</a><a href="#compare">Windows, macOS and ChromeOS</a><a href="#linux">Beonux and other Linux desktops</a><a href="#games">Steam and online games</a><a href="#switch">From Windows or macOS</a><a href="#appimages">AppImages</a><a href="#toolbox">Arch toolbox</a><a href="#migrate">Your first project</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#why">Is it for you?</a><a href="#switch">Your first day</a><a href="#work">Work and study</a><a href="#games">Games</a><a href="#compare">Windows, macOS and ChromeOS</a><a href="#linux">Other Linux desktops</a><a href="#appimages">For developers</a></nav>
 
 <section class="guide-row" id="why">
-<h2>Why Beonux</h2>
+<h2>Is it for you?</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Room to think. Freedom to change your mind.</p>
+<p class="tagline">You’ll like Beonux if you keep losing windows.</p>
 
-Other Linux projects have a read-only system, or scrolling windows, or builds tuned to a processor. Beonux brings them together, then sweats the details in between.
+<h3>Try it if</h3>
 
-<h3>Your windows hold still.</h3>
+- You go back and forth between several windows all day.
+- You want updates you can undo.
+- You have a PC or an Intel Mac, and another computer to fall back on.
 
-Open a third app and the row grows sideways. Your editor and notes stay exactly as wide as you left them. Your eyes never have to start again.
+<h3>Wait if</h3>
 
-<h3>Your tools can’t break the foundation.</h3>
+- You need years of promised support. We haven’t set a period yet.
+- You share your screen in calls. [Beonux can’t do that yet](#work).
+- You play games on Steam. [Steam doesn’t run here](#games).
+- Your Mac has an Apple chip, such as an M1.
 
-The core is a read-only image, and the kernel is set up to check it as it reads. Everything you add lives beside it.
+You don’t have to decide today. [Start Beonux from a USB stick](/live-usb/) and work for an afternoon. Then shut down and pull out the stick. Your computer starts as it did before.
 
-<h3>Your updates come with a second thought.</h3>
+</div>
+</section>
 
-Each one goes into a spare copy of the system. Try it once, then keep it or go back. We still have to prove automatic fallback on real hardware.
+<section class="guide-row" id="switch">
+<h2>Your first day</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Most of it, you already know.</p>
+
+Press ⌘ or Windows + Space, type a name, and your app opens. The dock is at the bottom.
+
+One thing will feel new. Your windows stand in a row, and none of them shrinks when you open another. [Try it in the tour](/tour/#windows).
+
+Beonux comes without a web browser, and its welcome window offers to install Chrome. For other apps, open Bazaar, the app store, and search by name. It finds them on [Flathub](https://flathub.org/), a large collection of Linux apps.
+
+</div>
+</section>
+
+<section class="guide-row" id="reasons">
+<h2>What you gain</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Four things you’ll notice.</p>
+
+<h3>Your windows keep their width.</h3>
+
+Open a third app and the row grows sideways. Your text and your notes stay exactly as wide as you left them. [See how scrolling windows work](/scrolling-windows/).
+
+<h3>You can go back.</h3>
+
+Each update goes into a spare copy of the system. Try it once, then keep it or return. [See how going back works](/platform/#update).
+
+<h3>The system is hard to break.</h3>
+
+Its files are read-only, and Beonux is built to refuse any that were changed. What you add lives beside them.
 
 <h3>Your Arch habits are welcome.</h3>
 
-Use pacman inside a Distrobox workspace. Fill it, break it, delete it. The desktop around it carries on.
+Use pacman, the Arch app installer, in [a separate workspace](#toolbox). Fill it, break it, delete it. The desktop around it carries on.
+
+The idea of the row comes from [niri](https://github.com/niri-wm/niri), an open-source project. Beonux has its own program to move the windows.
+
+</div>
+</section>
+
+<section class="guide-row" id="work">
+<h2>Work and study</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Test the file that matters most.</p>
+
+Every job has one: the invoice, the thesis, the budget with too many tabs. Open a copy in LibreOffice, change a line and save it. If the columns line up, you’re off to a good start. LibreOffice is free and runs on Windows and macOS too, so you can test this today.
+
+Next, join a call. You can’t share your screen from Beonux yet, so keep your other computer for that. If your work depends on an Excel macro or a specialist app, test exactly that before you move.
+
+</div>
+</section>
+
+<section class="guide-row" id="games">
+<h2>Steam and online games</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Not for Steam. Here’s what to choose instead.</p>
+
+Steam won’t open on Beonux. It needs an older display system, X11, which we leave out. Keep Windows for your games, or choose [another Linux system](#linux).
+
+On those systems, Steam runs many Windows games through Proton. Some online games block Linux through their anti-cheat software. Look yours up in [Valve’s Proton guide](https://partner.steamgames.com/doc/steamhardware/proton).
 
 </div>
 </section>
@@ -95,21 +160,15 @@ Use pacman inside a Distrobox workspace. Fill it, break it, delete it. The deskt
 <h2>Windows, macOS and ChromeOS</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Meet Beonux. Keep what you have.</p>
-
-You don’t have to choose today. Start Beonux from a USB stick, work for an afternoon and leave your internal drive alone.
-
-Then shut down and pull out the stick. Your Mac starts macOS for tomorrow’s edit. Your PC starts Windows for game night.
-
-[Check test image availability](/release/)
+<p class="tagline">Sometimes the best choice is the one you have.</p>
 
 <table>
 <caption>Beonux, Windows, macOS and ChromeOS Flex by use case</caption>
 <thead><tr><th scope="col">System</th><th scope="col">When it fits</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="/release/">Beonux</a></th><td>Choose Beonux if you live in many windows and want a system that stays put. Version 0.0.1 (Prodigy) is a source preview.</td></tr>
+<tr><th scope="row"><a href="/release/">Beonux</a></th><td>Choose Beonux if you live in many windows and can keep a second computer. It is a first release, with no support period yet.</td></tr>
 <tr><th scope="row"><a href="https://www.microsoft.com/en-us/windows/">Windows 11</a></th><td>Keep Windows if a work app, Excel add-in or multiplayer game requires it. Test the exact file or game with your usual teammates before switching.</td></tr>
-<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>If your projects depend on Mac apps, test a copy in a Linux app first. On an Apple silicon Mac, the Beonux preview is available as a browser tour only. <a href="/intel-mac/">Check an Intel Mac</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>If your projects depend on Mac apps, test a copy in a Linux app first. Beonux runs on Intel Macs, not on Apple silicon. <a href="/intel-mac/">Check an Intel Mac</a>.</td></tr>
 <tr><th scope="row"><a href="https://chromeos.google/products/chromeos-flex/">ChromeOS Flex</a></th><td>Consider Flex if most of your work runs in a browser. Check Google’s certified models for the Mac or PC you want to reuse.</td></tr>
 </tbody>
 </table>
@@ -121,67 +180,43 @@ Then shut down and pull out the stick. Your Mac starts macOS for tomorrow’s ed
 <h2>Beonux and other Linux desktops</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Same Linux family. A different feeling.</p>
+<p class="tagline">Twelve good systems, and how Beonux differs.</p>
 
 <table>
-<caption>How Beonux differs from ten Linux desktops</caption>
+<caption>How Beonux differs from twelve Linux desktops</caption>
 <thead><tr><th scope="col">System</th><th scope="col">How Beonux differs</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable changes little between releases. Beonux keeps its core steady too, as one read-only image, while your apps move ahead on their own.</td></tr>
+<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable changes little between releases. Beonux changes faster, and lets you undo an update.</td></tr>
 <tr><th scope="row"><a href="https://ubuntu.com/download/desktop">Ubuntu</a></th><td>Ubuntu LTS brings years of updates and certified laptops. Beonux brings a read-only core and windows that scroll instead of shrinking.</td></tr>
 <tr><th scope="row"><a href="https://linuxmint.com/">Linux Mint</a></th><td>Mint puts a familiar menu and panel on screen. Beonux starts from a dock and a launcher, then gives each new window its own column.</td></tr>
 <tr><th scope="row"><a href="https://zorin.com/os/">Zorin OS</a></th><td>Zorin offers layouts that feel like the system you left. Beonux offers one of its own, built around a row of windows.</td></tr>
 <tr><th scope="row"><a href="https://fedoraproject.org/workstation/">Fedora</a></th><td>Fedora Workstation pairs GNOME with current tools. Beonux adds builds for your processor and leaves your open windows at their size.</td></tr>
 <tr><th scope="row"><a href="https://fedoraproject.org/atomic-desktops/silverblue/">Silverblue</a></th><td>Silverblue is the closest in spirit, with a protected system and a way back. Beonux pairs that idea with scrolling windows and Arch tools.</td></tr>
-<tr><th scope="row"><a href="https://cachyos.org/">CachyOS</a></th><td>CachyOS tunes Arch packages for your processor. Beonux uses its kernel, then keeps the system in a read-only image.</td></tr>
+<tr><th scope="row"><a href="https://cachyos.org/">CachyOS</a></th><td>CachyOS tunes Arch packages for your processor. It also offers scrolling windows through niri. Beonux uses its kernel and adds a read-only system.</td></tr>
 <tr><th scope="row"><a href="https://archlinux.org/about/">Arch Linux</a></th><td>Arch lets you assemble each part. Beonux comes assembled and keeps an Arch workspace in Distrobox for your tools.</td></tr>
 <tr><th scope="row"><a href="https://system76.com/pop">Pop!_OS</a></th><td>Pop!_OS tiles windows to fit the screen. Beonux lets the row run past the edge, so your editor keeps its width.</td></tr>
-<tr><th scope="row"><a href="https://bazzite.gg/">Bazzite</a></th><td>Bazzite is made for play, with Steam ready to go. Beonux is made for work across many windows.</td></tr>
+<tr><th scope="row"><a href="https://bazzite.gg/">Bazzite</a></th><td>Bazzite is made for play, with Steam ready to go. For a gaming PC, choose Bazzite. Beonux doesn’t include Steam.</td></tr>
+<tr><th scope="row"><a href="https://omarchy.org/">Omarchy</a></th><td>Omarchy is an Arch desktop you drive from the keyboard. It fits windows to the screen, and a scrolling mode is one key away. Beonux always scrolls, and keeps its system files read-only.</td></tr>
+<tr><th scope="row"><a href="https://github.com/zirconium-dev/zirconium">Zirconium</a></th><td>Zirconium already pairs niri with a read-only Fedora system. Beonux is built on Arch, with its own look, typeface and settings.</td></tr>
 </tbody>
 </table>
 
-Need a finished release today? Choose one of these. Beonux 0.0.1 is still a source preview. To see the difference first, [take the desktop tour](/tour/) or [plan a USB trial](/live-usb/).
+Need a system with years of support? Choose Ubuntu LTS, Debian Stable or Linux Mint. To see how Beonux feels, [take the desktop tour](/tour/).
+
+We read each project’s own pages on 28 December 2026.
 
 </div>
 </section>
 
-<section class="guide-row" id="work">
-<h2>Work and study</h2>
+<section class="guide-row" id="windows-10">
+<h2>Still on Windows 10?</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Bring the file you can’t get wrong.</p>
+<p class="tagline">You have time to choose well.</p>
 
-Every job has one: the invoice, the thesis, the budget with too many tabs. Open a copy on Linux, change a line and export it. If the columns line up, you’re off to a good start.
+Microsoft ended support for Windows 10 on 14 October 2025. Home PCs that join its [extended programme](https://www.microsoft.com/en-us/windows/extended-security-updates) get security updates until 12 October 2027. Check that yours has joined.
 
-Next, join a call and share a single window. If your work depends on an Excel macro or a specialist app, test exactly that before you move.
-
-</div>
-</section>
-
-<section class="guide-row" id="games">
-<h2>Steam and online games</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Game night still matters.</p>
-
-Steam runs many Windows games on Linux through Proton. Beonux doesn’t include Steam, and some online games block Linux through their anti-cheat software.
-
-Look up your game in its store page and [Valve’s Proton guide](https://partner.steamgames.com/doc/steamhardware/proton). Then play one match with your friends. If it doesn’t work, keep the system that does.
-
-</div>
-</section>
-
-<section class="guide-row" id="switch">
-<h2>From Windows or macOS</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">New desktop. Same you.</p>
-
-Some habits come with you. Press ⌘ or Windows + Space, type a name and your app opens. The dock is at the bottom. Copy, paste and screenshots are a key press away.
-
-One thing will feel new, and it’s the best part. Windows line up in a row instead of piling up. [Try it in the tour](/tour/#windows).
-
-Look for a Linux version of each app you need. This preview doesn’t include a web browser yet, so plan to add your own.
+<p class="page-links"><a href="/windows-10/">Should you replace Windows 10 with Linux?</a></p>
 
 </div>
 </section>
@@ -228,7 +263,7 @@ Figure 1. Run an AppImage - check who made the file before you allow it to run.
 <h2>Arch toolbox</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Make a mess. Keep it in the box.</p>
+<p class="tagline">A place to try things safely.</p>
 
 Try a new language, a strange tool or a hundred packages. Distrobox gives them an Arch workspace of their own, and the system underneath stays as it was.
 
@@ -246,11 +281,11 @@ You need a connection the first time. Inside, use pacman as you would on Arch. T
 <h2>Your first project</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">One project. Then the next.</p>
+<p class="tagline">Move one project at a time.</p>
 
 Nobody moves house in an hour. Bring one project, print a page, join a call and close the lid for lunch. When everything still works, bring the next.
 
-[Check your hardware and plan a live test](/live-usb/)
+<p class="page-links"><a href="/live-usb/#hardware">See what your computer needs</a></p>
 
 </div>
 </section>

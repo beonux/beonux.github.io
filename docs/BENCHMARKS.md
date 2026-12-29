@@ -8,6 +8,27 @@ Run `make check` and inspect the generated home page, press page, sitemap and ro
 
 Record the commit with `git rev-parse HEAD`, the environment and the complete output. A successful source check cannot establish desktop speed, hardware compatibility or recovery after a power loss.
 
+## Speed, 29 December 2026
+
+Measured on a quiet Mac with an Apple M1 Pro. Each step ran five times, and the middle time counts. `python3 scripts/bench.py record` writes these figures to `data/bench.json`.
+
+| Step | Time |
+| :--- | ---: |
+| Build the site | 700 ms |
+| Look up every picture | 158 ms |
+| Start a small check | 28 ms |
+
+The next table gives the speed score of Lighthouse out of 100, on a simulated phone, for each run. The pages came from this Mac, so the public website may score otherwise.
+
+| Page | Score | Main picture or text shown |
+| :--- | ---: | ---: |
+| English homepage | 99, 99, 99 | 1.6 s |
+| French homepage | 99, 99, 99 | 1.6 s |
+| Tour, English | 98, 98, 98 | 2.2 s |
+| Tour, French | 98, 98, 98 | 2.2 s |
+
+Every other page that search engines may list scored 99 or 100. The tour stays below 99 because the cover of its film weighs 96 KB. The film is a draft; keep the new cover under 60 KB. On a simulated computer, both homepages scored 100. Accessibility, best practice and search scored 100 on every page meant for search.
+
 ## Website release candidate, 25 December 2026
 
 These results cover the local v0.0.1 website candidate based on `d3f59f4` and its working-tree changes. Lighthouse CI 0.18.0 ran Lighthouse 13.9.0 with mobile throttling and a fresh browser context for each run. Each page had three runs.

@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -42,48 +42,68 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Beonux 0.0.1 | Images USB et état des essais"
-description: "Beonux 0.0.1 est un aperçu du code source. Suivez l’arrivée de la première image USB signée, trouvez votre version et vérifiez-la."
+title: "Télécharger Beonux 0.0.1 | Bureau Linux gratuit"
+description: "Téléchargez Beonux 0.0.1, un bureau Linux gratuit pour PC et Mac Intel. Choisissez votre version, vérifiez sa signature et essayez-la sur clé USB."
 software: "true"
 layout: "page"
 nav_release: "true"
 nav_platform: ""
 eyebrow: "Version 0.0.1 (Prodigy)"
-headline: "Le code est là. Le téléchargement, pas encore."
-lead: "Beonux 0.0.1 est un aperçu du code source. Le premier téléchargement arrivera une fois signé et testé. D’ici là, faites la visite complète dans votre navigateur."
+headline: "Téléchargez Beonux."
+lead: "C’est gratuit. Choisissez la version de votre processeur, vérifiez que le fichier vient de nous, puis écrivez-le sur une clé USB."
 tour_label: "Visite guidée"
 en_path: "/release/"
 fr_path: "/fr/release/"
 chapter_anchor: "media"
-chapter_cta: "Consulter les profils"
+chapter_cta: "Choisir ma version"
 ---
 
-<section class="guide-row" id="media">
-<h2>Images USB</h2>
+<section class="guide-row comparison" id="media">
+<h2>Choisir ma version</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">D’abord la signature. Ensuite la clé.</p>
+<p class="tagline">Deux fichiers. Votre processeur décide.</p>
 
-Nous ne vous demanderons pas d’installer ce dont nous ne sommes pas sûrs. La première image sortira une fois signée et testée. [Découvrez le bureau dès maintenant](/fr/tour/), sans téléchargement.
+<table>
+<caption>Quel fichier télécharger</caption>
+<thead><tr><th scope="col">Version</th><th scope="col">À choisir pour</th></tr></thead>
+<tbody>
+<tr><th scope="row">x86-64-v3</th><td>Un PC avec une puce Intel Core de 2013 ou plus récente, un PC avec un AMD Ryzen, ou un <a href="/fr/intel-mac/">Mac Intel</a> de fin 2013 ou plus récent</td></tr>
+<tr><th scope="row">znver4</th><td>Un PC avec une puce AMD Zen 4 ou Zen 5</td></tr>
+</tbody>
+</table>
 
-Choisissez x86-64-v3 pour un PC Intel ou AMD compatible. Choisissez znver4 pour AMD Zen 4 ou Zen 5. [Vérifier mon matériel](/fr/live-usb/#hardware).
+[Télécharger depuis GitHub](https://github.com/beonux/beonux-iso/releases/latest). Chaque version vient avec un fichier .sha256 et un fichier .sig. Téléchargez les trois.
+
+Un doute sur votre puce AMD ? La version x86-64-v3 marche dans les deux cas. [Voyez ce qu’il faut à votre ordinateur](/fr/live-usb/#hardware).
+
+</div>
+</section>
+
+<section class="guide-row" id="support">
+<h2>Suivi</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Gratuit et tout nouveau. Gardez un second ordinateur.</p>
+
+La version 0.0.1 (Prodigy) est notre toute première. Nous n’avons pas encore fixé de durée de suivi : ne faites pas de Beonux votre seul ordinateur.
+
+Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voyez [comment revenir en arrière](/fr/live-usb/#return).
 
 </div>
 </section>
 
 <section class="guide-row" id="notify">
-<h2>Me prévenir quand c’est prêt</h2>
+<h2>Suivre les nouvelles versions</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Vous le saurez. Sans vous présenter.</p>
-
-Il y a deux façons d’apprendre la sortie de la première image. Aucune ne nous donne votre adresse e-mail.
+<p class="tagline">Deux façons, sans nous donner votre e-mail.</p>
 
 - **Dans un lecteur de flux :** ajoutez le [flux des versions](https://github.com/beonux/beonux-iso/releases.atom).
 - **Sur GitHub :** connectez-vous, ouvrez la [page des versions](https://github.com/beonux/beonux-iso/releases), puis choisissez Watch, Custom et Releases. GitHub vous préviendra.
@@ -95,11 +115,13 @@ Il y a deux façons d’apprendre la sortie de la première image. Aucune ne nou
 <h2>Vérifier une image</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Assurez-vous qu’elle vient de nous.</p>
+<p class="tagline">Deux minutes pour savoir qu’elle vient de nous.</p>
 
-Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig. Confirmez l’empreinte de notre clé ailleurs que sur la page de téléchargement.
+Voyez d’abord si le fichier est arrivé entier. Comparez son SHA-256 à la somme de la page de téléchargement. Sous Windows, tapez `Get-FileHash` et le nom du fichier dans PowerShell. Sur un Mac, tapez `shasum -a 256` et son nom dans Terminal.
 
-Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Donnez à ISO le chemin du fichier et à KEY celui de la clé authentifiée.
+Cela ne dit pas qui l’a créé. Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig. Confirmez l’empreinte de notre clé ailleurs que sur la page de téléchargement.
+
+Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Remplacez ISO par l’emplacement du fichier et KEY par celui de notre clé publique.
 
 ```sh
 bash scripts/verify-iso.sh "$ISO" --sig "$ISO.sig" --pubkey "$KEY"
@@ -134,11 +156,11 @@ Figure 1. De l’image à la clé USB - vérifiez la signature avant d’écrire
 <h2>Ce qui a été testé</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Ce que nous savons. Ce qui reste à voir.</p>
+<p class="tagline">Voyez ce qui a réussi, et ce qui reste ouvert.</p>
 
-Le bureau fonctionne. Chaque [capture du site](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) vient d’une session en marche, en 5K. Le portable autour est une illustration.
+La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) montre chaque test de cette version, et ceux qui restent ouverts.
 
-Nous n’avons pas encore publié de résultats sur de vrais ordinateurs. Le retour automatique après un échec reste à prouver. La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) montre chaque point ouvert.
+Les [captures 5K](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) viennent d’un bureau en marche. Les fenêtres animées de l’accueil et du film de la visite sont dessinées, avec des contenus d’exemple.
 
 </div>
 </section>

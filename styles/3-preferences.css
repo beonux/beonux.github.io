@@ -1,9 +1,4 @@
-@layer utilities {
-  .narrow {
-    width: min(100% - 2rem, 46rem);
-    margin-inline: auto;
-  }
-}
+
 
 /* ---------------------------------------------------------------------
    Print.
@@ -17,8 +12,7 @@
   #ssg-search-widget,
   .theme-toggle,
   .nav-toggle,
-  .skip-link,
-  .tabs-nav {
+  .skip-link {
     display: none !important;
   }
 
@@ -43,17 +37,6 @@
     padding-block-end: 0;
     background: #fff;
     color: #000;
-  }
-
-  .hero {
-    background: none;
-  }
-
-  /* A link reading "here" is useless once the href is gone. */
-  .prose a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 0.85em;
-    word-break: break-all;
   }
 
   .card {
@@ -147,6 +130,7 @@ footer a,
 
 .nav-link {
   min-width: 44px;
+  min-height: 44px;
   justify-content: center;
 }
 
@@ -200,15 +184,6 @@ html {
    only acts when a word genuinely does not fit, so it changes nothing for
    copy that already fits. */
 h1, h2, h3, h4, p, li, dd, dt, figcaption { overflow-wrap: break-word; }
-
-/* A grid or flex item's automatic minimum size is its min-content width, so
-   one long word can push its track wider than the viewport however narrow
-   the column is meant to be. Prism's French home page overflowed by three
-   pixels at 320px on CI and not at all locally: the same markup, different
-   font metrics, a min-content floor that landed either side of the track on
-   each platform. `min-width: 0` removes the floor so the track honours the
-   column instead of the longest word. */
-.cta-row { min-width: 0; }
 
 /* A sticky masthead can cover whatever the keyboard scrolls to, which is
    what WCAG 2.4.11 and 2.4.12 forbid. Reserving its height as scroll
@@ -322,10 +297,6 @@ main h1:lang(en, fr) {
 
 main :is(.lead, .hero-lead) {
   text-wrap: pretty;
-}
-
-main :is(.hero-copy, .hero-grid, .hero-inner) h1 {
-  max-inline-size: 23ch;
 }
 /* End FAQ. */
 

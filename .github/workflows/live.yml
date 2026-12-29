@@ -33,9 +33,8 @@ jobs:
           run="$(gh run list --workflow pages.yml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
           # Kept apart from the code, so nothing in the package can replace a script.
           gh run download "$run" --name tested-website --dir "$RUNNER_TEMP/tested"
-          cd "$RUNNER_TEMP/tested"
-          sha256sum -c website.sha256
-          tar -xzf website.tar.gz public
+          (cd "$RUNNER_TEMP/tested" && sha256sum -c website.sha256)
+          tar -xzf "$RUNNER_TEMP/tested/website.tar.gz" -C "$RUNNER_TEMP/tested" public
       - name: Compare the live site, its images, certificate and links
         id: check
         run: |

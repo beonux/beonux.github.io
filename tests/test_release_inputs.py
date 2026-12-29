@@ -105,9 +105,9 @@ class TestTitleLetters(unittest.TestCase):
 
     def test_small_labels_keep_the_whole_x(self):
         """At 20 pixels the gaps in the x are too fine to see."""
-        css = (ROOT / "styles/7-reading.css").read_text()
+        css = "".join(path.read_text() for path in sorted((ROOT / "styles").glob("*.css")))
         small = re.findall(r"font: 600 1\.25rem/1\.625rem var\(--font-(\w+)\)", css)
-        self.assertEqual(small, ["display", "display"])
+        self.assertEqual(sorted(small), ["display", "display", "display", "sans"])
 
 
 class TestStandInFont(unittest.TestCase):

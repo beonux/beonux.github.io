@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -42,19 +42,19 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Linux sur Mac Intel | iMac, Mac mini et MacBook"
-description: "Offrez une seconde vie à votre Mac Intel avec Linux. Trouvez votre modèle, vérifiez sa puce et essayez Beonux sans toucher à macOS."
+description: "Votre Mac Intel peut-il faire tourner Beonux ? Cherchez le modèle et l’année, voyez s’il a une puce T2 et essayez Linux sur une clé USB."
 layout: "page"
 nav_pricing: ""
 eyebrow: "Compatibilité Mac Intel"
 headline: "Votre Mac Intel n’a pas dit son dernier mot."
-lead: "Cet écran et ce clavier ont peut-être encore de belles années devant eux. Trouvez votre modèle, voyez quoi vérifier et essayez Beonux sans toucher à macOS."
+lead: "Le dernier macOS d’Apple laisse les Mac Intel de côté. Leur écran et leur clavier ont peut-être encore de belles années. Trouvez votre modèle, puis essayez Beonux sur une clé USB."
 tour_label: "Visite guidée"
 en_path: "/intel-mac/"
 fr_path: "/fr/intel-mac/"
@@ -63,7 +63,7 @@ chapter_cta: "Identifier mon Mac"
 nav_mac: "true"
 ---
 
-<section class="guide-row" id="identify">
+<section class="guide-row comparison" id="identify">
 <h2>Intel ou puce Apple</h2>
 <div class="chapter-copy article-body">
 
@@ -71,9 +71,22 @@ nav_mac: "true"
 
 Dans le menu Apple, choisissez À propos de ce Mac. Avec un processeur Intel, continuez. Avec une puce M, faites plutôt la [visite dans votre navigateur](/fr/tour/).
 
-Beonux demande un processeur Intel compatible x86-64-v3. Notez le modèle et l’année : deux Mac du même nom peuvent être différents.
+Cherchez ensuite le modèle et l’année dans ce tableau. Si le vôtre est dans la dernière colonne, [changez d’abord un réglage](#t2).
 
-Le MacBook Air 13 pouces de 2019, [MacBookAir8,2](https://support.apple.com/fr-fr/102869), est sur notre liste. Nous n’avons pas encore de résultats pour son Wi-Fi, son audio ou sa veille.
+<table>
+<caption>Les Mac Intel par modèle et par année</caption>
+<thead><tr><th scope="col">Mac</th><th scope="col">Prêt</th><th scope="col">Puce T2</th></tr></thead>
+<tbody>
+<tr><th scope="row">MacBook Air</th><td>De 2013 à 2017</td><td>De 2018 à 2020</td></tr>
+<tr><th scope="row">MacBook Pro</th><td>De fin 2013 à 2017</td><td>De 2018 à 2020</td></tr>
+<tr><th scope="row">MacBook 12"</th><td>De 2015 à 2017</td><td>Aucun</td></tr>
+<tr><th scope="row">iMac</th><td>De fin 2013 à 2019</td><td>27 pouces de 2020, et iMac Pro</td></tr>
+<tr><th scope="row">Mac mini</th><td>Fin 2014</td><td>2018</td></tr>
+<tr><th scope="row">Mac Pro</th><td>Aucun : le processeur de 2013 est trop ancien</td><td>2019</td></tr>
+</tbody>
+</table>
+
+Le MacBook Air 13 pouces de 2019, [MacBookAir8,2](https://support.apple.com/fr-fr/102869), a une puce T2.
 
 </div>
 
@@ -103,13 +116,15 @@ Figure 1. Vérifier un Mac Intel - trouvez le modèle, vérifiez ses deux puces,
 <h2>Mac avec puce T2</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">La puce qui garde la porte.</p>
+<p class="tagline">Un réglage à changer, et comment le remettre.</p>
 
-Beaucoup de Mac de 2018 à 2020 ont une puce Apple T2. C’est elle qui autorise le démarrage. Dans Informations système, cherchez-la sous Contrôleur ou iBridge.
+Beaucoup de Mac de 2018 à 2020 ont une puce Apple T2. C’est elle qui autorise le démarrage. Dans Informations système, cherchez-la sous Contrôleur ou iBridge, ou consultez la [liste des Mac T2 d’Apple](https://support.apple.com/fr-fr/103265).
 
-La recette de l’image USB prévoit un noyau et des pilotes T2. Votre Mac doit aussi autoriser le démarrage externe. Le résultat varie selon les modèles.
+Beonux contient les pilotes qu’il faut à ces Mac pour le clavier, le pavé tactile et le son. Le Wi-Fi demande aussi des fichiers qui appartiennent à Apple, et nous n’avons pas le droit de les fournir. Vous les copiez depuis votre propre macOS : faites-le avant de l’effacer.
 
-[Identifier un Mac T2 dans la liste Apple](https://support.apple.com/fr-fr/103265)
+Tout ne marche pas aussi bien ici, d’après le [projet t2linux](https://wiki.t2linux.org/state/), qui crée ces pilotes. Le micro intégré est faible, et la veille pose problème sur certains modèles. Sur d’autres, le Bluetooth grésille avec un Wi-Fi en 2,4 GHz : choisissez un réseau en 5 GHz.
+
+Pour le démarrer, redémarrez le Mac et maintenez ⌘ + R. Dans l’[utilitaire Sécurité au démarrage](https://support.apple.com/fr-fr/102522), choisissez Aucune sécurité et autorisez les supports externes. La protection du Mac baisse : notez d’abord les réglages en place. Pour revenir à macOS pour de bon, choisissez de nouveau Sécurité maximale.
 
 </div>
 </section>
@@ -118,7 +133,7 @@ La recette de l’image USB prévoit un noyau et des pilotes T2. Votre Mac doit 
 <h2>iMac et Mac mini</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Grand écran. Petit boîtier. Nouveau départ.</p>
+<p class="tagline">Commencez par l’écran.</p>
 
 Sur iMac, commencez par l’écran : est-il net, et la luminosité répond-elle ? Sur Mac mini, branchez l’écran et les enceintes de tous les jours.
 
@@ -131,13 +146,13 @@ Mettez-le en veille, puis réveillez-le. Notez l’année, le processeur et ce q
 <h2>Avant l’installation</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Offrez-lui une journée ordinaire.</p>
+<p class="tagline">Essayez une journée ordinaire avant de décider.</p>
 
-Démarrer, c’est le plus facile. Écrivez un message, passez un appel et regardez une vidéo au casque. Fermez le capot entre deux tâches.
+Démarrer, c’est le plus facile. Écrivez un message, lancez une visio et regardez une vidéo au casque. Fermez le capot entre deux tâches.
 
-Prenez une clé USB de rechange et laissez macOS tranquille. S’il manque quelque chose, notez le modèle et [dites-le-nous](/fr/contact/).
+Prenez une clé USB de rechange et laissez macOS sur son disque. S’il manque quelque chose, notez le modèle et [dites-le-nous](/fr/contact/).
 
-[Préparer la clé USB live](/fr/live-usb/)
+<p class="page-links"><a href="/fr/live-usb/">Préparer la clé USB</a> <a href="/fr/live-usb/#return">Revenir à macOS</a></p>
 
 </div>
 </section>

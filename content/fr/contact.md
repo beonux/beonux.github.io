@@ -42,14 +42,14 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Participer à Beonux | Tests, signalements et partenariats"
-description: "Parlez à l’équipe de Beonux. Signalez un défaut, partagez un essai, écrivez-nous en privé pour la sécurité ou proposez un partenariat."
+description: "Écrivez à Beonux. Signalez un défaut, partagez un essai, contactez-nous en privé pour la sécurité ou proposez un partenariat."
 layout: "page"
 nav_contact: "true"
 eyebrow: "Contact"
@@ -59,7 +59,7 @@ tour_label: "Visite guidée"
 en_path: "/contact/"
 fr_path: "/fr/contact/"
 report_link: "Signaler un problème"
-direct_link: "Écrire à l’équipe"
+direct_link: "Nous écrire"
 test_link: "Partager un essai"
 ---
 
@@ -84,12 +84,12 @@ Une phrase claire suffit pour commencer. GitHub ouvre un brouillon à relire ava
 <h2>Nous écrire</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">À chaque question, sa vraie adresse.</p>
+<p class="tagline">Trois adresses, selon votre question.</p>
 
-- **Général & Support :** `contact@beonux.com`
-- **Presse & Testeurs :** `press@beonux.com` ([Dossier de presse](https://github.com/beonux/beonux-press/tree/cbbbfe6e1f3b533009a2b45c0b055fb24a29baaf))
-- **Sécurité :** `security@beonux.com` ([Avis de sécurité](https://github.com/beonux/beonux-core/security/advisories/new))
-- **Manuel & Sources :** [Manuel du projet](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc) · [github.com/beonux](https://github.com/beonux)
+- **Questions et aide :** `contact@beonux.com`
+- **Presse et testeurs :** `press@beonux.com` ([Dossier de presse](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9))
+- **Sécurité :** `security@beonux.com` ([Signaler une faille en privé](https://github.com/beonux/beonux-core/security/advisories/new))
+- **Manuel et code :** [Manuel du projet](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc) · [github.com/beonux](https://github.com/beonux)
 
 </div>
 </section>
@@ -104,7 +104,7 @@ Les meilleurs messages ressemblent à ceci : « Le casque fonctionne avant la 
 
 Ajoutez le modèle de l’ordinateur, la version et les étapes suivies. Retirez vos données personnelles des journaux. Le bureau a [son dépôt](https://github.com/beonux/beonux-shell/issues), l’installation a [le sien](https://github.com/beonux/beonux-iso/issues).
 
-Pour proposer un partenariat, un prêt de matériel ou un financement, écrivez à [press@beonux.com](mailto:press@beonux.com). Consultez la [présentation du projet](/fr/press/) pour ses étapes actuelles.
+Pour proposer un partenariat, un prêt de matériel ou un financement, écrivez à [press@beonux.com](mailto:press@beonux.com). La [page presse](/fr/press/) donne l’essentiel.
 
 </div>
 </section>

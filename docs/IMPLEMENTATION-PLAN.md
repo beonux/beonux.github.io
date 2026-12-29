@@ -9,7 +9,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | Status | Draft, for the owner's review |
 | As of | 2026-12-28 |
 | Baseline | `beonux/beonux.github.io` at `d3f59f4` on `feat/v0.0.1`, plus uncommitted work; no release |
-| Family | beonux; this plan covers the website only (D1) |
+| Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-02 |
 | Plan version | 1 (history in section 14) |
@@ -49,7 +49,7 @@ The site is finished in English and French, signed off, committed and shown on a
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the 24 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
+| Script coverage | Tests run every counted line of the 25 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-28 |
 | Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
@@ -63,13 +63,15 @@ The site is finished in English and French, signed off, committed and shown on a
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Done | The preview answers 200 with `X-Robots-Tag: noindex, nofollow`, 2026-12-26 (F5) | Nothing |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
-| P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-27; `TestEditorialSignOff` (F8) | Nothing |
+| P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
-| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 16 statements, 2026-12-28 (F26) | Read each source again within 90 days |
+| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 18 statements, 2026-12-28 (F26) | Read each source again within 90 days |
+
+The pages are written for launch day. `data/launch-proof.toml` lists the 21 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
@@ -190,7 +192,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Architecture and Features: 8 to 10
 
-**Strong.** 24 content files build to 26 pages in two languages from one generator; text lives in tested catalogues; no function in `scripts/` exceeds 60 lines or a complexity of 10.
+**Strong.** 32 content files build to 34 pages in two languages from one generator; text lives in tested catalogues; no function in `scripts/` exceeds 60 lines or a complexity of 10.
 
 **Blockers.**
 
@@ -284,7 +286,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 **The 10/10 bar.**
 
-1. 22 pages answer 200 at beonux.com.
+1. 30 pages answer 200 at beonux.com.
 2. A signed image with matching checksum on the page.
 3. Three machines and five outside reports published.
 4. Four of five readers explain the difference.
@@ -414,7 +416,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P0.8 Offer one way to hear about the first image | Added | Done | Add a "Tell me when it is ready" action to the opening, release and USB pages | The action is on all six pages, works without JavaScript, and announces the image within a day of its release |
 | P0.9 Make the checks compulsory on main | Added | Open | Protect `main`: the site build, CI, Lean and CodeQL must pass; no force-push or deletion | The command lists the required checks, and Scorecard's Branch-Protection check rises above 0 |
 | P0.10 Publish the first tagged release | Added | Open | Tag `v0.0.1` on the launch commit, with the tested package, its checksum, the SBOM and the Lean certificate attached | The release lists the package, checksum, SBOM and certificate; the live files match the package |
-| P0.11 Register the site with Google, Bing and Ahrefs | Added | Open | Confirm the domain property, submit one sitemap to each console and run the first Ahrefs audit | Google and Bing report the sitemap read with 22 pages and no error; Ahrefs reports no error; counts are in the runbook |
+| P0.11 Register the site with Google, Bing and Ahrefs | Added | Open | Confirm the domain property, submit one sitemap to each console and run the first Ahrefs audit | Google and Bing report the sitemap read with 28 pages and no error; Ahrefs reports no error; counts are in the runbook |
 
 ### P1: Core Architecture and Performance (0.0.2 and 0.0.3)
 

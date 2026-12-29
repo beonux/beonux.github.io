@@ -1,5 +1,8 @@
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
-Beonux Sans modifications copyright 2026 The beonux Project Authors.
+Beonux Sans modifications copyright 2026 The Beonux Project Authors, with Reserved Font Name 'Beonux'.
+Beonux Edition copyright 2026 The Beonux Project Authors, with Reserved Font Name 'Beonux'.
+Beonux Serif: Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+Beonux Serif modifications copyright 2026 The Beonux Project Authors, with Reserved Font Name 'Beonux'.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

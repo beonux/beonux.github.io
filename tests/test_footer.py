@@ -8,8 +8,8 @@ from pathlib import Path
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 AUTHOR = '<a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
 LINES = {
-    "en": f"© Copyright 2026 - 2027 - {AUTHOR}. All rights reserved.",
-    "fr": f"© Copyright 2026 - 2027 - {AUTHOR}. Tous droits réservés.",
+    "en": f"© Copyright 2026 - 2027 - {AUTHOR}. Code under MIT or Apache-2.0.",
+    "fr": f"© Copyright 2026 - 2027 - {AUTHOR}. Code sous licence MIT ou Apache-2.0.",
 }
 
 

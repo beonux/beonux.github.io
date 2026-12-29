@@ -32,8 +32,8 @@
     original.checked = true;
   }
   const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const expectedTitleSize = h1?.closest('.product-stage')
-    ? Math.max(2 * rootSize, Math.min(innerWidth * .045, 5 * rootSize))
+  const expectedTitleSize = h1?.closest('.prologue')
+    ? Math.max(2.75 * rootSize, Math.min(innerWidth * .064, 6 * rootSize))
     : (matchMedia('(max-width: 50rem)').matches ? 32 : 40);
   const h1Rect = h1 ? h1.getBoundingClientRect() : null;
   const leadRect = lead ? lead.getBoundingClientRect() : null;

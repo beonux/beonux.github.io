@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="Beonux b logo" width="128" />
@@ -7,7 +7,7 @@
 <h1 align="center">beonux.github.io</h1>
 
 <p align="center">
-  Explore the Beonux desktop, choose a build for your computer and see how the system keeps your files separate.
+  The source of <a href="https://beonux.com/">beonux.com</a>, in English and French: see the desktop, find out if your computer can run it, and try it from a USB stick.
 </p>
 
 <p align="center">
@@ -15,12 +15,12 @@
   <a href="https://github.com/beonux/beonux.github.io/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux.github.io?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT or Apache-2.0" height="28" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/ssg%200.0.77-93450a.svg?style=for-the-badge&amp;logo=linux" alt="ssg 0.0.77" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT OR Apache-2.0" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/ssg%200.0.77-93450a.svg?style=for-the-badge&amp;logo=rust" alt="ssg 0.0.77" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux Shell on niri. Open the launcher and control centre, then switch from Dusk to Porcelain." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="The Beonux desktop: the launcher and the control centre open, then the look changes from dark to light. Recorded before Beonux had its own window manager." width="100%" />
 </p>
 
 ---
@@ -29,37 +29,35 @@
 
 **Getting started**
 
-- [Install](#install)
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
+- [Install](#install): clone the source
+- [Requirements](#requirements): the tools that build the site
+- [Quick Start](#quick-start): build, check and open it on your computer
 
 **The beonux.github.io ecosystem**
 
-- [The beonux.github.io ecosystem](#the-beonuxgithubio-ecosystem)
+- [The beonux.github.io ecosystem](#the-beonuxgithubio-ecosystem): every Beonux repository and what it is for
 
-**Desktop reference**
+**Website reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance)
-- [Ecosystem comparison](#ecosystem-comparison)
-- [Benchmarks](#benchmarks)
-- [Features](#features)
-- [Configuration](#configuration)
-- [Examples](#examples)
+- [Capabilities at a glance](#capabilities-at-a-glance): what the site offers today
+- [Ecosystem comparison](#ecosystem-comparison): which Beonux site answers which question
+- [Benchmarks](#benchmarks): what is checked, and on what
+- [Features](#features): the pages, the pictures and the evidence
+- [Configuration](#configuration): where to change what
+- [Examples](#examples): change a page and check it
 
 **Operational**
 
-- [When not to use beonux.github.io](#when-not-to-use-beonuxgithubio)
-- [Development](#development)
-- [Security](#security)
-- [Documentation](#documentation)
-- [Stability guarantees](#stability-guarantees)
+- [When not to use beonux.github.io](#when-not-to-use-beonuxgithubio): what this repository cannot do
+- [Development](#development): the commands, one by one
+- [Security](#security): how to report a problem
+- [Documentation](#documentation): guides, records and decisions
+- [Stability guarantees](#stability-guarantees): what may still change
 - [License](#license)
 
 ---
 
 ## Install
-
-The [desktop tour source](content/tour.md) introduces the launcher, controls, window layouts and keyboard shortcuts. To build the website locally, clone this repository.
 
 ```sh
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux.github.io.git
@@ -70,7 +68,10 @@ cd beonux.github.io
 
 ## Requirements
 
-Use Git, Make, Python 3.11 or newer and the `ssg` static site generator. The local preview has been tested with ssg 0.0.77. Check `ssg --version` before building.
+- Git and Make
+- Python 3.11 or newer, with its standard library only
+- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
+- Google Chrome or Chromium, for the checks that open every page
 
 ---
 
@@ -81,33 +82,40 @@ make check
 python3 -m http.server 8000 --directory public --bind 127.0.0.1
 ```
 
-Visit [the local home page](http://127.0.0.1:8000/). Follow the live USB route, read the hardware notes and open the press page. Stop the server with Ctrl+C.
+Open [the local home page](http://127.0.0.1:8000/). Stop the server with Ctrl + C. Pictures and films come from cloudcdn.pro, so new ones show only after they are published there.
 
 ---
 
 ## The beonux.github.io ecosystem
 
-Start with the [Beonux release branch](https://github.com/beonux/beonux.github.io/tree/feat/v0.0.1) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md) to try it on your hardware.
+Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your computer.
 
-| Area | Repository | What you’ll find |
-| --- | --- | --- |
-| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
-| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
-| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
-| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
-| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
-| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
-| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
-| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
-| Desktop | [beonux-ai](https://github.com/beonux/beonux-ai) | Meet the offline assistant, which is off until you turn it on. |
-| Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
-| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
-| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
-| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
-| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
-| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [beonux.github.io](https://github.com/beonux/beonux.github.io) | The website, beonux.com. | Discover |
+| [beonux-wiki](https://github.com/beonux/beonux-wiki) | The handbook, from the first start to troubleshooting. | Discover |
+| [beonux-typography](https://github.com/beonux/beonux-typography) | How Beonux uses type, as a website in English and French. | Discover |
+| [beonux-core](https://github.com/beonux/beonux-core) | The system image, its installer and its image tests. | Install |
+| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. beonux-core replaces it. | Install |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. beonux-core replaces it. | Install |
+| [beonux-shell](https://github.com/beonux/beonux-shell) | The top bar, dock, launcher, control centre and lock screen. | Desktop |
+| [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | The window manager of Beonux, and a Mac app with the same layout. | Desktop |
+| [beonux-settings](https://github.com/beonux/beonux-settings) | System Settings, and the defaults of the desktop. | Desktop |
+| [beonux-ai](https://github.com/beonux/beonux-ai) | The offline assistant, off until you turn it on. | Desktop |
+| [beonux-fonts](https://github.com/beonux/beonux-fonts) | Beonux Sans, its terminal cut, and fonts for other languages. | Desktop |
+| [beonux-icons](https://github.com/beonux/beonux-icons) | The icons, for light and dark. | Desktop |
+| [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers) | The wallpapers, each for light and dark. | Desktop |
+| [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | The picture while the computer starts. | Desktop |
+| [beonux-common](https://github.com/beonux/beonux-common) | The code that the Beonux apps share. In preparation. | Apps |
+| [beonux-preview](https://github.com/beonux/beonux-preview) | Pictures and PDF files. In preparation. | Apps |
+| [beonux-video](https://github.com/beonux/beonux-video) | Videos. In preparation. | Apps |
+| [beonux-music](https://github.com/beonux/beonux-music) | Music. In preparation. | Apps |
+| [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
+| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
+| [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
+| [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
 ---
 
@@ -115,114 +123,135 @@ Start with the [Beonux release branch](https://github.com/beonux/beonux.github.i
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Website | Preview the tour and follow the build guides | Source preview |
-| Live USB | Try the desktop before choosing a disk | Preview |
-| Desktop | Find an app or switch between Dusk and Porcelain | Recorded on niri |
-| Press kit | Check a claim before publishing it | Review material |
+| Languages | Every page in English and French | In the source |
+| Look | Light and dark, following the computer | In the source |
+| Touch | Every control is at least 44 pixels wide and high | Checked on each build |
+| Desktop pictures | Show how windows sit in one row | Drafts, to be taken again on the final image |
+| Publication | beonux.com | Waits for the signed image |
 
 ---
 
 ## Ecosystem comparison
 
-| Project | Start here for | What you get | What you need |
-| :--- | :---: | :---: | :---: |
-| Tour | Seeing the workflow | Recorded desktop | A browser |
-| Build guide | Trying the preview | ISO source and checks | Linux build host |
-| Press kit | Reporting on Beonux | Dated facts and artwork | A verified version |
+Three websites, one question each.
 
-See [the comparison](docs/COMPARISON.md) for the evidence and limits.
+| Project | Question | For | Address |
+| :--- | :---: | :---: | :---: |
+| **beonux.github.io** | What is Beonux? | Everyone | beonux.com |
+| beonux-wiki | How do I do it? | People who use it | wiki.beonux.com |
+| beonux-press | What can I print? | Journalists and reviewers | media.beonux.com |
+
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for more on where to start.
 
 ---
 
 ## Benchmarks
 
+The table shows what the checks cover. No speed of Beonux itself is claimed here.
+
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Desktop tour | 3840 × 2160 GIF | Six views of Beonux Shell |
+| Pages that pass the layout and reading check | All, or the check fails | `make check` |
+| Controls wide and high enough for a finger | All, or the check fails | Phone and tablet sizes in Chrome |
+| Python lines run by the tests | All, or the check fails | `make coverage` |
 
-See [how to measure it](docs/BENCHMARKS.md).
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for how to measure it and for earlier results.
 
 ---
 
 ## Features
 
-### Give your windows room
+### Pages that answer a question
 
-Open a terminal with **Super + Enter** and your files with **Super + E**. Niri places Kitty and Yazi in neighbouring columns. Open another app and the strip extends sideways. Your first two windows keep their width. Move left with **Super + H**, right with **Super + L**, or take in the whole workspace with **Super + Tab**.
+Can my computer run it? How do I try it? How do I go back? Each guide answers one question. A page says plainly what does not work yet.
 
-Use **Super + A** for the control centre. In **Settings → Appearance → Theme & colors**, choose Dusk for a dark room or Porcelain for daylight. Contrast, transparency and motion have separate switches.
+### Claims with a date
 
-### Keep the tools you like
+Each statement about another product has a source and the day we read it, in [`data/claims.toml`](data/claims.toml). The build stops when one gets too old.
 
-Save a trusted AppImage in `~/Applications`. Check the publisher’s signature or checksum, give the file permission to run and open it. Apps that follow XDG conventions keep preferences in `~/.config` and data in `~/.local/share`. Each app decides which paths it uses. An AppImage runs with your permissions.
+### Nothing that follows you
 
-For development, the image recipe includes Distrobox and Podman. Create an Arch environment, then use pacman inside it. You can also review and build AUR packages there. The container shares your home directory by default. Treat its packages as software with access to your files.
+The site has no advertising and no tracking script. Its programs, styles and fonts come from the site itself. Its pictures and films come from cloudcdn.pro.
 
-### Post-quantum protection for SSH
+### Proof of the build
 
-When you connect to a compatible server, the SSH client prefers `mlkem768x25519-sha256`. It combines ML-KEM-768 with X25519 to help protect recorded sessions against future decryption. Older servers can negotiate a fallback, including a classical exchange. Check the negotiated algorithm on a real connection before relying on it. This policy covers SSH key exchange. It makes no promise about disk encryption, web traffic or every app.
-
-[How OpenSSH handles post-quantum key agreement](https://www.openssh.com/pq.html)
+`make verify-website` measures every page and has the result checked by Lean, a proof assistant. [The guide](docs/WEBSITE-VERIFICATION.md) says what that proves and what it does not.
 
 ---
 
 ## Configuration
 
-Edit [site metadata](ssg.toml), [the home page](content/index.md) and [page layouts](_layouts/). The generated `public/` directory is disposable. Check [the download guide](content/live-usb.md) against the actual release feed.
+| Change | File |
+| :--- | :--- |
+| Name, address and languages of the site | [`ssg.toml`](ssg.toml) |
+| Text of a page | [`content/`](content/index.md), and [`content/fr/`](content/fr/index.md) for French |
+| Short texts of the layouts | [`i18n/en.toml`](i18n/en.toml) and [`i18n/fr.toml`](i18n/fr.toml) |
+| Look | [`styles/`](styles/), joined into one file by the build |
+
+`public/` is made by the build. Do not edit it.
 
 ---
 
 ## Examples
 
-Preview changes with `make build`. Inspect `public/index.html` and `public/press/index.html`, then follow each call to action using just the keyboard. Check the site in both colour schemes on a narrow screen as well as a large display.
+Change a sentence in [`content/tour.md`](content/tour.md) and the same one in [`content/fr/tour.md`](content/fr/tour.md). Then run:
+
+```sh
+make check
+```
+
+A sentence of 20 words or a control that is too small stops the check, with the page and the reason.
 
 ---
 
 ## When not to use beonux.github.io
 
-This repository builds the public website. It cannot create an ISO, sign an image or provision an installed system.
+- To install Beonux: the image and its installer are in [beonux-core](https://github.com/beonux/beonux-core).
+- To change the handbook or the press pages: each has its own repository.
+- As a download page today: there is no release yet.
 
 ---
 
 ## Development
 
 ```sh
-make check
+make build      # write the site into public/
+make check      # build, then check every page
+make test       # check, then run the tests
+make coverage   # fail when a line of a program is not run by a test
+make lint       # needs ruff
 ```
 
-Run `make check` and inspect the generated home page, press page, sitemap and robots file. The [desktop recording notes](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1/docs/DEMO.md) describe the capture. The tour serves responsive screenshots and links to native 5120 × 2880 captures. The discovery build generates English and French search indexes and sitemaps for beonux.com. See the [release runbook](docs/RUNBOOK.md) for preview, deployment and search-console checks.
+Shell scripts and the programs in `scripts/browser/` are not measured by `make coverage`. The [runbook](docs/RUNBOOK.md) covers preview, publication and the way back.
 
 ---
 
 ## Security
 
-Use the release project for downloads. Before linking a disk image, check its origin and the matching verification instructions. Keep credentials and private review notes out of generated pages.
+Download Beonux only from a page that names its signature and how to check it. Keep passwords and private notes out of the source, because all of it is public.
 
-Use [beonux.github.io security policy](SECURITY.md) for vulnerability reports. Keep sensitive findings out of public issues.
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md). Keep the details out of public issues.
 
 ---
 
 ## Documentation
 
-- [Platform overview](content/platform.md)
-- [Switching guide](content/solutions.md)
-- [Desktop tour](content/tour.md)
-- [Launch research and editorial decisions](docs/LAUNCH-RESEARCH.md)
-- [Whole-site Lean verification and evidence](docs/WEBSITE-VERIFICATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Launch day](docs/LAUNCH-DAY.md) and [runbook](docs/RUNBOOK.md)
 - [Accessibility record](docs/ACCESSIBILITY-RECORD.md)
-- [Press page](content/press.md)
+- [Proof of the website](docs/WEBSITE-VERIFICATION.md)
+- [Launch research](docs/LAUNCH-RESEARCH.md)
+- [Plan](docs/IMPLEMENTATION-PLAN.md)
 - [Contributing](CONTRIBUTING.md)
-- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action)
-- [Beonux organisation](https://github.com/beonux)
 
 ---
 
 ## Stability guarantees
 
-The v0.0.1 preview describes work in progress. Site publication and operating system releases have separate schedules.
+Version 0.0.1 is in preparation. The site is published when the signed Beonux image is ready, and it has no date yet. Addresses of pages may still change before then.
 
 ---
 
 ## License
 
-This repository’s original work is under [MIT or Apache-2.0](LICENSE), at your option. The [Beonux Icons licence](https://github.com/beonux/beonux-icons/blob/feat/v0.0.1/LICENSE) sets separate terms for artwork. Third-party assets retain their own notices.
+Our own work in this repository is under [MIT or Apache-2.0](LICENSE), at your option. The [Beonux Icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets the terms of the artwork. Work by others keeps its own notice.

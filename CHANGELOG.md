@@ -9,9 +9,9 @@ All notable changes to this project will be documented in this file.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
 - Open with a real row of windows that carries on past the screen, in place of the laptop picture.
 - Centre the film on the homepage and in the tour, and let text use the width it has.
-- Say that the preview has no web browser yet.
+- Say that Beonux has no web browser of its own, and that its welcome window offers Chrome.
 - Answer the homepage questions in place and describe them, and the preview, as structured data.
-- Label the release page by its status, since no signed image exists yet.
+- Offer the download, with a table that names the version for each processor.
 - Serve every image from cloudcdn.pro under a versioned name.
 - Keep English and French interface text in catalogues under `i18n/`.
 - Lint the Python scripts in CI with a cyclomatic complexity ceiling of 10.
@@ -49,3 +49,18 @@ All notable changes to this project will be documented in this file.
 - Keep reading a page after a picture inside skipped content, so the writing check cannot miss the rest.
 - Close the sockets of the test server and of a refused browser connection.
 - Show the first load on a new machine as a warm-up in the deployed speed check, and judge the next three.
+- Say that Beonux is free, has no support period yet and should not be your only computer.
+- List which computers, Intel Macs and devices work, and explain how to go back to Windows or macOS.
+- Compare Beonux with Omarchy and Zirconium too, and credit niri for the scrolling windows.
+- Help people who still use Windows 10 to choose.
+- Give journalists the key facts in one table.
+- Replace slogans with headings that say what each section holds.
+- Say plainly what version 0.0.1 lacks: Steam games, screen sharing, NVIDIA support, a screen reader, a choice of keyboard before the passphrase, and settings in French.
+- Add pages on going back to Windows or macOS, on Windows 10 and on scrolling windows.
+- Open with “Try Beonux from USB”, and give the download a button.
+- Name the shortcuts and the update commands that the image really has.
+- Stop the production build until each statement about the image has a link to its evidence.
+- Keep French signs such as : and ? on the line of their word. The generator had made their no-break spaces plain.
+- Say what Beonux does about ten everyday computer problems, and what it does not solve yet.
+- Print every page on A4, in the golden ratio, without menus, buttons or demonstrations. The homepage takes 4 sheets instead of 16.
+- Say that Beonux should run on most Intel Macs, and that nobody has tried one yet.

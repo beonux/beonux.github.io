@@ -75,7 +75,7 @@ html.no-js .site-header { position: static; }
   display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; padding: 1.2rem 0;
   border-bottom: 1px solid var(--line-soft);
 }
-.chapter-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); font-size: .95rem; text-decoration: none; }
+.chapter-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--ink-soft); font-size: .95rem; text-decoration: none; }
 .chapter-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
 .guide-row, .tour-chapter { align-items: start; align-content: start; }
 .guide-row h2, .tour-chapter h2 { max-width: 19ch; }
@@ -228,5 +228,4 @@ html.no-js .site-header { position: static; }
 .edition-frame .pilot-sheet h2 { font: 400 clamp(1.45rem,2.2vw,2.6rem)/1.12 var(--font-display); color: inherit; }
 .pilot-sheet ol { padding-left: 1.35rem; margin: 1.2rem 0 0; }
 .pilot-sheet li { padding-block: .45rem; }
-.theme-proofs { display: grid; gap: 1rem; margin-block: 1rem; }
 

@@ -68,9 +68,9 @@ class TestClaims(unittest.TestCase):
                 claims.main()
 
     def test_every_compared_system_is_recorded(self):
-        """The site's own page has 13 outside rows in each language."""
+        """The site's own page has 15 outside rows in each language."""
         for page in ("content/solutions.md", "content/fr/solutions.md"):
-            self.assertEqual(len(claims.ROW.findall((ROOT / page).read_text())), 13)
+            self.assertEqual(len(claims.ROW.findall((ROOT / page).read_text())), 15)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -42,7 +42,7 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
@@ -110,6 +110,28 @@ Figure 1. Où se déroule la recherche - vos mots restent dans cet onglet, et se
 <p class="tagline">C’est vous qui choisissez ce qui sort.</p>
 
 Pour afficher une page, notre hébergeur reçoit une demande pour le texte, les polices et les images. Les images viennent de CloudCDN. Le formulaire envoie votre titre à GitHub, où vous le relisez avant publication.
+
+</div>
+</section>
+
+<section class="guide-row" id="desktop">
+<h2>Le bureau Beonux</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">À quoi votre ordinateur se connecte.</p>
+
+Cette page parle du site. Le bureau va aussi en ligne.
+
+- **Heure :** il la demande à Cloudflare et à deux services publics, en Allemagne et en Suède.
+- **Noms des sites :** votre box cherche leurs adresses. Pour une recherche chiffrée chez Cloudflare, activez « Private lookups » dans les Réglages Système. Coupez-la pour la page de connexion du Wi-Fi d’un hôtel.
+- **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord.
+- **Météo :** elle vient d’Open-Meteo, pour Londres tant que vous n’avez pas choisi votre lieu. D’autres services trouvent votre lieu sur la carte.
+- **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
+- **Applis :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque appli a ses propres connexions.
+
+Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des applis, leurs images venaient du site imgproxy.flathub.org.
+
+Ces essais ne montrent pas tout. Nous n’avons pas installé d’appli, et des images peuvent venir d’ailleurs. Cette liste n’est peut-être pas encore complète.
 
 </div>
 </section>

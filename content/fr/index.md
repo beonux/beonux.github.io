@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-27"
+updated: "2026-12-28"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/fr/"
 base_path: "/"
 site_path: "/"
-share_alt: "Beonux sur un MacBook Air 13 pouces de 2019 avec processeur Intel Core i5, en illustration"
+share_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 site_url: "https://beonux.com/"
 en_current: ""
 fr_current: " aria-current=\"true\""
@@ -42,45 +42,44 @@ ui_sitemap: "Plan du site"
 ui_built_with: "Fait avec"
 ui_static_site_generator: "Static Site Generator"
 ui_made_with_ssg: "Fait avec SSG"
-ui_footer_note: "Code du site sous licence MIT ou Apache-2.0."
+ui_footer_note: "Code sous licence MIT ou Apache-2.0."
 ui_explore_desktop: "Voir le bureau"
 slug_platform: "platform"
 slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
-title: "Beonux OS | Un bureau Linux pour PC et Mac Intel"
-description: "Découvrez Beonux, le bureau Linux qui ne manque jamais d’espace. Les fenêtres défilent sans rétrécir et vos documents restent à part."
+title: "Beonux OS | Un bureau plus calme pour PC et Mac Intel"
+description: "Trop de fenêtres, trop d’alertes, encore un compte. Beonux est un bureau Linux gratuit qui vous laisse le champ libre. Essayez-le sur clé USB."
 software: "true"
 layout: "index"
 nav_home: "true"
-eyebrow: "Beonux OS 0.0.1 (Prodigy) · Aperçu source"
+eyebrow: "Beonux OS 0.0.1 (Prodigy) · Libre et gratuit"
 headline: "Beonux OS"
-lead: "Le bureau Linux qui ne manque jamais d’espace."
+lead: "Plus de place ? Faites défiler."
 tour_label: "Visite guidée"
 en_path: "/"
 fr_path: "/fr/"
-recovery_title: "Mises à jour et récupération"
-recovery_tagline: "Essayez le neuf. Gardez le connu."
-recovery_intro: "Une mise à jour ne devrait pas être un saut dans le vide. Beonux l’installe dans une seconde copie du système. Essayez-la une fois, puis gardez-la ou revenez. Le retour automatique reste à prouver sur de vraies machines."
-recovery_link: "Comprendre la récupération"
+recovery_title: "Mises à jour"
+recovery_tagline: "Elle ne vous plaît pas ? Revenez."
+recovery_intro: "Une mise à jour ne devrait jamais vous coûter l’après-midi. Beonux garde la version que vous connaissez à côté de la nouvelle. Essayez-la une fois, puis choisissez. Cela se fait en un clic, dans Paramètres système."
+recovery_link: "Voir comment ça marche"
 ---
 
-<section class="live-journey" id="live-test"><div class="study-copy"><span class="brand-symbol symbol-usb" aria-hidden="true"></span><h2>Votre premier essai USB</h2><p class="tagline">Passez un après-midi ensemble.</p><p>Rien ne vaut votre propre bureau pour décider. Démarrez Beonux depuis une clé USB : votre système habituel reste sur son disque. Pour cet aperçu, il faut créer soi-même une image de test.</p></div><ol class="task-route"><li><span class="brand-symbol symbol-usb" aria-hidden="true"></span><div><h3>Démarrer sur la clé</h3><p>Choisissez la clé USB au démarrage de l’ordinateur. Fermez l’installateur : le bureau est à vous.</p><a class="text-action" href="/fr/live-usb/#desktop">Suivre le guide USB</a></div></li><li><span class="brand-symbol symbol-settings" aria-hidden="true"></span><div><h3>Mettre de la musique</h3><p>Rejoignez le Wi-Fi, branchez votre casque et baissez la lumière. Fermez le capot, rouvrez-le et voyez si tout revient.</p><a class="text-action" href="/fr/live-usb/#hardware">Vérifier le matériel</a></div></li><li><span class="brand-symbol symbol-files" aria-hidden="true"></span><div><h3>Travailler pour de vrai</h3><p>Ouvrez une copie d’un projet qui compte pour vous. Étalez-la à côté de vos notes. Si vous vous sentez mieux qu’avant, vous avez votre réponse.</p><a class="text-action" href="/fr/solutions/">Préparer ses applis et ses fichiers</a></div></li></ol></section>
+<section class="live-journey" id="live-test"><div class="study-copy"><span class="brand-symbol symbol-usb" aria-hidden="true"></span><h2>L’essayer</h2><p class="tagline">Donnez-lui un après-midi.</p><p>Beonux démarre depuis une clé USB, et votre système reste où il est. Trois choses à faire.</p><p>Beonux 0.0.1 est notre toute première version, et une seule personne s’en occupe. Aucune durée de suivi n’est encore fixée : n’en faites pas votre seul ordinateur.</p></div><ol class="task-route"><li><span class="brand-symbol symbol-usb" aria-hidden="true"></span><div><h3>Démarrez</h3><p>Branchez la clé, allumez l’ordinateur et regardez autour de vous. Aucune inscription.</p><a class="text-action" href="/fr/live-usb/#desktop">Voir comment démarrer</a></div></li><li><span class="brand-symbol symbol-settings" aria-hidden="true"></span><div><h3>Faites comme chez vous</h3><p>Rejoignez votre Wi-Fi. Mettez de la musique. Choisissez clair ou sombre.</p><a class="text-action" href="/fr/tour/">Voir l’intérieur</a></div></li><li><span class="brand-symbol symbol-files" aria-hidden="true"></span><div><h3>Faites quelque chose de vrai</h3><p>Ouvrez une copie d’un travail en cours. Si tout semble plus simple, vous avez votre réponse.</p><a class="text-action" href="/fr/solutions/">Vérifier vos applis</a></div></li></ol></section>
 
-<section class="start-guide" id="guides"><h2>Questions et réponses</h2>
-<p class="tagline">De bonnes questions. Des réponses franches.</p>
+<section class="start-guide" id="guides"><h2>Vos questions</h2>
+<p class="tagline">Des réponses franches.</p>
 <div class="question-list article-body">
-<section class="question"><h3><a data-guide-question="" href="/fr/intel-mac/">Mon Mac Intel peut-il faire tourner Beonux ?</a></h3><p>Certains modèles, oui. Il faut un processeur Intel compatible x86-64-v3. Les Mac avec puce T2 exigent aussi un noyau et des pilotes adaptés.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#hardware">Quelle version pour mon PC Intel ou AMD ?</a></h3><p>Choisissez x86-64-v3 pour un PC Intel ou AMD compatible. Choisissez znver4 pour un processeur AMD Zen 4 ou Zen 5.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/solutions/#work">Mes applis de travail fonctionnent-elles sous Linux ?</a></h3><p>Cherchez une version Linux de chaque appli, puis testez une copie d’un vrai fichier. Gardez votre système actuel si une appli en dépend.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/release/">Où télécharger Beonux ?</a></h3><p>Il n’y a pas encore d’image signée. La version 0.0.1 (Prodigy) est un aperçu du code, à construire pour vos essais.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/intel-mac/#desktop-mac">Quels tests sur iMac ou Mac mini ?</a></h3><p>Vérifiez l’écran, le son et la sortie de veille. Sur Mac mini, utilisez votre écran, votre clavier et votre réseau.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/intel-mac/#identify">Puis-je installer Beonux sur un Mac M1, M2 ou à puce Apple ?</a></h3><p>Non. Beonux 0.0.1 vise x86-64 et les puces Apple utilisent ARM. Vous pouvez visiter le bureau dans votre navigateur.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#desktop-pc">Comment tester deux écrans sur mon PC de bureau ?</a></h3><p>Branchez les deux écrans à la carte graphique que vous utilisez. Déplacez ensuite une fenêtre de l’un à l’autre.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/solutions/#games">Puis-je jouer à mes jeux Steam ?</a></h3><p>Steam lance de nombreux jeux Windows sous Linux grâce à Proton. Pour certains jeux en ligne, le studio doit autoriser l’anti-triche.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#usb">Comment essayer Linux sur une clé USB ?</a></h3><p>Écrivez une image vérifiée sur une clé de rechange, puis démarrez dessus. L’écriture efface la clé.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/platform/#update">Comment revenir en arrière après une mise à jour ?</a></h3><p>La version précédente garde sa place, prête à redémarrer. Le retour automatique est prévu, mais reste à prouver sur de vraies machines.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#install">Comment installer Beonux sur un disque de test ?</a></h3><p>Faites une sauvegarde et choisissez un disque de test. L’installateur écrit sur le disque entier : vérifiez son nom et sa taille.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/tour/#keys">Quelle touche remplace Super sur mon Mac ?</a></h3><p>Super correspond à la touche Commande sur un clavier Apple. Sur un clavier PC, c’est la touche Windows.</p></section>
-<section class="question"><h3><a data-guide-question="" href="/fr/#about">Qu’est-ce que Beonux ?</a></h3><p>Beonux est un bureau Linux libre où les fenêtres défilent sans rétrécir. Son cœur est en lecture seule et vos fichiers ont leur propre espace.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/press/#facts">Combien ça coûte ?</a></h3><p>Rien. Aucun essai qui expire, aucune version payante.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/solutions/#work">Mes applis vont-elles marcher ?</a></h3><p>Pas toutes. Beaucoup ont une version Linux ou s’ouvrent dans le navigateur. Vérifiez d’abord les indispensables.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#works">Et mon imprimante, mon casque ?</a></h3><p>Beonux gère la plupart des imprimantes, webcams et casques Bluetooth. Essayez les vôtres depuis la clé USB.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#hardware">Mon PC peut-il lancer Beonux ?</a></h3><p>La plupart des PC des dix dernières années, oui. Le pilote de NVIDIA n’est pas encore inclus, et aucune carte NVIDIA n’a été essayée.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/live-usb/#desktop-pc">Comment tester deux écrans sur mon PC ?</a></h3><p>Branchez les deux, démarrez depuis la clé USB, puis glissez une fenêtre de l’un à l’autre.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/intel-mac/">Mon Mac peut-il lancer Beonux ?</a></h3><p>Il devrait marcher sur la plupart des Mac Intel de fin 2013 à 2020. Mais nous n’en avons encore essayé aucun. Sur une puce M1 ou suivante, non.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/intel-mac/#desktop-mac">Et un iMac ou un Mac mini ?</a></h3><p>La plupart des modèles Intel devraient convenir, mais nous n’en avons encore essayé aucun. Pour un Mac mini, prenez votre écran et votre clavier.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/solutions/#games">Et mes jeux Steam ?</a></h3><p>Non. Steam ne fonctionne pas sur Beonux. Gardez Windows pour vos jeux.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/platform/#update">Et si une mise à jour se passe mal ?</a></h3><p>Votre version d’avant est toujours là. Reprenez-la : vos fichiers ne changent pas.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/go-back/">Puis-je revenir à Windows ou à macOS ?</a></h3><p>Oui. Après un essai sur clé USB, retirez la clé et redémarrez. C’est tout.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/windows-10/">Je suis encore sous Windows 10. Que faire ?</a></h3><p>Microsoft a arrêté son suivi. Quatre choix s’offrent à vous, et nous les comparons.</p></section>
+<section class="question"><h3><a data-guide-question="" href="/fr/release/#support">Puis-je compter dessus ?</a></h3><p>Pas comme seul ordinateur. Il est tout neuf, et sa durée de suivi n’est pas encore fixée.</p></section>
 </div></section>

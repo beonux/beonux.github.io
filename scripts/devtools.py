@@ -215,10 +215,14 @@ def stop_browser(proc: subprocess.Popen) -> None:
 
 @contextlib.contextmanager
 def headless_page(browser: str):
-    """Start Chrome with a throwaway profile and yield a client for its first page."""
+    """Start Chrome with a throwaway profile and yield a client for its first page.
+
+    It reaches this computer only, so that no check waits for the internet.
+    """
     with tempfile.TemporaryDirectory() as profile_dir:
         proc = subprocess.Popen(
             [browser, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
              "--remote-debugging-port=0", f"--user-data-dir={profile_dir}", "about:blank"],
             stdout=subprocess.DEVNULL,
             stderr=None,
@@ -232,3 +236,14 @@ def headless_page(browser: str):
             cdp.close()
         finally:
             stop_browser(proc)
+
+
+def wait_until_loaded(cdp: CDPClient, url: str, timeout: float = 15) -> None:
+    """Poll for the load event, which also works on a page whose own scripts are off."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        state = cdp.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True})
+        if state.get("result", {}).get("value") == "complete":
+            return
+        time.sleep(0.02)
+    raise RuntimeError(f"{url} did not finish loading in {timeout} seconds")
