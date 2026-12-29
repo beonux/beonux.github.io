@@ -183,3 +183,10 @@ page = "tour"
 en = "Six wallpapers come with Beonux, each with a day and a night version. Switch, and the picture changes with the light."
 fr = "Six fonds d’écran accompagnent Beonux, chacun en version jour et en version nuit. Changez de mode, et l’image suit la lumière."
 needs = "the final image: the six wallpapers on the desktop, each changing with the light and dark mode (four of them were seen on test image 0.0.1-dev.177)"
+
+[[statement]]
+id = "news"
+page = "news"
+en = "Beonux 0.0.1 is here"
+fr = "Beonux 0.0.1 est là"
+needs = "the released image, the date of the release added to this post in both languages, and the owner's word that they have read the post"

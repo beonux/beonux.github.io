@@ -25,7 +25,7 @@
   /* Four sizes: 26.2 points for the title, 16.2 for a chapter, 10 for reading, 8 for notes. */
   main :is(h1, h2, h3, h4, p, li, figcaption, caption, summary) { max-width: 38em !important; color: #000 !important; text-align: start !important; text-wrap: pretty; }
   main h1 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 26.2pt !important; line-height: 1.12 !important; letter-spacing: -.02em !important; }
-  main h1 .name { margin: 0 0 4pt !important; font-size: 10pt !important; letter-spacing: 0 !important; }
+  main .prologue .name { margin: 0 0 4pt !important; font-size: 10pt !important; letter-spacing: 0 !important; }
   main .lead { max-width: 30em !important; margin: 0 !important; font-size: 12.7pt !important; line-height: 1.45 !important; color: #333 !important; }
   main h2 { margin: 0 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: #4349c8 !important; }
   main .tagline, main .reel h2 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 16.2pt !important; line-height: 1.2 !important; letter-spacing: -.015em !important; color: #000 !important; }
