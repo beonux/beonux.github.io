@@ -1631,12 +1631,12 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 .win.music { --x: 1470; --w: 606; }
 .win.photos { --x: 848; --w: 816; }
 .win.browser { --x: 1680; --w: 640; }
-.win.movies { --x: 2336; --w: 912; }
+.win.video { --x: 2336; --w: 912; }
 /* Beonux rings every window, and the one in use more brightly. Never thinner than the eye can follow at this size. */
 .win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(16 * var(--u)); pointer-events: none; }
 .win::before { box-shadow: 0 0 0 max(.5px, var(--u)) #6b6e94; }
 .win::after { box-shadow: 0 0 0 max(1.5px, 2 * var(--u)) #9ca2ff, 0 0 0 max(2px, 3 * var(--u)) #000; opacity: 0; }
-.win.movies::after { opacity: 1; }
+.win.video::after { opacity: 1; }
 .win > img, .web-page > img { width: 100%; height: auto; }
 .web-page { position: absolute; inset: 12.56% .16% 1.05%; overflow: hidden; border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u)); z-index: 1; }
 /* The holiday film lies on its own still, and shows once it plays. */
@@ -1741,8 +1741,8 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
   @keyframes use-photos { 0%, 37% { opacity: 0; } 26% { opacity: 1; } }
   .moving .win.browser::after { animation-name: use-browser; }
   @keyframes use-browser { 0%, 48% { opacity: 0; } 37% { opacity: 1; } }
-  .moving .win.movies::after { animation-name: use-movies; }
-  @keyframes use-movies { 0%, 97% { opacity: 0; } 48% { opacity: 1; } }
+  .moving .win.video::after { animation-name: use-video; }
+  @keyframes use-video { 0%, 97% { opacity: 0; } 48% { opacity: 1; } }
   .paused .web-page > img, .paused .row, .paused .win::after, .paused .press kbd { animation-play-state: paused; }
   @keyframes along-laptop { 0%, 8% { transform: translateX(calc(620 * var(--u))); } 12%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(620 * var(--u))); } }
   @keyframes along-display { 0%, 26% { transform: translateX(calc(1664 * var(--u))); } 30%, 37% { transform: translateX(calc(1208 * var(--u))); } 41%, 48% { transform: translateX(calc(928 * var(--u))); } 52%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(1664 * var(--u))); } }

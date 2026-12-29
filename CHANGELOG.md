@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release, code name Prodigy.
-- Open the homepage with one line, “The Linux desktop that never runs out of space”, a summary of Beonux and the 18-second film.
+- Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
 - Open with a real row of windows that carries on past the screen, in place of the laptop picture.
 - Centre the film on the homepage and in the tour, and let text use the width it has.
