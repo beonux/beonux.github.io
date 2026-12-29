@@ -15,6 +15,25 @@ PICTURES = re.compile(r'class="?[^">]*\b(machines|tour-film|capture|reel-card)\b
 # What a browser leaves of common screens: desktops, laptops, tablets, phones, and a phone on its side.
 WINDOWS = ((2560, 1300), (1920, 945), (1728, 985), (1512, 850), (1440, 789), (1366, 625), (1280, 720), (1280, 600),
            (1180, 740), (1024, 768), (820, 1106), (768, 954), (430, 740), (390, 664), (375, 553), (360, 640), (844, 340))
+# Where the opening of every Beonux site stands, so that nothing jumps from one site to the other: the height of the
+# header, the left edge of the logo, the top of title and button, and left, top and width of the computers.
+# This table is the same in all repositories. Change it in all of them, or in none.
+PLACES = {(1920, 945): (65, 106, 126, 361, 489, 430, 942), (1440, 900): (65, 79, 124, 344, 275, 412, 890),
+          (1280, 720): (65, 70, 117, 307, 325, 371, 631), (820, 1106): (61, 45, 124, 292, 138, 437, 544),
+          (390, 664): (61, 20, 112, 339, 12, 426, 367)}
+NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
+PLACES_JS = """(async () => {
+  await document.fonts.ready;
+  scrollTo(0, 0);
+  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const box = name => document.querySelector(name)?.getBoundingClientRect();
+  const title = document.querySelector('.opening h1'), computers = box('.opening .machines');
+  if (!title || !computers) return null;
+  const words = document.createRange();
+  words.selectNodeContents(title.lastChild);
+  return [box('.site-header').height, box('.site-header .brand').left, words.getBoundingClientRect().top,
+          box('.opening .btn').top, computers.left, computers.top, computers.width];
+})()"""
 # The opening must end inside the window before anyone scrolls. The rest must fit under the header, which stays.
 # A card holds words too: on a phone on its side it may be taller, so that no word is cut.
 FIT_JS = """(async () => {
@@ -42,10 +61,18 @@ def routes(public_dir: Path) -> list[str]:
     return ["/" if folder == Path() else f"/{folder.as_posix()}/" for folder in folders]
 
 
+def misplaced(seen: list[float] | None, size: tuple[int, int]) -> list[str]:
+    """Name each part of an opening that is more than two pixels from its place."""
+    if seen is None:
+        return []
+    return [f"{size[0]} by {size[1]}: {name} at {round(found)}, not {place}"
+            for name, found, place in zip(NAMES, seen, PLACES[size], strict=True) if abs(found - place) > 2]
+
+
 def measure(cdp: CDPClient, url: str) -> list[str]:
     """Open one page and look at it in every window."""
     wrong = []
-    for number, (width, height) in enumerate(WINDOWS):
+    for number, (width, height) in enumerate(sorted({*WINDOWS, *PLACES}, reverse=True)):
         cdp.call("Emulation.setDeviceMetricsOverride",
                  {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600})
         if number == 0:
@@ -55,6 +82,9 @@ def measure(cdp: CDPClient, url: str) -> list[str]:
         if "exceptionDetails" in answer:
             raise RuntimeError(f"Fit check failed on {url}: {answer['exceptionDetails']['text']}")
         wrong += [f"{width} by {height}: {fault}" for fault in answer["result"]["value"]]
+        if (width, height) in PLACES:
+            seen = cdp.call("Runtime.evaluate", {"expression": PLACES_JS, "awaitPromise": True, "returnByValue": True})
+            wrong += misplaced(seen["result"].get("value"), (width, height))
     return wrong
 
 
@@ -75,7 +105,7 @@ def check(public_dir: Path) -> int:
     wrong = [f"{route} at {fault}" for route, faults in zip(pages, results, strict=True) for fault in faults]
     for line in wrong:
         print(f"[fit] {line}")
-    print(f"[fit] {len(pages)} pages in {len(WINDOWS)} windows, {len(wrong)} faults.")
+    print(f"[fit] {len(pages)} pages in {len({*WINDOWS, *PLACES})} windows, {len(wrong)} faults.")
     return 1 if wrong else 0
 
 

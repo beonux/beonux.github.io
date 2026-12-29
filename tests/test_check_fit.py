@@ -44,7 +44,7 @@ class TestFit(unittest.TestCase):
         """A page without a picture is left out, and a card may be tall on a phone on its side."""
         code, report = self.run_check({"": box("machines", "calc(100vh - 60px)"), "film": box("tour-film", "200px"),
                                        "cards": box("reel-card", "max(300px, 50vh)"), "words": "<p>Words</p>"})
-        self.assertEqual((code, "3 pages in 17 windows, 0 faults" in report), (0, True), report)
+        self.assertEqual((code, "3 pages in 18 windows, 0 faults" in report), (0, True), report)
 
     def test_a_cut_off_picture_is_named_with_its_window(self):
         """Its page, the window and by how much."""
@@ -53,6 +53,22 @@ class TestFit(unittest.TestCase):
         self.assertIn("/ at 1366 by 625: the opening picture ends 35 px below the window", report)
         self.assertNotIn("[fit] / at 1440 by 789", report)
         self.assertIn("/tour/ at 390 by 664: capture is 60 px too tall", report)
+
+    def test_an_opening_out_of_place_is_named(self):
+        """A title that starts lower than on the other sites, and nothing else, is a fault."""
+        def opening(title):
+            """An opening whose title starts at this height."""
+            return ('<style>.opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
+                    f'<h1 style="top:{title}px;font-size:20px">Title</h1><a class="btn" style="top:344px">Go</a>'
+                    '<div class="machines" style="left:275px;top:412px;width:890px;height:100px"></div></div>')
+        header = '<header class="site-header" style="height:65px"><a class="brand" style="position:absolute;left:79px">B</a></header>'
+        places = {(1440, 900): check_fit.PLACES[1440, 900]}
+        with mock.patch.object(check_fit, "PLACES", places), mock.patch.object(check_fit, "WINDOWS", ()), \
+                mock.patch(f"{__name__}.HEAD", header):
+            self.assertEqual(self.run_check({"": opening(126)})[0], 0)
+            code, report = self.run_check({"": opening(160)})
+        self.assertEqual((code, report.count("[fit] / at")), (1, 1), report)
+        self.assertRegex(report, r"/ at 1440 by 900: title at 1[56]\d, not 124")
 
     def test_no_picture_and_no_chrome_never_count_as_a_pass(self):
         """Each says why."""
