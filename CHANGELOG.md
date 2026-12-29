@@ -68,3 +68,4 @@ All notable changes to this project will be documented in this file.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
 - Show the page for lost visitors in French below `/fr/`.
 - Send the three remaining security headers that the website standard asks for.
+- Show the five Beonux wallpapers in the Photos window of the homepage, the window row and the film.
