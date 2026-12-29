@@ -76,4 +76,5 @@ All notable changes to this project will be documented in this file.
 - Compare every shortcut on the pages with the keys of the desktop, on each build and on GitHub.
 - Say that Beonux should run on Intel Macs and that nobody has tried one yet, that six wallpapers come with it, and that the weather follows the time zone.
 - Send readers to beonux-core for downloads and installation issues.
+- Name the GPL parts, the window manager and Preview, in the licence row of the press page.
 - Tell the news of each version on a page of its own, in English and French, with a link above the title of the homepage.
