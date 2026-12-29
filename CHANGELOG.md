@@ -67,3 +67,4 @@ All notable changes to this project will be documented in this file.
 - Say that Beonux should run on most Intel Macs, and that nobody has tried one yet.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
 - Show the page for lost visitors in French below `/fr/`.
+- Send the three remaining security headers that the website standard asks for.
