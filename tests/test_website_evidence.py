@@ -51,6 +51,7 @@ class SmallSite(unittest.TestCase):
             write(self.public / route.strip("/") / "search-index.json", json.dumps({"entries": [{"url": route}]}))
         for name in ("404.html", "404/index.html"):
             write(self.public / name, "Gone")
+            write(self.public / "fr" / name, "Perdu")
         entries = "".join(f"<url><loc>{ORIGIN}{route}</loc><lastmod>2026-12-27</lastmod></url>" for route in ROUTES)
         write(self.public / "sitemap.xml", f"<urlset>{entries}</urlset>")
         write(self.public / "feed.json", json.dumps({"items": [{"url": ORIGIN + "/fr/"}]}))
@@ -151,7 +152,7 @@ class TestCertificates(SmallSite):
         routing = self.root / "Routing.lean"
         evidence.routing_certificate(self.public, ROUTES, routing)
         text = routing.read_text()
-        self.assertIn('htmlCovered routes ["/404.html", "/404/index.html", "/fr/index.html", "/index.html"]', text)
+        self.assertIn('htmlCovered routes ["/404.html", "/404/index.html", "/fr/404.html", "/fr/404/index.html", "/fr/index.html", "/index.html"]', text)
         self.assertIn('[{ source := "/pricing/", target := "/live-usb/", status := 301 }]', text)
         self.assertIn('crawlable ["User-agent: *", "Allow: /"]', text)
 
@@ -164,7 +165,7 @@ class TestInventory(SmallSite):
         super().setUp()
         moved = {"/pricing/": "/live-usb/", "/fr/pricing/": "/fr/live-usb/", "/fonts/specimen.html": "/typeface/", "/fonts/specimen-fr.html": "/fr/typeface/"}
         write(self.public / "_redirects", "".join(f"{old} {new} 301\n" for old, new in moved.items()))
-        for route in ("404", "live-usb", "typeface", "fr/live-usb", "fr/typeface"):
+        for route in ("404", "fr/404", "live-usb", "typeface", "fr/live-usb", "fr/typeface"):
             write(self.root / f"content/{route}.md", "source")
         for name in ("live-usb/index", "typeface/index", "fr/live-usb/index", "fr/typeface/index", "pricing/index", "fr/pricing/index",
                      "fonts/specimen", "fonts/specimen-fr"):
@@ -176,12 +177,13 @@ class TestInventory(SmallSite):
 
     def test_a_complete_site_is_accounted_for(self):
         """Pages and retired pages are listed once."""
-        self.assertEqual(VERIFY.inventory(), sorted(["/", "/fr/", "/404/", "/live-usb/", "/typeface/", "/fr/live-usb/", "/fr/typeface/", "/pricing/", "/fr/pricing/"]))
+        self.assertEqual(VERIFY.inventory(), sorted(["/", "/fr/", "/404/", "/fr/404/", "/live-usb/", "/typeface/", "/fr/live-usb/", "/fr/typeface/", "/pricing/", "/fr/pricing/"]))
 
     def test_each_gap_stops_the_release(self):
         """A stray file, another error page and a lost redirect."""
         for name, text, message in (("draft/index.html", "x", "Unaccounted HTML in release: .'draft/index.html'"),
-                                    ("404.html", "Other", "Root error document differs"),
+                                    ("404.html", "Other", "The error document 404.html differs"),
+                                    ("fr/404.html", "Other", "The error document fr/404.html differs"),
                                     ("_redirects", "/pricing/ /live-usb/ 302\n", "Missing permanent redirect")):
             with self.subTest(file=name):
                 self.setUp()

@@ -58,6 +58,14 @@ class TestCheckLive(unittest.TestCase):
         self.assertIn("/old/: answered 404", " ".join(faults))
         self.assertIn("/: X-Robots-Tag is missing from the preview", faults)
 
+    def test_every_header_the_live_check_expects_is_set_by_the_site(self):
+        """A header is expected with the value that the first block of the header file gives it."""
+        block = (check_live.ROOT / "assets/worker-headers").read_text().split("\n\n")[0]
+        given = {name.strip().lower(): value for name, _, value in (line.partition(":") for line in block.splitlines()[1:])}
+        for name, value in check_live.HEADERS.items():
+            with self.subTest(header=name):
+                self.assertIn(value, given[name])
+
     def test_no_answer_is_a_fault(self):
         """A host that does not answer is reported, not raised."""
         self.assertEqual(check_live.fetch("http://127.0.0.1:9/")[0], 0)

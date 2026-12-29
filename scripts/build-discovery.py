@@ -172,7 +172,9 @@ def copy_static_files():
     for name in ("news-sitemap.xml", ".well-known/ai-plugin.json", ".well-known/mcp.json"):
         (PUBLIC / name).unlink(missing_ok=True)
     drop_folder_copies()
-    shutil.copyfile(PUBLIC / "404/index.html", PUBLIC / "404.html")
+    # The host shows the nearest 404.html above an unknown address, so each language has its own.
+    for language in ("", "fr/"):
+        shutil.copyfile(PUBLIC / f"{language}404/index.html", PUBLIC / f"{language}404.html")
     for source, target in (("headers", "_headers"), ("ignore", ".assetsignore"), ("redirects", "_redirects")):
         shutil.copyfile(ROOT / "assets" / f"worker-{source}", PUBLIC / target)
 
