@@ -8,7 +8,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | --- | --- |
 | Status | Draft, for the owner's review |
 | As of | 2026-12-29 |
-| Baseline | `beonux/beonux.github.io` at `e1ccded` on `feat/v0.0.1`; no release |
+| Baseline | `beonux/beonux.github.io` at `bbe4a8a` on `feat/v0.0.1`; no release |
 | Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-02 |
@@ -40,34 +40,34 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ### Status on 2026-12-29
 
-The site is written in English and French and signed on `feat/v0.0.1`. It is not live: beonux.com still redirects to another site, and the preview answers 404. 64 new picture, film and diagram files are not on cloudcdn.pro, so the site build fails on GitHub. The pictures and films wait for the signed image, because the final ones are taken on it. The launch waits for the same image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. It is not live: beonux.com still redirects to another site, and the preview answers 404. 56 homepage pictures and films are not on cloudcdn.pro, so the site build fails on GitHub. The pictures and films wait for the signed image, because the final ones are taken on it. The launch waits for the same image and has no date (D3, 2026-12-28). The handbook and the press room have their hosting files, but no address and no publishing key yet. `docs/LAUNCH-DAY.md` lists those steps.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
 | Release | None | `git tag`; `gh release list` |
-| Default branch CI | Green at `f6b4bbf` | `gh run list --branch main` |
+| Default branch CI | Green at `07c5b44` | `gh run list --branch main` |
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the 32 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-29 |
+| Script coverage | Tests run every counted line of the 33 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-29 |
 | Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
 | Accessibility | 104 axe runs without a violation, light and dark | Release check |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 64 files answer 404 on cloudcdn.pro | `make verify-images`, 2026-12-29 |
+| Images | 56 files answer 404 on cloudcdn.pro | `make verify-images`, 2026-12-29 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `make verify-images`: 64 files answer 404, 2026-12-29 (F2) | 56 homepage pictures and films, after the signed image; 8 diagram files |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `make verify-images`: 56 files answer 404, 2026-12-29 (F2) | 56 homepage pictures and films, after the signed image. The diagrams went live on 2026-12-29 |
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 52283300157 passed on `aaebe50`, 2026-12-28; the rewritten site stops at the missing pictures (F3) | A full run on the final site, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
-| P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 on 2026-12-29, Cloudflare error 1042 (F5) | Find the cause; the next deployment needs P0.1 |
+| P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 on 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
-| P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The whole item; needs D8 |
-| P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs D10, P0.5 |
+| P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The owner switches the rule on after the launch (D8) |
+| P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 | P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 18 statements, 2026-12-29 (F26) | Read each source again within 90 days |
 
@@ -87,12 +87,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 26 stat
 
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| D1 | Where does this plan live? | A: keep it as a separate website plan. B: review it here, then join it to `beonux - Plan` | B: the standard allows one plan per family, and joining it before launch would delay review | P2.4 |
-| D5 | How does the project earn money? | A: sponsorship. B: paid support for organisations. C: hardware partners. D: a personal project with no revenue | Choose A or D for launch, and test B only after the signed image. No revenue figure is assumed here | P1.3 |
-| D8 | How is `main` protected with one maintainer? | A: require checks, no second review. B: require a review as well | A now. B would block every merge until a second maintainer joins | P0.9 |
-| D9 | How is use measured? | A: Search Console, field speed and Cloudflare totals. B: an analytics script | A: it keeps the privacy page true and adds no script | P1.9 |
-| D10 | Which version launches? | A: 0.0.1, as `AGENTS.md` says, noting the earlier `feat/v0.0.2` merge. B: 0.0.3 | A: nothing was ever tagged, so 0.0.1 is free | P0.10 |
-| D11 | Where are security headers set? | A: a Cloudflare zone rule, as the standard says. B: the repository's `_headers` file, with a change to the standard | B: the file is reviewed, tested and reversible. A is the default if the standard stays as it is | P1.5 |
+| D22 | What is the first sponsorship target, and by when? | A: cover the yearly running costs within six months of launch. B: a number of sponsors. C: no target in the first quarter | A: it is the smallest target that keeps the project running. The owner must add up the costs first | P1.3 |
 
 ### Made
 
@@ -113,12 +108,19 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 26 stat
 | D3 | Hold the launch until the signed image is ready, with no date | 2026-12-28 | P1.1 comes before P0.5 and joins 0.0.1; `docs/adr/0011-hold-the-launch-for-the-signed-image.md` |
 | D6 | The first picture keeps the plain laptop behind the row of windows | 2026-12-28 | P1.10 waits only for the reader test; `docs/adr/0012-keep-the-laptop-in-the-first-picture.md` |
 | D7 | The owner signs off both English and French | 2026-12-27 | `docs/CONTENT-SCORECARD.md` |
+| D1 | The website plan joins the family plan after launch | 2026-12-29 | P2.4 waits for the launch; `docs/adr/0017-join-the-family-plan-after-launch.md` |
+| D5 | Sponsorship pays for the project | 2026-12-29 | P1.3 can start; the owner reads the page before anything goes online; `docs/adr/0016-sponsorship.md` |
+| D8 | After launch, checks must pass on `main`; no second review, no force-push, no deletion | 2026-12-29 | P0.9 waits only for the launch; `docs/adr/0014-protect-main-after-launch.md` |
+| D9 | Visits are measured without a script | 2026-12-29 | P1.9 needs no change to the privacy page; `docs/adr/0015-measure-without-a-script.md` |
+| D10 | The first release is 0.0.1 | 2026-12-29 | P0.10 has its number; `docs/adr/0018-launch-as-0-0-1.md` |
+| D11 | Security headers are set in the repository | 2026-12-29 | P1.5 keeps `_headers`; a change to the standard is proposed; `docs/adr/0013-headers-in-the-repository.md` |
+| D23 | wrangler 4.173.1, with a lock file, publishes the handbook and the press room | 2026-12-29 | Both have their hosting files; `docs/adr/0001-publish-on-cloudflare.md` in each repository |
 
 ## 3. Snapshot
 
 **What it does.** The site explains Beonux, a Linux desktop for Intel and AMD computers, in English and French. It has a homepage and guides for the desktop, compatibility, USB trials, Intel Macs, system design and release status. It works without JavaScript and sets no tracking script.
 
-**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 24 content files, 78 source images (13 MB), 46 unit tests, five Lean modules and seven workflows.
+**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 32 content files, 139 source images (31 MB), 218 unit tests, five Lean modules and eight workflows.
 
 **Family.** The operating system lives in `beonux-core` and its sibling repositories. Section 12 lists them.
 
@@ -132,7 +134,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 26 stat
 | First audit: about 290 self-hosted images | 52 image tags in the source; none left | Resolved: addresses now use cloudcdn.pro |
 | First audit: no motion or video | A film existed and is now on the homepage | Resolved |
 | First audit: add software and FAQ markup | The software type needs a rating or price | Resolved: wrong premise, F30 |
-| `AGENTS.md`: the launch version is 0.0.1 | `main` contains the merge of `feat/v0.0.2` | D10, P0.10 |
+| `AGENTS.md`: the launch version is 0.0.1 | `main` contains the merge of `feat/v0.0.2` | Resolved: 0.0.1 (D10) |
 | Family plan: four members | At least 11 public system repositories | P2.4 |
 
 ## 4. Commercial Lens
@@ -143,7 +145,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 26 stat
 | Why us | The desktop, its typeface, icons and release checks are built together, and the site can prove its own measurements. Few projects publish that. |
 | Why now | Windows 10 left standard support on 2025-10-14, so many working PCs need a decision. The launch follows the signed image. |
 | Why this investment | The site is ahead of the product. From here, a day spent on a signed image or a hardware test raises more scores than a day spent on design. |
-| Expected returns | Undecided (D5). First measures: pages indexed, completed USB trials, outside hardware reports. A revenue target follows the decision. |
+| Expected returns | Sponsorship (D5); the first target and its date are open (D22). First measures: pages indexed, completed USB trials, outside hardware reports. No revenue figure is assumed here. |
 
 **Not in scope commercially:** selling reader data, advertising, paid placement in the comparison, and any claim of support that nobody staffs.
 
@@ -185,7 +187,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 | Category | Score | Primary Bottleneck | Key Unlock to 10 |
 | --- | --- | --- | --- |
-| Architecture and Features | 8/10 | No live images; one oversized stylesheet | P0.1, P1.4 |
+| Architecture and Features | 8/10 | No live images; dead style rules not yet removed | P0.1, P1.4 |
 | Performance and Resources | 8/10 | Lab figures only, with local images | P0.2, P1.9 |
 | Security and Supply Chain | 7/10 | The token's right to use beonux.com is untested; unlocked tools | P0.4, P1.6 |
 | Verification and Reliability | 8/10 | No compulsory check | P0.2, P0.9 |
@@ -197,8 +199,8 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 **Blockers.**
 
-- Until the work is committed, `main` keeps the old 2,106-line stylesheet (F12).
-- Hosting files, decision records and tier declaration differ from the standard (F15, F24).
+- Until the launch merge, `main` keeps the old 2,106-line stylesheet (F12).
+- The place of the security headers differs from the standard (F15, D11).
 
 **Plan blind spots.** The first audit counted about 290 self-hosted images. The source had 52 image tags; the larger figure counted built pages.
 
@@ -252,7 +254,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Verification and Reliability: 8 to 10
 
-**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 46 unit tests pass, and no Lean file uses `sorry`.
+**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 218 unit tests pass, and no Lean file uses `sorry`.
 
 **Blockers.**
 
@@ -280,7 +282,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 - The domain redirects (F1) and nothing reported it (F20).
 - No image or hardware result (F6, F7).
-- No business model (F11).
+- No page about sponsorship, and no target (F11, D22).
 - No reviewed copy and no observed reader (F8, F23).
 
 **Plan blind spots.** The site was treated as the product. Readers come for a system they can run.
@@ -315,7 +317,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | 12 | Launch readiness | 7 | New pictures, the preview, the cutover and the release remain | P0.1, P0.4, P0.5, P0.10, P1.8 | Needs the owner's accounts |
 | 13 | Code quality | 8 | Every source file within limits; tools locked | P0.3, P1.4, P1.6 | None |
 | 14 | Own standards | 7.5 | All standard files, runbook, protection and one family plan | P0.9, P1.5, P1.12, P1.13, P2.4 | Code review needs a second maintainer |
-| 15 | Business | 2 | A chosen model with a first target that is met | P1.3, P2.3 | Needs a decision, then customers or sponsors |
+| 15 | Business | 2 | A chosen model with a first target that is met | P1.3, P2.3 | Needs a target, then sponsors |
 
 The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Google, Ubuntu and CachyOS. Completing P0 fixes most of launch readiness and SEO. User journey, trust and business move only with P1 and P2.
 
@@ -357,7 +359,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | --- | --- | --- | --- |
 | Trust and proof | 5 | About 7 with documents alone | A signed image and results from people outside the project |
 | User journey | 5.5 | About 7 without a download | P1.1 |
-| Business | 2 | 2 without a decision | D5, then a target that is met |
+| Business | 2 | 2 without a public page and a target | D22, then a target that is met |
 | Search ranking | Not indexed | Not ours to set | Live pages, useful content, links from others and time |
 | Field speed | None | Unmeasured until visits are high enough | Visitors |
 | Scorecard Code-Review and Contributors | 0 and 0 | 0 with one maintainer | A second maintainer |
@@ -369,7 +371,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 64 newer files are missing. | `make verify-images`, 2026-12-29 | Verified | P0.1 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 56 newer homepage files are missing. | `make verify-images`, 2026-12-29 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
@@ -378,11 +380,11 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F8 | High | Product, DX and Observability | No person has signed off the copy in either language. | `content/press.md` and `content/fr/press.md` | Read | P0.6 |
 | F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
 | F10 | Medium | Product, DX and Observability | An interested reader had no way to be told when an image is ready. Fixed on 2026-12-27. | Opening, release and USB pages in `public/` | Read | P0.8 |
-| F11 | High | Product, DX and Observability | No business model is stated. | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
-| F12 | Medium | Architecture and Features | The stylesheet is four times the size limit, and its rules override each other. | `wc -l _layouts/styles.css`: 2,106; limit 500 | Verified | P1.4 |
+| F11 | High | Product, DX and Observability | No page says how the project is paid for. Sponsorship was chosen on 2026-12-29 (D5). | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
+| F12 | Medium | Architecture and Features | The stylesheet on `main` is four times the size limit. On `feat/v0.0.1` ten files replace it, the longest with 318 lines. | `wc -l styles/*.css`, 2026-12-29 | Verified | P1.4 |
 | F13 | High | Verification and Reliability | `main` is not protected, so no check is compulsory. | `gh api .../branches/main/protection`: Branch not protected | Verified | P0.9 |
 | F14 | Medium | Security and Supply Chain | A workflow token has broader permission than it needs; the fix is on `feat/v0.0.1` but not merged. | Code-scanning alert `TokenPermissionsID`; `cflite-pr.yml` | Verified | P0.3 |
-| F15 | Low | Architecture and Features | Hosting files differ from the website standard. | `wrangler.toml` and `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
+| F15 | Low | Architecture and Features | Headers are set in the repository, where the website standard asks for a zone rule. `wrangler.jsonc` replaced `wrangler.toml`. | `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
 | F16 | Medium | Product, DX and Observability | There is no tag or release, and branch history disagrees with the launch version. | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` | Verified | P0.10 |
 | F17 | Low | Product, DX and Observability | Search registration is unfinished. Three Google verification records exist; which accounts own them was not checked. | `dig TXT beonux.com`, 2026-12-26 | Verified | P0.11 |
 | F18 | Medium | Security and Supply Chain | Audit and deploy tools are not locked beyond their top-level version. | `Makefile` target `verify-website`; two `npx --yes wrangler@4.173.1` steps in `pages.yml` | Read | P1.6 |
@@ -391,7 +393,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F21 | Medium | Performance and Resources | There is no speed or search data from real visitors. | The site is not live at its domain (F1) | Verified | P1.9 |
 | F22 | Medium | Product, DX and Observability | The opening picture showed an ageing niche machine. Replaced on 2026-12-26 by a row of windows on a plain laptop. | `_layouts/index.html:8`, `laptop-row-2048-0.0.1.webp` | Read | P1.10 |
 | F23 | Medium | Product, DX and Observability | No outside reader has been observed. | No record in `docs/` | Read | P1.11 |
-| F24 | Low | Architecture and Features | Decision records, tier declaration and the standard runbook are missing. | `ls docs/adr .compliance.yml`: not found | Verified | P1.12 |
+| F24 | Low | Architecture and Features | Decision records, tier declaration and the standard runbook were missing. They exist on `feat/v0.0.1`. | `ls docs/adr .compliance.yml docs/WEBSITE-RUNBOOK.md`, 2026-12-29 | Verified | P1.12 |
 | F25 | Low | Security and Supply Chain | The OpenSSF passing badge is not held. | Scorecard 6.9 on 2026-12-23: CII-Best-Practices 0 | Verified | P1.13 |
 | F26 | Medium | Product, DX and Observability | Statements about other systems carried no checked date. Fixed on 2026-12-28. | `data/claims.toml`, 16 records | Read | P2.1 |
 | F27 | Medium | Verification and Reliability | Lean proves the build, not the site visitors receive. | `proofs/BeonuxSiteProofs/Website.lean`; `scripts/verify-website.py` | Read | P2.2 |
@@ -401,7 +403,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 
 ## 7. The Plan
 
-Every item is Added, because this is the first website plan. The Partial items in P1 are written and in the working tree; each still waits for its commit or for part of its "Done when". Each phase can ship on its own.
+Every item is Added, because this is the first website plan. The Partial items in P1 are written and in the working tree; each still waits for part of its "Done when". Each phase can ship on its own.
 
 ### P0: Critical Fixes and Live Obligations (0.0.1, launch)
 
@@ -425,7 +427,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | --- | --- | --- | --- | --- |
 | P1.1 Offer a signed image | Added | Blocked | Replace the status note with a real download once `beonux-iso` publishes one: size, version, checksum, signature and instructions | A person on macOS and one on Windows each follow the page from download to a verified USB stick without help |
 | P1.2 Publish results from real machines | Added | Blocked | Test at least three machines and show what worked, what did not and on which build | Three machines, one of them an Intel Mac, each with ten checks, a build number, a date and a tester |
-| P1.3 State how the project pays its way | Added | Blocked | Write the chosen model into the plan and, if public, one plain page | The model, its first measurable target and its date are in section 4, and any public offer has a working next step |
+| P1.3 State how the project pays its way | Added | Partial | Write the chosen model into the plan and, if public, one plain page | The model, its first measurable target and its date are in section 4, and any public offer has a working next step |
 | P1.4 Split the stylesheet and remove dead rules | Added | Partial | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
 | P1.5 Use one hosting file and one source of headers | Added | Partial | Move `wrangler.toml` to `wrangler.jsonc`, and keep security headers in one agreed place | A dry run lists the same routes and assets as before, and each security header appears exactly once on the live site |
 | P1.6 Lock the audit tools | Added | Partial | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
@@ -688,13 +690,13 @@ make check
 - **Change:** Write the chosen model into the plan and, if public, one plain page.
 - **Files:** Section 4 of this plan; possibly `content/support.md` and its French version.
 - **Interface:** Possibly `/support/` and `/fr/support/`.
-- **Test first:** Section 4 lists the model as undecided.
+- **Test first:** Section 4 has no target and no date.
 - **Done when:** The model, its first measurable target and its date are in section 4, and any public offer has a working next step.
 - **Gate:** Quarterly review of the target.
 - **Breaking:** None.
 - **Rollback:** Remove the page.
 - **Website categories lifted:** Business.
-- **Effort:** M · **Depends on:** D5 · **Owner:** Sebastien Rousseau
+- **Effort:** M · **Depends on:** D22 · **Owner:** Sebastien Rousseau (page, target), Claude (draft)
 
 ```sh
 make check
@@ -961,7 +963,7 @@ python3 ~/Code/Public/Python/standards/scripts/check_plan.py docs/IMPLEMENTATION
 | 0.0.3 | P1: evidence from use | P1.7, P1.8, P1.9, P1.10, P1.11, P1.12, P1.13 | No | Performance, Verification, Product | At least 28 days after launch, for field data |
 | 0.0.4 | P2: claims others can check | P2.2, P2.3, P2.4 | No | Verification, Product | After 0.0.3 |
 
-**This week:** nothing new; the sign-off is done (P0.6).
+**This week:** the handbook and the press room get their hosting files, and the owner reads the draft of the sponsorship page (P1.3).
 
 **Order for launch day:** P1.1 signed image, P0.6 sign-off of the changed text, P0.9 protection, merge of pull request 7, P0.5 cutover, live checks, P0.10 release, P0.11 consoles.
 
@@ -1048,3 +1050,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-26 | First website plan, from the audit and the rewrite of the same day |
 | 1 | 2026-12-28 | Status refreshed, claims register added (P2.1), first picture decided (P1.10, D6) |
 | 1 | 2026-12-29 | Status refreshed: pictures, release check and preview are open again (P0.1, P0.2, P0.4) |
+| 1 | 2026-12-29, evening | Six open decisions made (D1, D5, D8, D9, D10, D11), D22 opened, diagrams live, figures measured again |

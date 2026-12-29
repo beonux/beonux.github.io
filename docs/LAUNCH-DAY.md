@@ -27,6 +27,17 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
 5. Every statement in `data/launch-proof.toml` has a link to its evidence and a date. Until then the production build stops at its first step. See what is missing with `python3 scripts/check-launch-proof.py --production`.
 
+## The handbook and the press room
+
+`wiki.beonux.com` and `media.beonux.com` launch the same way, each from its own repository. Their hosting files were tried on this Mac on 29 December 2026. Neither name has a DNS record, so nobody can reach them yet. The owner does these steps before launch day:
+
+1. In GitHub, in `beonux-wiki` and `beonux-press`, create the environments `preview` and `production`. Give each the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Limit `production` to `main`.
+2. In Cloudflare, let that token edit Workers scripts and the routes of beonux.com.
+3. After the first production deployment, add a proxied A record to 192.0.2.1 for `wiki` and one for `media`. The Worker answers in its place. While the temporary rule is on, both names still go to the personal site.
+4. Check that `https://wiki.beonux.com/no-such-page/` and `https://media.beonux.com/fr/no-such-page/` answer 404 in the right language.
+
+Both show the 41 pictures and films of the homepage row, which wait for the signed image: `make live-pictures` stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
+
 ## On launch day
 
 | Step | Who | What | How to know it worked | How to undo it |

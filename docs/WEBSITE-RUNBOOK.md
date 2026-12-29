@@ -1,7 +1,7 @@
 # Beonux Website Runbook
 
 Domain: beonux.com · Repository: beonux/beonux.github.io · Worker: beonux-website
-Last verified: 2026-12-26
+Last verified: 2026-12-29
 
 The site is not live. A ticked line was checked on the date shown. An open line says who can close it. The rules come from `WEBSITE-STANDARD.md` in the portfolio standards.
 
@@ -9,8 +9,8 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 
 - [x] wrangler config: preview and env.production, route beonux.com/*. `wrangler deploy --dry-run` reads both environments and 278 files (2026-12-26).
 - [x] not_found_handling 404-page; html_handling auto-trailing-slash. Set for both environments in `wrangler.jsonc` (2026-12-26).
-- [x] Deploy workflow: preview on pull requests, production from main. `.github/workflows/pages.yml` (2026-12-26). It has not deployed yet.
-- [ ] Deploy token created by the owner and stored as a secret. Owner: the `preview` and `production` environments do not exist; `gh api repos/beonux/beonux.github.io/environments` lists only `github-pages`.
+- [x] Deploy workflow: preview on pull requests, production from main. `.github/workflows/pages.yml` (2026-12-26). It last deployed a preview on 2026-12-28 and has not deployed to production.
+- [x] Deploy token created by the owner and stored as a secret. `gh api .../environments/preview/secrets` and the same for `production` list `CLOUDFLARE_API_TOKEN` (2026-12-29).
 - [x] GitHub Pages off. The old site was unpublished on 2026-12-27 (D21). GitHub refuses to disable Pages for a repository with this name, so its settings page still exists.
 
 ## 2. Cloudflare zone
@@ -25,7 +25,7 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [ ] Redirect 2: www to apex, one hop, both schemes. The rule exists and works over http (2026-12-27); https follows when the temporary redirect goes off.
 - [ ] Redirect 3: /index.html to directory. As redirect 2.
 - [ ] Redirect 4: trailing slash. As redirect 2.
-- [ ] Security headers rule, CSP covering every third-party host. Open decision: the repository sets these in `_headers`, while the standard asks for a zone rule.
+- [ ] Security headers rule, CSP covering every third-party host. The repository sets these in `_headers` (`docs/adr/0013-headers-in-the-repository.md`); the live check is left.
 - [ ] Cache rule for fingerprinted assets. Owner.
 - [ ] WAF managed rules and the scanner/method block rule. Owner.
 - [ ] Rate limit, log read after one week. Owner.
@@ -47,7 +47,7 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [x] JSON-LD valid. Parsed by the page contract (2026-12-26).
 - [x] llms.txt. Published at the root.
 - [ ] Every external link 200. 37 answered (2026-12-26). One Microsoft page refuses automated requests with 403, so open it once in a browser. The site has no form.
-- [x] Image alt, width and height; social cards. All 53 images match their published copies: `make verify-images` (2026-12-26).
+- [ ] Image alt, width and height; social cards. 56 homepage pictures and films wait for the signed image: `make verify-images` (2026-12-29).
 
 ## 5. Search consoles
 
