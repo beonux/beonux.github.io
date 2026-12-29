@@ -10,6 +10,8 @@ Published files are immutable: change an image and it needs a new version in its
 import re
 import shutil
 import sys
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -60,12 +62,29 @@ def stage(public, directory):
         shutil.copyfile(source_of(name), target)
 
 
+def asked_wait(error):
+    """Read how many seconds a busy server asks for: ten when it does not say, a minute at most."""
+    asked = error.headers.get("Retry-After", "")
+    return min(int(asked), 60) if asked.isdigit() else 10
+
+
+def fetch(name):
+    """Read one published file, waiting up to three times when the server is busy (429)."""
+    request = urllib.request.Request(BASE + name, headers={"User-Agent": "beonux-site-check"})
+    for tries_left in (3, 2, 1, 0):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or not tries_left:
+                raise
+            time.sleep(asked_wait(error))
+
+
 def compare_published(name):
     """Fetch one published file and describe any difference from its source."""
-    request = urllib.request.Request(BASE + name, headers={"User-Agent": "beonux-site-check"})
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            published = response.read()
+        published = fetch(name)
     except OSError as error:
         return f"{name}: {error}"
     return None if published == source_of(name).read_bytes() else f"{name}: differs from its source"

@@ -36,6 +36,7 @@ All notable changes to this project will be documented in this file.
 - Draw the x of Beonux Sans in one piece, and correct the typeface page.
 - Show the cut x of Beonux Display in large titles, from a font file under 1 KB.
 - Redraw the 16 guide diagrams with icons, light and dark versions, captions, legends and terms.
+- Wait when the picture server is busy, and ask again. The check of the published pictures took "too many requests" for a missing picture.
 - Follow release v0.0.28 of the standards, and check every diagram against it.
 - Load the main picture and the styles without waiting for the theme script.
 - Lay out the footer in plain columns with one copyright line, 2026 - 2027, on every page.
