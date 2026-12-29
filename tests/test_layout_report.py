@@ -30,7 +30,7 @@ class TestViews(unittest.TestCase):
         self.assertEqual(AUDIT.browser_failures(views(), "x"), [])
         self.assertEqual(AUDIT.browser_failures({}, "x"), [])
 
-    def test_the_limits_themselves_are_allowed(self):
+    def test_a_measurement_on_the_limit_passes(self):
         """A value on the limit passes, and a missing one does not."""
         limits = {"bodyFontPx": 16, "lineHeightRatio": 1.45, "mainTextLen": 40, "h1Top": 0, "leadBottom": 844}
         self.assertEqual(AUDIT.browser_failures(views(**limits), "x"), [])

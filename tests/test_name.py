@@ -19,11 +19,11 @@ class NameTests(unittest.TestCase):
         """What the check says about a repository."""
         return subprocess.run([sys.executable, CHECK], cwd=folder, capture_output=True, text=True, check=False).stderr
 
-    def test_the_pages_here(self):
+    def test_every_page_here_writes_the_name_beonux(self):
         """Every page of this repository is right."""
         self.assertEqual(self.answer(CHECK.parents[1]), "")
 
-    def test_a_wrong_page(self):
+    def test_a_page_with_the_name_in_small_letters_is_a_fault(self):
         """Code and rules for agents are left alone."""
         with tempfile.TemporaryDirectory() as folder:
             page = "Beonux\n`beonux` is a command.\n\nStart beonux now.\n"
@@ -33,7 +33,7 @@ class NameTests(unittest.TestCase):
             subprocess.run(["git", "add", "."], cwd=folder, check=True)
             self.assertEqual(self.answer(folder), "Write the name Beonux:\nREADME.md:4: beonux\n")
 
-    def test_run_from_here(self):
+    def test_the_name_check_stops_with_the_line_it_found(self):
         """The same answers without a second program, which the coverage gate cannot see."""
         check = load("check-name")
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(check.subprocess, "run") as run, \

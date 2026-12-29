@@ -101,7 +101,7 @@ class TestTaglines(unittest.TestCase):
 class TestLinks(unittest.TestCase):
     """Count links and find unusable ones."""
 
-    def test_unnamed_links(self):
+    def test_links_without_a_name_are_found(self):
         """A link needs text, a label or a described image."""
         root = contract.Tree('<a href="/a/"><img src=x alt=""></a><a href="/b/"><img src=x alt="B"></a><a href="/c/" aria-label="C"></a><a href="/d/">D</a>').root
         self.assertEqual(contract.unnamed_links(root), ["/a/"])
@@ -171,7 +171,7 @@ class TestEditorialSignOff(unittest.TestCase):
 class TestAccessibilityRecord(unittest.TestCase):
     """Keep a person's screen reader test recent."""
 
-    def test_record_is_under_90_days_old(self):
+    def test_the_accessibility_record_is_under_90_days_old(self):
         """The record names the day of the last test, which is neither old nor in the future."""
         record = (ROOT / "docs/ACCESSIBILITY-RECORD.md").read_text(encoding="utf-8")
         tested = date.fromisoformat(re.search(r"^Last tested: (\S+)$", record, re.MULTILINE)[1])

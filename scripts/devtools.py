@@ -186,7 +186,7 @@ def wait_for_page(proc: subprocess.Popen, profile_dir: str) -> str:
     raise RuntimeError("Could not connect to headless Chrome CDP")
 
 
-def group_alive(pgid: int) -> bool:
+def group_is_alive(pgid: int) -> bool:
     """Say whether a process group still has a running member."""
     try:
         os.killpg(pgid, 0)
@@ -207,7 +207,7 @@ def stop_browser(proc: subprocess.Popen) -> None:
         os.killpg(proc.pid, signal.SIGKILL)
     proc.wait()
     deadline = time.monotonic() + 10
-    while group_alive(proc.pid):
+    while group_is_alive(proc.pid):
         if time.monotonic() > deadline:
             raise RuntimeError("Chrome's helper processes did not stop")
         time.sleep(0.02)

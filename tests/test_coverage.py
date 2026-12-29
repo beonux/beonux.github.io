@@ -9,7 +9,7 @@ from support import ROOT, folder, write
 TOOL = "#!/usr/bin/env python3\nimport sys\ndef more():\n    return 1\nprint(len(sys.argv))\n"
 TEST = """import subprocess, sys, unittest
 class T(unittest.TestCase):
-    def test_it(self):
+    def test_the_tool_can_be_started(self):
         subprocess.run([sys.executable, 'tool'], check=True)
 """
 
