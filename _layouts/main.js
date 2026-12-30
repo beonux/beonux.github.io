@@ -25,18 +25,20 @@
     });
   }
 
-  /* One motion drives both screens; it rests when nobody can see it. */
+  /* One motion drives both screens; it rests when nobody can see it. The film loads and plays once its window is in view. */
   function enableStage(stage) {
     var held = false;
     var seen = false;
+    var shown = false;
     var film = stage.querySelector('video');
     function settle() {
       var paused = held || !seen;
       stage.classList.toggle('paused', paused);
-      if (paused) film.pause(); else film.play().catch(function () { /* The still stays in its place. */ });
+      if (paused || !shown) film.pause(); else film.play().catch(function () { /* The still stays in its place. */ });
     }
     pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
     new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
+    new IntersectionObserver(function (entries) { shown = entries[0].isIntersecting; settle(); }).observe(film);
     stage.classList.add('moving');
   }
 

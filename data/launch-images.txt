@@ -90,3 +90,5 @@ system/launcher-800-0.0.1.webp
 system/launcher-fr-1600-0.0.1.webp
 system/launcher-fr-3456-0.0.1.webp
 system/launcher-fr-800-0.0.1.webp
+wallpapers/beonux-fold-dark-1920-0.0.1.webp
+wallpapers/beonux-fold-light-1920-0.0.1.webp

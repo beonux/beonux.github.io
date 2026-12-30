@@ -40,7 +40,7 @@
 @layer tokens {
   :root, :root[data-theme="light"] {
     --bg: #F2ECE3;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-0.0.1.webp");
+    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp");
     --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-phone-0.0.1.webp");
     --fold-opacity: .08;
     --bg-soft: #FBF8F3;
@@ -69,7 +69,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
     --bg: #0D0D18;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp");
+    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp");
     --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
     --fold-opacity: .23;
     --bg-soft: #16172A;
@@ -98,7 +98,7 @@
   }
   :root[data-theme="dark"] {
     --bg: #0D0D18;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp");
+    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp");
     --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
     --fold-opacity: .23;
     --bg-soft: #16172A;

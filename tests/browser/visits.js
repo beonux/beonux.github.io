@@ -11,18 +11,26 @@ window.visits = (() => {
     target.dispatchEvent(new KeyboardEvent('keydown', {key: name, bubbles: true, cancelable: true, ...more}));
   const centre = element => element.scrollIntoView({behavior: 'instant', block: 'center'});
 
+  // Move the rows of the opening on to the moment when the film's window is in view.
+  const toTheFilm = stage => stage.getAnimations({subtree: true}).forEach(motion => {
+    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = 14000;
+  });
+
   async function homepage() {
     const stage = one('[data-stage]');
     const button = one('.motion-toggle', stage);
     centre(stage);
-    await until(() => !stage.classList.contains('paused'), 'the opening film does not start');
+    await until(() => !stage.classList.contains('paused'), 'the opening does not move');
+    must(!window.playing, 'the film starts before its window is in view');
+    toTheFilm(stage);
+    await until(() => window.playing, 'the film does not play in its window');
     must(one('.site-header').classList.contains('on-stage') || scrollY > 0, 'the header does not know it is over the film');
     button.click();
-    must(stage.classList.contains('paused') && one('video', stage).paused, 'the pause button does not pause');
+    must(stage.classList.contains('paused') && !window.playing, 'the pause button does not pause');
     button.click();
-    must(!stage.classList.contains('paused'), 'the pause button does not start again');
+    must(!stage.classList.contains('paused') && window.playing, 'the pause button does not start again');
     scrollTo({top: document.body.scrollHeight, behavior: 'instant'});
-    await until(() => stage.classList.contains('paused'), 'the film goes on out of sight');
+    await until(() => stage.classList.contains('paused') && !window.playing, 'the film goes on out of sight');
     await until(() => one('.site-header').classList.contains('over-content'), 'the header does not see the page move');
     centre(one('.study-copy'));
     await until(() => one('.chapter-arrived'), 'nothing arrives on the page');
@@ -56,6 +64,8 @@ window.visits = (() => {
 
   async function noFilm() {
     centre(one('[data-stage]'));
+    await until(() => !one('[data-stage]').classList.contains('paused'), 'the opening does not move');
+    toTheFilm(one('[data-stage]'));
     await until(() => window.refused, 'the film was never asked to play');
     must(one('[data-stage]').classList.contains('moving'), 'a refused film breaks the page');
   }

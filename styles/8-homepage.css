@@ -84,7 +84,7 @@ main .edition-frame.home-story .reel h2 { width: var(--edition-width); margin: 0
 .reel-track { position: relative; display: flex; gap: clamp(.786rem, 1.4vw, 1.272rem); overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc((100cqi - var(--edition-width)) / 2); }
 .reel-track::-webkit-scrollbar { display: none; }
 .reel-card { position: relative; flex: 0 0 var(--edition-width); container-type: inline-size; box-sizing: border-box; height: min(clamp(30rem, 74svh, 46rem), max(30rem, 100svh - 5rem)); overflow: hidden; border-radius: 1.75rem; scroll-snap-align: center;
-  --ink: #f4f3fa; --ink-soft: #cfccdc; color: var(--ink); background: #101019 url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-0.0.1.webp") center/cover; }
+  --ink: #f4f3fa; --ink-soft: #cfccdc; color: var(--ink); background: #101019 url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp") center/cover; }
 .card-copy { position: relative; z-index: 1; padding: clamp(1.618rem, 4cqi, 3.33rem); }
 main .edition-frame.home-story .reel-card h3 { margin: 0; max-width: 18ch; font: 600 clamp(2rem, 4.6cqi, 4rem)/1.04 var(--font-title); letter-spacing: -.04em; color: var(--ink); }
 .reel-card p { margin: 1rem 0 0; max-width: 40ch; font-size: clamp(1.0625rem, 1.5cqi, 1.272rem); line-height: 1.45; color: var(--ink-soft); }

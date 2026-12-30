@@ -133,7 +133,7 @@ class TestWallpaper(unittest.TestCase):
     def test_each_theme_names_the_phone_crop_of_its_own_wallpaper(self):
         """A theme without its crop would leave phones with a blank or mismatched background."""
         css = (ROOT / "styles/1-foundation.css").read_text()
-        full = re.findall(r"--page-fold: url\(\"[^\"]+/beonux-fold-(\w+)-0\.0\.1\.webp\"\)", css)
+        full = re.findall(r"--page-fold: url\(\"[^\"]+/beonux-fold-(\w+)-1920-0\.0\.1\.webp\"\)", css)
         phone = re.findall(r"--page-fold-phone: url\(\"[^\"]+/beonux-fold-(\w+)-phone-0\.0\.1\.webp\"\)", css)
         self.assertEqual(full, ["light", "dark", "dark"])
         self.assertEqual(phone, full)

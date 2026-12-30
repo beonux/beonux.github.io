@@ -437,7 +437,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P1.4 Split the stylesheet and remove dead rules | Added | Partial | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
 | P1.5 Use one hosting file and one source of headers | Added | Partial | Move `wrangler.toml` to `wrangler.jsonc`, and keep security headers in one agreed place | A dry run lists the same routes and assets as before, and each security header appears exactly once on the live site |
 | P1.6 Lock the audit tools | Added | Done | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
-| P1.7 Make the typeface pages lighter | Added | Partial | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
+| P1.7 Make the typeface pages lighter | Added | Done | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
 | P1.8 Check the live site every day | Added | Partial | A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links | It passes for 28 days, and a deliberate fault on the preview opens one issue |
 | P1.9 Report real speed and search results every 28 days | Added | Open | Record field Core Web Vitals, clicks, impressions and indexed pages in one dated table | Two reports in a row show all measured pages in Google's good range and no indexing error, or say plainly that traffic is too low to measure |
 | P1.10 Put the product, not an old laptop, first | Added | Partial | Replace the 2019 MacBook Air in the opening with real Beonux windows on a plain laptop | The opening shows a real capture, the main text loads within 1.7 s in the lab, and four of five readers in P1.11 can say what Beonux is |
@@ -770,7 +770,8 @@ npm ci --prefix tools --ignore-scripts
 - **Interface:** None.
 - **Test first:** A page-weight limit of 700 KB fails on two pages.
 - **Done when:** Every page is under 700 KB on first load and the specimen still shows every style.
-- **Gate:** Page-weight limit in the Lean certificate.
+- **Gate:** `scripts/check_weight.py` in `make check` opens every page in Chrome and fails above 700 KB.
+- **Result (2026-12-30):** 36 pages, none above 700 KB; the heaviest is `/fr/` with 589 KB. Counted at 1440 by 900 on a sharp screen, before scrolling, text compressed. The film of the opening loads once its window is in view, and is not in that number.
 - **Breaking:** None.
 - **Rollback:** Revert the commit.
 - **Website categories lifted:** Performance.

@@ -24,7 +24,7 @@ SOURCES = {"main.js": "_layouts/main.js", "theme-init.js": "_layouts/theme-init.
 AT_ONCE = 4
 # Name of the visit, page, width, and what is different about this visitor's browser.
 PLAN = [
-    ("homepage", "/", 1440, "motion"),
+    ("homepage", "/", 1440, "motion player"),
     ("reel", "/", 1440, "motion fast"),
     ("still", "/", 1440, ""),
     ("noFilm", "/", 1440, "motion refuseplay"),
@@ -60,6 +60,8 @@ PRELUDES = {
     "applechip": COMPUTER % ("MacIntel", 0, CHIP % "arm"),
     "fast": "const slow = setInterval; window.setInterval = (run, wait) => slow(run, Math.min(wait, 200));",
     "refuseplay": "HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
+    "player": "HTMLMediaElement.prototype.play = async () => { window.playing = true; };"
+    " HTMLMediaElement.prototype.pause = () => { window.playing = false; };",
     "saved": "localStorage.setItem('theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "offline": "window.fetch = async () => ({ok: false});",

@@ -31,6 +31,7 @@ check: build
 	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 	@python3 scripts/check_touch.py public
 	@python3 scripts/check_fit.py public
+	@python3 scripts/check_weight.py public
 	@echo "[check] beonux.github.io checks passed."
 
 preview: build
