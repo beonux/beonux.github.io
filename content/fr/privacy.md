@@ -70,7 +70,7 @@ chapter_cta: "Comprendre la recherche"
 
 La recherche se fait dans votre navigateur. Il télécharge un index, puis cherche vos mots sans les envoyer ailleurs. Fermez l’onglet et ils disparaissent.
 
-La page d’accueil demande à votre navigateur si vous utilisez un Mac ou un PC, pour cocher la bonne réponse. Cela aussi reste dans votre navigateur.
+La page d’accueil demande à votre navigateur si vous avez un Mac ou un PC. Elle coche alors la bonne réponse. Cela aussi reste dans votre navigateur.
 
 Nous retenons une seule chose : le thème choisi, gardé sur votre appareil sous `theme`. Choisissez le thème système pour l’effacer. Pour le bureau lui-même, lisez le [guide du système](/fr/platform/).
 

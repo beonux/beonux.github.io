@@ -7,13 +7,13 @@ id = "download"
 page = "release"
 en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest)"
 fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest)"
-needs = "a published, signed image at this address (a preview release does not appear there), in both versions, each with its .sha256 and .sig file (beonux-core P0.7)"
+needs = "a published, signed image at this address (a preview release does not appear there), in both versions, with SHA256SUMS, SHA256SUMS.asc and beonux-release.pub (beonux-core P0.7)"
 
 [[statement]]
 id = "signature"
 page = "release"
-en = "Two minutes to know the file is ours."
-fr = "Deux minutes pour savoir qu’elle vient de nous."
+en = "Make sure the file is ours."
+fr = "Assurez-vous que le fichier vient de nous."
 needs = "the published key, and the commands on the page run against the published files (beonux-core P0.7)"
 
 [[statement]]

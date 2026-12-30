@@ -79,11 +79,75 @@ chapter_cta: "Choisir ma version"
 </tbody>
 </table>
 
-[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest). Chaque version vient avec un fichier .sha256 et un fichier .sig. Téléchargez les trois.
+[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest). Prenez aussi `SHA256SUMS`. Il contient le code de chaque fichier, pour vérifier le vôtre.
 
 Un doute sur votre puce AMD ? La version x86-64-v3 marche dans les deux cas. [Voyez ce qu’il faut à votre ordinateur](/fr/live-usb/#hardware).
 
 </div>
+</section>
+
+<section class="guide-row" id="verify">
+<h2>Vérifier une image</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Assurez-vous que le fichier vient de nous.</p>
+
+<h3>Est-il arrivé entier ?</h3>
+
+Chaque fichier a un code, son SHA-256. Si le fichier change, le code change aussi. Le vôtre doit être celui de la ligne de votre fichier dans `SHA256SUMS`.
+
+1. Ouvrez PowerShell sous Windows, ou Terminal sur un Mac.
+2. Tapez `Get-FileHash` sous Windows, ou `shasum -a 256` sur un Mac, puis une espace.
+3. Glissez le fichier dans la fenêtre et appuyez sur Entrée.
+
+Windows écrit les lettres en majuscules, le Mac non. Cela ne change rien.
+
+<h3>Vient-il de nous ?</h3>
+
+Le code ne le dit pas. Notre signature, si. Il vous faut GnuPG, un logiciel gratuit présent sur la plupart des Linux. Sur la page de téléchargement, prenez aussi `SHA256SUMS.asc` et [notre clé](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
+
+Mettez tous les fichiers dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
+
+```sh
+gpg --import beonux-release.pub
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+La réponse à la deuxième ligne nomme une clé. Son empreinte doit être celle-ci, que notre [manuel](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/fr/installation.md) montre aussi :
+
+```text
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
+```
+
+GnuPG prévient aussi qu’il ne connaît pas encore cette clé. C’est normal.
+
+Sous Windows ou sur un Mac, les deux premières lignes suffisent, car vous avez déjà vérifié le code.
+
+**L’un d’eux est faux ? Arrêtez-vous là.** N’utilisez pas le fichier, et [dites-le-nous](/fr/contact/). Si tout va bien, [préparez la clé USB](/fr/live-usb/#usb).
+
+</div>
+
+
+```mermaid
+flowchart TB
+    accTitle: De l’image à la clé USB
+    download["<b>Obtenir l’ISO</b><br/>Prenez SHA256SUMS et son .asc"]:::ingress
+    shield["<b>Vérifier la signature</b><br/>En cas d’échec, arrêtez"]:::security
+    usb["<b>Écrire sur la clé</b><br/>Cette étape efface la clé"]:::control
+    download --> shield --> usb
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+```
+
+Figure 1. De l’image à la clé USB - vérifiez la signature avant d’écrire sur la clé, et arrêtez-vous si elle échoue.
+
+**Légende :** bleu : ce que vous téléchargez; vert : un contrôle; ambre : une étape qui modifie la clé; trait plein : l’ordre.
+
+**Termes et unités :** ISO : un fichier qui contient tout un système. SHA-256 : une empreinte du fichier. .asc : le fichier de notre signature. USB : la clé qui démarre votre ordinateur.
+
 </section>
 
 <section class="guide-row" id="support">
@@ -109,54 +173,6 @@ Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voye
 - **Sur GitHub :** connectez-vous, ouvrez la [page des versions](https://github.com/beonux/beonux-core/releases), puis choisissez Watch, Custom et Releases. GitHub vous préviendra.
 
 </div>
-</section>
-
-<section class="guide-row" id="verify">
-<h2>Vérifier une image</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Deux minutes pour savoir qu’elle vient de nous.</p>
-
-Voyez d’abord si le fichier est arrivé entier. Comparez son SHA-256 à la somme de la page de téléchargement. Sous Windows, tapez `Get-FileHash` et le nom du fichier dans PowerShell. Sur un Mac, tapez `shasum -a 256` et son nom dans Terminal.
-
-Cela ne dit pas qui l’a créé. Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig.
-
-Voici l’empreinte de notre clé. Notre [manuel](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/fr/installation.md) la montre aussi, et les deux doivent être identiques.
-
-```text
-E6A8 C8FD EBD4 A081 C22C
-58F9 6BA7 11AF 81E1 56AE
-```
-
-Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Remplacez ISO par l’emplacement du fichier et KEY par celui de [notre clé publique](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
-
-```sh
-bash scripts/verify-iso.sh "$ISO" --sig "$ISO.sig" --pubkey "$KEY"
-```
-
-Arrêtez-vous si la somme, l’empreinte ou la signature est fausse. [Préparer la clé USB](/fr/live-usb/#usb).
-
-</div>
-
-
-```mermaid
-flowchart TB
-    accTitle: De l’image à la clé USB
-    download["<b>Obtenir l’ISO</b><br/>Gardez les .sha256 et .sig"]:::ingress
-    shield["<b>Vérifier la signature</b><br/>En cas d’échec, arrêtez"]:::security
-    usb["<b>Écrire sur la clé</b><br/>Cette étape efface la clé"]:::control
-    download --> shield --> usb
-    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
-    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
-    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
-```
-
-Figure 1. De l’image à la clé USB - vérifiez la signature avant d’écrire sur la clé, et arrêtez-vous si elle échoue.
-
-**Légende :** bleu : ce que vous téléchargez; vert : un contrôle; ambre : une étape qui modifie la clé; trait plein : l’ordre.
-
-**Termes et unités :** ISO : un fichier qui contient tout un système. SHA-256 : une empreinte du fichier. .sig : le fichier de notre signature. USB : la clé qui démarre votre ordinateur.
-
 </section>
 
 <section class="guide-row" id="evidence">

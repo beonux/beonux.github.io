@@ -70,7 +70,7 @@ chapter_cta: "Read about search"
 
 Search runs in your browser. It downloads an index, then looks for your words without sending them anywhere. Close the tab and they’re gone.
 
-The homepage asks your browser if you use a Mac or a PC, to mark the right answer for you. That stays in your browser too.
+The homepage asks your browser if you use a Mac or a PC. It then marks the right answer for you. That stays in your browser too.
 
 We remember one thing: the theme you choose, saved on your device under `theme`. Pick the system theme to clear it. For the desktop itself, read the [system guide](/platform/).
 

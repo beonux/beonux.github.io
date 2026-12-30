@@ -79,11 +79,75 @@ chapter_cta: "Choose your version"
 </tbody>
 </table>
 
-[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Each version comes with a .sha256 and a .sig file. Download all three.
+[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Take `SHA256SUMS` too. It holds the code of every file, so you can check yours.
 
 Not sure which AMD chip you have? The x86-64-v3 version works on both. [See what your computer needs](/live-usb/#hardware).
 
 </div>
+</section>
+
+<section class="guide-row" id="verify">
+<h2>Verify a download</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Make sure the file is ours.</p>
+
+<h3>Did it arrive whole?</h3>
+
+Every file has a code, its SHA-256. If anything in the file changes, so does the code. Yours must match the line for your file in `SHA256SUMS`.
+
+1. Open PowerShell on Windows, or Terminal on a Mac.
+2. Type `Get-FileHash` on Windows, or `shasum -a 256` on a Mac, then a space.
+3. Drag the file into the window and press Enter.
+
+Windows shows the letters as capitals, a Mac does not. That makes no difference.
+
+<h3>Did we make it?</h3>
+
+The code can’t tell you that. Our signature can. You need the free program GnuPG, which most Linux systems have. From the download page, take `SHA256SUMS.asc` and [our key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub) as well.
+
+Put all the files in one folder. On Linux, open a terminal there and type:
+
+```sh
+gpg --import beonux-release.pub
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+The answer to the second line names a key. Its fingerprint must be this one, which our [handbook](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/installation.md) shows too:
+
+```text
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
+```
+
+GnuPG also warns that it doesn’t know this key yet. That is normal.
+
+On Windows or a Mac, use the first two lines, because you have checked the code already.
+
+**Is one of them wrong? Stop there.** Don’t use the file, and [tell us](/contact/). If all is well, [prepare the USB stick](/live-usb/#usb).
+
+</div>
+
+
+```mermaid
+flowchart TB
+    accTitle: From download to USB
+    download["<b>Get the ISO</b><br/>Take SHA256SUMS and its .asc"]:::ingress
+    shield["<b>Check the signature</b><br/>If it fails, stop here"]:::security
+    usb["<b>Write the USB</b><br/>This erases the stick"]:::control
+    download --> shield --> usb
+    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
+    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
+```
+
+Figure 1. From download to USB - check the signature before you write the stick, and stop if it fails.
+
+**Legend:** blue: what you download; green: a check; amber: a step that changes the stick; solid line: the order.
+
+**Terms & units:** ISO: one file that holds a whole system. SHA-256: a fingerprint of the file. .asc: the file with our signature. USB: the stick your computer starts from.
+
 </section>
 
 <section class="guide-row" id="support">
@@ -109,54 +173,6 @@ If something doesn’t work, [tell us](/contact/). If you want to leave, see [ho
 - **On GitHub:** sign in, open the [release page](https://github.com/beonux/beonux-core/releases), then choose Watch, Custom and Releases. GitHub will notify you.
 
 </div>
-</section>
-
-<section class="guide-row" id="verify">
-<h2>Verify a download</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Two minutes to know the file is ours.</p>
-
-First, see that the file arrived whole. Compare its SHA-256 with the checksum on the download page. On Windows, type `Get-FileHash` and the name of the file in PowerShell. On a Mac, type `shasum -a 256` and its name in Terminal.
-
-That does not show who made it. A signature proves that nobody changed the file on its way to you. Keep the ISO, its .sha256 file and its .sig file together.
-
-This is the fingerprint of our key. Our [handbook](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/installation.md) shows it too, and the two must match.
-
-```text
-E6A8 C8FD EBD4 A081 C22C
-58F9 6BA7 11AF 81E1 56AE
-```
-
-On Linux, open the [ISO repository](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Replace ISO with the path of your download, and KEY with the path of [our public key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
-
-```sh
-bash scripts/verify-iso.sh "$ISO" --sig "$ISO.sig" --pubkey "$KEY"
-```
-
-Stop if the checksum, the fingerprint or the signature is wrong. [Prepare the USB stick](/live-usb/#usb).
-
-</div>
-
-
-```mermaid
-flowchart TB
-    accTitle: From download to USB
-    download["<b>Get the ISO</b><br/>Keep its .sha256 and .sig files"]:::ingress
-    shield["<b>Check the signature</b><br/>If it fails, stop here"]:::security
-    usb["<b>Write the USB</b><br/>This erases the stick"]:::control
-    download --> shield --> usb
-    classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
-    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
-    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
-```
-
-Figure 1. From download to USB - check the signature before you write the stick, and stop if it fails.
-
-**Legend:** blue: what you download; green: a check; amber: a step that changes the stick; solid line: the order.
-
-**Terms & units:** ISO: one file that holds a whole system. SHA-256: a fingerprint of the file. .sig: the file with our signature. USB: the stick your computer starts from.
-
 </section>
 
 <section class="guide-row" id="evidence">
