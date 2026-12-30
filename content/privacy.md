@@ -129,6 +129,7 @@ This page is about the website. The desktop goes online too.
 - **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so.
 - **Weather:** it comes from Open-Meteo, for the city of your time zone or the place you choose. Finding your place on the map uses other services.
 - **Music:** the player card can fetch cover pictures from Apple Music, iTunes and YouTube.
+- **Lyrics:** they stay off until you turn them on in the settings. The song’s title, artist, album and length may then go to six services. They are Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou and YouTube Music. You can switch off each one.
 - **Apps:** Bazaar gets them, and their pictures, from Flathub. It also contacts its own site, usebazaar.org. Each app makes its own connections.
 
 We also recorded two test versions, for about an hour each. They contacted the clock services, Open-Meteo and GitHub. With the app store open, they contacted Flathub and usebazaar.org too. When we looked at apps in the store, their pictures came from imgproxy.flathub.org.
