@@ -95,7 +95,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <tr><th scope="row">Clé USB</th><td>8 Go ou plus</td></tr>
 <tr><th scope="row">Disque, pour installer</th><td>Au moins 30 Go, sur un disque que vous pouvez effacer</td></tr>
 <tr><th scope="row"><a href="/fr/intel-mac/">Mac Intel</a></th><td>Devrait marcher sur la plupart des modèles de fin 2013 à 2020. Nous n’en avons encore essayé aucun.</td></tr>
-<tr><th scope="row">Mac à puce Apple</th><td>Pas pris en charge : les puces M sont un autre type de processeur</td></tr>
+<tr><th scope="row">Mac à puce Apple</th><td>Pas de version aujourd’hui : les puces Apple sont un autre type de processeur</td></tr>
 </tbody>
 </table>
 

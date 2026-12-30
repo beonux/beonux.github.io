@@ -119,15 +119,22 @@ Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voye
 
 Voyez d’abord si le fichier est arrivé entier. Comparez son SHA-256 à la somme de la page de téléchargement. Sous Windows, tapez `Get-FileHash` et le nom du fichier dans PowerShell. Sur un Mac, tapez `shasum -a 256` et son nom dans Terminal.
 
-Cela ne dit pas qui l’a créé. Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig. Confirmez l’empreinte de notre clé ailleurs que sur la page de téléchargement.
+Cela ne dit pas qui l’a créé. Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig.
 
-Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Remplacez ISO par l’emplacement du fichier et KEY par celui de notre clé publique.
+Voici l’empreinte de notre clé. Notre [manuel](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/fr/installation.md) la montre aussi, et les deux doivent être identiques.
+
+```text
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
+```
+
+Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Remplacez ISO par l’emplacement du fichier et KEY par celui de [notre clé publique](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
 
 ```sh
 bash scripts/verify-iso.sh "$ISO" --sig "$ISO.sig" --pubkey "$KEY"
 ```
 
-Arrêtez-vous si la signature ou la somme échoue. [Préparer la clé USB](/fr/live-usb/#usb).
+Arrêtez-vous si la somme, l’empreinte ou la signature est fausse. [Préparer la clé USB](/fr/live-usb/#usb).
 
 </div>
 

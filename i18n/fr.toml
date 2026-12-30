@@ -160,7 +160,7 @@ the_standard_image_targets_x86 = "Oui pour la plupart des PC des dix dernières 
 check_the_standard_build = "Vérifier votre PC"
 choose_the_znver4_image_for = "Oui, et une version est faite pour ces puces, appelées Zen 4 et Zen 5."
 prepare_the_amd_image = "Choisir votre version"
-an_m_series_mac_uses = "Pas sur les Mac M1, M2 ou suivants. Vous pouvez tout de même le visiter dans votre navigateur."
+an_m_series_mac_uses = "Pas aujourd’hui : il n’y a pas de version pour les Mac à puce Apple. Vous pouvez tout de même visiter Beonux dans votre navigateur."
 explore_the_desktop_tour = "Faire la visite"
 tagline = "Sans doute. Vérifions."
 

@@ -95,7 +95,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <tr><th scope="row">USB stick</th><td>8 GB or more</td></tr>
 <tr><th scope="row">Disk, to install</th><td>At least 30 GB, on a drive you can erase</td></tr>
 <tr><th scope="row"><a href="/intel-mac/">Intel Mac</a></th><td>Should run on most models from late 2013 to 2020. We haven’t tried one yet.</td></tr>
-<tr><th scope="row">Apple silicon Mac</th><td>Not supported: M-series chips are a different kind of processor</td></tr>
+<tr><th scope="row">Apple silicon Mac</th><td>No version today: Apple chips are a different kind of processor</td></tr>
 </tbody>
 </table>
 
