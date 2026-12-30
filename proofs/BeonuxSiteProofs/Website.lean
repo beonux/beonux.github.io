@@ -117,10 +117,13 @@ structure LabSample where
   clsMillionths : Nat
   blockingMs : Nat
   failedSeoAudits : List String
+  awaitedPictures : List String
   deriving Repr
 
+/-- Pictures planned for launch day are the one accepted cause of a lower best-practices score. A release
+cannot use this: pages.yml stops a push to main, and every deployment, while a picture is missing. -/
 def LabSample.withinBudget (s : LabSample) (route : String) : Bool :=
-  s.version == "13.9.0" && s.performance ≥ 95 && s.accessibility == 100 && s.bestPractices == 100 &&
+  s.version == "13.9.0" && s.performance ≥ 95 && s.accessibility == 100 && (s.bestPractices == 100 || !s.awaitedPictures.isEmpty) &&
   0 < s.lcpMs && s.lcpMs ≤ 2500 && s.clsMillionths ≤ 100000 && s.blockingMs ≤ 200 &&
   (if discoverable route then s.seo == 100 && s.failedSeoAudits.isEmpty
    else s.failedSeoAudits == ["is-crawlable"])

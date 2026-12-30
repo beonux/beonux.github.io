@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
+from cdn_assets import BASE, PLANNED
 from page_contract import inbound_counts, page_contract, site_files
 
 ORIGIN = "https://beonux.com"
@@ -142,6 +143,21 @@ def collect_pages(public, rows, reports):
     return pages
 
 
+def awaited_pictures(report):
+    """Name the planned pictures whose absence is all that this run holds against the page, or nothing."""
+    audits = report["audits"]
+    failed = [ref["id"] for ref in report["categories"]["best-practices"]["auditRefs"]
+              if ref["weight"] > 0 and audits[ref["id"]]["score"] not in (None, 1)]
+    if failed != ["errors-in-console"]:
+        return []
+    planned = {BASE + name for name in PLANNED.read_text().split()}
+    errors = [(item.get("sourceLocation", {}).get("url", ""), item.get("description", ""))
+              for item in audits["errors-in-console"]["details"]["items"]]
+    if any(url not in planned or "status of 404" not in message for url, message in errors):
+        return []
+    return sorted({url.removeprefix(BASE) for url, _ in errors})
+
+
 def lighthouse_reports(directory):
     """Keep raw scores and timings from each successful mobile navigation."""
     by_route = defaultdict(list)
@@ -161,7 +177,8 @@ def lighthouse_reports(directory):
             "bestPractices": round(cats["best-practices"]["score"] * 100), "seo": round(cats["seo"]["score"] * 100),
             "lcpMs": math.ceil(audits["largest-contentful-paint"]["numericValue"]),
             "clsMillionths": math.ceil(audits["cumulative-layout-shift"]["numericValue"] * 1000000),
-            "blockingMs": math.ceil(audits["total-blocking-time"]["numericValue"]), "failedSeoAudits": failed})
+            "blockingMs": math.ceil(audits["total-blocking-time"]["numericValue"]), "failedSeoAudits": failed,
+            "awaitedPictures": awaited_pictures(report)})
     return by_route
 
 
