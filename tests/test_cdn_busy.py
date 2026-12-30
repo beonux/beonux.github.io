@@ -1,5 +1,7 @@
 """The picture check waits when cloudcdn.pro asks it to, and still reports a file it never gets."""
+import contextlib
 import email.message
+import tempfile
 import importlib.util
 import io
 import unittest
@@ -63,6 +65,52 @@ class TestBusyServer(unittest.TestCase):
     def test_a_wrong_file_is_still_a_finding_after_a_wait(self):
         """A second try compares the file as strictly as the first."""
         self.assertIn("differs", self.compare(refused(429, "1"), io.BytesIO(b"other"))[0])
+
+
+
+class TestPlannedPictures(unittest.TestCase):
+    """What a pull request may wait for before launch day, and what it may not."""
+
+    def planned(self, plan, *answers):
+        """Return the findings and the message for this plan, with one page that uses one picture."""
+        with tempfile.TemporaryDirectory() as folder:
+            public, listed = Path(folder) / "public", Path(folder) / "plan.txt"
+            public.mkdir()
+            (public / "index.html").write_text(f'<img src="{CDN.BASE}{NAME}">')
+            listed.write_text("\n".join(plan))
+            said = io.StringIO()
+            with mock.patch.object(CDN, "PLANNED", listed), contextlib.redirect_stdout(said), \
+                    mock.patch.object(CDN.urllib.request, "urlopen", side_effect=answers):
+                return CDN.planned(public), said.getvalue()
+
+    def test_a_planned_picture_may_be_missing(self):
+        """It is named as waiting, and is no fault."""
+        faults, said = self.planned([NAME], refused(404))
+        self.assertEqual(faults, [])
+        self.assertIn("1 images are not uploaded yet", said)
+
+    def test_a_missing_picture_without_a_plan_is_a_fault(self):
+        """A forgotten upload still fails the check."""
+        faults, said = self.planned([], refused(404))
+        self.assertEqual(faults, [f"{NAME}: not on cloudcdn.pro (404)"])
+        self.assertIn("0 images", said)
+
+    def test_a_planned_picture_that_differs_is_a_fault(self):
+        """The plan excuses a file that is absent, never one that is wrong."""
+        self.assertIn("differs", self.planned([NAME], io.BytesIO(b"other"))[0][0])
+
+    def test_a_planned_picture_behind_a_broken_server_is_a_fault(self):
+        """Only a clear answer that the file is absent counts as waiting."""
+        self.assertIn("500", self.planned([NAME], refused(500))[0][0])
+
+    def test_a_plan_for_an_unused_picture_is_a_fault(self):
+        """The list cannot keep names that no page needs."""
+        self.assertIn("no page uses it", self.planned([NAME, "home/old-0.0.1.webp"], refused(404))[0][0])
+
+    def test_the_command_planned_reports_success(self):
+        """The command ends with zero when only planned files are missing."""
+        with mock.patch.object(CDN, "planned", return_value=[]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(CDN.main(["planned"]), 0)
 
 
 if __name__ == "__main__":

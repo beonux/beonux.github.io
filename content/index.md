@@ -53,7 +53,7 @@ description: "Too many windows, too many alerts, one more account. Beonux is a f
 software: "true"
 layout: "index"
 nav_home: "true"
-eyebrow: "Beonux OS 0.0.1 (Prodigy) · Free and open source"
+eyebrow: "Beonux OS 0.0.1 (Prodigy) · Free, with open-source software"
 headline: "Beonux OS"
 lead: "Out of space? Just scroll."
 tour_label: "Desktop tour"

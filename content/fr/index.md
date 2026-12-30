@@ -53,7 +53,7 @@ description: "Trop de fenêtres, trop d’alertes, encore un compte. Beonux est 
 software: "true"
 layout: "index"
 nav_home: "true"
-eyebrow: "Beonux OS 0.0.1 (Prodigy) · Libre et gratuit"
+eyebrow: "Beonux OS 0.0.1 (Prodigy) · Gratuit, avec des logiciels libres"
 headline: "Beonux OS"
 lead: "Plus de place ? Faites défiler."
 tour_label: "Visite guidée"

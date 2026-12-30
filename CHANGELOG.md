@@ -4,7 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
+- Name the pictures planned for launch day in the picture check, and publish nothing until all are there.
+- Show what windows side by side are for with a trip on a Beonux desktop: a checklist, flight results and a hotel booking.
 - Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.

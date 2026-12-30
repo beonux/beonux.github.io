@@ -78,3 +78,7 @@ lint:
 .PHONY: verify-images
 verify-images: build
 	@python3 scripts/cdn_assets.py verify
+
+.PHONY: planned-images
+planned-images: build
+	@python3 scripts/cdn_assets.py planned
