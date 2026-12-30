@@ -1,4 +1,5 @@
 """Record the outline, voice, reader-mode and search facts of each built page for Lean."""
+
 import json
 import re
 from html.parser import HTMLParser
@@ -100,10 +101,19 @@ def reader_facts(main):
         limit = 50 if READER_POSITIVE.search(block.attributes.get("class") or "") else 20
         if not inside_nav and any(words(p.text()) >= 8 for p in block.find("p", "li")) and link_share(block) > limit:
             dense.append((block.attributes.get("class") or block.tag) + f" {link_share(block)}%")
-    hidden = [p.text()[:60] for p in prose if any("hidden" in n.attributes or n.attributes.get("aria-hidden") == "true"
-                                                    for n in (p, *p.ancestors()))]
-    return {"articles": len(articles), "paragraphs": len(prose), "articleWords": words(article.text()),
-            "outsideWords": words(main.text()) - words(article.text()), "linkHeavy": dense, "hiddenProse": hidden}
+    hidden = [
+        p.text()[:60]
+        for p in prose
+        if any("hidden" in n.attributes or n.attributes.get("aria-hidden") == "true" for n in (p, *p.ancestors()))
+    ]
+    return {
+        "articles": len(articles),
+        "paragraphs": len(prose),
+        "articleWords": words(article.text()),
+        "outsideWords": words(main.text()) - words(article.text()),
+        "linkHeavy": dense,
+        "hiddenProse": hidden,
+    }
 
 
 def story_sections(main):
@@ -114,21 +124,34 @@ def story_sections(main):
         if not STORY.intersection(block.classes()) or not headings:
             continue
         tagline = next((p.text() for p in block.find("p") if "tagline" in p.classes()), "")
-        sections.append({"name": headings[0].text(), "nameWords": words(headings[0].text()), "tagline": tagline,
-                         "taglineWords": words(tagline), "beats": len(re.findall(r"[.!?](?:\s|$)", tagline))})
+        sections.append(
+            {
+                "name": headings[0].text(),
+                "nameWords": words(headings[0].text()),
+                "tagline": tagline,
+                "taglineWords": words(tagline),
+                "beats": len(re.findall(r"[.!?](?:\s|$)", tagline)),
+            }
+        )
     return sections
 
 
 def contents(root, key):
     """List the values of one meta tag."""
-    return [node.attributes.get("content") or "" for node in root.find("meta")
-            if key in (node.attributes.get("name"), node.attributes.get("property"))]
+    return [
+        node.attributes.get("content") or ""
+        for node in root.find("meta")
+        if key in (node.attributes.get("name"), node.attributes.get("property"))
+    ]
 
 
 def unnamed_links(root):
     """List links with neither text, a label nor a described image."""
-    return [a.attributes.get("href") or "" for a in root.find("a")
-            if not (a.text() or a.attributes.get("aria-label") or any(i.attributes.get("alt") for i in a.find("img")))]
+    return [
+        a.attributes.get("href") or ""
+        for a in root.find("a")
+        if not (a.text() or a.attributes.get("aria-label") or any(i.attributes.get("alt") for i in a.find("img")))
+    ]
 
 
 def page_links(root, address):
@@ -145,14 +168,19 @@ def search_facts(root, schema, lastmods):
     visible = next((nav.text() for nav in trail if "crumbs" in nav.classes()), "")
     addresses = [node.attributes.get("href") or "" for node in root.find("a", "link")]
     return {
-        "ogTypes": contents(root, "og:type"), "ogImages": contents(root, "og:image"),
-        "ogSites": contents(root, "og:site_name"), "ogLocales": contents(root, "og:locale") + contents(root, "og:locale:alternate"),
+        "ogTypes": contents(root, "og:type"),
+        "ogImages": contents(root, "og:image"),
+        "ogSites": contents(root, "og:site_name"),
+        "ogLocales": contents(root, "og:locale") + contents(root, "og:locale:alternate"),
         "titlesAgree": contents(root, "og:title") == contents(root, "twitter:title") == [root.find("title")[0].text()],
         "descriptionsAgree": contents(root, "og:description") == contents(root, "twitter:description") == contents(root, "description"),
-        "published": webpage["datePublished"], "modified": webpage["dateModified"], "lastmods": lastmods,
+        "published": webpage["datePublished"],
+        "modified": webpage["dateModified"],
+        "lastmods": lastmods,
         "schemaTypes": [node["@type"] for node in graph],
         "crumbs": [{"position": item["position"], "name": item["name"], "url": item["item"]} for item in crumbs],
-        "visibleTrail": visible, "headingLevels": [int(node.tag[1]) for node in root.find("main")[0].find(*HEADINGS)],
+        "visibleTrail": visible,
+        "headingLevels": [int(node.tag[1]) for node in root.find("main")[0].find(*HEADINGS)],
         "imagesWithoutAlt": [i.attributes.get("src") or "" for i in root.find("img") if not i.attributes.get("alt")],
         "unnamedLinks": unnamed_links(root),
         "insecureLinks": [url for url in addresses if urlsplit(url).scheme == "http"],
@@ -163,14 +191,17 @@ def page_contract(html, address, schema, lastmods):
     """Measure one page. Links to it are added once every page is read."""
     root = Tree(html).root
     main = root.find("main")[0]
-    return {"links": page_links(root, address), "discovery": search_facts(root, schema, lastmods),
-            "reader": reader_facts(main), "sections": story_sections(main)}
+    return {
+        "links": page_links(root, address),
+        "discovery": search_facts(root, schema, lastmods),
+        "reader": reader_facts(main),
+        "sections": story_sections(main),
+    }
 
 
 def inbound_counts(contracts):
     """Count the other pages that link to each address."""
-    return {address: sum(address in other["links"] for source, other in contracts.items() if source != address)
-            for address in contracts}
+    return {address: sum(address in other["links"] for source, other in contracts.items() if source != address) for address in contracts}
 
 
 def site_files(public, sitemap):

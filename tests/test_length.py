@@ -29,7 +29,9 @@ class TestLength(unittest.TestCase):
 
     def test_programs_and_functions_stay_within_their_length(self) -> None:
         """No program has over 500 lines, and no Python function over 60."""
-        names = subprocess.run(["git", "ls-files", "*.py", "*.js", "*.sh"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        names = subprocess.run(
+            ["git", "ls-files", "*.py", "*.js", "*.sh"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.split()
         self.assertTrue(names)
         self.assertEqual([line for name in names for line in too_long(name, (ROOT / name).read_text(encoding="utf-8"))], [])
 

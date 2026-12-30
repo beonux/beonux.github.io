@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Compare the live website with the tested build in public/, and check its redirects and headers.
 
-    check_live.py --origin https://beonux.com      every published file and rule
-    check_live.py --origin https://... --preview   the same for the preview, which has no zone rules
+check_live.py --origin https://beonux.com      every published file and rule
+check_live.py --origin https://... --preview   the same for the preview, which has no zone rules
 """
+
 import argparse
 import fnmatch
 import re
@@ -59,11 +60,7 @@ def published(public):
     """Map each public address to its built file, leaving out what the host does not serve."""
     patterns = CONTROL_FILES + [line.strip("/") for line in (public / ".assetsignore").read_text().split()]
     names = {path.relative_to(public).as_posix(): path for path in sorted(public.rglob("*")) if path.is_file()}
-    return {
-        "/" + re.sub(r"(^|/)index\.html$", r"\1", name): path
-        for name, path in names.items()
-        if not ignored(name, patterns)
-    }
+    return {"/" + re.sub(r"(^|/)index\.html$", r"\1", name): path for name, path in names.items() if not ignored(name, patterns)}
 
 
 def redirects(public):

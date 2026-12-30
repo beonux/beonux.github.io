@@ -124,5 +124,6 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
             with self.assertRaises(ValueError):
                 i18n_catalog.validate_sha256_manifest(bad)
 
+
 if __name__ == "__main__":
     unittest.main()

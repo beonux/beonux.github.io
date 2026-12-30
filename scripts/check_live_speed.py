@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Measure the deployed website with Lighthouse, since the release check measures a copy on the same machine.
 
-    check_live_speed.py --origin https://... --out DIR
+check_live_speed.py --origin https://... --out DIR
 """
+
 import argparse
 import json
 import subprocess
@@ -17,8 +18,18 @@ RUNS, SCORE, FLOOR, PICTURE_MS = 3, 99, 95, 2500
 
 def measure(address, report):
     """Load one page as a phone and return its speed score and the time of its largest picture."""
-    subprocess.run([str(LIGHTHOUSE), address, "--quiet", "--only-categories=performance", "--output=json",
-                    f"--output-path={report}", "--chrome-flags=--headless=new"], check=True)
+    subprocess.run(
+        [
+            str(LIGHTHOUSE),
+            address,
+            "--quiet",
+            "--only-categories=performance",
+            "--output=json",
+            f"--output-path={report}",
+            "--chrome-flags=--headless=new",
+        ],
+        check=True,
+    )
     result = json.loads(Path(report).read_text())
     score = result["categories"]["performance"]["score"]
     if result.get("runtimeError") or score is None or result["finalDisplayedUrl"] != address:

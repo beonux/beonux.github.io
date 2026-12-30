@@ -1,4 +1,5 @@
 """The check on the names of functions and tests."""
+
 import contextlib
 import importlib
 import io
@@ -78,8 +79,11 @@ class NamesTests(unittest.TestCase):
     def test_every_name_in_this_repository_passes_the_check(self):
         """The program itself, started as the Makefile starts it."""
         program = str(ROOT / "scripts/check_names.py")
-        with mock.patch.object(sys, "argv", [program, str(ROOT)]), contextlib.redirect_stdout(io.StringIO()) as out, \
-                self.assertRaises(SystemExit) as end:
+        with (
+            mock.patch.object(sys, "argv", [program, str(ROOT)]),
+            contextlib.redirect_stdout(io.StringIO()) as out,
+            self.assertRaises(SystemExit) as end,
+        ):
             runpy.run_path(program, run_name="__main__")
         self.assertEqual(end.exception.code, 0, out.getvalue())
 

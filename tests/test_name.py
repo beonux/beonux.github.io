@@ -36,8 +36,11 @@ class NameTests(unittest.TestCase):
     def test_the_name_check_stops_with_the_line_it_found(self):
         """The same answers without a second program, which the coverage gate cannot see."""
         check = load("check-name")
-        with tempfile.TemporaryDirectory() as folder, mock.patch.object(check.subprocess, "run") as run, \
-                mock.patch.object(check, "Path", lambda name: Path(folder, name)):
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            mock.patch.object(check.subprocess, "run") as run,
+            mock.patch.object(check, "Path", lambda name: Path(folder, name)),
+        ):
             for name in ("README.md", "AGENTS.md"):
                 Path(folder, name).write_text("Start beonux now.\n", encoding="utf-8")
             run.return_value.stdout = "README.md\nAGENTS.md\ngone.md\n"

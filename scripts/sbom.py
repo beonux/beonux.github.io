@@ -29,11 +29,7 @@ def list_tracked_files(root: Path) -> list[Path]:
             rels = [p for p in res.stdout.decode("utf-8").split("\0") if p]
             files = [root / r for r in sorted(rels) if (root / r).is_file()]
             return [f for f in files if not f.is_symlink()]
-    out = [
-        p
-        for p in sorted(root.rglob("*"))
-        if p.is_file() and not p.is_symlink() and ".git" not in p.parts
-    ]
+    out = [p for p in sorted(root.rglob("*")) if p.is_file() and not p.is_symlink() and ".git" not in p.parts]
     return out
 
 
@@ -103,10 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         if not ok:
             print("[sbom] FAIL: non-deterministic SBOM output", file=sys.stderr)
             return 1
-        print(
-            f"[sbom] PASS: beonux/{REPO_NAME} SPDX-2.3 deterministic "
-            f"(files={count}, tree_sha256={digest[:16]}...)"
-        )
+        print(f"[sbom] PASS: beonux/{REPO_NAME} SPDX-2.3 deterministic (files={count}, tree_sha256={digest[:16]}...)")
         return 0
     payload = serialize_spdx(build_spdx_document(root))
     if "--output" in args:

@@ -1,4 +1,5 @@
 """Tests for the register of statements about other products."""
+
 import contextlib
 import copy
 import io
@@ -10,8 +11,15 @@ from support import ROOT, folder, load, write
 
 claims = load("check-claims")
 DAY = date(2026, 12, 28)
-CLAIM = {"page": "solutions", "system": "Debian", "en": "Debian changes little.", "fr": "Debian change peu.",
-         "sources": ["https://www.debian.org/"], "checked": DAY, "found": "Five years of support."}
+CLAIM = {
+    "page": "solutions",
+    "system": "Debian",
+    "en": "Debian changes little.",
+    "fr": "Debian change peu.",
+    "sources": ["https://www.debian.org/"],
+    "checked": DAY,
+    "found": "Five years of support.",
+}
 
 
 def row(text, link="https://www.debian.org/", system="Debian"):
@@ -58,8 +66,11 @@ class TestClaims(unittest.TestCase):
     def test_the_claims_command_counts_or_stops_at_a_fault(self):
         """The command prints the count, or stops and names the fault."""
         root = self.site(row("Debian changes little."))
-        write(root / "data/claims.toml", '[[claim]]\npage = "solutions"\nsystem = "Debian"\nen = "Debian changes little."\n'
-              f'fr = "Debian change peu."\nsources = ["https://www.debian.org/"]\nchecked = {date.today()}\nfound = "Yes."\n')
+        write(
+            root / "data/claims.toml",
+            '[[claim]]\npage = "solutions"\nsystem = "Debian"\nen = "Debian changes little."\n'
+            f'fr = "Debian change peu."\nsources = ["https://www.debian.org/"]\nchecked = {date.today()}\nfound = "Yes."\n',
+        )
         with mock.patch.object(claims, "ROOT", root), contextlib.redirect_stdout(io.StringIO()) as out:
             claims.main()
             self.assertIn("1 statements", out.getvalue())

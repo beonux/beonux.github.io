@@ -8,6 +8,7 @@ Published files are immutable: change an image and it needs a new version in its
     cdn_assets.py verify [DIR]  compare each published file with its source, for the site in DIR
     cdn_assets.py planned      the same, but name the files that data/launch-images.txt plans for launch day
 """
+
 import re
 import shutil
 import sys
@@ -45,13 +46,17 @@ def source_of(name):
 
 def check(public):
     """List images with no source, images the site serves itself and SVG files the CDN refuses."""
-    missing = [f"{name}: no source at {source_of(name).relative_to(ROOT)}"
-               for name in referenced(public) if not source_of(name).is_file()]
-    local = [f"{path.relative_to(public)}: self-hosted {match}"
-             for path in rendered_files(public) for match in SELF_HOSTED.findall(path.read_text())]
-    active = [f"{name}: cloudcdn.pro refuses SVG files with embedded HTML or scripts"
-              for name in referenced(public) if name.endswith(".svg") and source_of(name).is_file()
-              and ACTIVE_SVG.search(source_of(name).read_text())]
+    missing = [f"{name}: no source at {source_of(name).relative_to(ROOT)}" for name in referenced(public) if not source_of(name).is_file()]
+    local = [
+        f"{path.relative_to(public)}: self-hosted {match}"
+        for path in rendered_files(public)
+        for match in SELF_HOSTED.findall(path.read_text())
+    ]
+    active = [
+        f"{name}: cloudcdn.pro refuses SVG files with embedded HTML or scripts"
+        for name in referenced(public)
+        if name.endswith(".svg") and source_of(name).is_file() and ACTIVE_SVG.search(source_of(name).read_text())
+    ]
     return missing + local + active
 
 

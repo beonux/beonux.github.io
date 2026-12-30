@@ -30,8 +30,9 @@ class FrenchSpaces(unittest.TestCase):
 
     def test_a_closing_quote_stays_with_its_words_before_a_stop(self) -> None:
         """A closing quote stays with its words when a stop or a comma follows it."""
-        self.assertEqual(tool.spaced("<p>« Oui ». « Non », (« Si »)</p>"),
-                         "<p>«\u00a0Oui\u00a0». «\u00a0Non\u00a0», («\u00a0Si\u00a0»)</p>")
+        self.assertEqual(
+            tool.spaced("<p>« Oui ». « Non », (« Si »)</p>"), "<p>«\u00a0Oui\u00a0». «\u00a0Non\u00a0», («\u00a0Si\u00a0»)</p>"
+        )
 
     def test_code_attributes_and_years_keep_their_spaces(self) -> None:
         """Code, scripts, attributes, years and other spaces stay as they are."""

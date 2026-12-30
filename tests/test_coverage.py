@@ -25,8 +25,7 @@ class TestCoverage(unittest.TestCase):
         subprocess.run(["git", "init", "-q", small], check=True)
         subprocess.run(["git", "-C", small, "add", "."], check=True)
         for floor, status in (("100", 1), ("70", 0)):
-            done = subprocess.run([sys.executable, ROOT / "scripts/coverage.py", floor, small],
-                                  capture_output=True, text=True, check=False)
+            done = subprocess.run([sys.executable, ROOT / "scripts/coverage.py", floor, small], capture_output=True, text=True, check=False)
             self.assertEqual(done.returncode, status, done.stderr)
             self.assertIn("tool: 1 of 4 lines never run: [4]", done.stdout)
 

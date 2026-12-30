@@ -1,4 +1,5 @@
 """The picture check waits when cloudcdn.pro asks it to, and still reports a file it never gets."""
+
 import contextlib
 import email.message
 import importlib.util
@@ -30,8 +31,7 @@ class TestBusyServer(unittest.TestCase):
 
     def compare(self, *answers):
         """Return the finding, the waits and the number of requests for these answers."""
-        with mock.patch.object(CDN.urllib.request, "urlopen", side_effect=answers) as opened, \
-                mock.patch.object(CDN.time, "sleep") as slept:
+        with mock.patch.object(CDN.urllib.request, "urlopen", side_effect=answers) as opened, mock.patch.object(CDN.time, "sleep") as slept:
             finding = CDN.compare_published(NAME)
         return finding, [call.args[0] for call in slept.call_args_list], opened.call_count
 
@@ -67,7 +67,6 @@ class TestBusyServer(unittest.TestCase):
         self.assertIn("differs", self.compare(refused(429, "1"), io.BytesIO(b"other"))[0])
 
 
-
 class TestPlannedPictures(unittest.TestCase):
     """What a pull request may wait for before launch day, and what it may not."""
 
@@ -79,8 +78,11 @@ class TestPlannedPictures(unittest.TestCase):
             (public / "index.html").write_text(f'<img src="{CDN.BASE}{NAME}">')
             listed.write_text("\n".join(plan))
             said = io.StringIO()
-            with mock.patch.object(CDN, "PLANNED", listed), contextlib.redirect_stdout(said), \
-                    mock.patch.object(CDN.urllib.request, "urlopen", side_effect=answers):
+            with (
+                mock.patch.object(CDN, "PLANNED", listed),
+                contextlib.redirect_stdout(said),
+                mock.patch.object(CDN.urllib.request, "urlopen", side_effect=answers),
+            ):
                 return CDN.planned(public), said.getvalue()
 
     def test_a_planned_picture_may_be_missing(self):

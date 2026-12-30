@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check the certificate of the live site and every page it links to elsewhere.
 
-    check_links.py --host beonux.com --public public
+check_links.py --host beonux.com --public public
 """
+
 import argparse
 import re
 import socket

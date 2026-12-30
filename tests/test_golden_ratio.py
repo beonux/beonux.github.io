@@ -10,7 +10,9 @@ PHI = 1.618
 STEPS = [PHI ** (step / 2) for step in range(-8, 13)]
 ROUNDED = 0.0015
 # The four sites share the header and the opening, whose places check_fit.py measures. They change together or not at all.
-SHARED = re.compile(r"header|masthead|opening|machines|brand|\bnav\b|\.btn|menu|\.stage-|\.window|hero|prologue|intro-actions|\.motion|\.press\b")
+SHARED = re.compile(
+    r"header|masthead|opening|machines|brand|\bnav\b|\.btn|menu|\.stage-|\.window|hero|prologue|intro-actions|\.motion|\.press\b"
+)
 SPACE = re.compile(r"(?<![\w-])((?:margin|padding|gap|row-gap|column-gap|font-size)[a-z-]*|--gap|--section-y)\s*:\s*([^;{}]+)")
 SIZE = re.compile(r"(?<![\w.-])-?(\d*\.?\d+)(?:rem|em)\b")
 # Text below this size is set for reading, and never made smaller to fit the scale.
@@ -29,7 +31,7 @@ def off_the_scale(css: str) -> list[str]:
     """Each space or title size that is no step of the scale, with its rule."""
     css, found = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL), []
     for match in SPACE.finditer(css):
-        selector = re.split(r"[{};]", css[:css.rfind("{", 0, match.start())])[-1].strip()
+        selector = re.split(r"[{};]", css[: css.rfind("{", 0, match.start())])[-1].strip()
         for size in sizes(match[2]):
             fits = size == 0 or any(abs(step - size) <= ROUNDED * max(1, size) for step in STEPS)
             if not (fits or SHARED.search(selector) or ("font-size" in match[1] and size < SMALL_TEXT)):

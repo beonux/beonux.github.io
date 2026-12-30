@@ -74,7 +74,8 @@ tools:
 
 .PHONY: lint
 lint:
-	@ruff check scripts tests fuzz
+	@ruff check .
+	@ruff format --check .
 
 .PHONY: verify-images
 verify-images: build

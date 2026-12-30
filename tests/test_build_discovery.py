@@ -1,4 +1,5 @@
 """Build a small site in two languages, and check what search engines and readers are given."""
+
 import json
 import re
 import shutil
@@ -13,8 +14,10 @@ page_rewrites = load("page_rewrites")
 evidence = load("website_evidence")
 ORIGIN = "https://beonux.com"
 DIAGRAM = 'flowchart TB\n    boot["<b>Start</b><br/>Pick the stick"]:::ingress'
-FENCED = (f'<pre class="highlight language-mermaid">{DIAGRAM.replace("<", "&lt;")}</pre>\n<p>Figure 1. Start.</p>\n'
-          "<p><strong>Legend:</strong> blue: where you start; solid line: the order.</p>\n<p><strong>Terms &amp; units:</strong> Stick: a drive.</p>")
+FENCED = (
+    f'<pre class="highlight language-mermaid">{DIAGRAM.replace("<", "&lt;")}</pre>\n<p>Figure 1. Start.</p>\n'
+    "<p><strong>Legend:</strong> blue: where you start; solid line: the order.</p>\n<p><strong>Terms &amp; units:</strong> Stick: a drive.</p>"
+)
 WIDGET = '<!-- SSG Search Widget --><div id="ssg-search-widget"><script>1</script></div>'
 MESSAGES = {language: {"menu": {"home": word}} for language, word in (("en", "Home"), ("fr", "Accueil"))}
 
@@ -22,11 +25,13 @@ MESSAGES = {language: {"menu": {"home": word}} for language, word in (("en", "Ho
 def page(route, body, title):
     """Render one page the way the generator does."""
     schema = json.dumps({"@graph": [{"@type": "WebPage", "url": ORIGIN + route, "dateModified": "2026-12-27"}]})
-    return (f'<html><head><title>{title}</title><meta name="description" content="About {title}">'
-            f'<link rel="canonical" href="{ORIGIN}{route}"><link rel="stylesheet" href="/_csp/a.css"><link rel="stylesheet" href="/_csp/b.css">'
-            '<meta name="robots" content="index"><meta property="og:description" content="old"><meta property="og:type" content="article">'
-            f'<link rel="alternate" hreflang="de" href="/de/"><script type="application/ld+json">{schema}</script></head>'
-            f"<body>[[menu.home]]<main>{body}</main>{WIDGET}</body></html>")
+    return (
+        f'<html><head><title>{title}</title><meta name="description" content="About {title}">'
+        f'<link rel="canonical" href="{ORIGIN}{route}"><link rel="stylesheet" href="/_csp/a.css"><link rel="stylesheet" href="/_csp/b.css">'
+        '<meta name="robots" content="index"><meta property="og:description" content="old"><meta property="og:type" content="article">'
+        f'<link rel="alternate" hreflang="de" href="/de/"><script type="application/ld+json">{schema}</script></head>'
+        f"<body>[[menu.home]]<main>{body}</main>{WIDGET}</body></html>"
+    )
 
 
 class SmallSite(unittest.TestCase):
@@ -37,7 +42,11 @@ class SmallSite(unittest.TestCase):
         self.root = folder(self)
         self.public = self.root / "public"
         self.script = load("build-discovery")
-        for module, name, value in ((self.script, "ROOT", self.root), (self.script, "PUBLIC", self.public), (page_rewrites, "ROOT", self.root)):
+        for module, name, value in (
+            (self.script, "ROOT", self.root),
+            (self.script, "PUBLIC", self.public),
+            (page_rewrites, "ROOT", self.root),
+        ):
             patch = mock.patch.object(module, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -51,8 +60,13 @@ class SmallSite(unittest.TestCase):
 
     def write_pages(self, language):
         """Write the pages of one language."""
-        bodies = {"": '<a data-guide-question href="/live-usb/">Is it free?</a><p>Yes.</p>', "live-usb": FENCED + "<pre>code</pre>",
-                  "404": "Gone", "typeface": '<nav class="crumbs"><a href="/">Beonux</a><span aria-current="page">Type &amp; x</span></nav>' '<div id="type-controls" data-type-specimen></div>'}
+        bodies = {
+            "": '<a data-guide-question href="/live-usb/">Is it free?</a><p>Yes.</p>',
+            "live-usb": FENCED + "<pre>code</pre>",
+            "404": "Gone",
+            "typeface": '<nav class="crumbs"><a href="/">Beonux</a><span aria-current="page">Type &amp; x</span></nav>'
+            '<div id="type-controls" data-type-specimen></div>',
+        }
         for name, body in bodies.items():
             route = f"/{language}{name}" + ("/" if name else "")
             write(self.root / f"content/{language}{name or 'index'}.md", "source")
@@ -102,8 +116,10 @@ class TestBuild(SmallSite):
         self.assertIn('<link rel="stylesheet" href="/_csp/b.css">', guide)
         for language in ("", "fr/"):
             trail = evidence.structured_data(self.read(language + "typeface/index.html"))["@graph"][-1]["itemListElement"]
-            self.assertEqual([(item["position"], item["name"], item["item"]) for item in trail],
-                             [(1, "Beonux", f"{ORIGIN}/{language}"), (2, "Type & x", f"{ORIGIN}/{language}typeface/")])
+            self.assertEqual(
+                [(item["position"], item["name"], item["item"]) for item in trail],
+                [(1, "Beonux", f"{ORIGIN}/{language}"), (2, "Type & x", f"{ORIGIN}/{language}typeface/")],
+            )
         self.assertIn('<pre tabindex="0">code', guide)
 
     def test_diagrams_and_type_specimen_are_drawn(self):
@@ -118,8 +134,10 @@ class TestBuild(SmallSite):
     def test_search_files_leave_out_error_pages(self):
         """Sitemaps, feeds and the search index hold real pages only."""
         self.build()
-        listed = {name: [node.text for node in ET.parse(self.public / f"{name}.xml").findall("{*}url/{*}loc")]
-                  for name in ("sitemap", "sitemap-en", "sitemap-fr")}
+        listed = {
+            name: [node.text for node in ET.parse(self.public / f"{name}.xml").findall("{*}url/{*}loc")]
+            for name in ("sitemap", "sitemap-en", "sitemap-fr")
+        }
         english = [ORIGIN + route for route in ("/", "/live-usb/", "/typeface/")]
         self.assertEqual(sorted(listed["sitemap-en"]), english)
         self.assertEqual(sorted(listed["sitemap"]), sorted(listed["sitemap-en"] + listed["sitemap-fr"]))
@@ -128,19 +146,26 @@ class TestBuild(SmallSite):
                 self.assertNotIn("/404/", self.read(feed))
                 self.assertIn("/live-usb/", self.read(feed))
         for name, prefix in (("search-index.json", "/"), ("fr/search-index.json", "/fr/")):
-            self.assertEqual(sorted(entry["url"] for entry in json.loads(self.read(name))["entries"]), [prefix, prefix + "live-usb/", prefix + "typeface/"])
+            self.assertEqual(
+                sorted(entry["url"] for entry in json.loads(self.read(name))["entries"]),
+                [prefix, prefix + "live-usb/", prefix + "typeface/"],
+            )
         index = json.loads(self.read("fr/search-index.json"))
         self.assertEqual((len(index["entries"]), index["questions"]), (3, [{"title": "Is it free?", "url": "/live-usb/"}]))
         self.assertIn("noindex", self.read("404/index.html"))
-        self.assertRegex(self.read("llms.txt"), r"(?s)## English.*\(https://beonux.com/live-usb/\).*## Français.*\(https://beonux.com/fr/live-usb/\)")
+        self.assertRegex(
+            self.read("llms.txt"), r"(?s)## English.*\(https://beonux.com/live-usb/\).*## Français.*\(https://beonux.com/fr/live-usb/\)"
+        )
 
     def test_files_for_the_host_are_in_place(self):
         """Stray copies go, and the retired page keeps its content out of search."""
         self.build()
         for stray in ("news-sitemap.xml", "fr/robots.txt", "live-usb/rss.xml", ".well-known/mcp.json"):
             self.assertFalse((self.public / stray).exists(), stray)
-        self.assertEqual([self.read(name) for name in ("CNAME", "_headers", ".assetsignore", "_redirects")],
-                         ["beonux.com", "headers", "ignore", "redirects"])
+        self.assertEqual(
+            [self.read(name) for name in ("CNAME", "_headers", ".assetsignore", "_redirects")],
+            ["beonux.com", "headers", "ignore", "redirects"],
+        )
         for language in ("", "fr/"):
             self.assertEqual(self.read(f"{language}404.html"), self.read(f"{language}404/index.html"))
         self.assertNotEqual(self.read("404.html"), self.read("fr/404.html"))
@@ -160,12 +185,14 @@ class TestRefusals(SmallSite):
     def test_each_mistake_stops_the_build(self):
         """One mistake at a time, each with its own message."""
         guide = "live-usb/index.html"
-        for old, new, message in (("<title>Page live-usb</title>", "<title>Page fr/live-usb</title>", "repeated page title"),
-                                  (f'canonical" href="{ORIGIN}/live-usb/"', 'canonical" href="/x/"', "Incorrect canonical"),
-                                  (f'"url": "{ORIGIN}/live-usb/"', '"url": "/x/"', "Missing structured page URL"),
-                                  ("<strong>Legend:</strong>", "", "lacks its caption, legend or terms"),
-                                  (FENCED, "", "lacks its caption, legend or terms"),
-                                  ("<!-- SSG Search Widget -->", "", "Unrecognised search widget")):
+        for old, new, message in (
+            ("<title>Page live-usb</title>", "<title>Page fr/live-usb</title>", "repeated page title"),
+            (f'canonical" href="{ORIGIN}/live-usb/"', 'canonical" href="/x/"', "Incorrect canonical"),
+            (f'"url": "{ORIGIN}/live-usb/"', '"url": "/x/"', "Missing structured page URL"),
+            ("<strong>Legend:</strong>", "", "lacks its caption, legend or terms"),
+            (FENCED, "", "lacks its caption, legend or terms"),
+            ("<!-- SSG Search Widget -->", "", "Unrecognised search widget"),
+        ):
             with self.subTest(message=message):
                 self.setUp()
                 self.change(guide, old, new)

@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Hold the format of the Python code in CI, next to its style. A function whose description only repeats its name no longer passes.
 - Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Name the script that copies the Wi-Fi files from macOS.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.

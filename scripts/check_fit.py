@@ -13,14 +13,35 @@ from devtools import CDPClient, find_browser, headless_page, serve, wait_until_l
 ROOT = Path(__file__).resolve().parents[1]
 PICTURES = re.compile(r'class="?[^">]*\b(machines|tour-film|capture|reel-card)\b')
 # What a browser leaves of common screens: desktops, laptops, tablets, phones, and a phone on its side.
-WINDOWS = ((2560, 1300), (1920, 945), (1728, 985), (1512, 850), (1440, 789), (1366, 625), (1280, 720), (1280, 600),
-           (1180, 740), (1024, 768), (820, 1106), (768, 954), (430, 740), (390, 664), (375, 553), (360, 640), (844, 340))
+WINDOWS = (
+    (2560, 1300),
+    (1920, 945),
+    (1728, 985),
+    (1512, 850),
+    (1440, 789),
+    (1366, 625),
+    (1280, 720),
+    (1280, 600),
+    (1180, 740),
+    (1024, 768),
+    (820, 1106),
+    (768, 954),
+    (430, 740),
+    (390, 664),
+    (375, 553),
+    (360, 640),
+    (844, 340),
+)
 # Where the opening of every Beonux site stands, so that nothing jumps from one site to the other: the height of the
 # header, the left edge of the logo, the top of title and button, and left, top and width of the computers.
 # This table is the same in all repositories. Change it in all of them, or in none.
-PLACES = {(1920, 945): (65, 106, 126, 361, 489, 430, 942), (1440, 900): (65, 79, 124, 344, 275, 412, 890),
-          (1280, 720): (65, 70, 117, 307, 325, 371, 631), (820, 1106): (61, 45, 124, 292, 138, 437, 544),
-          (390, 664): (61, 20, 112, 339, 12, 426, 367)}
+PLACES = {
+    (1920, 945): (65, 106, 126, 361, 489, 430, 942),
+    (1440, 900): (65, 79, 124, 344, 275, 412, 890),
+    (1280, 720): (65, 70, 117, 307, 325, 371, 631),
+    (820, 1106): (61, 45, 124, 292, 138, 437, 544),
+    (390, 664): (61, 20, 112, 339, 12, 426, 367),
+}
 NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
 PLACES_JS = """(async () => {
   await document.fonts.ready;
@@ -65,8 +86,11 @@ def misplaced(seen: list[float] | None, size: tuple[int, int]) -> list[str]:
     """Name each part of an opening that is more than two pixels from its place."""
     if seen is None:
         return []
-    return [f"{size[0]} by {size[1]}: {name} at {round(found)}, not {place}"
-            for name, found, place in zip(NAMES, seen, PLACES[size], strict=True) if abs(found - place) > 2]
+    return [
+        f"{size[0]} by {size[1]}: {name} at {round(found)}, not {place}"
+        for name, found, place in zip(NAMES, seen, PLACES[size], strict=True)
+        if abs(found - place) > 2
+    ]
 
 
 def measure(cdp: CDPClient, url: str) -> list[str]:
@@ -75,8 +99,7 @@ def measure(cdp: CDPClient, url: str) -> list[str]:
     cdp.call("Emulation.setScrollbarsHidden", {"hidden": True})
     wrong = []
     for number, (width, height) in enumerate(sorted({*WINDOWS, *PLACES}, reverse=True)):
-        cdp.call("Emulation.setDeviceMetricsOverride",
-                 {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600})
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600})
         if number == 0:
             cdp.call("Page.navigate", {"url": url})
             wait_until_loaded(cdp, url)

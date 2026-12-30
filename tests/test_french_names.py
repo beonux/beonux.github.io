@@ -1,4 +1,5 @@
 """System Settings has one French name, the one that the system shows."""
+
 import re
 import unittest
 from pathlib import Path

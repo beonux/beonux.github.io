@@ -1,4 +1,5 @@
 """Rewrite one rendered page: diagrams, type specimen, search dialog and head metadata."""
+
 import json
 import re
 from hashlib import sha256
@@ -64,17 +65,31 @@ def guide_questions(html):
 
 def guide_sections(html, route):
     """List the named sections of one guide, so that search leads to the place and not only to the page."""
-    return [{"title": unescape(re.sub(r"<[^>]+>", "", title)).strip(), "url": f"{route}#{anchor}"}
-            for anchor, title in re.findall(r'<section class="guide-row[^"]*" id="([^"]+)">\s*<h2[^>]*>(.*?)</h2>', html, re.DOTALL)]
+    return [
+        {"title": unescape(re.sub(r"<[^>]+>", "", title)).strip(), "url": f"{route}#{anchor}"}
+        for anchor, title in re.findall(r'<section class="guide-row[^"]*" id="([^"]+)">\s*<h2[^>]*>(.*?)</h2>', html, re.DOTALL)
+    ]
 
 
 def add_questions(head, questions, canonical):
     """Describe the visible questions and answers as an FAQPage."""
     if not questions:
         return head
-    return extend_graph(head, {"@type": "FAQPage", "@id": canonical + "#questions", "mainEntity": [
-        {"@type": "Question", "name": question["title"].strip(),
-         "acceptedAnswer": {"@type": "Answer", "text": question["answer"].strip()}} for question in questions]})
+    return extend_graph(
+        head,
+        {
+            "@type": "FAQPage",
+            "@id": canonical + "#questions",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question["title"].strip(),
+                    "acceptedAnswer": {"@type": "Answer", "text": question["answer"].strip()},
+                }
+                for question in questions
+            ],
+        },
+    )
 
 
 def add_breadcrumbs(head, body, home, canonical):
@@ -83,9 +98,17 @@ def add_breadcrumbs(head, body, home, canonical):
     if not trail:
         return head
     names = ((home, "Beonux"), (canonical, unescape(trail[1])))
-    return extend_graph(head, {"@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", "itemListElement": [
-        {"@type": "ListItem", "position": position, "name": name, "item": address}
-        for position, (address, name) in enumerate(names, 1)]})
+    return extend_graph(
+        head,
+        {
+            "@type": "BreadcrumbList",
+            "@id": canonical + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": position, "name": name, "item": address}
+                for position, (address, name) in enumerate(names, 1)
+            ],
+        },
+    )
 
 
 def extend_graph(head, node):
@@ -94,7 +117,7 @@ def extend_graph(head, node):
     data = json.loads(block[2])
     data["@graph"].append(node)
     text = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    return head[:block.start(2)] + text + head[block.end(2):]
+    return head[: block.start(2)] + text + head[block.end(2) :]
 
 
 def modified_date(head):
@@ -102,17 +125,35 @@ def modified_date(head):
     return re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})"', head)[1]
 
 
-DIAGRAM = re.compile(r'<pre class="highlight language-mermaid">(.*?)</pre>\s*<p>(Figure \d+\. )(.*?)</p>\s*'
-                     r"<p><strong>(L[eé]gende? ?:)</strong> (.*?)\.</p>\s*<p><strong>(Term[^<]+:)</strong> (.*?)</p>", re.DOTALL)
-SWATCHES = {"blue": "ingress", "bleu": "ingress", "amber": "control", "ambre": "control", "green": "security", "vert": "security",
-            "grey": "storage", "gris": "storage", "red": "alert", "rouge": "alert", "solid line": "solid", "trait plein": "solid",
-            "dotted line": "dotted", "trait pointillé": "dotted"}
+DIAGRAM = re.compile(
+    r'<pre class="highlight language-mermaid">(.*?)</pre>\s*<p>(Figure \d+\. )(.*?)</p>\s*'
+    r"<p><strong>(L[eé]gende? ?:)</strong> (.*?)\.</p>\s*<p><strong>(Term[^<]+:)</strong> (.*?)</p>",
+    re.DOTALL,
+)
+SWATCHES = {
+    "blue": "ingress",
+    "bleu": "ingress",
+    "amber": "control",
+    "ambre": "control",
+    "green": "security",
+    "vert": "security",
+    "grey": "storage",
+    "gris": "storage",
+    "red": "alert",
+    "rouge": "alert",
+    "solid line": "solid",
+    "trait plein": "solid",
+    "dotted line": "dotted",
+    "trait pointillé": "dotted",
+}
 
 
 def legend(items):
     """Turn "blue: a check; green: …" into a list with a swatch before each entry."""
     entries = [re.split(r"\s?:\s", item, maxsplit=1) for item in items.split("; ")]
-    return "".join(f'<li><span class="swatch {SWATCHES[name.strip()]}" aria-hidden="true"></span>{meaning}</li>' for name, meaning in entries)
+    return "".join(
+        f'<li><span class="swatch {SWATCHES[name.strip()]}" aria-hidden="true"></span>{meaning}</li>' for name, meaning in entries
+    )
 
 
 def render_diagram(match):
@@ -126,12 +167,16 @@ def render_diagram(match):
         if not (ROOT / f"{drawing}-{theme}.svg").is_file():
             raise ValueError(f"Refresh {drawing} with scripts/render-diagrams.py")
         width, height = re.search(r'width="([\d.]+)" height="([\d.]+)"', (ROOT / f"{drawing}-{theme}.svg").read_text()).groups()
-        pictures += (f'<img class="for-{theme}" src="{IMAGES}{drawing.removeprefix("images/")}-{theme}.svg" loading="lazy" decoding="async" '
-                     f'width="{round(float(width))}" height="{round(float(height))}" alt="{steps}">')
+        pictures += (
+            f'<img class="for-{theme}" src="{IMAGES}{drawing.removeprefix("images/")}-{theme}.svg" loading="lazy" decoding="async" '
+            f'width="{round(float(width))}" height="{round(float(height))}" alt="{steps}">'
+        )
     _, number, title, legend_name, items, terms_name, terms = match.groups()
-    return (f'<figure class="mermaid-figure">{pictures}<figcaption class="mermaid-caption"><p><strong>{number}</strong>{title}</p>'
-            f'<p class="legend-name">{legend_name}</p><ul class="mermaid-legend">{legend(items)}</ul>'
-            f"<p><strong>{terms_name}</strong> {terms}</p></figcaption></figure>")
+    return (
+        f'<figure class="mermaid-figure">{pictures}<figcaption class="mermaid-caption"><p><strong>{number}</strong>{title}</p>'
+        f'<p class="legend-name">{legend_name}</p><ul class="mermaid-legend">{legend(items)}</ul>'
+        f"<p><strong>{terms_name}</strong> {terms}</p></figcaption></figure>"
+    )
 
 
 def insert_type_specimen(body, french):
@@ -159,7 +204,7 @@ def rewrite_body(body, name, route):
         raise ValueError(f"A diagram in {route} is missing, or lacks its caption, legend or terms")
     body = re.sub(r'(<p class="tagline">)([^<]+)(</p>)', group_beats, body)
     # Code samples can scroll horizontally on small displays.
-    body = re.sub(r'<pre(?![^>]*tabindex=)(?=[\s>])', '<pre tabindex="0"', body)
+    body = re.sub(r"<pre(?![^>]*tabindex=)(?=[\s>])", '<pre tabindex="0"', body)
     # The pinned SSG injects a second modal after the footer. Use the site's
     # native dialog with the generator's in-header trigger.
     body, removed = re.subn(r'<!-- SSG Search Widget -->\s*<div id="ssg-search-widget">.*?</script>\s*</div>', "", body, flags=re.DOTALL)
@@ -170,8 +215,7 @@ def rewrite_body(body, name, route):
 
 def drop_widget_styles(head, widget_styles):
     """Remove the stylesheets the generator extracted for its obsolete modal."""
-    return re.sub(r'<link rel="stylesheet" href="([^"]+)"[^>]*>',
-                  lambda tag: "" if tag[1] in widget_styles else tag[0], head)
+    return re.sub(r'<link rel="stylesheet" href="([^"]+)"[^>]*>', lambda tag: "" if tag[1] in widget_styles else tag[0], head)
 
 
 def page_metadata(head, canonical, route):
@@ -201,8 +245,10 @@ def rewrite_social(head, french):
     """Describe a product page, rather than a news article, in its own language."""
     locales = ("fr_FR", "en_GB") if french else ("en_GB", "fr_FR")
     head = re.sub(r'<meta property="og:(?:type|locale)" content="[^"]*"[^>]*>', "", head)
-    return (head + '<meta property="og:type" content="website">'
-            f'<meta property="og:locale" content="{locales[0]}"><meta property="og:locale:alternate" content="{locales[1]}">')
+    return (
+        head + '<meta property="og:type" content="website">'
+        f'<meta property="og:locale" content="{locales[0]}"><meta property="og:locale:alternate" content="{locales[1]}">'
+    )
 
 
 def hide_from_search(html):

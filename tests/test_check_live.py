@@ -37,8 +37,14 @@ class TestCheckLive(unittest.TestCase):
 
     def test_ignored_files_follow_the_rules_of_the_host(self):
         """A name counts at any depth, and a path counts from the top."""
-        for name, pattern, left_out in (("a/b/c.txt", "a/b", True), ("a/b/c.txt", "b", True), ("a/b/c.txt", "*.txt", True), ("a.txt", "a.txt", True),
-                                        ("x/a/b/c.txt", "a/b", False), ("a/bc/d.txt", "a/b", False)):
+        for name, pattern, left_out in (
+            ("a/b/c.txt", "a/b", True),
+            ("a/b/c.txt", "b", True),
+            ("a/b/c.txt", "*.txt", True),
+            ("a.txt", "a.txt", True),
+            ("x/a/b/c.txt", "a/b", False),
+            ("a/bc/d.txt", "a/b", False),
+        ):
             with self.subTest(name=name, pattern=pattern):
                 self.assertEqual(check_live.ignored(name, [pattern]), left_out)
 
@@ -72,16 +78,24 @@ class TestCheckLive(unittest.TestCase):
 
     def test_the_zone_rules_are_checked_on_the_real_domain(self):
         """Plain http, www and untidy addresses each reach the page in one permanent step."""
+
         def answer(url):
             """Answer as the zone does, except that www answers with a temporary redirect."""
-            return (302 if "www." in url else 301), {"location": url.replace("http:", "https:").replace("www.", "").replace("/tour?", "/tour/?").replace("index.html", "")}, b""
+            return (
+                (302 if "www." in url else 301),
+                {"location": url.replace("http:", "https:").replace("www.", "").replace("/tour?", "/tour/?").replace("index.html", "")},
+                b"",
+            )
 
         with mock.patch.object(check_live, "fetch", answer):
             faults = [fault for fault in check_live.host_faults("https://beonux.com") if fault]
-        self.assertEqual(faults, ["https://www.beonux.com/tour/?q=1: answered 302 https://beonux.com/tour/?q=1, expected https://beonux.com/tour/?q=1"])
+        self.assertEqual(
+            faults, ["https://www.beonux.com/tour/?q=1: answered 302 https://beonux.com/tour/?q=1, expected https://beonux.com/tour/?q=1"]
+        )
 
     def run_check(self, *arguments, broken="", zone_fault=False):
         """Run the check against pretend answers that serve the site as its host does."""
+
         def answer(url):
             """Serve the files, the redirect, the zone rules and the headers of the live site."""
             path = url.partition("site.test")[2]
@@ -96,8 +110,11 @@ class TestCheckLive(unittest.TestCase):
             return (200, headers, page.read_bytes() + broken.encode()) if page.is_file() else (404, {}, b"")
 
         out = io.StringIO()
-        with (mock.patch.object(check_live, "fetch", answer), contextlib.redirect_stdout(out),
-              mock.patch.object(sys, "argv", ["check", "--origin", "https://site.test/", "--public", str(self.site), *arguments])):
+        with (
+            mock.patch.object(check_live, "fetch", answer),
+            contextlib.redirect_stdout(out),
+            mock.patch.object(sys, "argv", ["check", "--origin", "https://site.test/", "--public", str(self.site), *arguments]),
+        ):
             return check_live.main(), out.getvalue()
 
     def test_a_good_live_site_passes_and_a_changed_one_fails(self):

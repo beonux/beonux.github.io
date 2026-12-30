@@ -24,8 +24,10 @@ class TestNameTables(unittest.TestCase):
 
     def test_a_caption_comes_first_then_the_heading_above(self) -> None:
         """Two tables under one heading are told apart by the caption."""
-        page = self.named(f'<html lang="en"><h2>What <b>you</b> need</h2>{WRAP}<table><caption>Parts &amp; "ports"</caption></table></div>'
-                          f"{WRAP}<table><tr></tr></table></div>")
+        page = self.named(
+            f'<html lang="en"><h2>What <b>you</b> need</h2>{WRAP}<table><caption>Parts &amp; "ports"</caption></table></div>'
+            f"{WRAP}<table><tr></tr></table></div>"
+        )
         self.assertIn('aria-label="Table: Parts &amp; &quot;ports&quot;"', page)
         self.assertIn('aria-label="Table: What you need"', page)
 

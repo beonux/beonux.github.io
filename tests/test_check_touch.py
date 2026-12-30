@@ -57,12 +57,20 @@ class TestTouch(unittest.TestCase):
 
     def test_each_fault_is_named(self):
         """Every kind of fault fails the check with its page and screen."""
-        code, report = self.run_check({"small": SMALL, "hover": HOVER, "film": FILM, "wide": WIDE, "word": BROKEN, "cut": CUT, "menu": OPENED})
+        code, report = self.run_check(
+            {"small": SMALL, "hover": HOVER, "film": FILM, "wide": WIDE, "word": BROKEN, "cut": CUT, "menu": OPENED}
+        )
         self.assertEqual(code, 1)
-        for line in ('/small/ on a phone: under 44x44: nav a.tiny "Tiny"', "/small/ on a tablet: under 44x44",
-                     "/hover/ on a phone: shown only on hover: .card:hover .tip", "/film/ on a phone: film without a stop button",
-                     "/wide/ on a phone: the page scrolls sideways", "/word/ on a phone: a word is broken in two: Peacocking",
-                     '/cut/ on a small phone: cut off at the edge: body button "Pause"', '/menu/ on a phone: under 44x44: body a "Inside"'):
+        for line in (
+            '/small/ on a phone: under 44x44: nav a.tiny "Tiny"',
+            "/small/ on a tablet: under 44x44",
+            "/hover/ on a phone: shown only on hover: .card:hover .tip",
+            "/film/ on a phone: film without a stop button",
+            "/wide/ on a phone: the page scrolls sideways",
+            "/word/ on a phone: a word is broken in two: Peacocking",
+            '/cut/ on a small phone: cut off at the edge: body button "Pause"',
+            '/menu/ on a phone: under 44x44: body a "Inside"',
+        ):
             self.assertIn(line, report)
         self.assertNotIn(".word", report)
         self.assertNotIn("averylong", report)
@@ -85,8 +93,10 @@ class TestTouch(unittest.TestCase):
 
     def test_an_error_in_the_page_is_reported(self):
         """A failed measurement names the page."""
-        with mock.patch.object(check_touch, "TOUCH_JS", "Promise.reject(new Error('broken'))"), \
-                self.assertRaisesRegex(RuntimeError, "Touch check failed on http.*broken"):
+        with (
+            mock.patch.object(check_touch, "TOUCH_JS", "Promise.reject(new Error('broken'))"),
+            self.assertRaisesRegex(RuntimeError, "Touch check failed on http.*broken"),
+        ):
             self.run_check({"": GOOD})
 
 

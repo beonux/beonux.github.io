@@ -2,6 +2,7 @@
 
 Usage: title-x.py path/to/beonux-fonts/fonts/web/beonux-display.woff2
 """
+
 import sys
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 # X, x, and both with a dot or two dots above. Titles use weight 600.
-LETTERS = [0x58, 0x78, 0x1e8a, 0x1e8b, 0x1e8c, 0x1e8d]
+LETTERS = [0x58, 0x78, 0x1E8A, 0x1E8B, 0x1E8C, 0x1E8D]
 WEIGHT = 600
 
 font = TTFont(sys.argv[1], recalcTimestamp=False)

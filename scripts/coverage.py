@@ -20,7 +20,7 @@ from pathlib import Path
 ARGS = [*sys.argv[1:], *["100", str(Path(__file__).parents[1])][len(sys.argv) - 1 :]]
 FLOOR, ROOT = float(ARGS[0]), Path(ARGS[1]).resolve()
 # Python runs a file of this name whenever it starts, so programs started by a test are seen as well.
-RECORDER = '''
+RECORDER = """
 import atexit, os, sys
 _root, _out, _seen = os.environ["COVERAGE_ROOT"], os.environ["COVERAGE_OUT"], set()
 _use = sys.monitoring
@@ -36,7 +36,7 @@ _use.use_tool_id(_use.COVERAGE_ID, "beonux")
 _use.register_callback(_use.COVERAGE_ID, _use.events.LINE, _line)
 _use.set_events(_use.COVERAGE_ID, _use.events.LINE)
 atexit.register(_save)
-'''
+"""
 
 
 def lines_of(code: types.CodeType) -> set[int]:

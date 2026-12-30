@@ -42,8 +42,14 @@ class TestFit(unittest.TestCase):
 
     def test_pictures_inside_every_window_pass(self):
         """A page without a picture is left out, and a card may be tall on a phone on its side."""
-        code, report = self.run_check({"": box("machines", "calc(100vh - 60px)"), "film": box("tour-film", "200px"),
-                                       "cards": box("reel-card", "max(300px, 50vh)"), "words": "<p>Words</p>"})
+        code, report = self.run_check(
+            {
+                "": box("machines", "calc(100vh - 60px)"),
+                "film": box("tour-film", "200px"),
+                "cards": box("reel-card", "max(300px, 50vh)"),
+                "words": "<p>Words</p>",
+            }
+        )
         self.assertEqual((code, "3 pages in 18 windows, 0 faults" in report), (0, True), report)
 
     def test_a_cut_off_picture_is_named_with_its_window(self):
@@ -56,15 +62,22 @@ class TestFit(unittest.TestCase):
 
     def test_an_opening_out_of_place_is_named(self):
         """A title that starts lower than on the other sites, and nothing else, is a fault. A scroll bar is not."""
+
         def opening(title):
             """An opening whose title starts at this height."""
-            return ('<style>::-webkit-scrollbar {width:15px} body {height:3000px} .opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
-                    f'<h1 style="top:{title}px;font-size:20px">Title</h1><a class="btn" style="top:344px">Go</a>'
-                    '<div class="machines" style="left:calc(50% - 445px);top:412px;width:890px;height:100px"></div></div>')
+            return (
+                '<style>::-webkit-scrollbar {width:15px} body {height:3000px} .opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
+                f'<h1 style="top:{title}px;font-size:20px">Title</h1><a class="btn" style="top:344px">Go</a>'
+                '<div class="machines" style="left:calc(50% - 445px);top:412px;width:890px;height:100px"></div></div>'
+            )
+
         header = '<header class="site-header" style="height:65px"><a class="brand" style="position:absolute;left:79px">B</a></header>'
         places = {(1440, 900): check_fit.PLACES[1440, 900]}
-        with mock.patch.object(check_fit, "PLACES", places), mock.patch.object(check_fit, "WINDOWS", ()), \
-                mock.patch(f"{__name__}.HEAD", header):
+        with (
+            mock.patch.object(check_fit, "PLACES", places),
+            mock.patch.object(check_fit, "WINDOWS", ()),
+            mock.patch(f"{__name__}.HEAD", header),
+        ):
             self.assertEqual(self.run_check({"": opening(126)})[0], 0)
             code, report = self.run_check({"": opening(160)})
         self.assertEqual((code, report.count("[fit] / at")), (1, 1), report)
@@ -79,8 +92,10 @@ class TestFit(unittest.TestCase):
 
     def test_a_failed_measurement_names_its_page(self):
         """An error is never read as no fault."""
-        with mock.patch.object(check_fit, "FIT_JS", "Promise.reject(new Error('broken'))"), \
-                self.assertRaisesRegex(RuntimeError, "Fit check failed on http.*broken"):
+        with (
+            mock.patch.object(check_fit, "FIT_JS", "Promise.reject(new Error('broken'))"),
+            self.assertRaisesRegex(RuntimeError, "Fit check failed on http.*broken"),
+        ):
             self.run_check({"": box("machines", "10px")})
 
     def test_the_command_fails_on_an_empty_folder(self):

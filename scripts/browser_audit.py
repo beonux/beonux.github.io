@@ -23,10 +23,15 @@ def audit_themes(cdp: CDPClient, axe_script: str) -> dict:
     url = cdp.call("Runtime.evaluate", {"expression": "location.href", "returnByValue": True})["result"]["value"]
     reports = {}
     for theme in ("light", "dark"):
-        cdp.call("Emulation.setEmulatedMedia", {"features": [
-            {"name": "prefers-color-scheme", "value": theme},
-            {"name": "prefers-reduced-motion", "value": "reduce"},
-        ]})
+        cdp.call(
+            "Emulation.setEmulatedMedia",
+            {
+                "features": [
+                    {"name": "prefers-color-scheme", "value": theme},
+                    {"name": "prefers-reduced-motion", "value": "reduce"},
+                ]
+            },
+        )
         cdp.call("Page.navigate", {"url": url})
         cdp.call("Runtime.evaluate", {"expression": LOADED_JS, "awaitPromise": True})
         cdp.call("Runtime.evaluate", {"expression": axe_script})
@@ -95,7 +100,7 @@ def measure(public_dir: Path, routes: list[str], axe_script: str | None = None) 
     """
     browser_data: dict[str, dict] = {}
     for index in range(0, len(routes), ROUTE_BATCH):
-        batch = routes[index:index + ROUTE_BATCH]
+        batch = routes[index : index + ROUTE_BATCH]
         print("Checking browser evidence for " + ", ".join(batch), flush=True)
         try:
             observed = run_browser_checks(public_dir, batch, axe_script)

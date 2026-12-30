@@ -61,7 +61,9 @@ class DownloadCounts(unittest.TestCase):
         result, _, english, french = self.run_with(json.dumps([[release({IMAGE: 1200})], [release({"beonux-znver4_0.0.2.raw.zst": 34})]]))
         self.assertEqual(result, 0)
         self.assertIn(f"{LINK}<p>Downloaded 1,234 times by 1 January 2027. GitHub counts files, not people.</p><p>After", english)
-        self.assertIn(f"{LINK}<p>Téléchargé 1 234 fois au 1er janvier 2027. GitHub compte les fichiers, pas les personnes.</p><p>After", french)
+        self.assertIn(
+            f"{LINK}<p>Téléchargé 1 234 fois au 1er janvier 2027. GitHub compte les fichiers, pas les personnes.</p><p>After", french
+        )
 
     def test_only_whole_images_of_real_releases_count(self) -> None:
         """An update, a list of codes, a draft and a test version are no download of Beonux."""

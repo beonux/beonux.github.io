@@ -58,10 +58,11 @@ class TestCommands(unittest.TestCase):
 
     def test_the_scripts_that_write_begin_their_work(self):
         """Each is stopped at its first step, so that a test leaves the site alone."""
-        for name, step in (("build-discovery", "site_messages.load_messages"),
-                           ("render-diagrams", "concurrent.futures.ThreadPoolExecutor")):
-            with self.subTest(name), mock.patch(step, side_effect=InterruptedError(name)), \
-                    self.assertRaisesRegex(InterruptedError, name):
+        for name, step in (
+            ("build-discovery", "site_messages.load_messages"),
+            ("render-diagrams", "concurrent.futures.ThreadPoolExecutor"),
+        ):
+            with self.subTest(name), mock.patch(step, side_effect=InterruptedError(name)), self.assertRaisesRegex(InterruptedError, name):
                 self.start(name)
 
 

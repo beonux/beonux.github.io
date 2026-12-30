@@ -1,4 +1,5 @@
 """Tests for the page facts handed to Lean: each detector must find the mistake it is named after."""
+
 import re
 import sys
 import unittest
@@ -36,6 +37,7 @@ class TestReader(unittest.TestCase):
 
     def test_link_limits_follow_the_kind_of_block(self):
         """A plain block may be a fifth links, and one named as content half. A link within the page weighs less."""
+
         def share(kind, linked, href="/x/"):
             """Measure a block of 100 letters."""
             words = ("word " * 20)[:99] + "s"
@@ -76,8 +78,10 @@ class TestBuiltPages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         """Read every page that has a main landmark."""
-        roots = {path.parent.relative_to(ROOT / "public").as_posix(): contract.Tree(path.read_text()).root
-                 for path in sorted((ROOT / "public").rglob("index.html"))}
+        roots = {
+            path.parent.relative_to(ROOT / "public").as_posix(): contract.Tree(path.read_text()).root
+            for path in sorted((ROOT / "public").rglob("index.html"))
+        }
         cls.pages = {name: root for name, root in roots.items() if root.find("main")}
 
     def test_reading_mode_keeps_every_page_whole(self):
@@ -90,8 +94,14 @@ class TestBuiltPages(unittest.TestCase):
 
     def test_every_built_picture_has_a_description(self):
         """An empty one counts as missing."""
-        self.assertEqual({name: sources for name, root in self.pages.items()
-                          if (sources := [i.attributes.get("src") for i in root.find("img") if not i.attributes.get("alt")])}, {})
+        self.assertEqual(
+            {
+                name: sources
+                for name, root in self.pages.items()
+                if (sources := [i.attributes.get("src") for i in root.find("img") if not i.attributes.get("alt")])
+            },
+            {},
+        )
 
     def test_section_names_stay_short(self):
         """A name has one to eight words, and its tagline one to fourteen in at most three beats."""
@@ -105,8 +115,12 @@ class TestBuiltPages(unittest.TestCase):
         expected = re.search(r'route == "/fr/" then (\d+) else 0', (ROOT / "proofs/BeonuxSiteProofs/Website.lean").read_text())
         for name in (".", "fr"):
             cards = [node for node in self.pages[name].find("figure") if "detail-card" in node.classes()]
-            labels = [child for card in cards for child in card.find("figcaption")[0].children
-                      if isinstance(child, contract.Node) and child.tag in ("h3", "p")]
+            labels = [
+                child
+                for card in cards
+                for child in card.find("figcaption")[0].children
+                if isinstance(child, contract.Node) and child.tag in ("h3", "p")
+            ]
             self.assertEqual(len(labels), int(expected[1]), name)
 
 
@@ -116,8 +130,10 @@ class TestVoice(unittest.TestCase):
     def test_section_and_tagline_are_paired(self):
         """The words and beats of a French tagline are counted without its spaced punctuation."""
         section = '<section class="guide-row"><h2>Vos questions</h2><div><p class="tagline">Une idée ? Écrivez.</p></div></section>'
-        self.assertEqual(contract.story_sections(main_of(section)), [
-            {"name": "Vos questions", "nameWords": 2, "tagline": "Une idée ? Écrivez.", "taglineWords": 3, "beats": 2}])
+        self.assertEqual(
+            contract.story_sections(main_of(section)),
+            [{"name": "Vos questions", "nameWords": 2, "tagline": "Une idée ? Écrivez.", "taglineWords": 3, "beats": 2}],
+        )
 
     def test_other_blocks_with_a_heading_are_left_alone(self):
         """Only the story blocks carry a tagline."""
@@ -143,7 +159,9 @@ class TestLinks(unittest.TestCase):
 
     def test_links_without_a_name_are_found(self):
         """A link needs text, a label or a described image."""
-        root = contract.Tree('<a href="/a/"><img src=x alt=""></a><a href="/b/"><img src=x alt="B"></a><a href="/c/" aria-label="C"></a><a href="/d/">D</a>').root
+        root = contract.Tree(
+            '<a href="/a/"><img src=x alt=""></a><a href="/b/"><img src=x alt="B"></a><a href="/c/" aria-label="C"></a><a href="/d/">D</a>'
+        ).root
         self.assertEqual(contract.unnamed_links(root), ["/a/"])
 
     def test_inbound_links_ignore_the_page_itself(self):
@@ -167,8 +185,10 @@ class TestSearchMetadata(unittest.TestCase):
 
     def test_search_facts_name_each_mistake(self):
         """Read the tags by either attribute, and list plain http links and images without words."""
-        root = contract.Tree('<head><title>T</title><meta name="description" content="D"><meta property="og:type" content="website"><meta property="og:type"></head>'
-                             '<main><a href="http://a.test/">a</a><a href="https://b.test/">b</a><a>c</a><img src="x.png"><img><img src="y.png" alt="Y"></main>').root
+        root = contract.Tree(
+            '<head><title>T</title><meta name="description" content="D"><meta property="og:type" content="website"><meta property="og:type"></head>'
+            '<main><a href="http://a.test/">a</a><a href="https://b.test/">b</a><a>c</a><img src="x.png"><img><img src="y.png" alt="Y"></main>'
+        ).root
         schema = {"@graph": [{"@type": "WebPage", "datePublished": "1", "dateModified": "2"}]}
         facts = contract.search_facts(root, schema, [])
         self.assertEqual((facts["ogTypes"], contract.contents(root, "description")), (["website", ""], ["D"]))
@@ -215,8 +235,10 @@ class TestEditorialSignOff(unittest.TestCase):
     def test_each_language_names_its_reviewer(self):
         """A page may drop its pending note only when the record names a reviewer and a day."""
         record = (ROOT / "docs/CONTENT-SCORECARD.md").read_text(encoding="utf-8")
-        for language, page, pending in (("English", "content/press.md", "is pending before publication"),
-                                        ("French", "content/fr/press.md", "reste à faire avant publication")):
+        for language, page, pending in (
+            ("English", "content/press.md", "is pending before publication"),
+            ("French", "content/fr/press.md", "reste à faire avant publication"),
+        ):
             signed = re.search(rf"^\| {language} \| \w[^|]+ \| \d{{4}}-\d\d-\d\d \| `\w{{7}}` \|$", record, re.MULTILINE)
             self.assertNotEqual(bool(signed), pending in (ROOT / page).read_text(encoding="utf-8"), language)
 

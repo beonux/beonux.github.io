@@ -1,4 +1,5 @@
 """Keep the diagrams to the standard, and acceptable to cloudcdn.pro."""
+
 import importlib.util
 import re
 import sys
@@ -26,15 +27,15 @@ def load(name):
 
 def luminance(colour):
     """Measure how bright a colour looks, after WCAG."""
-    parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    linear = [p / 12.92 if p <= .04045 else ((p + .055) / 1.055) ** 2.4 for p in parts]
-    return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2]
+    parts = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
 
 def contrast(one, other):
     """Compare two colours, after WCAG."""
     low, high = sorted((luminance(one), luminance(other)))
-    return (high + .05) / (low + .05)
+    return (high + 0.05) / (low + 0.05)
 
 
 class TestDrawings(unittest.TestCase):

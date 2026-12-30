@@ -3,6 +3,7 @@
 Mermaid reads each diagram and places it. This script draws the result as plain SVG,
 because cloudcdn.pro refuses the embedded HTML that Mermaid writes.
 """
+
 import json
 import re
 import subprocess
@@ -56,16 +57,20 @@ def lay_out(source):
 def line(path, theme, dotted=False):
     """Draw one connector with its arrow."""
     dots = ' stroke-dasharray="2 5"' if dotted else ""
-    return (f'<path d="{path}" fill="none" stroke="{art.THEMES[theme]["line"]}" stroke-width="2" '
-            f'stroke-linecap="round"{dots} marker-end="url(#head)"/>')
+    return (
+        f'<path d="{path}" fill="none" stroke="{art.THEMES[theme]["line"]}" stroke-width="2" '
+        f'stroke-linecap="round"{dots} marker-end="url(#head)"/>'
+    )
 
 
 def edge_label(match, theme):
     """Write a label on a small opaque plate, so that no line crosses the words."""
     x, y, words = float(match[1]), float(match[2]), unescape(match[3])
     width = 7 * len(words) + 18
-    return (f'<rect x="{x - width / 2:g}" y="{y - 13:g}" width="{width:g}" height="26" rx="13" fill="{art.THEMES[theme]["paper"]}"/>'
-            + art.text(x, y + 4.7, words, art.THEMES[theme]["ink"], size=13.5, weight=550, anchor="middle"))
+    return (
+        f'<rect x="{x - width / 2:g}" y="{y - 13:g}" width="{width:g}" height="26" rx="13" fill="{art.THEMES[theme]["paper"]}"/>'
+        + art.text(x, y + 4.7, words, art.THEMES[theme]["ink"], size=13.5, weight=550, anchor="middle")
+    )
 
 
 def marks(chart, theme):
@@ -76,7 +81,9 @@ def marks(chart, theme):
         if name == "root_start":
             parts.append(f'<circle {spot} r="7" fill="{colours["line"]}"/>')
         elif name == "root_end":
-            parts.append(f'<circle {spot} r="8" fill="none" stroke="{colours["line"]}" stroke-width="2"/><circle {spot} r="4" fill="{colours["line"]}"/>')
+            parts.append(
+                f'<circle {spot} r="8" fill="none" stroke="{colours["line"]}" stroke-width="2"/><circle {spot} r="4" fill="{colours["line"]}"/>'
+            )
         elif name == "check":
             surface, border = colours["security"][:2]
             parts.append(f'<path d="M{x} {float(y) - 14:g}l14 14-14 14-14-14z" fill="{surface}" stroke="{border}" stroke-width="2"/>')
@@ -96,8 +103,9 @@ def draw_graph(source, chart, theme):
 def number_badge(x, y, digits, theme):
     """Draw the step number at the start of a message."""
     colours = art.THEMES[theme]
-    return (f'<circle cx="{x}" cy="{float(y) - 4:g}" r="10" fill="{colours["ink"]}"/>'
-            + art.text(float(x), float(y) + .4, digits, colours["paper"], size=12, anchor="middle"))
+    return f'<circle cx="{x}" cy="{float(y) - 4:g}" r="10" fill="{colours["ink"]}"/>' + art.text(
+        float(x), float(y) + 0.4, digits, colours["paper"], size=12, anchor="middle"
+    )
 
 
 def last_message(chart):
@@ -112,9 +120,11 @@ def draw_actors(chart, source, theme):
     for tag in re.findall(r'<line id="actor\d+"[^>]+>', chart):
         x1, y1, name = (re.search(rf'\b{key}="([^"]+)"', tag)[1] for key in ("x1", "y1", "name"))
         surface, border = colours[roles[name]][:2]
-        parts.append(f'<path d="M{x1} {y1}V{last_message(chart) + 28:g}" stroke="{colours["line"]}" stroke-width="1.5"/>'
-                     f'<rect x="{float(x1) - 52:g}" y="{float(y1) - 48:g}" width="104" height="48" rx="16" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
-                     + art.text(float(x1), float(y1) - 18.5, names[name], colours["ink"], size=14.5, anchor="middle"))
+        parts.append(
+            f'<path d="M{x1} {y1}V{last_message(chart) + 28:g}" stroke="{colours["line"]}" stroke-width="1.5"/>'
+            f'<rect x="{float(x1) - 52:g}" y="{float(y1) - 48:g}" width="104" height="48" rx="16" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
+            + art.text(float(x1), float(y1) - 18.5, names[name], colours["ink"], size=14.5, anchor="middle")
+        )
     return parts
 
 
@@ -122,7 +132,9 @@ def draw_sequence(source, chart, theme):
     """Draw the messages between the named parties, in order."""
     colours, parts = art.THEMES[theme], draw_actors(chart, source, theme)
     for x, y, width, height in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"[^>]*width="(\d+)" height="([\d.]+)" class="activation', chart):
-        parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5" fill="{colours["security"][0]}" stroke="{colours["security"][1]}"/>')
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5" fill="{colours["security"][0]}" stroke="{colours["security"][1]}"/>'
+        )
     for x1, y1, x2, y2, kind in re.findall(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" class="messageLine(\d)"', chart):
         parts.append(line(f"M{x1} {y1}L{x2} {y2}", theme, dotted=kind == "1"))
     parts += [line(path, theme) for path in re.findall(r'<path d="([^"]+)" class="messageLine0"', chart)]
@@ -156,8 +168,11 @@ def render(source):
 def main():
     """Draw every Mermaid block of the site's pages."""
     (ROOT / "images/diagrams").mkdir(exist_ok=True)
-    blocks = [block for page in sorted((ROOT / "content").rglob("*.md"))
-              for block in re.findall(r"```mermaid\n(.*?)\n```", page.read_text(), re.DOTALL)]
+    blocks = [
+        block
+        for page in sorted((ROOT / "content").rglob("*.md"))
+        for block in re.findall(r"```mermaid\n(.*?)\n```", page.read_text(), re.DOTALL)
+    ]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(render, blocks))
 

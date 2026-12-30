@@ -1,4 +1,5 @@
 """Draw small diagrams from the kind of chart Mermaid writes, without running Mermaid."""
+
 import re
 import subprocess
 import unittest
@@ -86,15 +87,28 @@ class TestDrawing(unittest.TestCase):
     def test_a_sequence_has_its_parties_messages_and_numbers(self):
         """A reply is dotted, a note to itself is a curve, and the second row of heads is cut off."""
         light, _dark = self.render(SEQUENCE, SEQUENCE_CHART)
-        for part in (">You</text>", ">This tab</text>", ">Look &amp; find</text>", ">Again</text>", ">1</text>", 'd="M280 130C340 120 340 150 280 140"'):
+        for part in (
+            ">You</text>",
+            ">This tab</text>",
+            ">Look &amp; find</text>",
+            ">Again</text>",
+            ">1</text>",
+            'd="M280 130C340 120 340 150 280 140"',
+        ):
             with self.subTest(part=part):
                 self.assertIn(part, light)
         self.assertRegex(light, r'd="M270 170L75 170"[^>]*stroke-dasharray')
         self.assertEqual(light.count("stroke-dasharray"), 1)
         self.assertRegex(light, r'<text x="176" y="115"[^>]*text-anchor="middle">Look')
         self.assertRegex(light, r'<text x="294" y="140"[^>]*text-anchor="start">Again')
-        for part in ('<rect x="23" y="17" width="104"', 'd="M75 65V198"', '<circle cx="75" cy="110" r="10"', '<text x="75" y="114.4"', '<text x="75" y="46.5"',
-                     f'<rect x="270" y="110" width="10" height="60" rx="5" fill="{ART.THEMES["light"]["security"][0]}"'):
+        for part in (
+            '<rect x="23" y="17" width="104"',
+            'd="M75 65V198"',
+            '<circle cx="75" cy="110" r="10"',
+            '<text x="75" y="114.4"',
+            '<text x="75" y="46.5"',
+            f'<rect x="270" y="110" width="10" height="60" rx="5" fill="{ART.THEMES["light"]["security"][0]}"',
+        ):
             with self.subTest(part=part):
                 self.assertIn(part, light)
         self.assertIn('viewBox="19 12 312 190"', light)
@@ -116,12 +130,16 @@ class TestApprovedDrawings(unittest.TestCase):
         compared = 0
         for page in sorted((ROOT / "content").rglob("*.md")):
             for source in re.findall(r"```mermaid\n(.*?)\n```", page.read_text(), re.DOTALL):
-                draw, dx, dy = (ART.state, 0, 4) if source.startswith("stateDiagram") else (ART.card, ART.CARD[0] / 2 - 76, ART.CARD[1] / 2 - 32)
+                draw, dx, dy = (
+                    (ART.state, 0, 4) if source.startswith("stateDiagram") else (ART.card, ART.CARD[0] / 2 - 76, ART.CARD[1] / 2 - 32)
+                )
                 name = DRAW.sha256(source.encode()).hexdigest()[:16]
                 for theme in ART.THEMES:
                     drawing = (ROOT / f"images/diagrams/{name}-{theme}.svg").read_text()
                     for node in DRAW.cards(source).values():
-                        x, y = re.search(rf'<text x="([\d.-]+)" y="([\d.-]+)"[^>]*>{re.escape(ART.escape(node["name"], quote=False))}</text>', drawing).groups()
+                        x, y = re.search(
+                            rf'<text x="([\d.-]+)" y="([\d.-]+)"[^>]*>{re.escape(ART.escape(node["name"], quote=False))}</text>', drawing
+                        ).groups()
                         with self.subTest(page=page.name, node=node["name"], theme=theme):
                             self.assertIn(draw((float(x) + dx, float(y) + dy), node, theme), drawing)
                             compared += 1
@@ -133,14 +151,17 @@ class TestLayout(unittest.TestCase):
 
     def test_mermaid_gets_boxes_instead_of_words(self):
         """The words are drawn later, so Mermaid must reserve their size."""
+
         def mermaid(command, check):
             """Stand in for the Mermaid program: write a chart that shows what it was given."""
             self.assertTrue(check)
             Path(command[command.index("-o") + 1]).write_text(Path(command[command.index("-i") + 1]).read_text())
 
         with mock.patch.object(subprocess, "run", mermaid), mock.patch.object(DRAW, "find_browser", return_value="/chrome"):
-            for source, size in ((FLOW, """power["<div style='width:264px;height:56px'></div>"]:::ingress"""),
-                                 (STATES, """state "<div style='width:148px;height:44px'></div>" as trial""")):
+            for source, size in (
+                (FLOW, """power["<div style='width:264px;height:56px'></div>"]:::ingress"""),
+                (STATES, """state "<div style='width:148px;height:44px'></div>" as trial"""),
+            ):
                 chart = DRAW.lay_out(source)
                 self.assertIn(size, chart)
                 self.assertNotIn("<b>", chart)

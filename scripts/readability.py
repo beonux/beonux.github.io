@@ -21,7 +21,7 @@ FR_PASSIVE_RE = re.compile(
 
 
 def count_syllables_en(word: str) -> int:
-    """Function `count_syllables_en`."""
+    """The syllables of an English word, counted by its groups of vowels."""
     w = re.sub(r"[^a-z]", "", word.lower())
     if not w:
         return 0
@@ -34,7 +34,7 @@ def count_syllables_en(word: str) -> int:
 
 
 def count_syllables_fr(word: str) -> int:
-    """Function `count_syllables_fr`."""
+    """The syllables of a French word, without the endings that nobody hears."""
     w = re.sub(r"[^a-zàâäéèêëîïôöùûüœæ]", "", word.lower())
     if not w:
         return 0
@@ -52,7 +52,7 @@ def count_syllables_fr(word: str) -> int:
 
 
 def split_sentences(text: str) -> list[str]:
-    """Function `split_sentences`."""
+    """The sentences of a text. A point inside a number or a name ends none."""
     clean = re.sub(r"\s+", " ", text).strip()
     if not clean:
         return []
@@ -70,12 +70,12 @@ def split_sentences(text: str) -> list[str]:
 
 def extract_words(text: str) -> list[str]:
     # Strip inline code-like tokens with slashes/dots only when scoring prose words
-    """Function `extract_words`."""
+    """The words of a sentence."""
     return re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:[-'’][A-Za-zÀ-ÿ0-9]+)*", text)
 
 
 def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, float]:
-    """Function `reading_ease`."""
+    """The reading ease, the middle and the longest length of a sentence, and the share of passive ones."""
     words: list[str] = []
     max_len = 0
     passive_sents = 0
@@ -108,16 +108,31 @@ def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, fl
     passive_ratio = (passive_sents / len(sentences)) * 100.0
     return round(score, 1), round(asl, 1), max_len, round(passive_ratio, 1)
 
+
 # Code, navigation, controls and labels that do not count as prose.
 SKIPPED_TAGS = frozenset({"pre", "code", "nav", "script", "style", "table", "svg", "button", "kbd"})
-SKIPPED_CLASSES = frozenset({
-    "doc-side", "doc-toc", "doc-actions", "doc-foot", "pager", "related", "term", "doc-kind",
-    "eyebrow", "product-label", "hero-meta", "hero-actions", "find-answer-note",
-})
+SKIPPED_CLASSES = frozenset(
+    {
+        "doc-side",
+        "doc-toc",
+        "doc-actions",
+        "doc-foot",
+        "pager",
+        "related",
+        "term",
+        "doc-kind",
+        "eyebrow",
+        "product-label",
+        "hero-meta",
+        "hero-actions",
+        "find-answer-note",
+    }
+)
 
 
 class PageTextExtractor(HTMLParser):
-    """Class `PageTextExtractor`."""
+    """Read the prose of a built page, and what its structure is made of."""
+
     def __init__(self) -> None:
         super().__init__()
         self.lang = "en"
@@ -168,7 +183,7 @@ class PageTextExtractor(HTMLParser):
             self.layout_hint = "_layouts/404.html"
 
     def handle_endtag(self, tag: str) -> None:
-        """Function `handle_endtag`."""
+        """Close a part of the page, and keep the text it held."""
         if tag == "main":
             self.in_main = False
             return
@@ -191,6 +206,6 @@ class PageTextExtractor(HTMLParser):
             self.buf = []
 
     def handle_data(self, data: str) -> None:
-        """Function `handle_data`."""
+        """Collect text, where it is prose."""
         if self.in_main and self.skip_depth == 0 and (self.in_p or self.in_heading):
             self.buf.append(data)

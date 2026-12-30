@@ -21,7 +21,8 @@ from pathlib import Path
 
 
 class CDPClient:
-    """Class `CDPClient`."""
+    """Talk to a browser over its debugging socket, with nothing but the standard library."""
+
     def __init__(self, ws_url: str) -> None:
         m = re.match(r"^ws://([^:/]+):(\d+)(/.*)$", ws_url)
         if not m:
@@ -105,7 +106,7 @@ class CDPClient:
                 return json.loads(chunks.decode("utf-8"))
 
     def call(self, method: str, params: dict | None = None) -> dict:
-        """Function `call`."""
+        """Send one command, and wait for its answer."""
         self._id += 1
         cid = self._id
         self._send_text(json.dumps({"id": cid, "method": method, "params": params or {}}))
@@ -117,13 +118,13 @@ class CDPClient:
                 return msg.get("result", {})
 
     def close(self) -> None:
-        """Function `close`."""
+        """Hang up."""
         with contextlib.suppress(OSError):
             self.sock.close()
 
 
 def find_browser() -> str | None:
-    """Function `find_browser`."""
+    """The first Chrome or Chromium on this computer, if there is one."""
     candidates = [
         shutil.which("google-chrome-stable"),
         shutil.which("google-chrome"),
@@ -147,6 +148,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 @contextlib.contextmanager
 def serve(directory: Path):
     """Serve a directory on an ephemeral localhost port and yield its origin."""
+
     def handler(*args, **kwargs):
         """Bind the handler to the requested directory."""
         return QuietHandler(*args, directory=str(directory), **kwargs)
@@ -170,8 +172,7 @@ def page_socket(profile_dir: str) -> str | None:
             pages = json.load(resp)
     except (OSError, ValueError):
         return None
-    return next((p["webSocketDebuggerUrl"] for p in pages
-                 if p.get("type") == "page" and p.get("webSocketDebuggerUrl")), None)
+    return next((p["webSocketDebuggerUrl"] for p in pages if p.get("type") == "page" and p.get("webSocketDebuggerUrl")), None)
 
 
 def wait_for_page(proc: subprocess.Popen, profile_dir: str) -> str:
@@ -221,9 +222,17 @@ def headless_page(browser: str):
     """
     with tempfile.TemporaryDirectory() as profile_dir:
         proc = subprocess.Popen(
-            [browser, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
-             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-             "--remote-debugging-port=0", f"--user-data-dir={profile_dir}", "about:blank"],
+            [
+                browser,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+                "--remote-debugging-port=0",
+                f"--user-data-dir={profile_dir}",
+                "about:blank",
+            ],
             stdout=subprocess.DEVNULL,
             stderr=None,
             start_new_session=True,

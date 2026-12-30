@@ -1,4 +1,5 @@
 """Tests for the check that compares our shortcuts with the keys of the desktop."""
+
 import contextlib
 import io
 import runpy
@@ -24,11 +25,14 @@ class TestNamedKeys(unittest.TestCase):
     def test_every_way_to_write_a_shortcut_is_read(self):
         """Signs, words, French, drawn keys, a table and a hard space all name the same keys."""
         for text, expected in (
-                ("Press ⌘ + Space, type", ["Mod+Space"]), ("⌘ ou Windows + Espace, un nom", ["Mod+Space"]),
-                ("⌥\u00a0⌘\u00a0+\u00a0E opens", ["Mod+Alt+E"]), ("⌘ + Maj + 4, tracez", ["Mod+Shift+4"]),
-                ("⌥ ⌘ + left or right arrow:", ["Mod+Alt+Left", "Mod+Alt+Right"]),
-                ("| `Ctrl + Super + Alt + ←` or `→` |", ["Mod+Alt+Ctrl+Left", "Mod+Alt+Ctrl+Right"]),
-                ("<kbd>⌘</kbd> <kbd>[[home.key_shift]]</kbd><kbd>4</kbd>", ["Mod+Shift+4"])):
+            ("Press ⌘ + Space, type", ["Mod+Space"]),
+            ("⌘ ou Windows + Espace, un nom", ["Mod+Space"]),
+            ("⌥\u00a0⌘\u00a0+\u00a0E opens", ["Mod+Alt+E"]),
+            ("⌘ + Maj + 4, tracez", ["Mod+Shift+4"]),
+            ("⌥ ⌘ + left or right arrow:", ["Mod+Alt+Left", "Mod+Alt+Right"]),
+            ("| `Ctrl + Super + Alt + ←` or `→` |", ["Mod+Alt+Ctrl+Left", "Mod+Alt+Ctrl+Right"]),
+            ("<kbd>⌘</kbd> <kbd>[[home.key_shift]]</kbd><kbd>4</kbd>", ["Mod+Shift+4"]),
+        ):
             self.assertEqual(list(keys.named_keys(text)), expected, text)
 
     def test_a_sign_that_is_only_explained_is_no_shortcut(self):

@@ -1,4 +1,5 @@
 """Publish canonical page URLs and translated sitemaps from the rendered site."""
+
 import json
 import re
 import shutil
@@ -48,8 +49,7 @@ def language_alternates(route):
 
 def obsolete_widget_styles():
     """Find the search modal CSS that the generator extracts into its own CSP stylesheets."""
-    return {"/_csp/" + css.name for css in (PUBLIC / "_csp").glob("*.css")
-            if css.read_text().lstrip().startswith("#ssg-search-btn{")}
+    return {"/_csp/" + css.name for css in (PUBLIC / "_csp").glob("*.css") if css.read_text().lstrip().startswith("#ssg-search-btn{")}
 
 
 def rewrite_page(route, messages, widget_styles):
@@ -70,9 +70,17 @@ def rewrite_page(route, messages, widget_styles):
     if name == "404":
         head = rewrites.hide_from_search(head)
     target.write_text(head + "</head>" + body)
-    return {"title": title, "description": unescape(description), "url": route, "language": language,
-            "listed": name != "404", "content": rewrites.article_text(body), "sections": rewrites.guide_sections(body, route),
-            "modified": rewrites.modified_date(head), "alternates": alternates}
+    return {
+        "title": title,
+        "description": unescape(description),
+        "url": route,
+        "language": language,
+        "listed": name != "404",
+        "content": rewrites.article_text(body),
+        "sections": rewrites.guide_sections(body, route),
+        "modified": rewrites.modified_date(head),
+        "alternates": alternates,
+    }
 
 
 def require_unique_metadata(pages):
@@ -100,12 +108,13 @@ def write_sitemap(name, pages):
 
 def write_search_index(directory, pages):
     """Publish the articles, homepage questions and guide sections one language can search."""
-    questions = [{"title": question["title"], "url": question["url"]}
-                 for question in rewrites.guide_questions((directory / "index.html").read_text())]
+    questions = [
+        {"title": question["title"], "url": question["url"]}
+        for question in rewrites.guide_questions((directory / "index.html").read_text())
+    ]
     questions += [section for page in pages for section in page["sections"]]
     entries = [{key: page[key] for key in ("title", "description", "url", "content")} for page in pages]
-    (directory / "search-index.json").write_text(
-        json.dumps({"entries": entries, "questions": questions}, ensure_ascii=False))
+    (directory / "search-index.json").write_text(json.dumps({"entries": entries, "questions": questions}, ensure_ascii=False))
 
 
 def write_llms_files(by_language):
@@ -115,8 +124,7 @@ def write_llms_files(by_language):
         outline.extend(["", "## " + ("Français" if language == "fr" else "English"), ""])
         outline.extend(f"- [{page['title']}]({ORIGIN}{page['url']}) — {page['description']}" for page in pages)
     (PUBLIC / "llms.txt").write_text("\n".join(outline) + "\n")
-    full_text = [f"# {page['title']}\n\n{ORIGIN}{page['url']}\n\n{page['content']}"
-                 for pages in by_language.values() for page in pages]
+    full_text = [f"# {page['title']}\n\n{ORIGIN}{page['url']}\n\n{page['content']}" for pages in by_language.values() for page in pages]
     (PUBLIC / "llms-full.txt").write_text("\n\n".join(full_text) + "\n")
 
 
@@ -135,6 +143,7 @@ def filter_feeds():
             item = ET.fromstring(match[0])
             url = item.findtext("link") if tag == "item" else item.findtext("id")
             return "" if url in errors else match[0]
+
         path.write_text(re.sub(rf"<{tag}>.*?</{tag}>", keep, path.read_text(), flags=re.DOTALL))
 
 
@@ -142,9 +151,14 @@ def write_manifest():
     """Complete the generated web app manifest."""
     manifest_path = PUBLIC / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    manifest.update(short_name="Beonux", start_url="/", orientation="any",
-                    background_color="#F2ECE3", theme_color="#0D0D18",
-                    icons=[{"src": IMAGES + "beonux-org-avatar-0.0.1.png", "sizes": "512x512", "type": "image/png"}])
+    manifest.update(
+        short_name="Beonux",
+        start_url="/",
+        orientation="any",
+        background_color="#F2ECE3",
+        theme_color="#0D0D18",
+        icons=[{"src": IMAGES + "beonux-org-avatar-0.0.1.png", "sizes": "512x512", "type": "image/png"}],
+    )
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 
 

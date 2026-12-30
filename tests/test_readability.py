@@ -1,4 +1,5 @@
 """Check the scores that decide whether a page is easy to read."""
+
 import unittest
 
 from support import load
@@ -19,16 +20,41 @@ class TestScores(unittest.TestCase):
 
     def test_silent_endings_add_no_syllable(self):
         """Silent endings do not count, and no word has fewer than one."""
-        for count, words in ((readability.count_syllables_en, {"": 0, "42": 0, "the": 1, "table": 2, "gate": 1, "computer": 3, "started": 1, "yellow": 2, "area": 2, "eye": 1}),
-                             (readability.count_syllables_fr, {"": 0, "42": 0, "une": 1, "duo": 1, "parlent": 1, "tables": 1, "bureau": 2, "système": 2, "simple": 1, "données": 2, "cent": 1, "idée": 2, "amie": 2, "duel": 1, "essuient": 2})):
+        for count, words in (
+            (
+                readability.count_syllables_en,
+                {"": 0, "42": 0, "the": 1, "table": 2, "gate": 1, "computer": 3, "started": 1, "yellow": 2, "area": 2, "eye": 1},
+            ),
+            (
+                readability.count_syllables_fr,
+                {
+                    "": 0,
+                    "42": 0,
+                    "une": 1,
+                    "duo": 1,
+                    "parlent": 1,
+                    "tables": 1,
+                    "bureau": 2,
+                    "système": 2,
+                    "simple": 1,
+                    "données": 2,
+                    "cent": 1,
+                    "idée": 2,
+                    "amie": 2,
+                    "duel": 1,
+                    "essuient": 2,
+                },
+            ),
+        ):
             for word, expected in words.items():
                 with self.subTest(rule=count.__name__, word=word):
                     self.assertEqual(count(word), expected)
 
     def test_versions_and_addresses_do_not_end_a_sentence(self):
         """A dot inside a number or a domain name is not a full stop."""
-        self.assertEqual(readability.split_sentences(" Get 0.0.1  from beonux.com. Then start! ... "),
-                         ["Get 0.0.1 from beonux.com.", "Then start!"])
+        self.assertEqual(
+            readability.split_sentences(" Get 0.0.1  from beonux.com. Then start! ... "), ["Get 0.0.1 from beonux.com.", "Then start!"]
+        )
         self.assertEqual(readability.split_sentences("  "), [])
 
     def test_ease_follows_the_published_formulas(self):
@@ -50,8 +76,11 @@ class TestExtraction(unittest.TestCase):
 
     def test_only_prose_in_main_is_read(self):
         """Code, labels and empty blocks are left out."""
-        page = read('<h1>Title</h1><p class="lead">First <b>words</b>.</p><pre><b>code</b></pre>'
-                    '<p class="eyebrow">Label</p><h2> </h2><p> </p><p>Last.</p>', "fr-FR")
+        page = read(
+            '<h1>Title</h1><p class="lead">First <b>words</b>.</p><pre><b>code</b></pre>'
+            '<p class="eyebrow">Label</p><h2> </h2><p> </p><p>Last.</p>',
+            "fr-FR",
+        )
         self.assertEqual(page.paragraphs, [("lead", "First words."), ("", "Last.")])
         self.assertEqual((page.lang, page.headings, page.h1_count, page.main_count), ("fr", ["Title"], 1, 1))
 
@@ -92,7 +121,14 @@ class TestWritingBudget(unittest.TestCase):
         """Each limit is tried on both sides."""
         copy = {"reading_ease": 60.0, "max_sentence": 19, "long_sents": [], "max_para_sents": 4, "opening_words": 50, "passive_pct": 15.0}
         self.assertEqual(AUDIT.copy_failures(copy | {"opening_words": 1}, "en") + AUDIT.copy_failures(copy, "en"), [])
-        for name, value in (("reading_ease", 59.9), ("max_sentence", 20), ("max_para_sents", 5), ("opening_words", 51), ("opening_words", 0), ("passive_pct", 15.1)):
+        for name, value in (
+            ("reading_ease", 59.9),
+            ("max_sentence", 20),
+            ("max_para_sents", 5),
+            ("opening_words", 51),
+            ("opening_words", 0),
+            ("passive_pct", 15.1),
+        ):
             with self.subTest(name=name, value=value):
                 self.assertEqual(len(AUDIT.copy_failures(copy | {name: value}, "en")), 1)
         page = read(f"<p>{'go ' * 18}now. {'go ' * 19}now.</p>")

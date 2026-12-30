@@ -1,4 +1,5 @@
 """Fill the [[section.key]] placeholders in rendered pages from the i18n catalogues."""
+
 import re
 import tomllib
 from pathlib import Path

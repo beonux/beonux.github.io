@@ -1,4 +1,5 @@
 """Check the README check, the diagram check, the font scripts and the image commands."""
+
 import contextlib
 import io
 import os
@@ -45,12 +46,15 @@ class TestReadme(unittest.TestCase):
 
     def test_each_mistake_is_named(self):
         """One mistake at a time."""
-        for old, new, message in (("## Install", "## Setup", "heading order"), ("## Install\n", "## Install\n{{PROJECT}}\n", "Unfilled template field"),
-                                  ("## Install\n", "## Install\n[x](docs/NONE.md)\n", "Missing README target docs/NONE.md"),
-                                  ("## Install\n", "## Install\n[x](#none)\n", "Missing README target #none"),
-                                  ("## Install\n", '## Install\n<img src="x">\n', "Check logo"),
-                                  ("## Install\n", '## Install\n<img src="https://example.com/x.png" alt="Odd">\n', "Unexpected image source for Odd"),
-                                  ('demo-1200-0.0.1.webp"', 'demo.webp"', "desktop tour belongs above")):
+        for old, new, message in (
+            ("## Install", "## Setup", "heading order"),
+            ("## Install\n", "## Install\n{{PROJECT}}\n", "Unfilled template field"),
+            ("## Install\n", "## Install\n[x](docs/NONE.md)\n", "Missing README target docs/NONE.md"),
+            ("## Install\n", "## Install\n[x](#none)\n", "Missing README target #none"),
+            ("## Install\n", '## Install\n<img src="x">\n', "Check logo"),
+            ("## Install\n", '## Install\n<img src="https://example.com/x.png" alt="Odd">\n', "Unexpected image source for Odd"),
+            ('demo-1200-0.0.1.webp"', 'demo.webp"', "desktop tour belongs above"),
+        ):
             with self.subTest(message=message), self.assertRaisesRegex(SystemExit, message):
                 self.check(old, new)
 
@@ -84,7 +88,11 @@ class TestDiagramCheck(unittest.TestCase):
 
     def test_other_mistakes_are_named(self):
         """Dashes, a missing end, boxes made of characters and a loose version."""
-        for text, message in (("```mermaid\nflowchart TB\nstroke-dasharray\n```\n", "dashed border"), ("```mermaid\nflowchart TB\n", "no end"), ("┌──┐", "drawn with characters")):
+        for text, message in (
+            ("```mermaid\nflowchart TB\nstroke-dasharray\n```\n", "dashed border"),
+            ("```mermaid\nflowchart TB\n", "no end"),
+            ("┌──┐", "drawn with characters"),
+        ):
             with self.subTest(message=message), self.assertRaisesRegex(SystemExit, message):
                 self.run_check(french=text)
         with self.assertRaisesRegex(SystemExit, "needs a release and its commit"):
@@ -136,8 +144,12 @@ class TestFontScripts(unittest.TestCase):
         """Run a script with recorded fonts in place of fontTools."""
         options = types.SimpleNamespace
         subset = types.SimpleNamespace(Options=lambda: options(layout_features=["kern"]), Subsetter=FakeSubsetter)
-        modules = {"fontTools": types.SimpleNamespace(subset=subset), "fontTools.ttLib": types.SimpleNamespace(TTFont=FakeFont),
-                   "fontTools.varLib": types.SimpleNamespace(), "fontTools.varLib.instancer": types.SimpleNamespace(instantiateVariableFont=weigh)}
+        modules = {
+            "fontTools": types.SimpleNamespace(subset=subset),
+            "fontTools.ttLib": types.SimpleNamespace(TTFont=FakeFont),
+            "fontTools.varLib": types.SimpleNamespace(),
+            "fontTools.varLib.instancer": types.SimpleNamespace(instantiateVariableFont=weigh),
+        }
         FakeFont.opened = []
         with mock.patch.dict(sys.modules, modules), mock.patch.object(sys, "argv", [name, *arguments]):
             runpy.run_path(str(ROOT / f"scripts/{name}.py"))

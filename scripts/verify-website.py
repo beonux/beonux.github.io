@@ -1,4 +1,5 @@
 """Measure a fresh build, kernel-check its Lean certificate and retain the replay evidence."""
+
 import hashlib
 import json
 import os
@@ -66,8 +67,7 @@ def announce_evidence(run_dir):
 
 def speed_table(pages):
     """List each page's performance score and largest paint, run by run."""
-    rows = [f"{page['route']:<18}" + "  ".join(f"{r['performance']:>3} {r['lcpMs']:>5} ms" for r in page["runs"])
-            for page in pages]
+    rows = [f"{page['route']:<18}" + "  ".join(f"{r['performance']:>3} {r['lcpMs']:>5} ms" for r in page["runs"]) for page in pages]
     return "\n".join(["Speed: performance score and largest paint, three runs", *rows])
 
 
@@ -82,8 +82,20 @@ def run():
     announce_evidence(run_dir)
     digest = public_digest()
     expected = inventory()
-    subprocess.run([sys.executable, ROOT / "scripts/check-readability-and-layout.py",
-                    "--public", PUBLIC, "--evidence", run_dir / "layout.json", "--axe", axe_path(lhci)], cwd=ROOT, check=True)
+    subprocess.run(
+        [
+            sys.executable,
+            ROOT / "scripts/check-readability-and-layout.py",
+            "--public",
+            PUBLIC,
+            "--evidence",
+            run_dir / "layout.json",
+            "--axe",
+            axe_path(lhci),
+        ],
+        cwd=ROOT,
+        check=True,
+    )
     subprocess.run([lhci, "collect", "--config=" + str(ROOT / "scripts/lighthouse-all.cjs")], cwd=run_dir, check=True)
     reports = lighthouse_reports(run_dir / ".lighthouseci")
     if sorted(reports) != expected:
@@ -101,9 +113,14 @@ def run():
     if public_digest() != digest:
         raise ValueError("The measured website changed during verification. Rebuild the release certificate.")
     (run_dir / "public.sha256").write_text(digest + "\n")
-    result = {"routes": len(pages), "browser_layouts": sum(len(p["views"]) for p in pages),
-              "axe_runs": sum(len(p["access"]) for p in pages), "lighthouse_runs": sum(len(p["runs"]) for p in pages),
-              "public_sha256": digest, "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest()}
+    result = {
+        "routes": len(pages),
+        "browser_layouts": sum(len(p["views"]) for p in pages),
+        "axe_runs": sum(len(p["access"]) for p in pages),
+        "lighthouse_runs": sum(len(p["runs"]) for p in pages),
+        "public_sha256": digest,
+        "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest(),
+    }
     (run_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

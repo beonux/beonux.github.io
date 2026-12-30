@@ -1,4 +1,5 @@
 """Tests for the DevTools client the browser checks use."""
+
 import json
 import socket
 import struct

@@ -1,4 +1,5 @@
 """Keep printed pages on A4, in the golden ratio, without the parts that only work on a screen."""
+
 import re
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class TestPaper(unittest.TestCase):
         top, side, bottom = map(float, found.groups())
         width, height = SHEET[0] - 2 * side, SHEET[1] - top - bottom
         self.assertAlmostEqual(height / width, 1.618, places=2)
-        self.assertAlmostEqual(bottom / top, 1.618, delta=.01)
+        self.assertAlmostEqual(bottom / top, 1.618, delta=0.01)
 
     def test_screen_parts_stay_off_the_paper(self) -> None:
         """Menus, buttons, forms and demonstrations are not printed."""

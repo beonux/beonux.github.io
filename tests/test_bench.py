@@ -20,8 +20,11 @@ class TestBench(unittest.TestCase):
         """The exit status, the words and the record after one step took `now` yardsticks."""
         step = {"command": ["true"], **({"yardsticks": before} if before else {})}
         record, said = write(folder(self) / "bench.json", json.dumps({"build": step})), io.StringIO()
-        with mock.patch.object(bench, "RECORD", record), contextlib.redirect_stdout(said), \
-                mock.patch.object(bench, "measure", return_value={"ms": 7, "yardsticks": now}):
+        with (
+            mock.patch.object(bench, "RECORD", record),
+            contextlib.redirect_stdout(said),
+            mock.patch.object(bench, "measure", return_value={"ms": 7, "yardsticks": now}),
+        ):
             status = bench.main(list(words))
         return status, said.getvalue(), json.loads(record.read_text())["build"].get("yardsticks")
 
@@ -68,8 +71,7 @@ class TestBench(unittest.TestCase):
             return int(done.stdout) / 1000
 
         said = io.StringIO()
-        with mock.patch.multiple(bench, ROOT=root, RECORD=root / "data/bench.json", RUNS=3, timed=told), \
-                contextlib.redirect_stdout(said):
+        with mock.patch.multiple(bench, ROOT=root, RECORD=root / "data/bench.json", RUNS=3, timed=told), contextlib.redirect_stdout(said):
             self.assertEqual(bench.main(["since", "HEAD"]), 1)
         self.assertIn("Clearly slower: slower\n", said.getvalue())
         self.assertRegex(said.getvalue(), r"new: 40 ms, nothing earlier")
@@ -79,11 +81,15 @@ class TestBench(unittest.TestCase):
     def test_the_command_reads_the_record_of_this_site(self):
         """Every step of the record is run when the script is started by its name."""
         steps = json.loads(bench.RECORD.read_text())
-        with mock.patch("subprocess.run") as run, mock.patch("sys.argv", ["bench"]), \
-                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as end:
+        with (
+            mock.patch("subprocess.run") as run,
+            mock.patch("sys.argv", ["bench"]),
+            contextlib.redirect_stdout(io.StringIO()),
+            self.assertRaises(SystemExit) as end,
+        ):
             runpy.run_path(str(ROOT / "scripts/bench.py"), run_name="__main__")
         self.assertEqual(end.exception.code, 0)
-        self.assertEqual([call.args[0] for call in run.call_args_list[::bench.RUNS]], [step["command"] for step in steps.values()])
+        self.assertEqual([call.args[0] for call in run.call_args_list[:: bench.RUNS]], [step["command"] for step in steps.values()])
 
 
 if __name__ == "__main__":

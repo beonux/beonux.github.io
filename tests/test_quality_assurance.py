@@ -101,7 +101,7 @@ class TestQualityAssurance(unittest.TestCase):
                     if (
                         isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
                         and not node.name.startswith("_")
-                        and not ast.get_docstring(node)
+                        and (ast.get_docstring(node) or f"`{node.name}`.").endswith(f"`{node.name}`.")
                     ):
                         missing.append(f"{rel}:{node.name}")
         self.assertEqual(missing, [], f"Missing Python docstrings: {missing}")

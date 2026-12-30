@@ -97,9 +97,7 @@ class Language(NamedTuple):
 _WORDS = r"(?:(?:pub(?:\([^)]*\))?|default|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*"
 _SWIFT = r"(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|private|internal|fileprivate|open|static|final|class|mutating)\s+)*"
 _ARROW = r"const\s+(\w+)\s*=\s*(?:async\s*)?(?:\([^)]*\)|\w+)\s*=>"
-SCRIPT = Language(
-    re.compile(rf"\s*(?:export\s+)?(?:(?:default\s+)?(?:async\s+)?function\s*\*?\s*(\w+)|{_ARROW})"), CAMEL
-)
+SCRIPT = Language(re.compile(rf"\s*(?:export\s+)?(?:(?:default\s+)?(?:async\s+)?function\s*\*?\s*(\w+)|{_ARROW})"), CAMEL)
 SHELL = Language(re.compile(r"\s*(?:function\s+)?([\w:-]+)\s*\(\)"), SNAKE, "test_")
 PYTHON = Language(re.compile(r"\s*(?:async\s+)?def\s+(\w+)"), SNAKE, "test_")
 LANGUAGES = {

@@ -1,4 +1,5 @@
 """Tests for the check of the certificate and the links to other sites."""
+
 import contextlib
 import io
 import sys
@@ -18,8 +19,11 @@ class TestCheckLinks(unittest.TestCase):
     def test_only_links_to_other_hosts_are_listed(self):
         """Own pages, plain http, fragments and repeats are left out."""
         site = folder(self)
-        write(site / "index.html", '<a href="https://a.test/x#part">A</a> <a class="b" href="https://a.test/?p=1&amp;q=2">B</a>'
-              '<a href="https://beonux.com/tour/">T</a><a href="/fr/">F</a><link href="https://c.test/">')
+        write(
+            site / "index.html",
+            '<a href="https://a.test/x#part">A</a> <a class="b" href="https://a.test/?p=1&amp;q=2">B</a>'
+            '<a href="https://beonux.com/tour/">T</a><a href="/fr/">F</a><link href="https://c.test/">',
+        )
         write(site / "fr/index.html", '<a href="https://a.test/x">A</a>')
         self.assertEqual(links.outbound(site, "beonux.com"), ["https://a.test/?p=1&q=2", "https://a.test/x"])
 
@@ -53,9 +57,12 @@ class TestCheckLinks(unittest.TestCase):
         site = folder(self)
         write(site / "index.html", "".join(f'<a href="https://a.test/{code}">x</a>' for code in codes))
         out = io.StringIO()
-        with (mock.patch.object(links, "status", lambda url: int(url.rpartition("/")[2])), contextlib.redirect_stdout(out),
-              mock.patch.object(links, "certificate_fault", return_value=""),
-              mock.patch.object(sys, "argv", ["check", "--public", str(site)])):
+        with (
+            mock.patch.object(links, "status", lambda url: int(url.rpartition("/")[2])),
+            contextlib.redirect_stdout(out),
+            mock.patch.object(links, "certificate_fault", return_value=""),
+            mock.patch.object(sys, "argv", ["check", "--public", str(site)]),
+        ):
             return links.main(), out.getvalue()
 
     def test_only_a_missing_page_stops_the_check(self):

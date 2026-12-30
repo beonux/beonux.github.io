@@ -1,4 +1,5 @@
 """Check that the deployed-speed rule refuses a slow page."""
+
 import contextlib
 import io
 import json
@@ -33,7 +34,7 @@ class TestSpeedRule(unittest.TestCase):
 class TestMeasuring(unittest.TestCase):
     """Run the check with a pretend Lighthouse."""
 
-    def run_check(self, score=.99, slow_first=0, **changes):
+    def run_check(self, score=0.99, slow_first=0, **changes):
         """Give every page the same result, after a number of slow loads."""
         loads = []
 
@@ -41,21 +42,33 @@ class TestMeasuring(unittest.TestCase):
             """Write the report where the check looks for it."""
             self.assertTrue(check)
             loads.append(command[1])
-            now = .8 if len(loads) <= slow_first else score
+            now = 0.8 if len(loads) <= slow_first else score
             report = next(part for part in command if part.startswith("--output-path=")).split("=", 1)[1]
-            Path(report).write_text(json.dumps({"categories": {"performance": {"score": now}}, "finalDisplayedUrl": command[1],
-                                                "audits": {"largest-contentful-paint": {"numericValue": 1900.4}}} | changes))
+            Path(report).write_text(
+                json.dumps(
+                    {
+                        "categories": {"performance": {"score": now}},
+                        "finalDisplayedUrl": command[1],
+                        "audits": {"largest-contentful-paint": {"numericValue": 1900.4}},
+                    }
+                    | changes
+                )
+            )
 
         out = io.StringIO()
-        with (tempfile.TemporaryDirectory() as temp, mock.patch.object(speed.subprocess, "run", lighthouse), contextlib.redirect_stdout(out),
-              mock.patch.object(sys, "argv", ["check", "--origin", "https://site.test/", "--out", temp + "/new"])):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(speed.subprocess, "run", lighthouse),
+            contextlib.redirect_stdout(out),
+            mock.patch.object(sys, "argv", ["check", "--origin", "https://site.test/", "--out", temp + "/new"]),
+        ):
             return speed.main(), out.getvalue(), len(list(Path(temp, "new").iterdir()))
 
     def test_four_pages_are_measured_three_times(self):
         """A fast site passes. A slow one fails, and each page is named."""
         failed, printed, reports = self.run_check()
         self.assertEqual((failed, reports, " 99  1900 ms" in printed), (False, 13, True))
-        failed, printed, _reports = self.run_check(score=.9)
+        failed, printed, _reports = self.run_check(score=0.9)
         self.assertEqual((failed, printed.count("scored [90, 90, 90]")), (True, 4))
 
     def test_only_the_first_load_of_the_machine_is_not_judged(self):

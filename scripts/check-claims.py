@@ -1,4 +1,5 @@
 """Hold every statement about another product to a source someone read in the last 90 days."""
+
 import re
 import tomllib
 from datetime import date

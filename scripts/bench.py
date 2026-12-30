@@ -53,8 +53,10 @@ def timed(command: list[str], folder: Path | None = None) -> float:
 def measure(command: list[str]) -> dict:
     """The middle time of a step, in milliseconds and in yardsticks."""
     pairs = [(seconds(yardstick), timed(command)) for _ in range(RUNS)]
-    return {"ms": round(1000 * statistics.median(step for _, step in pairs)),
-            "yardsticks": round(statistics.median(step / one for one, step in pairs), 3)}
+    return {
+        "ms": round(1000 * statistics.median(step for _, step in pairs)),
+        "yardsticks": round(statistics.median(step / one for one, step in pairs), 3),
+    }
 
 
 def verdict(slow: list[str]) -> int:

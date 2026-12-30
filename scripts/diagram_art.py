@@ -1,4 +1,5 @@
 """Colours, icons and SVG parts for the guides' diagrams, after DIAGRAM-STANDARD.md."""
+
 from html import escape
 
 FONT = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
@@ -8,7 +9,10 @@ STATE = (164, 60)
 # Each role: card surface, border, and the two ends of the icon tile.
 THEMES = {
     "light": {
-        "ink": "#0F172A", "soft": "#334155", "line": "#475569", "paper": "#FFFFFF",
+        "ink": "#0F172A",
+        "soft": "#334155",
+        "line": "#475569",
+        "paper": "#FFFFFF",
         "ingress": ("#E8F0FE", "#1D4ED8", "#2563EB", "#1E40AF"),
         "control": ("#FEF3E2", "#9A4A00", "#B45309", "#8A3F06"),
         "security": ("#E7F6EC", "#166534", "#15803D", "#14532D"),
@@ -16,7 +20,10 @@ THEMES = {
         "alert": ("#FDECEC", "#B42318", "#C42B1E", "#8F1D13"),
     },
     "dark": {
-        "ink": "#F8FAFC", "soft": "#D5DDE8", "line": "#B6C2D2", "paper": "#1E232D",
+        "ink": "#F8FAFC",
+        "soft": "#D5DDE8",
+        "line": "#B6C2D2",
+        "paper": "#1E232D",
         "ingress": ("#182233", "#8AB0FA", "#2563EB", "#1E40AF"),
         "control": ("#261E15", "#E8AE66", "#B45309", "#8A3F06"),
         "security": ("#14261D", "#6BCB97", "#15803D", "#14532D"),
@@ -48,15 +55,19 @@ ICONS = {
 
 def text(x, y, words, colour, *, size=16, weight=700, anchor="start"):
     """Write one line of real text."""
-    return (f'<text x="{x:g}" y="{y:g}" fill="{colour}" font-size="{size}" font-weight="{weight}" '
-            f'text-anchor="{anchor}">{escape(words, quote=False)}</text>')
+    return (
+        f'<text x="{x:g}" y="{y:g}" fill="{colour}" font-size="{size}" font-weight="{weight}" '
+        f'text-anchor="{anchor}">{escape(words, quote=False)}</text>'
+    )
 
 
 def tile(x, y, icon, role):
     """Draw the 44-pixel icon tile with its white 22-pixel icon."""
-    return (f'<rect x="{x:g}" y="{y:g}" width="44" height="44" rx="12" fill="url(#{role})"/>'
-            f'<path transform="translate({x + 11:g} {y + 11:g}) scale(.9167)" d="{ICONS[icon]}" fill="none" stroke="#FFF" '
-            'stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>')
+    return (
+        f'<rect x="{x:g}" y="{y:g}" width="44" height="44" rx="12" fill="url(#{role})"/>'
+        f'<path transform="translate({x + 11:g} {y + 11:g}) scale(.9167)" d="{ICONS[icon]}" fill="none" stroke="#FFF" '
+        'stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
 
 
 def card(centre, node, theme):
@@ -64,10 +75,12 @@ def card(centre, node, theme):
     (cx, cy), (width, height) = centre, CARD
     x, y, colours = cx - width / 2, cy - height / 2, THEMES[theme]
     surface, border = colours[node["role"]][:2]
-    return (f'<rect x="{x:g}" y="{y:g}" width="{width}" height="{height}" rx="16" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
-            + tile(x + 16, y + 14, node["id"], node["role"])
-            + text(x + 76, y + 32, node["name"], colours["ink"])
-            + text(x + 76, y + 53, node["detail"], colours["soft"], size=13.5, weight=450))
+    return (
+        f'<rect x="{x:g}" y="{y:g}" width="{width}" height="{height}" rx="16" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
+        + tile(x + 16, y + 14, node["id"], node["role"])
+        + text(x + 76, y + 32, node["name"], colours["ink"])
+        + text(x + 76, y + 53, node["detail"], colours["soft"], size=13.5, weight=450)
+    )
 
 
 def state(centre, node, theme):
@@ -75,27 +88,36 @@ def state(centre, node, theme):
     (cx, cy), (width, height) = centre, STATE
     colours = THEMES[theme]
     surface, border = colours[node["role"]][:2]
-    return (f'<rect x="{cx - width / 2:g}" y="{cy - height / 2:g}" width="{width}" height="{height}" rx="16" '
-            f'fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
-            + text(cx, cy - 4, node["name"], colours["ink"], anchor="middle")
-            + text(cx, cy + 17, node["detail"], colours["soft"], size=13.5, weight=450, anchor="middle"))
+    return (
+        f'<rect x="{cx - width / 2:g}" y="{cy - height / 2:g}" width="{width}" height="{height}" rx="16" '
+        f'fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
+        + text(cx, cy - 4, node["name"], colours["ink"], anchor="middle")
+        + text(cx, cy + 17, node["detail"], colours["soft"], size=13.5, weight=450, anchor="middle")
+    )
 
 
 def arrow_head(theme):
     """Define the arrow head once, in the colour of the lines."""
-    return ('<marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-            f'<path d="M0 0L10 5L0 10z" fill="{THEMES[theme]["line"]}"/></marker>')
+    return (
+        '<marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+        f'<path d="M0 0L10 5L0 10z" fill="{THEMES[theme]["line"]}"/></marker>'
+    )
 
 
 def gradients(roles, theme):
     """Define the icon tile fill of each role in use."""
-    return "".join(f'<linearGradient id="{role}" x2="1" y2="1"><stop stop-color="{THEMES[theme][role][2]}"/>'
-                   f'<stop offset="1" stop-color="{THEMES[theme][role][3]}"/></linearGradient>' for role in sorted(roles))
+    return "".join(
+        f'<linearGradient id="{role}" x2="1" y2="1"><stop stop-color="{THEMES[theme][role][2]}"/>'
+        f'<stop offset="1" stop-color="{THEMES[theme][role][3]}"/></linearGradient>'
+        for role in sorted(roles)
+    )
 
 
 def document(box, title, defs, parts):
     """Wrap the parts in one accessible SVG file."""
     x, y, width, height = box
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t" width="{width:g}" height="{height:g}" '
-            f'viewBox="{x:g} {y:g} {width:g} {height:g}" font-family="{FONT}"><title id="t">{escape(title, quote=False)}</title>'
-            f"<defs>{defs}</defs>{''.join(parts)}</svg>\n")
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t" width="{width:g}" height="{height:g}" '
+        f'viewBox="{x:g} {y:g} {width:g} {height:g}" font-family="{FONT}"><title id="t">{escape(title, quote=False)}</title>'
+        f"<defs>{defs}</defs>{''.join(parts)}</svg>\n"
+    )

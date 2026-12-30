@@ -26,8 +26,7 @@ def routes(public_dir: Path) -> list[str]:
 def touch(cdp: CDPClient, url: str, size: tuple[int, int]) -> dict:
     """Open one page as a touch screen and list what a finger cannot use well."""
     width, height = size
-    cdp.call("Emulation.setDeviceMetricsOverride",
-             {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": True})
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": True})
     cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": True})
     cdp.call("Page.navigate", {"url": url})
     wait_until_loaded(cdp, url)
@@ -39,19 +38,20 @@ def touch(cdp: CDPClient, url: str, size: tuple[int, int]) -> dict:
 
 def faults(seen: dict) -> list[str]:
     """Put what one page got wrong into words."""
-    return ([f"under 44x44: {target}" for target in seen["small"]]
-            + [f"shown only on hover: {rule}" for rule in seen["hoverOnly"]]
-            + [f"film without a stop button: {film}" for film in seen["endless"]]
-            + [f"cut off at the edge: {target}" for target in seen["cut"]]
-            + [f"a word is broken in two: {word}" for word in seen["broken"]]
-            + ["the page scrolls sideways"] * seen["sideways"])
+    return (
+        [f"under 44x44: {target}" for target in seen["small"]]
+        + [f"shown only on hover: {rule}" for rule in seen["hoverOnly"]]
+        + [f"film without a stop button: {film}" for film in seen["endless"]]
+        + [f"cut off at the edge: {target}" for target in seen["cut"]]
+        + [f"a word is broken in two: {word}" for word in seen["broken"]]
+        + ["the page scrolls sideways"] * seen["sideways"]
+    )
 
 
 def look(browser: str, origin: str, batch: list[str]) -> list[tuple[str, dict]]:
     """Check a few pages at each screen size in one browser."""
     with headless_page(browser) as cdp:
-        return [(f"{route} on a {screen}", touch(cdp, origin + route, size))
-                for route in batch for screen, size in SCREENS.items()]
+        return [(f"{route} on a {screen}", touch(cdp, origin + route, size)) for route in batch for screen, size in SCREENS.items()]
 
 
 def check(public_dir: Path) -> int:
@@ -64,7 +64,7 @@ def check(public_dir: Path) -> int:
     if not pages:
         print(f"[touch] No built page in {public_dir}.")
         return 1
-    batches = [pages[start:start + BATCH] for start in range(0, len(pages), BATCH)]
+    batches = [pages[start : start + BATCH] for start in range(0, len(pages), BATCH)]
     with serve(public_dir) as origin, ThreadPoolExecutor(BROWSERS) as pool:
         results = [result for group in pool.map(lambda batch: look(browser, origin, batch), batches) for result in group]
     wrong = [f"{where}: {fault}" for where, seen in results for fault in faults(seen)]

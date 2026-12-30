@@ -25,7 +25,7 @@ PHONE_HEIGHT = 844
 
 
 def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:
-    """Function `discover_html_pages`."""
+    """Every built page: its address on the site and its file."""
     pages: list[tuple[str, Path]] = []
     for path in sorted(public_dir.rglob("index.html")):
         rel = path.relative_to(public_dir)
@@ -122,8 +122,7 @@ def audit_page(route: str, path: Path, views: dict) -> dict:
     if route.endswith("/404/"):
         parser.layout_hint = "_layouts/404.html"
     copy = measure_copy(parser)
-    findings = (copy_failures(copy, parser.lang) + structure_failures(parser)
-                + browser_failures(views, parser.layout_hint))
+    findings = copy_failures(copy, parser.lang) + structure_failures(parser) + browser_failures(views, parser.layout_hint)
     return {
         "route": route,
         "lang": parser.lang,
@@ -152,13 +151,15 @@ def pixel_coordinate(metrics: dict, name: str) -> str:
 
 
 def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
-    """Function `write_baseline_markdown`."""
+    """Write the measured pages as a table that people can read."""
     failing = [r for r in rows if r["failures"]]
     lines = [
         "# Beonux Website · Readability & Layout Baseline",
         "",
-        (f"Measured **{len(rows)}** built pages ({sum(1 for r in rows if r['lang']=='en')} EN, {sum(1 for r in rows if r['lang']=='fr')} FR). "
-        f"Failing pages: **{len(failing)}**."),
+        (
+            f"Measured **{len(rows)}** built pages ({sum(1 for r in rows if r['lang'] == 'en')} EN, {sum(1 for r in rows if r['lang'] == 'fr')} FR). "
+            f"Failing pages: **{len(failing)}**."
+        ),
         "",
         "| Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |",
         "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |",
@@ -183,7 +184,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
 
 
 def main() -> int:
-    """Function `main`."""
+    """Measure every page. The answer is 1 when one fails."""
     parser = argparse.ArgumentParser(description="Check Beonux Website EN/FR reading ease & browser layout.")
     parser.add_argument("--public", default="public", help="Built HTML directory")
     parser.add_argument("--evidence", type=Path, help="Write individual browser measurements as JSON")

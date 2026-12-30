@@ -47,8 +47,10 @@ PLAN = [
     ("bare", "/bare.html", 390, "noobserver"),
     ("empty", "/empty.html", 390, ""),
 ]
-COMPUTER = ("for (const [name, value] of Object.entries({platform: '%s', maxTouchPoints: %d, userAgentData: %s}))"
-            " Object.defineProperty(navigator, name, {get: () => value});")
+COMPUTER = (
+    "for (const [name, value] of Object.entries({platform: '%s', maxTouchPoints: %d, userAgentData: %s}))"
+    " Object.defineProperty(navigator, name, {get: () => value});"
+)
 CHIP = "{getHighEntropyValues: async () => ({architecture: '%s'})}"
 PRELUDES = {
     "pc": COMPUTER % ("Win32", 0, CHIP % "x86"),
@@ -116,8 +118,10 @@ def visit(cdp, origin: str, name: str, page: str, width: int, traits: str) -> li
     """Make one visit, and return what the browser counted during it."""
     cdp.call("Emulation.setDeviceMetricsOverride", {"width": width, "height": 900, "deviceScaleFactor": 1, "mobile": False})
     motion = "no-preference" if "motion" in traits.split() else "reduce"
-    cdp.call("Emulation.setEmulatedMedia", {"features": [
-        {"name": "prefers-reduced-motion", "value": motion}, {"name": "prefers-color-scheme", "value": "light"}]})
+    cdp.call(
+        "Emulation.setEmulatedMedia",
+        {"features": [{"name": "prefers-reduced-motion", "value": motion}, {"name": "prefers-color-scheme", "value": "light"}]},
+    )
     prelude = "".join(PRELUDES[trait] for trait in traits.split() if trait in PRELUDES)
     added = cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": f"{{{prelude}}}"})
     cdp.call("Page.navigate", {"url": origin + page})
@@ -127,7 +131,10 @@ def visit(cdp, origin: str, name: str, page: str, width: int, traits: str) -> li
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
     if name == "theme":
         cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": "dark"}]})
-    seen = cdp.call("Runtime.evaluate", {"expression": f"visits.{name}().then(() => '', fault => fault.message)", "awaitPromise": True, "returnByValue": True})
+    seen = cdp.call(
+        "Runtime.evaluate",
+        {"expression": f"visits.{name}().then(() => '', fault => fault.message)", "awaitPromise": True, "returnByValue": True},
+    )
     fault = seen["result"].get("value", seen["result"].get("description"))
     if fault:
         raise RuntimeError(f"visit {name} on {page}: {fault}")

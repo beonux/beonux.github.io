@@ -4,6 +4,7 @@
 Without an argument the pages are compared with that list. With the path of a config.kdl, the list
 is compared with the desktop too, so a key that moves there is found here.
 """
+
 import html
 import re
 import sys
@@ -14,9 +15,20 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ("content/**/*.md", "i18n/*.toml", "_layouts/index.html")
 HELD = {"⌘": "Mod", "Super": "Mod", "⌥": "Alt", "Alt": "Alt", "Option": "Alt", "Ctrl": "Ctrl", "Shift": "Shift", "Maj": "Shift"}
 ORDER = ("Mod", "Alt", "Ctrl", "Shift")
-PRESSED = {"Space": "Space", "Espace": "Space", "Enter": "Return", "Entrée": "Return", "Escape": "Escape", "Échap": "Escape",
-           "←": "Left", "→": "Right", "left or right arrow": "Left Right", "flèche gauche ou droite": "Left Right",
-           "← or →": "Left Right", "← ou →": "Left Right"}
+PRESSED = {
+    "Space": "Space",
+    "Espace": "Space",
+    "Enter": "Return",
+    "Entrée": "Return",
+    "Escape": "Escape",
+    "Échap": "Escape",
+    "←": "Left",
+    "→": "Right",
+    "left or right arrow": "Left Right",
+    "flèche gauche ou droite": "Left Right",
+    "← or →": "Left Right",
+    "← ou →": "Left Right",
+}
 NAMES = "|".join(sorted(HELD, key=len, reverse=True))
 CHORD = re.compile(rf"(?:(?:{NAMES})(?: (?:or|ou) Windows)? ?\+? ?)+\+ ({'|'.join(sorted(PRESSED, key=len, reverse=True))}|[\w←→]+)")
 BIND = re.compile(r'^\s*((?:\w+\+)+\w+)\s[^{\n]*?hotkey-overlay-title="([^"]+)"', re.MULTILINE)

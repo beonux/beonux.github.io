@@ -26,7 +26,7 @@ class FakeBrowser:
 
 
 class TestBrowserAudit(unittest.TestCase):
-    """Test suite `TestBrowserAudit`."""
+    """The browser check waits for a page, and names the page that fails."""
 
     def test_layout_is_measured_after_the_page_loads(self):
         """A slow page is waited for, not measured half built."""

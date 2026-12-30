@@ -1,4 +1,5 @@
 """Tests for the files a release is built and published from."""
+
 import html
 import json
 import re
@@ -72,7 +73,7 @@ def outlines(path, character):
     for i in range(struct.unpack_from(">H", data, cmap + 2)[0]):
         start = cmap + struct.unpack_from(">I", data, cmap + 8 + 8 * i)[0]
         if struct.unpack_from(">H", data, start)[0] == 12:
-            groups = struct.iter_unpack(">III", data[start + 16:start + 16 + 12 * struct.unpack_from(">I", data, start + 12)[0]])
+            groups = struct.iter_unpack(">III", data[start + 16 : start + 16 + 12 * struct.unpack_from(">I", data, start + 12)[0]])
             glyph = next(g + ord(character) - first for first, last, g in groups if first <= ord(character) <= last)
     wide = struct.unpack_from(">h", data, tables[b"head"] + 50)[0]
     place = struct.unpack_from(">I" if wide else ">H", data, tables[b"loca"] + glyph * (4 if wide else 2))[0]
@@ -157,8 +158,17 @@ class TestSources(unittest.TestCase):
 
     def test_no_stylesheet_script_or_template_is_over_the_limit(self):
         """A file past 500 lines is split by purpose."""
-        files = [p for folder, pattern in (("styles", "*.css"), ("scripts", "*.py"), ("tests", "*.py"), ("_layouts", "*.js"), ("_layouts", "*.html"))
-                 for p in (ROOT / folder).rglob(pattern)]
+        files = [
+            p
+            for folder, pattern in (
+                ("styles", "*.css"),
+                ("scripts", "*.py"),
+                ("tests", "*.py"),
+                ("_layouts", "*.js"),
+                ("_layouts", "*.html"),
+            )
+            for p in (ROOT / folder).rglob(pattern)
+        ]
         self.assertGreater(len(files), 20)
         self.assertEqual([p.name for p in files if len(p.read_text().splitlines()) > LINE_LIMIT], [])
 

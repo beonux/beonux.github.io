@@ -1,4 +1,5 @@
 """Tests for the site catalogues, image publication and homepage answers."""
+
 import re
 import sys
 import tempfile
@@ -81,7 +82,9 @@ class TestAnswers(unittest.TestCase):
 
     def test_visible_answer_becomes_structured_data(self):
         """The question text, its link and its answer are read from the page."""
-        questions = page_rewrites.guide_questions('<li><a data-guide-question="" href="/x/">Why <b>so</b>?</a><p>Because.</p></li><p>Later.</p>')
+        questions = page_rewrites.guide_questions(
+            '<li><a data-guide-question="" href="/x/">Why <b>so</b>?</a><p>Because.</p></li><p>Later.</p>'
+        )
         self.assertEqual(questions, [{"title": "Why so?", "url": "/x/", "answer": "Because."}])
         head = page_rewrites.add_questions(self.HEAD, questions, "https://beonux.com/")
         self.assertIn('"name": "Why so?"', head)
@@ -90,8 +93,10 @@ class TestAnswers(unittest.TestCase):
 
     def test_search_knows_each_guide_section(self):
         """A section is found by its heading and opened at its place on the page."""
-        html = ('<section class="guide-row comparison" id="mini">\n<h2>iMac &amp; <b>mini</b></h2></section>'
-                '<section class="other" id="x"><h2>Not a guide</h2></section>')
+        html = (
+            '<section class="guide-row comparison" id="mini">\n<h2>iMac &amp; <b>mini</b></h2></section>'
+            '<section class="other" id="x"><h2>Not a guide</h2></section>'
+        )
         self.assertEqual(page_rewrites.guide_sections(html, "/mac/"), [{"title": "iMac & mini", "url": "/mac/#mini"}])
 
     def test_unanswered_question_fails(self):

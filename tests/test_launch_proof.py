@@ -1,4 +1,5 @@
 """Production waits for evidence, and the list follows the words on the pages."""
+
 import importlib.util
 import tempfile
 import unittest
@@ -35,9 +36,12 @@ class LaunchProofTest(unittest.TestCase):
 
     def run_main(self, records, *arguments):
         """Run the command on chosen records."""
-        with mock.patch.object(proof.tomllib, "loads", return_value={"statement": records}), mock.patch.object(
-            proof, "text_faults", return_value=[]
-        ), mock.patch("sys.argv", ["check", *arguments]), mock.patch("builtins.print"):
+        with (
+            mock.patch.object(proof.tomllib, "loads", return_value={"statement": records}),
+            mock.patch.object(proof, "text_faults", return_value=[]),
+            mock.patch("sys.argv", ["check", *arguments]),
+            mock.patch("builtins.print"),
+        ):
             proof.main()
 
     def test_only_production_stops(self):
@@ -49,9 +53,11 @@ class LaunchProofTest(unittest.TestCase):
 
     def test_wrong_words_always_stop(self):
         """Changed words stop the preview too."""
-        with mock.patch.object(proof, "text_faults", return_value=["sound: wrong"]), mock.patch(
-            "sys.argv", ["check"]
-        ), self.assertRaisesRegex(SystemExit, "wrong"):
+        with (
+            mock.patch.object(proof, "text_faults", return_value=["sound: wrong"]),
+            mock.patch("sys.argv", ["check"]),
+            self.assertRaisesRegex(SystemExit, "wrong"),
+        ):
             proof.main()
 
     def test_the_production_deploy_runs_the_check_first(self):

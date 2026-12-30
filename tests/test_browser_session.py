@@ -1,4 +1,5 @@
 """Run the browser checks against a pretend Chrome: a real process that speaks the DevTools protocol."""
+
 import contextlib
 import io
 import json
@@ -74,14 +75,20 @@ class TestSession(unittest.TestCase):
 
     def test_a_browser_that_stops_at_once_is_reported(self):
         """Its exit code is named, so nobody waits 30 seconds."""
-        with self.assertRaisesRegex(RuntimeError, "exited during startup with code 3"), devtools.headless_page(self.browser("#!/bin/sh\nexit 3\n")):
+        with (
+            self.assertRaisesRegex(RuntimeError, "exited during startup with code 3"),
+            devtools.headless_page(self.browser("#!/bin/sh\nexit 3\n")),
+        ):
             self.fail("no page exists")
 
     def test_a_browser_without_a_page_is_given_up(self):
         """Waiting ends."""
         process = mock.Mock(**{"poll.return_value": None})
-        with (mock.patch.object(devtools.time, "monotonic", side_effect=[0, 1, 31]), mock.patch.object(devtools.time, "sleep"),
-              self.assertRaisesRegex(RuntimeError, "Could not connect")):
+        with (
+            mock.patch.object(devtools.time, "monotonic", side_effect=[0, 1, 31]),
+            mock.patch.object(devtools.time, "sleep"),
+            self.assertRaisesRegex(RuntimeError, "Could not connect"),
+        ):
             devtools.wait_for_page(process, str(folder(self)))
 
     def test_an_unfinished_port_file_is_not_a_page(self):
@@ -98,16 +105,23 @@ class TestSession(unittest.TestCase):
 
     def test_the_wait_ends_when_the_last_helper_stops(self):
         """Two looks find a helper, and the third finds none."""
-        with (mock.patch.object(devtools, "group_is_alive", side_effect=[True, True, False]) as looks, mock.patch.object(devtools.os, "killpg"),
-              mock.patch.object(devtools.time, "sleep") as pause):
+        with (
+            mock.patch.object(devtools, "group_is_alive", side_effect=[True, True, False]) as looks,
+            mock.patch.object(devtools.os, "killpg"),
+            mock.patch.object(devtools.time, "sleep") as pause,
+        ):
             devtools.stop_browser(mock.Mock(pid=1))
         self.assertEqual((looks.call_count, pause.call_count), (3, 2))
 
     def test_helpers_that_do_not_stop_are_reported(self):
         """The profile would still be in use."""
-        with (mock.patch.object(devtools, "group_is_alive", return_value=True), mock.patch.object(devtools.os, "killpg"),
-              mock.patch.object(devtools.time, "monotonic", side_effect=[0, 5, 11]), mock.patch.object(devtools.time, "sleep"),
-              self.assertRaisesRegex(RuntimeError, "helper processes did not stop")):
+        with (
+            mock.patch.object(devtools, "group_is_alive", return_value=True),
+            mock.patch.object(devtools.os, "killpg"),
+            mock.patch.object(devtools.time, "monotonic", side_effect=[0, 5, 11]),
+            mock.patch.object(devtools.time, "sleep"),
+            self.assertRaisesRegex(RuntimeError, "helper processes did not stop"),
+        ):
             devtools.stop_browser(mock.Mock(pid=1))
 
     def test_the_first_installed_browser_is_used(self):
@@ -115,7 +129,10 @@ class TestSession(unittest.TestCase):
         chrome = self.browser(CHROME)
         with mock.patch.object(devtools.shutil, "which", side_effect=lambda name: chrome if name == "chromium" else None):
             self.assertEqual(devtools.find_browser(), chrome)
-        with mock.patch.object(devtools.shutil, "which", return_value=None), mock.patch.object(devtools.Path, "is_file", return_value=False):
+        with (
+            mock.patch.object(devtools.shutil, "which", return_value=None),
+            mock.patch.object(devtools.Path, "is_file", return_value=False),
+        ):
             self.assertIsNone(devtools.find_browser())
 
 
@@ -177,9 +194,13 @@ class Recorder:
     def call(self, method, params):
         """Return what a healthy page would."""
         self.calls.append((method, params))
-        return {"location.href": {"result": {"value": "http://site/"}}, "document.readyState": {"result": {"value": "complete"}},
-                browser_audit.LAYOUT_JS: {"result": {"value": {"h1Count": 1}}}, browser_audit.SEARCH_JS: self.search,
-                browser_audit.ACCESSIBILITY_JS: self.scan}.get(params.get("expression"), {})
+        return {
+            "location.href": {"result": {"value": "http://site/"}},
+            "document.readyState": {"result": {"value": "complete"}},
+            browser_audit.LAYOUT_JS: {"result": {"value": {"h1Count": 1}}},
+            browser_audit.SEARCH_JS: self.search,
+            browser_audit.ACCESSIBILITY_JS: self.scan,
+        }.get(params.get("expression"), {})
 
 
 @mock.patch.object(browser_audit.time, "sleep", new=lambda _seconds: None)
@@ -190,12 +211,20 @@ class TestAudit(unittest.TestCase):
         """The phone view without scripts has no accessibility scan, since the scanner is a script."""
         browser = Recorder()
         views = browser_audit.inspect_route(browser, "http://site", "/tour/", "axe")
-        self.assertEqual({mode: sorted(view) for mode, view in views.items()},
-                         {"mobile": ["accessibility", "h1Count", "search"], "mobile_nojs": ["h1Count"], "desktop": ["accessibility", "h1Count"]})
+        self.assertEqual(
+            {mode: sorted(view) for mode, view in views.items()},
+            {"mobile": ["accessibility", "h1Count", "search"], "mobile_nojs": ["h1Count"], "desktop": ["accessibility", "h1Count"]},
+        )
         self.assertEqual(sorted(views["desktop"]["accessibility"]), ["dark", "light"])
         self.assertEqual([p["value"] for m, p in browser.calls if m == "Emulation.setScriptExecutionDisabled"], [False, True, False])
-        self.assertEqual([(p["width"], p["height"], p["deviceScaleFactor"], p["mobile"]) for m, p in browser.calls
-                          if m == "Emulation.setDeviceMetricsOverride"], [(390, 844, 1, True), (390, 844, 1, True), (1440, 900, 1, False)])
+        self.assertEqual(
+            [
+                (p["width"], p["height"], p["deviceScaleFactor"], p["mobile"])
+                for m, p in browser.calls
+                if m == "Emulation.setDeviceMetricsOverride"
+            ],
+            [(390, 844, 1, True), (390, 844, 1, True), (1440, 900, 1, False)],
+        )
 
     def test_failed_scans_and_searches_are_reported(self):
         """The page is named."""
@@ -230,8 +259,11 @@ class TestAudit(unittest.TestCase):
             with urllib.request.urlopen(origin + route, timeout=5) as reply:
                 return reply.read()
 
-        with (mock.patch.object(browser_audit, "find_browser", return_value="/chrome"), mock.patch.object(browser_audit, "inspect_route", inspect),
-              mock.patch.object(browser_audit, "headless_page", lambda _browser: contextlib.nullcontext())):
+        with (
+            mock.patch.object(browser_audit, "find_browser", return_value="/chrome"),
+            mock.patch.object(browser_audit, "inspect_route", inspect),
+            mock.patch.object(browser_audit, "headless_page", lambda _browser: contextlib.nullcontext()),
+        ):
             self.assertEqual(browser_audit.run_browser_checks(site, ["/"]), {"/": b"home"})
         with mock.patch.object(browser_audit, "find_browser", return_value=None):
             self.assertEqual(browser_audit.run_browser_checks(site, ["/"]), {})

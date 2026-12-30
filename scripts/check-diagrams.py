@@ -1,4 +1,5 @@
 """Check that every diagram follows DIAGRAM-STANDARD.md of the pinned standards."""
+
 import re
 from pathlib import Path
 
@@ -39,8 +40,11 @@ def main():
     """Check the pinned release, then every page."""
     if not re.fullmatch(r"v\d+\.\d+\.\d+\n[0-9a-f]{40}\n", (ROOT / ".standards-version").read_text()):
         raise SystemExit(".standards-version needs a release and its commit")
-    found = [f"{page}: {fault}" for page in pages()
-             for fault in faults((ROOT / page).read_text(), "fr" if page.parts[:2] == ("content", "fr") else "en")]
+    found = [
+        f"{page}: {fault}"
+        for page in pages()
+        for fault in faults((ROOT / page).read_text(), "fr" if page.parts[:2] == ("content", "fr") else "en")
+    ]
     if found:
         raise SystemExit("\n".join(found))
 

@@ -1,4 +1,5 @@
 """Check that the layout report fails for each fault, and only then."""
+
 import contextlib
 import io
 import json
@@ -9,10 +10,25 @@ from unittest import mock
 from support import folder, load, write
 
 AUDIT = load("check-readability-and-layout")
-GOOD = {"stableDeviceView": True, "usesSystemType": True, "frameAligned": True, "comparisonFits": True,
-        "horizontalOverflow": False, "mainCount": 1, "h1Count": 1, "bodyFontPx": 17, "lineHeightRatio": 1.6,
-        "secondaryBeforeMainCopy": False, "h1Visible": True, "leadVisible": True, "mainTextLen": 400,
-        "h1Top": 100, "h1Bottom": 200, "leadTop": 210, "leadBottom": 300}
+GOOD = {
+    "stableDeviceView": True,
+    "usesSystemType": True,
+    "frameAligned": True,
+    "comparisonFits": True,
+    "horizontalOverflow": False,
+    "mainCount": 1,
+    "h1Count": 1,
+    "bodyFontPx": 17,
+    "lineHeightRatio": 1.6,
+    "secondaryBeforeMainCopy": False,
+    "h1Visible": True,
+    "leadVisible": True,
+    "mainTextLen": 400,
+    "h1Top": 100,
+    "h1Bottom": 200,
+    "leadTop": 210,
+    "leadBottom": 300,
+}
 PAGE = '<html lang="{}"><body><main><h1>Start</h1><p>{}</p></main></body></html>'
 LONG = "You " + "see it and " * 8 + "stop."
 
@@ -41,17 +57,31 @@ class TestViews(unittest.TestCase):
 
     def test_each_bad_measurement_is_a_fault_in_every_view(self):
         """Change one measurement at a time."""
-        bad = {"stableDeviceView": False, "usesSystemType": False, "frameAligned": False, "comparisonFits": False,
-               "horizontalOverflow": True, "mainCount": 2, "h1Count": 0, "bodyFontPx": 15, "lineHeightRatio": 1.4,
-               "secondaryBeforeMainCopy": True, "h1Visible": False, "leadVisible": False, "mainTextLen": 39}
+        bad = {
+            "stableDeviceView": False,
+            "usesSystemType": False,
+            "frameAligned": False,
+            "comparisonFits": False,
+            "horizontalOverflow": True,
+            "mainCount": 2,
+            "h1Count": 0,
+            "bodyFontPx": 15,
+            "lineHeightRatio": 1.4,
+            "secondaryBeforeMainCopy": True,
+            "h1Visible": False,
+            "leadVisible": False,
+            "mainTextLen": 39,
+        }
         for name, value in bad.items():
             with self.subTest(measurement=name):
                 self.assertEqual(len(AUDIT.browser_failures(views(**{name: value}), "x")), 3)
 
     def test_the_first_phone_screen_holds_title_and_lead(self):
         """A desktop has no such limit."""
-        self.assertEqual([message for message, _source in AUDIT.browser_failures(views(leadBottom=845), "x")],
-                         ["mobile: lead-below-fold (y=210..845)", "mobile_nojs: lead-below-fold (y=210..845)"])
+        self.assertEqual(
+            [message for message, _source in AUDIT.browser_failures(views(leadBottom=845), "x")],
+            ["mobile: lead-below-fold (y=210..845)", "mobile_nojs: lead-below-fold (y=210..845)"],
+        )
 
     def test_only_whole_pixels_are_printed(self):
         """Anything else reads n/a."""
@@ -79,8 +109,11 @@ class TestReport(unittest.TestCase):
             return dict.fromkeys(routes, views()) if measured is None else measured
 
         out = io.StringIO()
-        with (mock.patch.object(AUDIT, "measure", measure), contextlib.redirect_stdout(out),
-              mock.patch.object(sys, "argv", ["check", "--public", str(self.site), *arguments])):
+        with (
+            mock.patch.object(AUDIT, "measure", measure),
+            contextlib.redirect_stdout(out),
+            mock.patch.object(sys, "argv", ["check", "--public", str(self.site), *arguments]),
+        ):
             code = AUDIT.main()
         return code, out.getvalue(), seen
 
