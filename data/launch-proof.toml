@@ -5,8 +5,8 @@
 [[statement]]
 id = "download"
 page = "release"
-en = "[Download from GitHub](https://github.com/beonux/beonux-iso/releases/latest)"
-fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-iso/releases/latest)"
+en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest)"
+fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest)"
 needs = "a published, signed image at this address (a preview release does not appear there), in both versions, each with its .sha256 and .sig file (beonux-core P0.7)"
 
 [[statement]]
@@ -180,6 +180,13 @@ needs = "a person installs, tries, keeps and undoes a real new version from Syst
 [[statement]]
 id = "wallpapers"
 page = "tour"
-en = "Four photographs come with Beonux, each with a day and a night version. Switch, and the picture changes with the light."
-fr = "Quatre photos accompagnent Beonux, chacune en version jour et en version nuit. Changez de mode, et l’image suit la lumière."
-needs = "the final image: the four photographs on the desktop, each changing with the light and dark mode (both sides were seen on test image 0.0.1-dev.177)"
+en = "Six wallpapers come with Beonux, each with a day and a night version. Switch, and the picture changes with the light."
+fr = "Six fonds d’écran accompagnent Beonux, chacun en version jour et en version nuit. Changez de mode, et l’image suit la lumière."
+needs = "the final image: the six wallpapers on the desktop, each changing with the light and dark mode (four of them were seen on test image 0.0.1-dev.177)"
+
+[[statement]]
+id = "news"
+page = "news"
+en = "Beonux 0.0.1 is here"
+fr = "Beonux 0.0.1 est là"
+needs = "the released image, the date of the release added to this post in both languages, and the owner's word that they have read the post"

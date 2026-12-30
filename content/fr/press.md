@@ -79,7 +79,7 @@ chapter_cta: "Découvrir le projet"
 <tr><th scope="row">Prix</th><td>Gratuit</td></tr>
 <tr><th scope="row">Version</th><td>0.0.1, nommée Prodigy</td></tr>
 <tr><th scope="row">Auteur</th><td><a href="https://sebastienrousseau.com/">Sebastien Rousseau</a>, qui assure la maintenance du projet</td></tr>
-<tr><th scope="row">Licence</th><td>MIT ou Apache-2.0 pour notre propre code. Les icônes sont à nous, tous droits réservés. Les polices et les logiciels inclus gardent leurs licences.</td></tr>
+<tr><th scope="row">Licence</th><td>MIT ou Apache-2.0 pour notre propre code. Le gestionnaire de fenêtres et Aperçu sont sous GPL 3.0 ou ultérieure. Les icônes sont à nous, tous droits réservés. Les polices et les logiciels inclus gardent leurs licences.</td></tr>
 <tr><th scope="row">Bases</th><td>Les paquets d’Arch Linux, le noyau de CachyOS et notre gestionnaire de fenêtres, dont la rangée défilante suit <a href="https://github.com/niri-wm/niri">niri</a></td></tr>
 <tr><th scope="row">Durée de suivi</th><td>Pas encore fixée</td></tr>
 <tr><th scope="row">Contact presse</th><td><a href="mailto:press@beonux.com">press@beonux.com</a></td></tr>

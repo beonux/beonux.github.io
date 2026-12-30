@@ -102,7 +102,7 @@ Une phrase claire suffit pour commencer. GitHub ouvre un brouillon à relire ava
 
 Les meilleurs messages ressemblent à ceci : « Le casque fonctionne avant la veille. Au réveil, le son sort des enceintes du portable. »
 
-Ajoutez le modèle de l’ordinateur, la version et les étapes suivies. Retirez vos données personnelles des journaux. Le bureau a [son dépôt](https://github.com/beonux/beonux-shell/issues), l’installation a [le sien](https://github.com/beonux/beonux-iso/issues).
+Ajoutez le modèle de l’ordinateur, la version et les étapes suivies. Retirez vos données personnelles des journaux. Le bureau a [son dépôt](https://github.com/beonux/beonux-shell/issues), l’installation a [le sien](https://github.com/beonux/beonux-core/issues).
 
 Pour proposer un partenariat, un prêt de matériel ou un financement, écrivez à [press@beonux.com](mailto:press@beonux.com). La [page presse](/fr/press/) donne l’essentiel.
 

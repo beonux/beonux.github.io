@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release, code name Prodigy.
+- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
+- Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
 - Open with a real row of windows that carries on past the screen, in place of the laptop picture.
@@ -72,3 +74,9 @@ All notable changes to this project will be documented in this file.
 - Name the eleven photographers on the press page, with a link in every footer.
 - Keep the moving picture of the opening, the films and the captures whole in every window, from a large display to a small phone. A check measures it.
 - Keep every word whole and every button in reach on a 320-pixel phone, and check it on each page.
+- Hold the header, title and computers of the opening in the same place on every Beonux site. A check measures it.
+- Compare every shortcut on the pages with the keys of the desktop, on each build and on GitHub.
+- Say that Beonux should run on Intel Macs and that nobody has tried one yet, that six wallpapers come with it, and that the weather follows the time zone.
+- Send readers to beonux-core for downloads and installation issues.
+- Name the GPL parts, the window manager and Preview, in the licence row of the press page.
+- Tell the news of each version on a page of its own, in English and French, with a link above the title of the homepage.

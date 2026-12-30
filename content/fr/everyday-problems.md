@@ -147,7 +147,7 @@ Vous choisissez les applis à ajouter. Nous n’avons pas encore mesuré l’aut
 
 ### Des fichiers introuvables
 
-Le lanceur ouvre vos applis tout de suite. Il ne trouve vos fichiers qu’après votre accord dans les Réglages Système, et cela doit devenir plus simple.
+Le lanceur ouvre vos applis tout de suite. Il ne trouve vos fichiers qu’après votre accord dans Paramètres système, et cela doit devenir plus simple.
 
 ### Le téléphone et les autres appareils
 

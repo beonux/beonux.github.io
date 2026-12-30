@@ -16,6 +16,7 @@ check: build
 	@python3 scripts/check_names.py
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-claims.py
+	@python3 scripts/check_keys.py
 	@python3 scripts/check-launch-proof.py
 	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html

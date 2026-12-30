@@ -79,7 +79,7 @@ chapter_cta: "Explore the project"
 <tr><th scope="row">Price</th><td>Free</td></tr>
 <tr><th scope="row">Version</th><td>0.0.1, named Prodigy</td></tr>
 <tr><th scope="row">Maker</th><td><a href="https://sebastienrousseau.com/">Sebastien Rousseau</a>, who maintains the project</td></tr>
-<tr><th scope="row">Licence</th><td>MIT or Apache-2.0 for our own code. The icons are ours, all rights reserved. Fonts and bundled software keep their own licences.</td></tr>
+<tr><th scope="row">Licence</th><td>MIT or Apache-2.0 for our own code. The window manager and Preview are under GPL 3.0 or later. The icons are ours, all rights reserved. Fonts and bundled software keep their own licences.</td></tr>
 <tr><th scope="row">Built on</th><td>Arch Linux packages, the CachyOS kernel and our own window manager, whose scrolling row follows <a href="https://github.com/niri-wm/niri">niri</a></td></tr>
 <tr><th scope="row">Support period</th><td>Not set yet</td></tr>
 <tr><th scope="row">Press contact</th><td><a href="mailto:press@beonux.com">press@beonux.com</a></td></tr>

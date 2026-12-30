@@ -6,7 +6,11 @@
 body:has(.prologue) .site-header:not(.over-content), .site-header.on-stage { background: var(--bg-soft); border-color: transparent; }
 .prologue-copy { display: grid; justify-items: center; gap: .6rem; padding-inline: 1.25rem; text-align: center; }
 main .edition-frame.home-story .prologue h1 { margin: 0; max-width: 18ch; font: 600 clamp(2.75rem, min(6.4vw, 10svh), 6rem)/1.02 var(--font-title); letter-spacing: -.045em; color: var(--ink); text-wrap: balance; }
-.prologue .name { display: block; margin-bottom: .6rem; font: 600 clamp(1.25rem, 1.7vw, 1.6rem)/1.3 var(--font-display); letter-spacing: -.01em; }
+main .prologue-copy p.name { max-width: none; margin: 0; padding: 0; color: var(--ink); font: 600 clamp(1.25rem, 1.7vw, 1.6rem)/1.3 var(--font-display); letter-spacing: -.01em; }
+.prologue .name a { padding-block: .75rem; color: inherit; text-decoration: none; }
+.prologue .name a span { margin-inline-start: .4em; color: var(--accent); font-weight: 500; }
+.prologue .name a span::after { content: " \203A" / ""; }
+.prologue .name a:hover span { text-decoration: underline; text-underline-offset: .2em; }
 @media (min-width: 50.001rem) { main .edition-frame.home-story .prologue h1 { max-width: none; } }
 main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: var(--font-sans); letter-spacing: 0; margin: .35rem 0 0; max-width: 44ch; font-size: clamp(1.0625rem, 1.35vw, 1.35rem); line-height: 1.45; color: var(--ink-soft); text-wrap: balance; }
 .prologue .intro-actions { justify-content: center; margin-top: .6rem; }

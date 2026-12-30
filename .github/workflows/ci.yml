@@ -31,6 +31,10 @@ jobs:
         run: make lint
       - name: Check README structure and links
         run: python3 scripts/check-readme.py
+      - name: Compare our shortcuts with the keys of the desktop
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
+          python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
       - name: Validate ssg.toml & content pages
         run: |
           python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'

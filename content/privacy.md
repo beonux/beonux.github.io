@@ -125,7 +125,7 @@ This page is about the website. The desktop goes online too.
 - **Clock:** it asks Cloudflare and two public time services, in Germany and Sweden.
 - **Website names:** your router looks up their addresses. For encrypted lookups at Cloudflare, turn on Private lookups in System Settings. Turn it off for a hotel’s Wi-Fi sign-in page.
 - **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so.
-- **Weather:** it comes from Open-Meteo, for London until you choose your place. Finding your place on the map uses other services.
+- **Weather:** it comes from Open-Meteo, for the city of your time zone or the place you choose. Finding your place on the map uses other services.
 - **Music:** the player card can fetch cover pictures from Apple Music, iTunes and YouTube.
 - **Apps:** Bazaar gets them, and their pictures, from Flathub. It also contacts its own site, usebazaar.org. Each app makes its own connections.
 
