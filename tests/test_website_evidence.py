@@ -35,7 +35,7 @@ def report(route, **changes):
     seo = {"score": 1, "auditRefs": [{"id": "title", "weight": 1}, {"id": "hidden", "weight": 0}, {"id": "absent", "weight": 1}, {"id": "good", "weight": 1}]}
     return {"configSettings": {"formFactor": "mobile"}, "finalDisplayedUrl": address, "requestedUrl": address, "audits": audits,
             "lighthouseVersion": "13", "categories": {"performance": {"score": .99}, "accessibility": {"score": 1},
-                                                      "best-practices": {"score": 1}, "seo": seo}} | changes
+                                                      "best-practices": {"score": 1, "auditRefs": []}, "seo": seo}} | changes
 
 
 class SmallSite(unittest.TestCase):
@@ -119,7 +119,23 @@ class TestLighthouse(unittest.TestCase):
     def test_scores_and_timings_are_kept(self):
         """Timings are rounded up. A failed search check counts only when it has weight."""
         self.assertEqual(self.read(), {"/fr/": [{"version": "13", "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100,
-                                                "lcpMs": 1901, "clsMillionths": 21000, "blockingMs": 0, "failedSeoAudits": ["title"]}]})
+                                                "lcpMs": 1901, "clsMillionths": 21000, "blockingMs": 0, "failedSeoAudits": ["title"], "awaitedPictures": []}]})
+
+    def test_only_a_planned_picture_excuses_a_console_error(self):
+        """One other address, one other message or one other fault, and the page has no excuse."""
+        name = evidence.PLANNED.read_text().split()[0]
+        gone = "Failed to load resource: the server responded with a status of 404 ()"
+        def awaited(address, message=gone, fault="errors-in-console"):
+            """Read a run with two console errors, of which the first is always a planned picture."""
+            items = [{"sourceLocation": {"url": url}, "description": text} for url, text in ((evidence.BASE + name, gone), (address, message))]
+            sample = report("/fr/")
+            sample["audits"] |= {"errors-in-console": {"score": 0, "details": {"items": items}}, "doctype": {"score": 0}}
+            sample["categories"]["best-practices"] = {"score": .96, "auditRefs": [{"id": fault, "weight": 1}]}
+            return self.read(**{key: sample[key] for key in ("audits", "categories")})["/fr/"][0]["awaitedPictures"]
+        self.assertEqual(awaited(evidence.BASE + name), [name])
+        self.assertEqual(awaited(evidence.BASE + "home/other-0.0.1.webp"), [])
+        self.assertEqual(awaited(evidence.BASE + name, "Refused to load"), [])
+        self.assertEqual(awaited(evidence.BASE + name, fault="doctype"), [])
 
     def test_a_run_of_another_page_or_device_is_refused(self):
         """Errors, desktops, other hosts and redirects are not measurements of this page."""

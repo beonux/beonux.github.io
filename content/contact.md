@@ -87,9 +87,9 @@ One clear line is enough to begin. GitHub opens a draft for you to read before a
 <p class="tagline">Three addresses, depending on your question.</p>
 
 - **Questions and help:** `contact@beonux.com`
-- **Press and reviewers:** `press@beonux.com` ([Press resources](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9))
-- **Security Reports:** `security@beonux.com` ([Report a security problem in private](https://github.com/beonux/beonux-core/security/advisories/new))
-- **Handbook and code:** [Project handbook](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc) · [github.com/beonux](https://github.com/beonux)
+- **Press and reviewers:** `press@beonux.com`. The texts and pictures are in the [press kit](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9).
+- **Security problems:** `security@beonux.com`. You can also send a [private report](https://github.com/beonux/beonux-core/security/advisories/new) on GitHub.
+- **Handbook and code:** read the [handbook](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc), or see on [GitHub](https://github.com/beonux) how Beonux is made.
 
 </div>
 </section>

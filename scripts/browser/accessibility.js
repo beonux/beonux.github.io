@@ -22,7 +22,7 @@
     return backing(element.parentElement);
   }
   const gallery = [];
-  for (const label of document.querySelectorAll('.detail-card figcaption > :is(h4,p)')) {
+  for (const label of document.querySelectorAll('.detail-card figcaption > :is(h3,p)')) {
     label.scrollIntoView({behavior:'instant',block:'center',inline:'center'});
     await new Promise(requestAnimationFrame);
     const rect = label.getBoundingClientRect();

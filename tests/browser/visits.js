@@ -184,6 +184,8 @@ window.visits = (() => {
     must(followed === first, 'Enter does not open the first result');
     key(field, 'Escape');
     must(!box.open && document.activeElement === button, 'Escape does not close the search and return');
+    // The browser reports the closing a moment later, so wait for what it does.
+    await until(() => !field.value && document.activeElement === button, 'closing does not empty the search');
     key(document, 'k', {metaKey: true});
     must(box.open, 'the shortcut does not open the search');
     key(document, 'k', {ctrlKey: true});

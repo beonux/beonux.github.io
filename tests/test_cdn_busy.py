@@ -1,9 +1,9 @@
 """The picture check waits when cloudcdn.pro asks it to, and still reports a file it never gets."""
 import contextlib
 import email.message
-import tempfile
 import importlib.util
 import io
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock

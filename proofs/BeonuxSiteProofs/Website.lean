@@ -117,10 +117,13 @@ structure LabSample where
   clsMillionths : Nat
   blockingMs : Nat
   failedSeoAudits : List String
+  awaitedPictures : List String
   deriving Repr
 
+/-- Pictures planned for launch day are the one accepted cause of a lower best-practices score. A release
+cannot use this: pages.yml stops a push to main, and every deployment, while a picture is missing. -/
 def LabSample.withinBudget (s : LabSample) (route : String) : Bool :=
-  s.version == "13.9.0" && s.performance ≥ 95 && s.accessibility == 100 && s.bestPractices == 100 &&
+  s.version == "13.9.0" && s.performance ≥ 95 && s.accessibility == 100 && (s.bestPractices == 100 || !s.awaitedPictures.isEmpty) &&
   0 < s.lcpMs && s.lcpMs ≤ 2500 && s.clsMillionths ≤ 100000 && s.blockingMs ≤ 200 &&
   (if discoverable route then s.seo == 100 && s.failedSeoAudits.isEmpty
    else s.failedSeoAudits == ["is-crawlable"])
@@ -259,7 +262,7 @@ def Page.accessOK (p : Page) : Bool :=
   p.access.map (·.mode) == ["mobile-light", "mobile-dark", "desktop-light", "desktop-dark"] &&
   p.access.all AccessibilitySample.clean &&
   p.access.all fun sample =>
-    sample.gallery.length == (if p.route == "/" || p.route == "/fr/" then 8 else 0) &&
+    sample.gallery.length == (if p.route == "/" || p.route == "/fr/" then 14 else 0) &&
     sample.gallery.all fun label => label.visible && label.contrastMilli ≥ 4500
 
 /-- Two of the three runs must reach 99. Pages with a large picture sit between 99 and 100 on a

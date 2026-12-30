@@ -87,9 +87,9 @@ Une phrase claire suffit pour commencer. GitHub ouvre un brouillon à relire ava
 <p class="tagline">Trois adresses, selon votre question.</p>
 
 - **Questions et aide :** `contact@beonux.com`
-- **Presse et testeurs :** `press@beonux.com` ([Dossier de presse](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9))
-- **Sécurité :** `security@beonux.com` ([Signaler une faille en privé](https://github.com/beonux/beonux-core/security/advisories/new))
-- **Manuel et code :** [Manuel du projet](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc) · [github.com/beonux](https://github.com/beonux)
+- **Presse et testeurs :** `press@beonux.com`. Les textes et les images sont dans le [dossier de presse](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c60da06d5adba9d24b2fe9).
+- **Sécurité :** `security@beonux.com`. Vous pouvez aussi envoyer un [rapport privé](https://github.com/beonux/beonux-core/security/advisories/new) sur GitHub.
+- **Manuel et code :** lisez le [manuel](https://github.com/beonux/beonux-wiki/tree/e437f68e4cd03942930b6d19937a617afef672dc), ou voyez sur [GitHub](https://github.com/beonux) comment Beonux est fait.
 
 </div>
 </section>
