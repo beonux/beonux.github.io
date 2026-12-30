@@ -259,7 +259,7 @@ def Page.accessOK (p : Page) : Bool :=
   p.access.map (·.mode) == ["mobile-light", "mobile-dark", "desktop-light", "desktop-dark"] &&
   p.access.all AccessibilitySample.clean &&
   p.access.all fun sample =>
-    sample.gallery.length == (if p.route == "/" || p.route == "/fr/" then 8 else 0) &&
+    sample.gallery.length == (if p.route == "/" || p.route == "/fr/" then 14 else 0) &&
     sample.gallery.all fun label => label.visible && label.contrastMilli ≥ 4500
 
 /-- Two of the three runs must reach 99. Pages with a large picture sit between 99 and 100 on a

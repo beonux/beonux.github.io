@@ -70,6 +70,46 @@ class TestReader(unittest.TestCase):
         self.assertEqual(contract.reader_facts(main_of(f"<article><nav>{block}</nav></article>"))["linkHeavy"], [])
 
 
+class TestBuiltPages(unittest.TestCase):
+    """Hold the built pages to the reading rules of proofs/BeonuxSiteProofs/Website.lean, before Lean does."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Read every page that has a main landmark."""
+        roots = {path.parent.relative_to(ROOT / "public").as_posix(): contract.Tree(path.read_text()).root
+                 for path in sorted((ROOT / "public").rglob("index.html"))}
+        cls.pages = {name: root for name, root in roots.items() if root.find("main")}
+
+    def test_reading_mode_keeps_every_page_whole(self):
+        """One article holds all prose, and nothing in it is hidden or mostly links."""
+        self.assertGreater(len(self.pages), 30)
+        for name, root in self.pages.items():
+            facts = contract.reader_facts(root.find("main")[0])
+            with self.subTest(page=name):
+                self.assertEqual([facts[key] for key in ("articles", "outsideWords", "linkHeavy", "hiddenProse")], [1, 0, [], []])
+
+    def test_every_built_picture_has_a_description(self):
+        """An empty one counts as missing."""
+        self.assertEqual({name: sources for name, root in self.pages.items()
+                          if (sources := [i.attributes.get("src") for i in root.find("img") if not i.attributes.get("alt")])}, {})
+
+    def test_section_names_stay_short(self):
+        """A name has one to eight words, and its tagline one to fourteen in at most three beats."""
+        for name, root in self.pages.items():
+            for part in contract.story_sections(root.find("main")[0]):
+                with self.subTest(page=name, section=part["name"]):
+                    self.assertTrue(1 <= part["nameWords"] <= 8 and 1 <= part["taglineWords"] <= 14 and 1 <= part["beats"] <= 3)
+
+    def test_the_contrast_check_finds_every_gallery_label(self):
+        """The number that Lean expects is the number of headings and texts under the pictures."""
+        expected = re.search(r'route == "/fr/" then (\d+) else 0', (ROOT / "proofs/BeonuxSiteProofs/Website.lean").read_text())
+        for name in (".", "fr"):
+            cards = [node for node in self.pages[name].find("figure") if "detail-card" in node.classes()]
+            labels = [child for card in cards for child in card.find("figcaption")[0].children
+                      if isinstance(child, contract.Node) and child.tag in ("h3", "p")]
+            self.assertEqual(len(labels), int(expected[1]), name)
+
+
 class TestVoice(unittest.TestCase):
     """Measure section names and taglines."""
 
