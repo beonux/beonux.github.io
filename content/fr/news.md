@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/fr/"
 base_path: "/"
 site_path: "/"
-share_alt: "Les thèmes Dusk et Porcelain dans les réglages du bureau Beonux"
+share_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 site_url: "https://beonux.com/"
 en_current: ""
 fr_current: " aria-current=\"true\""
@@ -85,7 +85,7 @@ Beonux n’a pas de compte en ligne. Vos fichiers restent dans des dossiers ordi
 
 Il travaille sur votre ordinateur, et vous décidez de ce qu’il peut lire.
 
-<figure class="capture"><img src="https://cloudcdn.pro/beonux/v1/images/tour/light-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/tour/light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/tour/light-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/tour/light-2560-0.0.1.webp 2560w" sizes="(max-width: 900px) 94vw, min(90vw, 1040px)" width="3840" height="2160" alt="Le bureau clair Porcelain" loading="lazy" decoding="async"></figure>
+<figure class="capture"><img src="https://cloudcdn.pro/beonux/v1/images/system/desktop-light-fr-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/desktop-light-fr-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/desktop-light-fr-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/desktop-light-fr-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1040px)" width="3456" height="2160" alt="Le bureau clair Porcelain" loading="lazy" decoding="async"></figure>
 
 </div>
 </section>

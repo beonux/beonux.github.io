@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/"
 base_path: "/"
 site_path: "/"
-share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
+share_alt: "A laptop and a larger display side by side, both running Beonux"
 site_url: "https://beonux.com/"
 en_current: " aria-current=\"true\""
 fr_current: ""
@@ -183,7 +183,7 @@ If something doesn’t work, [tell us](/contact/). If you want to leave, see [ho
 
 The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) list every test of this version, with the ones still open.
 
-The [5K captures](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) come from a running desktop. The moving windows on the homepage and in the tour film are drawn, with sample content.
+The windows on the homepage and in the film are real pictures of Beonux. The film moves them.
 
 </div>
 </section>

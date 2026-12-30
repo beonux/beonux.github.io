@@ -1,21 +1,15 @@
-# Homepage photo sources
+# Homepage picture sources
 
-The photos in the homepage windows and in `holiday.mp4` are CC0 1.0: the authors gave up their rights worldwide.
-Each was published on Unsplash before it left CC0 in June 2017, and its Wikimedia Commons page keeps an archived copy as proof.
-No credit is required. We give it on the press page, under Photo credits: change both together. `holiday.mp4` is our own film, made from four of these photos.
+The windows here and in `images/system/` are pictures of a running Beonux, taken by the job `test-pictures` of
+[beonux-core](https://github.com/beonux/beonux-core). They were cut out and scaled. Nothing inside a window was changed.
+The laptop, the display and the alerts at the start of the film are drawn. They show no real model and no real app.
 
-| Photo | Author | Used in |
-| :--- | :--- | :--- |
-| [Cappadocia, Turkey, 2015-06-09 (Unsplash)](https://commons.wikimedia.org/wiki/File:Cappadocia,_Turkey,_2015-06-09_%28Unsplash%29.jpg) | Daniela Cuevas danielacuevas | browser page, film |
-| [Vincent Guth 2016 (Unsplash)](https://commons.wikimedia.org/wiki/File:Vincent_Guth_2016_%28Unsplash%29.jpg) | Vincent Guth vingtcent | film |
-| [Hot air balloon in mountains (Unsplash)](https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_mountains_%28Unsplash%29.jpg) | Thomas Kelley thkelley | film |
-| [Hot air balloon (Unsplash)](https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg) | Sebastien Gabriel sgabriel | browser page, film |
-| [Desert Dunes (Unsplash)](https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg) | Joe Mania joemania | browser page |
-| [Solo Adventures in the Desert (Unsplash)](https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg) | Elaine Casap ecasap | browser page |
+The pictures in the windows are the six Beonux wallpapers: boat, jetty, peacock, peak, balloon and golden light.
+Golden light is our own drawing. The other five are photos, CC0 1.0: the photographers gave up their rights worldwide.
+Their names, sources and proofs are in
+[beonux-wallpapers](https://github.com/beonux/beonux-wallpapers/blob/main/data/wallpapers.toml).
+No credit is required. We give it on the press page, under Photo credits: change both together.
+`holiday.mp4` and the film in Video Player are our own: a slow move over the boat.
 
-The six pictures in the Photos window are the Beonux wallpapers: boat, jetty, peacock, peak, balloon and golden light.
-Their sources and proofs are in [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers/blob/feat/v0.0.1/data/wallpapers.toml). They are CC0 1.0 too.
-The dark window shows the dark wallpapers, the light window the light ones.
-
-The people in these photos are seen from behind or in outline: nobody can be recognised.
+The person in the boat is seen from behind and cannot be recognised.
 CC0 covers the photographer's rights only, not those of the people shown, so keep to that when a photo is replaced.

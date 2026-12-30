@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/fr/"
 base_path: "/"
 site_path: "/"
-share_alt: "Les thèmes Dusk et Porcelain dans les réglages du bureau Beonux"
+share_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 site_url: "https://beonux.com/"
 en_current: ""
 fr_current: " aria-current=\"true\""
@@ -183,7 +183,7 @@ Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voye
 
 La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) montre chaque test de cette version, et ceux qui restent ouverts.
 
-Les [captures 5K](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) viennent d’un bureau en marche. Les fenêtres animées de l’accueil et du film de la visite sont dessinées, avec des contenus d’exemple.
+Les fenêtres de l’accueil et du film sont de vraies images de Beonux. Le film les anime.
 
 </div>
 </section>

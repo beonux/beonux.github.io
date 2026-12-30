@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/"
 base_path: "/"
 site_path: "/"
-share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
+share_alt: "A laptop and a larger display side by side, both running Beonux"
 site_url: "https://beonux.com/"
 en_current: " aria-current=\"true\""
 fr_current: ""
@@ -85,7 +85,7 @@ Beonux has no online account. Your files stay in ordinary folders on your own dr
 
 It works on your computer, and you decide what it may read.
 
-<figure class="capture"><img src="https://cloudcdn.pro/beonux/v1/images/tour/light-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/tour/light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/tour/light-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/tour/light-2560-0.0.1.webp 2560w" sizes="(max-width: 900px) 94vw, min(90vw, 1040px)" width="3840" height="2160" alt="The light Porcelain desktop" loading="lazy" decoding="async"></figure>
+<figure class="capture"><img src="https://cloudcdn.pro/beonux/v1/images/system/desktop-light-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/desktop-light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/desktop-light-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/desktop-light-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1040px)" width="3456" height="2160" alt="The light Porcelain desktop" loading="lazy" decoding="async"></figure>
 
 </div>
 </section>

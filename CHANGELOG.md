@@ -22,7 +22,7 @@ All notable changes to this project will be documented in this file.
 - Show the fingerprint of our public key on the release page, and say that there is no version for Macs with an Apple chip today.
 - Name the pictures planned for launch day in the picture check, and publish nothing until all are there.
 - Describe every picture, keep whole pages in reading modes, and measure the contrast of every gallery text.
-- Show what windows side by side are for with a trip on a Beonux desktop: a checklist, flight results and a hotel booking.
+- Show pictures of the real desktop everywhere: in the opening, the film, the tour and “Your windows”. No window is drawn any more.
 - Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.

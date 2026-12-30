@@ -37,7 +37,9 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 3. After the first production deployment, add a proxied A record to 192.0.2.1 for `wiki` and one for `media`. The Worker answers in its place. While the temporary rule is on, both names still go to the personal site.
 4. Check that `https://wiki.beonux.com/no-such-page/` and `https://media.beonux.com/fr/no-such-page/` answer 404 in the right language.
 
-Both show the 41 pictures and films of the homepage row, which wait for the signed image: `make live-pictures` stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
+The README shows the picture of the old desktop until launch day. Change it to `home/share-0.0.1.jpg` once that file is live.
+
+Both show the pictures and films that `data/launch-images.txt` names, which wait for the signed image: `make live-pictures` stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
 
 ## On launch day
 

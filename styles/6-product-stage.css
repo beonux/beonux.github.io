@@ -17,13 +17,13 @@
 .choice-input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* A single stationary stage anchors the transparent chassis and all three screens. */
 .machine-photo {
-  position: relative; isolation: isolate; width: 100%; aspect-ratio: 2152 / 1224;
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 2172 / 1380;
   order: -1; overflow: hidden; margin-bottom: .618rem;
 }
 .device-product { position: absolute; inset: 0; transform-origin: 50% 45%; }
-.machine-photo .air-cutout { display: block; width: 100%; height: 100%; }
+.machine-photo .air-cutout { width: 100%; height: 100%; }
 .display-shot {
-  position: absolute; left: 6.366%; top: 2.3693%; width: 87.2677%; height: 86.2745%;
+  position: absolute; left: 7.182%; top: 3.478%; width: 85.635%; height: 84.275%;
   cursor: zoom-in; visibility: hidden; opacity: 0; pointer-events: none;
 }
 .display-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }

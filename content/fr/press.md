@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/fr/"
 base_path: "/"
 site_path: "/"
-share_alt: "Les thèmes Dusk et Porcelain dans les réglages du bureau Beonux"
+share_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 site_url: "https://beonux.com/"
 en_current: ""
 fr_current: " aria-current=\"true\""
@@ -95,7 +95,7 @@ chapter_cta: "Découvrir le projet"
 
 <p class="tagline">De vraies captures, en taille réelle.</p>
 
-Les captures en taille réelle montrent Beonux en marche. Les fenêtres animées de l’accueil et du film de la visite sont dessinées : publiez plutôt les captures. Commencez par la [visite](/fr/tour/) ou la [démo 4K](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif).
+Les fenêtres de l’accueil et du film sont de vraies images de Beonux. Le film les anime : publiez plutôt les captures. Commencez par la [visite](/fr/tour/).
 
 Le [code source](https://github.com/beonux) est public, de l’image système aux icônes. Vous pouvez aussi lire [comment nous avons fait les captures](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md).
 
@@ -162,11 +162,11 @@ Le [dossier de presse](https://github.com/beonux/beonux-press/tree/c9e8360d19769
 
 <p class="tagline">Comment nous avons fait les images et les guides.</p>
 
-Les six captures de 5 120 × 2 880 pixels proviennent d’une session Linux arm64 avec rendu logiciel. Le lanceur affichait des entrées de démonstration. La session ne disposait ni de réseau ni de périphérique audio.
+Les captures viennent d’une image finie de Beonux, démarrée dans un ordinateur virtuel. Chacune montre tout l’écran, en 3 456 × 2 160 pixels. Les photos, les morceaux et les notes sont des exemples.
 
-Les fenêtres animées de l’accueil et du film de la visite sont dessinées. Elles contiennent des textes d’exemple, et des photos et un film que chacun peut réutiliser. Le portable et l’écran sont dessinés aussi, et ne représentent aucun modèle réel.
+Les fenêtres de l’accueil et du film sont de vraies images de Beonux. Le film les anime. Chacun peut réutiliser leurs photos. Le portable et l’écran sont dessinés, et ne représentent aucun modèle réel.
 
-Ces vues montrent les commandes du bureau. Pour savoir si le Wi-Fi ou le son fonctionne sur votre ordinateur, consultez le [guide d’essai USB](/fr/live-usb/). Le [protocole de capture](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) détaille le matériel virtuel et le rendu.
+Ces vues montrent les commandes du bureau. Pour savoir si le Wi-Fi ou le son fonctionne sur votre ordinateur, consultez le [guide d’essai USB](/fr/live-usb/).
 
 [Sebastien Rousseau](https://sebastienrousseau.com/) assure la maintenance du projet. La rédaction de ces guides a bénéficié d’une aide par IA.
 
@@ -178,7 +178,7 @@ Ces vues montrent les commandes du bureau. Pour savoir si le Wi-Fi ou le son fon
 
 <p class="tagline">Merci aux photographes.</p>
 
-Onze photographes ont offert à tous les photos de ce site. La licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), ne demande aucune mention. Nous les nommons parce que ce travail est le leur.
+Cinq photographes ont offert à tous les photos de ce site. La licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), ne demande aucune mention. Nous les nommons parce que ce travail est le leur.
 
 <table>
 <caption>Qui a pris les photos</caption>
@@ -189,12 +189,6 @@ Onze photographes ont offert à tous les photos de ce site. La licence, [CC0](ht
 <tr><th scope="row"><a href="https://unsplash.com/@hannes_wolf">Hannes Wolf</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Peacocking_%28Unsplash%29.jpg" lang="en">Peacocking</a></td><td>Fond d’écran : Paon</td></tr>
 <tr><th scope="row"><a href="https://unsplash.com/@brisch27">Brigitta Schneiter</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Morning_mood_1_%28Unsplash%29.jpg" lang="en">Morning mood</a></td><td>Fond d’écran : Sommet</td></tr>
 <tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/" lang="en">Blue umbrella parachute</a></td><td>Fond d’écran : Ballon</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@danielacuevas">Daniela Cuevas</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Cappadocia,_Turkey,_2015-06-09_%28Unsplash%29.jpg" lang="en">Cappadocia</a></td><td>Fenêtre du navigateur et film</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@vingtcent">Vincent Guth</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Vincent_Guth_2016_%28Unsplash%29.jpg" lang="en">Vincent Guth 2016</a></td><td>Film du lecteur vidéo</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@thkelley">Thomas Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_mountains_%28Unsplash%29.jpg" lang="en">Hot air balloon in mountains</a></td><td>Film du lecteur vidéo</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@sgabriel">Sebastien Gabriel</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg" lang="en">Hot air balloon</a></td><td>Fenêtre du navigateur et film</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@joemania">Joe Mania</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg" lang="en">Desert Dunes</a></td><td>Fenêtre du navigateur</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@ecasap">Elaine Casap</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg" lang="en">Solo Adventures in the Desert</a></td><td>Fenêtre du navigateur</td></tr>
 </tbody>
 </table>
 

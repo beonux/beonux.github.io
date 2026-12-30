@@ -93,7 +93,7 @@ main .edition-frame.home-story .reel-card h3 { margin: 0; max-width: 18ch; font:
 @media (min-width: 50.001rem) { main .edition-frame.home-story .card-row h3 { max-width: none; } .card-row p { max-width: none; } }
 .card-find { background: #0b0b12; }
 .card-find > img { right: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.5); transform-origin: 50% 20%; translate: 0 34%; mask-image: linear-gradient(transparent 6%, #000 24%); }
-.card-quiet > img { left: 50%; bottom: 9%; width: min(82%, 56rem); translate: -50%; border-radius: 1.25rem; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .5); }
+.card-quiet > img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; mask-image: linear-gradient(90deg, transparent 8%, #000 72%); }
 .card-words { display: grid; align-content: end; background: linear-gradient(140deg, #3b3a8f, #17162b 62%, #0c0c14); }
 main .edition-frame.home-story .card-words h3 { max-width: 14ch; font-size: clamp(2.618rem, 7.6cqi, 6.854rem); }
 main .edition-frame.home-story .card-private h3 { max-width: none; font-size: clamp(2.058rem, 5.6cqi, 5.388rem); }
@@ -132,8 +132,8 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
   .machines { width: min(94cqw, 187.5cqh); }
   .reel-card { height: min(34rem, 100svh - 5rem); }
   .card-row > img { width: 583%; left: -128%; }
-  .card-find > img { transform: none; translate: 0 34%; object-position: 31% 50%; }
-  .card-quiet > img { width: 150%; left: 6%; translate: 0; bottom: 12%; }
+  .card-find > img { height: 84%; transform: none; translate: 0 26%; }
+  .card-quiet > img { inset: auto 0 0 auto; width: 210%; height: auto; mask-image: linear-gradient(transparent, #000 24%); }
 }
 /* A phone on its side: words on the left, computers on the right. */
 @media (max-height: 30rem) and (min-width: 35rem) {

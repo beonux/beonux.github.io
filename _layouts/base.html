@@ -27,7 +27,7 @@
     <!-- The policy and the preloads come before the first script: a script above
          them holds up the main picture and the styles by a full round trip. -->
     {{#if nav_home}}<link rel="preload" as="image" media="(prefers-color-scheme: light)" href="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp 1600w" imagesizes="(max-width: 50rem) 68vw, 44vw"><link rel="preload" as="image" media="(prefers-color-scheme: dark)" href="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp 1600w" imagesizes="(max-width: 50rem) 68vw, 44vw">{{/if}}
-    {{#if nav_mac}}<link rel="preload" as="image" href="https://cloudcdn.pro/beonux/v1/images/home/laptop-1200-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/laptop-680-0.0.1.webp 680w, https://cloudcdn.pro/beonux/v1/images/home/laptop-1200-0.0.1.webp 1200w, https://cloudcdn.pro/beonux/v1/images/home/laptop-2152-0.0.1.webp 2152w" imagesizes="(max-width: 800px) 92vw, 58vw" fetchpriority="high">{{/if}}
+    {{#if nav_mac}}<link rel="preload" as="image" media="(prefers-color-scheme: light)" href="https://cloudcdn.pro/beonux/v1/images/home/laptop-light-1086-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/laptop-light-1086-0.0.1.webp 1086w, https://cloudcdn.pro/beonux/v1/images/home/laptop-light-2172-0.0.1.webp 2172w" imagesizes="(max-width: 800px) 92vw, 58vw" fetchpriority="high"><link rel="preload" as="image" media="(prefers-color-scheme: dark)" href="https://cloudcdn.pro/beonux/v1/images/home/laptop-dark-1086-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/laptop-dark-1086-0.0.1.webp 1086w, https://cloudcdn.pro/beonux/v1/images/home/laptop-dark-2172-0.0.1.webp 2172w" imagesizes="(max-width: 800px) 92vw, 58vw" fetchpriority="high">{{/if}}
     {{#if nav_release}}<link rel="preload" href="/fonts/beonux-sans-latin.woff2" as="font" type="font/woff2" crossorigin>{{/if}}
     <script src="{{site_path}}theme-init.js"></script>
     <title>{{title}}</title>
@@ -40,13 +40,13 @@
     {{!microsoft}}
 
     <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. -->
-    <meta property="og:image" content="https://cloudcdn.pro/beonux/v1/images/{{#if nav_home}}home/share-0.0.1.jpg{{else}}share-desktop-0.0.1.jpg{{/if}}" />
+    <meta property="og:image" content="https://cloudcdn.pro/beonux/v1/images/home/share-0.0.1.jpg" />
     <meta property="og:site_name" content="{{name}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
     <meta property="og:image:alt" content="{{share_alt}}" />
     <meta name="twitter:image:alt" content="{{share_alt}}" />
-    <meta name="twitter:image" content="https://cloudcdn.pro/beonux/v1/images/{{#if nav_home}}home/share-0.0.1.jpg{{else}}share-desktop-0.0.1.jpg{{/if}}" />
+    <meta name="twitter:image" content="https://cloudcdn.pro/beonux/v1/images/home/share-0.0.1.jpg" />
 
     <link rel="canonical" href="{{permalink}}" />
 

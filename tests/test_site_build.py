@@ -52,7 +52,7 @@ class TestImages(unittest.TestCase):
         """Both kinds of mistake are found in HTML and CSS."""
         with tempfile.TemporaryDirectory() as folder:
             public = Path(folder)
-            (public / "good.html").write_text(f'<img src="{cdn_assets.BASE}tour/desktop-800-0.0.1.webp">')
+            (public / "good.html").write_text(f'<img src="{cdn_assets.BASE}system/desktop-dark-800-0.0.1.webp">')
             self.assertEqual(cdn_assets.check(public), [])
             (public / "a.html").write_text(f'<img src="{cdn_assets.BASE}absent-0.0.1.webp" srcset="/images/x.webp 1w, /images/y.webp 2w">')
             (public / "b.css").write_text('a{background:url("/images/z.svg")}')
@@ -65,11 +65,11 @@ class TestImages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             public, target = Path(folder, "public"), Path(folder, "cdn")
             public.mkdir()
-            (public / "a.html").write_text(f'<img src="{cdn_assets.BASE}tour/desktop-800-0.0.1.webp">')
+            (public / "a.html").write_text(f'<img src="{cdn_assets.BASE}system/desktop-dark-800-0.0.1.webp">')
             cdn_assets.stage(public, target)
             cdn_assets.stage(public, target)
-            published = target / "tour/desktop-800-0.0.1.webp"
-            self.assertEqual(published.read_bytes(), (ROOT / "images/tour/desktop-800.webp").read_bytes())
+            published = target / "system/desktop-dark-800-0.0.1.webp"
+            self.assertEqual(published.read_bytes(), (ROOT / "images/system/desktop-dark-800.webp").read_bytes())
             published.write_bytes(b"other")
             with self.assertRaises(SystemExit):
                 cdn_assets.stage(public, target)
@@ -119,12 +119,12 @@ class TestLaptopScene(unittest.TestCase):
     """Let the laptop, the main picture of the Intel Mac pages, load before the hidden screens."""
 
     def test_only_the_hidden_screens_load_later(self):
-        """The laptop and the first screen load at once. The two screens behind it wait."""
+        """The laptop and the first screen load at once. The two screens behind it wait, and so does the laptop of the other look."""
         scene = (ROOT / "_layouts/partials/device-scene.html").read_text()
         images = re.findall(r"<img [^>]*>", scene)
         lazy = re.findall(r'shot-(\w+)"[^>]*><img [^>]*loading="lazy"', scene)
-        self.assertEqual((len(images), lazy), (4, ["desktop", "light"]))
-        self.assertEqual(scene.count('loading="lazy"'), 2)
+        self.assertEqual((len(images), lazy), (5, ["desktop", "light"]))
+        self.assertEqual(scene.count('loading="lazy"'), 3)
 
 
 if __name__ == "__main__":

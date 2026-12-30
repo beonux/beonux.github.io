@@ -3,7 +3,7 @@
 Run `make lint` and `make check` before pushing. CI also runs `make verify-images` and `make verify-website`.
 
 - **Interface text** lives in `i18n/en.toml` and `i18n/fr.toml`. Templates refer to it as `[[section.key]]`. The build fails when a key is missing from either file.
-- **Images** are served from cloudcdn.pro. Keep the source under `images/` and refer to it by its published name, for example `tour/desktop-800-0.0.1.webp` for `images/tour/desktop-800.webp`. Publish it with `python3 scripts/cdn_assets.py stage <cloudcdn.pro>/clients/beonux/v1/images` before the site uses it. A published name never changes content: a changed image needs a new version.
+- **Images** are served from cloudcdn.pro. Keep the source under `images/` and refer to it by its published name, for example `system/desktop-dark-800-0.0.1.webp` for `images/system/desktop-dark-800.webp`. Publish it with `python3 scripts/cdn_assets.py stage <cloudcdn.pro>/clients/beonux/v1/images` before the site uses it. A published name never changes content: a changed image needs a new version.
 - **Homepage questions** each carry a short answer in `content/index.md`. The build turns the visible text into the page's FAQ data.
 
 See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).

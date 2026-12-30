@@ -16,7 +16,7 @@ form_origin: ""
 locale_path: "/"
 base_path: "/"
 site_path: "/"
-share_alt: "Dusk and Porcelain themes in the Beonux desktop appearance settings"
+share_alt: "A laptop and a larger display side by side, both running Beonux"
 site_url: "https://beonux.com/"
 en_current: " aria-current=\"true\""
 fr_current: ""
@@ -95,7 +95,7 @@ chapter_cta: "Explore the project"
 
 <p class="tagline">Real captures, at full size.</p>
 
-The full-size captures show Beonux running. The moving windows on the homepage and in the tour film are drawn, so please print the captures instead. Start with the [tour](/tour/) or the [4K demo](https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif).
+The windows on the homepage and in the film are real pictures of Beonux. The film moves them, so please print the captures instead. Start with the [tour](/tour/).
 
 The [source code](https://github.com/beonux) is public, from the image to the icons. You can also read [how we recorded the captures](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md).
 
@@ -162,11 +162,11 @@ The [press kit](https://github.com/beonux/beonux-press/tree/c9e8360d1976939294c6
 
 <p class="tagline">How we took the pictures and wrote the guides.</p>
 
-The six 5,120 × 2,880 captures came from a software-rendered Linux arm64 session. The launcher showed sample app entries. The session had no network or audio devices.
+The captures come from a finished Beonux image, started in a virtual computer. Each shows the whole screen, 3,456 × 2,160 pixels. The photos, songs and notes in them are samples.
 
-The moving windows on the homepage and in the tour film are drawn. They hold sample text, and photos and a film that anyone may reuse. The laptop and the display are drawn too, and are no real models.
+The windows on the homepage and in the film are real pictures of Beonux. The film moves them. Anyone may reuse the photos in them. The laptop and the display are drawn, and are no real models.
 
-The pictures show how the controls work. To find out whether Wi-Fi or sound works on your Mac or PC, use the [USB test guide](/live-usb/). The [capture notes](https://github.com/beonux/beonux-shell/blob/main/docs/DEMO.md) list the setup and render steps.
+The pictures show how the controls work. To find out whether Wi-Fi or sound works on your Mac or PC, use the [USB test guide](/live-usb/).
 
 [Sebastien Rousseau](https://sebastienrousseau.com/) maintains the project. AI assisted with drafting these guides from the project sources and vendor documentation.
 
@@ -178,7 +178,7 @@ The pictures show how the controls work. To find out whether Wi-Fi or sound work
 
 <p class="tagline">Thank you to the photographers.</p>
 
-Eleven photographers gave the photos on this website to everyone. The licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), asks for no credit. We name them because the work is theirs.
+Five photographers gave the photos on this website to everyone. The licence, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), asks for no credit. We name them because the work is theirs.
 
 <table>
 <caption>Who took the photos</caption>
@@ -189,12 +189,6 @@ Eleven photographers gave the photos on this website to everyone. The licence, [
 <tr><th scope="row"><a href="https://unsplash.com/@hannes_wolf">Hannes Wolf</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Peacocking_%28Unsplash%29.jpg">Peacocking</a></td><td>Wallpaper: Peacock</td></tr>
 <tr><th scope="row"><a href="https://unsplash.com/@brisch27">Brigitta Schneiter</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Morning_mood_1_%28Unsplash%29.jpg">Morning mood</a></td><td>Wallpaper: Peak</td></tr>
 <tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/">Blue umbrella parachute</a></td><td>Wallpaper: Balloon</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@danielacuevas">Daniela Cuevas</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Cappadocia,_Turkey,_2015-06-09_%28Unsplash%29.jpg">Cappadocia</a></td><td>Browser window and film</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@vingtcent">Vincent Guth</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Vincent_Guth_2016_%28Unsplash%29.jpg">Vincent Guth 2016</a></td><td>Film in the video player</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@thkelley">Thomas Kelley</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_mountains_%28Unsplash%29.jpg">Hot air balloon in mountains</a></td><td>Film in the video player</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@sgabriel">Sebastien Gabriel</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_%28Unsplash%29.jpg">Hot air balloon</a></td><td>Browser window and film</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@joemania">Joe Mania</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Desert_Dunes_%28Unsplash%29.jpg">Desert Dunes</a></td><td>Browser window</td></tr>
-<tr><th scope="row"><a href="https://unsplash.com/@ecasap">Elaine Casap</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Solo_Adventures_in_the_Desert_%28Unsplash%29.jpg">Solo Adventures in the Desert</a></td><td>Browser window</td></tr>
 </tbody>
 </table>
 

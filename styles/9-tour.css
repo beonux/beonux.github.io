@@ -10,7 +10,7 @@ main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: cl
 .tour-guide .tour-chapter > .btn { justify-self: center; margin-top: .75rem; }
 .tour-guide .tour-chapter > .capture { margin-top: clamp(1.618rem, 5svh, 3.33rem); }
 /* A capture and its caption fit under the header, like the film. */
-@media screen { .tour-guide .tour-chapter .capture { width: min(100%, (100svh - 9rem) * 16 / 9); min-width: min(100%, 20rem); margin-inline: auto; } }
+@media screen { .tour-guide .tour-chapter .capture { width: min(100%, (100svh - 9rem) * 1.6); min-width: min(100%, 20rem); margin-inline: auto; } }
 .tour-guide .control-detail img { border-radius: 1.25rem; }
 .tour-guide .capture-disclosure { width: 100%; }
 .tour-guide .capture-disclosure ol { display: inline-block; max-width: 60ch; text-align: start; }
