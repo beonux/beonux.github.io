@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWN = re.compile(
-    r"""<(?:img|source|video|link)\b[^>]*?\s(?:src|srcset|poster|imagesrcset)="([^"]+)"|:image" content="([^"]+)"|url\(["']?([^"')]+)""", re.IGNORECASE
+    r"""<(?:img|source|video|link)\b[^>]*?\s(?:src|srcset|poster|imagesrcset)="([^"]+)"|:image" content="([^"]+)"|url\(["']?([^"')]+)""",
+    re.IGNORECASE,
 )
 PICTURE = re.compile(r"\.(?:png|jpe?g|webp|gif|avif|svg)\b", re.IGNORECASE)
 
