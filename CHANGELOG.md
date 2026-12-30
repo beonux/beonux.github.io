@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release, code name Prodigy.
-- Stop saying that Audio Player and Video Player aren’t out yet: both play in a test image.
+- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
