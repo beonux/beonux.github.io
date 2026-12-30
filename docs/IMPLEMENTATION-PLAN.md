@@ -2,7 +2,7 @@
 
 **The website is well built and nobody can visit it: launch, proof from real machines and a business decision stand between it and 10, not more polish.**
 
-This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-12-26, including 114 uncommitted paths. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.3 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
+This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch on top of it, as they stood on 2026-12-30. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.7 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
 
 | Field | Value |
 | --- | --- |
@@ -40,9 +40,9 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ### Status on 2026-12-30
 
-The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub today, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. 56 pictures and films are not on cloudcdn.pro, because the final ones are taken on the signed image. The launch waits for the same image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub today, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
-Today the homepage, the download check, the USB guide, the Mac page and the search were reviewed in the three answers of section 19 of the standards. That work is on `night/2026-12-30-day`, unsigned, and waits for the owner.
+Tonight every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop. They were taken by CI run 52811723880 of `beonux-core`, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. This work is on `night/2026-12-31`, unsigned. The final pictures come from the release image.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -51,16 +51,16 @@ Today the homepage, the download check, the USB guide, the Mac page and the sear
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the Python scripts (2,860) and of the browser JavaScript (335). Shell scripts are not measured | `make coverage`, 2026-12-30 |
+| Script coverage | Tests run every counted line of the Python scripts (3,084) and of the browser JavaScript (335). Shell scripts are not measured | `make coverage`, 2026-12-30 |
 | Lighthouse, 36 pages, 108 runs | Performance 99 or 100 in every run, with 56 pictures still missing. Best practices is below 100 only on pages that wait for those pictures | GitHub run 52732957430 on `52624ba` |
 | Accessibility | 144 axe runs without a violation, light and dark | The same run |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 60 files are not on cloudcdn.pro yet, as planned | `make planned-images`, 2026-12-30 |
+| Images | 92 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-30 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `make planned-images`: 60 files wait, 2026-12-30 (F2) | 56 homepage pictures and films, after the signed image, and 4 redrawn diagrams of the release page |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 92 files wait, 2026-12-30 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 52732957430 passed on `52624ba`, 2026-12-30 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
@@ -123,7 +123,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 
 **What it does.** The site explains Beonux, a Linux desktop for Intel and AMD computers, in English and French. It has a homepage and guides for the desktop, compatibility, USB trials, Intel Macs, system design and release status. It works without JavaScript and sets no tracking script.
 
-**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 32 content files, 139 source images (31 MB), 218 unit tests, five Lean modules and eight workflows.
+**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 34 content files, 136 source images (21 MB), 262 unit tests, two Lean files and seven workflows.
 
 **Family.** The operating system lives in `beonux-core` and its sibling repositories. Section 12 lists them.
 
@@ -198,7 +198,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Architecture and Features: 8 to 10
 
-**Strong.** 32 content files build to 34 pages in two languages from one generator; text lives in tested catalogues; no function in `scripts/` exceeds 60 lines or a complexity of 10.
+**Strong.** 34 content files build to 34 pages in two languages from one generator; text lives in tested catalogues; no function in `scripts/` exceeds 60 lines or a complexity of 10.
 
 **Blockers.**
 
@@ -312,7 +312,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | 4 | Security and privacy | 9 | Locked tools, live headers verified, token fix merged | P0.3, P0.4, P1.5, P1.6 | None |
 | 5 | Copy and messaging | 9 | Signed off; four of five readers can explain the difference | P1.10, P1.11 | Needs people |
 | 6 | Content depth | 8.5 | Hardware results and a dated source for every claim | P1.1, P1.2, P2.1 | Needs machines |
-| 7 | Design and brand | 8 | Readers confirm that the opening picture explains Beonux | P1.10, P1.11 | Needs people |
+| 7 | Design and brand | 8 | Readers confirm that the opening, now real windows, explains Beonux | P1.10, P1.11 | Needs people |
 | 8 | User journey | 5.5 | A real download and a way to be told about it | P0.8, P1.1, P1.11 | Needs a signed image |
 | 9 | SEO | 8 | Live, registered, and error-free in three consoles | P0.5, P0.11, P1.9 | Ranking is Google's decision |
 | 10 | English and French | 10 | Named reviewer for each language, held by a test | P0.6 | Done on 2026-12-27 |
@@ -352,6 +352,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
+| 2026-12-30, night | 7.0 | 6.4 | No score moved. Real pictures replace the drawings, but no reader has seen them and nothing is live |
 | 2026-12-30 | 7.0 | 6.4 | Documentation from 7 to 8: the decision records exist. Nothing else moved, because the site is not live. Website average stays 7.7 |
 | 2026-12-26, evening | 7.0 | 6.3 | First plan. Website average 7.3 after the rewrite, catalogue, search and Lean work |
 | 2026-12-27 | 7.0 | 6.3 | Not re-scored. Website average 7.7 after the sign-off and the live preview |
@@ -375,12 +376,12 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 56 newer homepage files are missing. | `make verify-images`, 2026-12-29 | Verified | P0.1 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 92 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-30 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
 | F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-core/releases`: 0 | Verified | P1.1 |
-| F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` describes virtual-machine captures; no hardware record in the repository | Read | P1.2 |
+| F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` says that the captures come from a virtual computer; no hardware record in the repository | Read | P1.2 |
 | F8 | High | Product, DX and Observability | No person has signed off the copy in either language. | `content/press.md` and `content/fr/press.md` | Read | P0.6 |
 | F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
 | F10 | Medium | Product, DX and Observability | An interested reader had no way to be told when an image is ready. Fixed on 2026-12-27. | Opening, release and USB pages in `public/` | Read | P0.8 |
@@ -395,7 +396,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F19 | Low | Performance and Resources | Two typeface pages are much heavier than the rest. | Lighthouse: 1,184,183 bytes against a median of 448,334 | Verified | P1.7 |
 | F20 | High | Product, DX and Observability | Nothing watches the live domain. | No scheduled live check in `.github/workflows/` | Read | P1.8 |
 | F21 | Medium | Performance and Resources | There is no speed or search data from real visitors. | The site is not live at its domain (F1) | Verified | P1.9 |
-| F22 | Medium | Product, DX and Observability | The opening picture showed an ageing niche machine. Replaced on 2026-12-26 by a row of windows on a plain laptop. | `_layouts/index.html:8`, `laptop-row-2048-0.0.1.webp` | Read | P1.10 |
+| F22 | Medium | Product, DX and Observability | The opening showed an ageing niche machine, then drawn windows. Since 2026-12-30 it shows pictures of the real desktop. Whether readers understand it is not tested. | `_layouts/index.html`, `images/home/CREDITS.md` | Read | P1.10 |
 | F23 | Medium | Product, DX and Observability | No outside reader has been observed. | No record in `docs/` | Read | P1.11 |
 | F24 | Low | Architecture and Features | Decision records, tier declaration and the standard runbook were missing. They exist on `feat/v0.0.1`. | `ls docs/adr .compliance.yml docs/WEBSITE-RUNBOOK.md`, 2026-12-29 | Verified | P1.12 |
 | F25 | Low | Security and Supply Chain | The OpenSSF passing badge is not held. | Scorecard 6.9 on 2026-12-23: CII-Best-Practices 0 | Verified | P1.13 |
@@ -816,7 +817,7 @@ make check
 
 #### P1.10. Put the product, not an old laptop, first
 
-- **Problem:** F22. The first picture was an illustrated 2019 Intel MacBook Air. It suggested a project for old Macs, while the main audience owns a PC. A row of windows on a plain laptop replaced it on 2026-12-26; the reader test is left.
+- **Problem:** F22. The first picture was an illustrated 2019 Intel MacBook Air. It suggested a project for old Macs, while the main audience owns a PC. A row of drawn windows replaced it on 2026-12-26, and pictures of the real desktop replaced those on 2026-12-30. The reader test is left.
 - **Change:** Replace the 2019 MacBook Air in the opening with real Beonux windows on a plain laptop.
 - **Files:** `_layouts/index.html`, `_layouts/partials/device-scene.html`, `images/`, `_layouts/styles/`.
 - **Interface:** New versioned image names on cloudcdn.pro.
