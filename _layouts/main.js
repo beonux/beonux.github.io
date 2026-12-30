@@ -101,6 +101,16 @@
     if (reel) enableReel(reel, still);
   }
 
+  /* Mark the visitor's kind of computer. Only some browsers know which chip a Mac has; the answer stays here. */
+  function enablePicker(mac, arm) {
+    if (!/^Mac/.test(navigator.platform) || navigator.maxTouchPoints > 1) return;
+    mac.checked = true;
+    if (!navigator.userAgentData) return;
+    navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (known) {
+      if (mac.checked && known.architecture === 'arm') arm.checked = true;
+    });
+  }
+
   ready(function () {
     var root = document.documentElement;
 
@@ -127,6 +137,8 @@
 
     enableSearch();
     enableHomepage();
+    var mac = document.getElementById('machine-mac');
+    if (mac) enablePicker(mac, document.getElementById('machine-arm'));
 
     var track = document.getElementById('desktop-gallery');
     if (track) {

@@ -60,10 +60,9 @@
   .fit-picker > :is(label, .machine-result) { display: block !important; position: static !important; margin: 0 !important; padding: 4pt 0 0 !important; border: 0 !important; border-top: var(--hair) !important; border-radius: 0 !important; background: none !important; color: #000 !important; font-size: 10pt !important; }
   .fit-picker > label { grid-column: 1; font-weight: 600 !important; }
   .fit-picker > .machine-result { grid-column: 2; }
-  .fit-picker > label[for="machine-mac"], .result-mac { grid-row: 2; }
-  .fit-picker > label[for="machine-pc"], .result-pc { grid-row: 3; }
-  .fit-picker > label[for="machine-zen"], .result-zen { grid-row: 4; }
-  .fit-picker > label[for="machine-arm"], .result-arm { grid-row: 5; }
+  .fit-picker > label[for="machine-pc"], .result-pc { grid-row: 2; }
+  .fit-picker > label[for="machine-mac"], .result-mac { grid-row: 3; }
+  .fit-picker > label[for="machine-arm"], .result-arm { grid-row: 4; }
 
   /* Tables, pictures and diagrams stay whole where a page can hold them. */
   main table { display: table !important; width: 100% !important; max-width: none !important; margin: 6.2pt 0 10pt !important; border: 0 !important; border-collapse: collapse; }
