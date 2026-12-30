@@ -1,0 +1,65 @@
+name: Check the live website
+
+# Scheduled runs start only from main, so this stays off until the launch merge.
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: The live website needs attention
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the package that was tested and published last
+        run: |
+          run="$(gh run list --workflow pages.yml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          # Kept apart from the code, so nothing in the package can replace a script.
+          gh run download "$run" --name tested-website --dir "$RUNNER_TEMP/tested"
+          (cd "$RUNNER_TEMP/tested" && sha256sum -c website.sha256)
+          tar -xzf "$RUNNER_TEMP/tested/website.tar.gz" -C "$RUNNER_TEMP/tested" public
+      - name: Compare the live site, its images, certificate and links
+        id: check
+        run: |
+          code=0
+          {
+            python3 scripts/check_live.py --public "$RUNNER_TEMP/tested/public" || code=1
+            python3 scripts/cdn_assets.py verify "$RUNNER_TEMP/tested/public" || code=1
+            python3 scripts/check_links.py --public "$RUNNER_TEMP/tested/public" || code=1
+          } > report.txt 2>&1
+          cat report.txt
+          exit "$code"
+      - name: Open one issue, or add to the open one
+        if: ${{ failure() }}
+        run: |
+          touch report.txt
+          {
+            echo "The daily check failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo '```text'
+            head -c 6000 report.txt
+            echo
+            echo '```'
+          } > body.md
+          issue="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi

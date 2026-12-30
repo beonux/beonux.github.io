@@ -1,0 +1,27 @@
+{
+  "build the site": {
+    "command": [
+      "make",
+      "build"
+    ],
+    "ms": 700,
+    "yardsticks": 8.49
+  },
+  "look up every picture": {
+    "command": [
+      "python3",
+      "scripts/cdn_assets.py",
+      "check"
+    ],
+    "ms": 158,
+    "yardsticks": 1.925
+  },
+  "start a small check": {
+    "command": [
+      "python3",
+      "scripts/check-readme.py"
+    ],
+    "ms": 28,
+    "yardsticks": 0.341
+  }
+}

@@ -1,0 +1,3 @@
+[tools]
+"cargo:ssg" = "0.0.77"
+ruff = "0.17.8"

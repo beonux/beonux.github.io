@@ -1,0 +1,77 @@
+{{#extends "base"}}
+{{#block "main"}}
+<article class="edition-frame home-story">
+  <header class="prologue">
+    <div class="opening">
+    <div class="prologue-copy article-body">
+      <p class="name"><a href="{{locale_path}}news/">[[home.introducing]] <span>[[home.whats_new]]</span></a></p>
+      <h1>{{lead}}</h1>
+      <p class="lead">[[home.support]]</p>
+      <div class="intro-actions"><a class="btn btn-primary" href="{{locale_path}}live-usb/">[[home.try_action]]</a><a class="text-action" href="#film">[[home.watch_the_desktop]]</a></div>
+    </div>
+    <div class="room"><figure class="machines" data-stage>
+      <div class="machine display" aria-hidden="true"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp 1600w" sizes="(max-width: 50rem) 68vw, 44vw" width="3140" height="2370" alt="[[home.shown_display]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp 1600w" sizes="(max-width: 50rem) 68vw, 44vw" width="3140" height="2370" alt="[[home.shown_display]]" loading="lazy"><div class="pane"><div class="row"><div class="win term"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-term-light[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_terminal]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-term-dark[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_terminal]]" loading="lazy"></div><div class="win photos"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-photos-light[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_photos]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-photos-dark[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_photos]]" loading="lazy"></div><div class="win browser"><div class="web-page"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-page-light[[home.row_suffix]]-0.0.1.webp" width="638" height="1180" alt="[[home.shown_web_page]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-page-dark[[home.row_suffix]]-0.0.1.webp" width="638" height="1180" alt="[[home.shown_web_page]]" loading="lazy"></div><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-browser-light[[home.row_suffix]]-0.0.1.webp" width="640" height="780" alt="[[home.shown_browser]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-browser-dark[[home.row_suffix]]-0.0.1.webp" width="640" height="780" alt="[[home.shown_browser]]" loading="lazy"></div><div class="win video"><video class="playing" src="https://cloudcdn.pro/beonux/v1/images/home/holiday-0.0.1.mp4" width="910" height="718" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1"></video><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-video-light[[home.row_suffix]]-0.0.1.webp" width="912" height="780" alt="[[home.shown_video]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-video-dark[[home.row_suffix]]-0.0.1.webp" width="912" height="780" alt="[[home.shown_video]]" loading="lazy"></div></div></div></div>
+      <div class="machine laptop" aria-hidden="true"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-light-1120-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-light-560-0.0.1.webp 560w, https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-light-1120-0.0.1.webp 1120w" sizes="(max-width: 50rem) 47vw, 30vw" width="2172" height="1380" alt="[[home.shown_laptop]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-dark-1120-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-dark-560-0.0.1.webp 560w, https://cloudcdn.pro/beonux/v1/images/home/hero-laptop-dark-1120-0.0.1.webp 1120w" sizes="(max-width: 50rem) 47vw, 30vw" width="2172" height="1380" alt="[[home.shown_laptop]]" loading="lazy"><div class="pane"><div class="row"><div class="win guide"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-guide-light[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_guide]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-guide-dark[[home.row_suffix]]-0.0.1.webp" width="816" height="780" alt="[[home.shown_guide]]" loading="lazy"></div><div class="win mail"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-mail-light[[home.row_suffix]]-0.0.1.webp" width="606" height="780" alt="[[home.shown_mail]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-mail-dark[[home.row_suffix]]-0.0.1.webp" width="606" height="780" alt="[[home.shown_mail]]" loading="lazy"></div><div class="win music"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/window-music-light[[home.row_suffix]]-0.0.1.webp" width="606" height="780" alt="[[home.shown_music]]" loading="lazy"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/window-music-dark[[home.row_suffix]]-0.0.1.webp" width="606" height="780" alt="[[home.shown_music]]" loading="lazy"></div></div></div></div>
+      <div class="press" aria-hidden="true"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd></div>
+      <figcaption class="visually-hidden">[[home.computers]]</figcaption>
+      <button class="motion-toggle" type="button" hidden aria-pressed="false" aria-label="[[home.pause_motion]]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="when-moving" d="M4 2.500h2.700v11H4zM9.300 2.500H12v11H9.300z"/><path class="when-paused" d="M4.500 2.300 13 8l-8.500 5.700z"/></svg></button>
+    </figure></div>
+    </div>
+    <p class="stage-note">[[home.apps_note]]</p>
+    <p class="stage-note">[[home.preview_note]] <a href="{{locale_path}}release/">[[home.preview_link]]</a> <span aria-hidden="true">·</span> <a href="{{locale_path}}release/#notify">[[home.notify_link]]</a></p>
+  </header>
+  <section class="statement" id="about" aria-labelledby="room-title">
+    <h2 id="room-title">[[home.what_is_beonux]]</h2>
+    <p class="tagline rise">[[home.about_tagline]]</p>
+    <p class="big rise">[[home.beonux_is_an_open_source]]</p>
+    <p class="big rise">[[home.an_app_can_be_a]]</p>
+    <a class="text-action" href="{{locale_path}}everyday-problems/">[[home.ten_link]]</a>
+  </section>
+  <section class="reel" aria-labelledby="reel-title">
+    <h2 id="reel-title" class="rise">[[home.reel_title]]</h2>
+    <div class="reel-track" id="reel-track" tabindex="0" role="group" aria-labelledby="reel-title">
+      <div class="reel-card card-row"><div class="card-copy"><h3>[[home.highlight_windows]]</h3><p>[[home.highlight_windows_text]]</p></div><img src="https://cloudcdn.pro/beonux/v1/images/home/window-row[[home.row_suffix]]-5308-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/home/window-row[[home.row_suffix]]-2654-0.0.1.webp 2654w, https://cloudcdn.pro/beonux/v1/images/home/window-row[[home.row_suffix]]-5308-0.0.1.webp 5308w" sizes="(max-width: 50rem) 560vw, 205vw" width="5308" height="780" alt="[[home.shown_row]]" loading="lazy"></div>
+      <div class="reel-card card-find"><div class="card-copy"><h3>[[home.find_an_app_by_name]]</h3><p>[[home.press_space_on_an_apple]]</p></div><img src="https://cloudcdn.pro/beonux/v1/images/home/reel-launcher-0.0.1.webp" width="2400" height="1350" alt="[[home.the_search_field_and_app]]" loading="lazy"></div>
+      <div class="reel-card card-words card-updates"><div class="card-copy"><h3>[[home.highlight_recovery]]</h3><p>[[home.highlight_recovery_text]]</p></div></div>
+      <div class="reel-card card-quiet"><div class="card-copy"><h3>[[home.highlight_keys]]</h3><p>[[home.highlight_keys_text]]</p></div><img src="https://cloudcdn.pro/beonux/v1/images/tour/quick-controls-1816-0.0.1.webp" width="1816" height="526" alt="[[home.do_not_disturb_keep_awake]]" loading="lazy"></div>
+      <div class="reel-card card-words card-private"><div class="card-copy"><h3>[[home.highlight_private]]</h3><p>[[home.highlight_private_text]]</p><h3>[[home.highlight_core]]</h3><p>[[home.highlight_core_text]]</p></div></div>
+      <div class="reel-card card-look"><img src="https://cloudcdn.pro/beonux/v1/images/tour/light-1600-0.0.1.webp" width="3840" height="2160" alt="[[home.the_light_porcelain_desktop_and]]" loading="lazy"><img class="night" src="https://cloudcdn.pro/beonux/v1/images/tour/desktop-1600-0.0.1.webp" width="3840" height="2160" alt="[[home.shown_night]]" loading="lazy"><div class="card-copy"><h3>[[home.see_your_desktop_in_porcelain]]</h3><p>[[home.porcelain_trades_the_deep_tones]]</p></div></div>
+    </div>
+    <div class="reel-controls" hidden data-label="[[home.reel_card]]"><div class="dots"></div><button class="motion-toggle" type="button" aria-pressed="false" aria-label="[[home.pause_motion]]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="when-moving" d="M4 2.500h2.700v11H4zM9.300 2.500H12v11H9.300z"/><path class="when-paused" d="M4.500 2.300 13 8l-8.500 5.700z"/></svg></button></div>
+  </section>
+  <section class="closer-look" id="closer-look" aria-labelledby="film">
+    <div class="home-film">
+      <h2 id="film" tabindex="-1">[[home.film_title]]</h2>
+      <video class="tour-film" controls playsinline preload="none" width="1920" height="1080" poster="https://cloudcdn.pro/beonux/v1/images/home/film-poster[[home.row_suffix]]-0.0.1.webp" aria-label="[[home.film_title]]">
+<source src="https://cloudcdn.pro/beonux/v1/images/home/film[[home.row_suffix]]-540-0.0.1.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://cloudcdn.pro/beonux/v1/images/home/film[[home.row_suffix]]-1080-0.0.1.mp4" type="video/mp4">
+<track kind="captions" srclang="[[home.film_language]]" label="[[home.film_captions]]" src="/captions/film-[[home.film_language]].vtt">
+</video>
+      <p>[[home.film_note]]</p>
+    </div>
+    <div class="detail-gallery" id="desktop-details">
+      <header class="gallery-heading rise"><div><h2 id="gallery-title">[[home.more_title]]</h2><p class="tagline">[[home.inside_tagline]]</p></div>
+        <div class="gallery-controls" hidden><button type="button" data-direction="-1" aria-controls="desktop-gallery" aria-label="[[home.previous_detail]]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-direction="1" aria-controls="desktop-gallery" aria-label="[[home.next_detail]]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </header>
+      <div class="gallery-track" tabindex="0" role="region" aria-labelledby="gallery-title" id="desktop-gallery">
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>Tab</kbd></div><figcaption><h3>[[home.more_overview]]</h3><p>[[home.more_overview_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>F</kbd></div><figcaption><h3>[[home.more_width]]</h3><p>[[home.more_width_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>V</kbd></div><figcaption><h3>[[home.more_clipboard]]</h3><p>[[home.more_clipboard_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>[[home.key_shift]]</kbd><kbd>4</kbd></div><figcaption><h3>[[home.more_capture]]</h3><p>[[home.more_capture_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd></div><figcaption><h3>[[home.more_quiet]]</h3><p>[[home.more_quiet_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><span class="shapes"><i class="shape-ok"></i><i class="shape-warn"></i><i class="shape-stop"></i></span></div><figcaption><h3>[[home.more_icons]]</h3><p>[[home.more_icons_text]]</p></figcaption></figure>
+        <figure class="detail-card small-thing"><div class="keys" aria-hidden="true"><span class="asleep"></span></div><figcaption><h3>[[home.highlight_themes]]</h3><p>[[home.highlight_themes_text]]</p></figcaption></figure>
+      </div>
+      <p class="gallery-note">[[home.more_note]]</p>
+      <a class="text-action" href="{{locale_path}}tour/">[[home.take_the_full_desktop_tour]]</a>
+    </div>
+  </section>
+  <nav class="chapter-nav" aria-label="[[home.explore_beonux]]"><a href="#windows">[[window_study.name]]</a><a href="#updates">[[footer.updates_and_recovery]]</a><a href="#compatibility">[[header.mac_and_pc_compatibility]]</a><a href="#live-test">[[home.your_first_usb_session]]</a><a href="#guides">[[home.questions]]</a></nav>
+  {{> partials/window-study}}
+  <section class="recovery-feature" id="updates"><div class="study-copy"><h2>{{recovery_title}}</h2><p class="tagline">{{recovery_tagline}}</p><p>{{recovery_intro}}</p><a class="text-action" href="{{locale_path}}platform/#update">{{recovery_link}}</a></div>
+    {{> partials/boot-study}}
+  </section>
+  {{> partials/machine-fit}}
+  {{!content}}
+</article>
+{{/block}}

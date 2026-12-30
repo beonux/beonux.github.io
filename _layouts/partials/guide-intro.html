@@ -1,0 +1,28 @@
+<header class="edition-intro">
+  <div class="intro-copy">
+    <nav class="crumbs" aria-label="[[page.breadcrumb]]"><a href="{{locale_path}}">Beonux</a><span aria-hidden="true">/</span><span aria-current="page">{{eyebrow}}</span></nav>
+    <h1>{{headline}}</h1>
+    <p class="lead">{{lead}}</p>
+      {{#if chapter_cta}}<a class="text-action" href="#{{chapter_anchor}}">{{chapter_cta}}</a>{{/if}}
+  </div>
+  {{#if nav_mac}}{{> partials/device-scene}}{{/if}}
+  {{#if nav_platform}}{{> partials/boot-study}}{{/if}}
+  {{#if nav_pricing}}<fieldset class="test-sheet">
+    <legend>[[guide_intro.check_these_during_the_live]]</legend>
+    <label><input type="checkbox"><span>[[guide_intro.play_sound_through_the_headphones]]</span></label>
+    <label><input type="checkbox"><span>[[guide_intro.unplug_and_reconnect_a_second]]</span></label>
+    <label><input type="checkbox"><span>[[guide_intro.wake_the_laptop_and_rejoin]]</span></label>
+  </fieldset>{{/if}}
+  {{#if nav_solutions}}<nav class="contact-routes" aria-label="[[guide_intro.choose_by_what_matters_to]]">
+    <a href="#linux">[[guide_intro.compare_linux_distributions]]</a>
+    <a href="#work">[[guide_intro.check_my_work_apps]]</a>
+    <a href="#games">[[guide_intro.check_my_online_games]]</a>
+  </nav>{{/if}}
+  {{#if nav_press}}<div class="pilot-sheet">
+    <h2>[[guide_intro.what_belongs_in_a_pilot]]</h2>
+    <ol><li>[[guide_intro.the_laptop_model_firmware_and]]</li>
+    <li>[[guide_intro.one_task_the_tester_needs]]</li>
+    <li>[[guide_intro.the_result_and_the_steps]]</li></ol>
+  </div>{{/if}}
+  {{#if nav_contact}}<div class="contact-routes"><a href="#report">{{report_link}}</a><a href="#contact">{{direct_link}}</a><a href="#test">{{test_link}}</a></div>{{/if}}
+</header>

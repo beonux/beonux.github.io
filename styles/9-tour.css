@@ -1,0 +1,38 @@
+/* The desktop tour: one idea, one large line and one picture at a time. */
+.tour-guide .tour-opening { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 1.25rem; padding-block: clamp(3rem, 9svh, 6rem) 0; border: 0; text-align: center; }
+main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: clamp(2.75rem, min(6.4vw, 10svh), 6rem); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+.tour-guide .tour-opening .crumbs { justify-content: center; }
+.tour-guide .tour-opening .lead { max-width: 34ch; text-wrap: balance; }
+.tour-guide .tour-chapter { grid-template-columns: minmax(0,1fr); justify-items: center; row-gap: 1rem; padding-block: clamp(4.236rem, 14svh, 8.718rem); border: 0; text-align: center; }
+.tour-guide .tour-chapter > :is(:not(h2), .capture, .control-detail) { grid-column: 1; }
+.tour-guide .tour-chapter > p { max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.272rem); line-height: 1.5; text-wrap: pretty; }
+.edition-frame.tour-guide .tour-chapter > p.tagline, .edition-frame.tour-guide .window-study p.tagline { max-width: 21ch; font-size: clamp(2.25rem, 5.4vw, 5rem); line-height: 1.04; letter-spacing: -.04em; }
+.tour-guide .tour-chapter > .btn { justify-self: center; margin-top: .75rem; }
+.tour-guide .tour-chapter > .capture { margin-top: clamp(1.618rem, 5svh, 3.33rem); }
+/* A capture and its caption fit under the header, like the film. */
+@media screen { .tour-guide .tour-chapter .capture { width: min(100%, (100svh - 9rem) * 16 / 9); min-width: min(100%, 20rem); margin-inline: auto; } }
+.tour-guide .control-detail img { border-radius: 1.25rem; }
+.tour-guide .capture-disclosure { width: 100%; }
+.tour-guide .capture-disclosure ol { display: inline-block; max-width: 60ch; text-align: start; }
+.tour-guide #film { padding-top: clamp(2.058rem, 6svh, 4.236rem); }
+.tour-guide .window-study { border: 0; }
+.tour-guide .window-study > .study-copy { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 1.1rem; text-align: center; }
+.tour-guide .window-study > .study-copy > * { grid-column: 1; }
+.tour-guide .window-study > .study-copy > p:not(.tagline) { max-width: 46ch; }
+.tour-guide .movement { text-align: center; }
+.tour-guide .movement-canvas { text-align: start; }
+.tour-guide .movement-notes p { margin-inline: auto; }
+.day-night > div { position: relative; }
+.day-night .night { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+.key-list { display: grid; gap: 1rem; margin: 1.618rem 0 0; padding: 0; list-style: none; text-align: start; font-size: 1.125rem; }
+.edition-frame.tour-guide .key-list li { min-height: 0; display: grid; grid-template-columns: 13rem 1fr; align-items: center; gap: 1.618rem; margin: 0; padding: 0; line-height: 1.35; }
+.edition-frame .key-list span { height: 2.75rem; display: flex; align-items: center; justify-content: flex-end; gap: .382rem; }
+.edition-frame .key-list kbd { margin: 0; line-height: 1; display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; box-sizing: border-box; padding-inline: .618rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg-soft); color: var(--ink); font: 550 1.0625rem/1 var(--font-sans); }
+@media (max-width: 40rem) { .tour-guide .key-list li { grid-template-columns: 8.75rem 1fr; gap: 1rem; } .key-list { font-size: 1rem; } .key-list kbd { min-width: 2.5rem; padding-inline: .486rem; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Night falls as the picture passes: the reader moves it, so nothing runs by itself. */
+  @supports (animation-timeline: view()) {
+    .day-night .night { animation: dusk linear both; animation-timeline: view(); animation-range: entry 90% exit 10%; }
+    @keyframes dusk { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  }
+}

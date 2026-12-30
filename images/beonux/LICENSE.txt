@@ -1,0 +1,22 @@
+Copyright (c) 2026 Sebastien Rousseau. All rights reserved.
+
+This repository holds the beonux icon themes and the generator that draws them:
+the drawings, colours, geometry, source code, generated SVG files and
+documentation. All of it is the copyright of Sebastien Rousseau.
+
+Permission is granted to install and use the built icon themes, and to
+redistribute them unmodified, as part of beonux or of software that runs on
+beonux. No other right is granted: you may not modify, adapt, redraw, extract
+icons from, or distribute modified copies of the themes or the generator
+without prior written permission.
+
+The beonux name, logo and wordmark are trademarks of Sebastien Rousseau and
+are governed by TRADEMARK.md. No trademark right is granted by this licence.
+
+Third-party names in data/ (icon names of other themes, application IDs) are
+used only to say which name an icon answers to. Their owners' rights are
+unaffected.
+
+THE ICON THEMES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THEIR USE.

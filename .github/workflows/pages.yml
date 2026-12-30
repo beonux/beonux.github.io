@@ -1,0 +1,130 @@
+name: Build and publish Beonux website
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.images.outputs.published }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Stop while a launch statement lacks evidence
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python3 scripts/check-launch-proof.py --production
+      - name: Install the pinned static site generator
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28
+        with:
+          version: 2026.12.10
+      - name: Ask GitHub how often Beonux was downloaded
+        # The website goes out without the number when GitHub gives no answer.
+        run: |
+          gh api --paginate --slurp 'repos/beonux/beonux-core/releases?per_page=100' > downloads.json ||
+            { rm -f downloads.json; echo "::warning::GitHub gave no answer about downloads, so the pages say no number"; }
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Test release output
+        run: make test
+      - name: Refuse a script line that no test runs
+        run: make coverage
+      - name: Compare published images with their sources
+        id: images
+        # A pull request may wait for the images planned for launch day. It then publishes no preview.
+        run: |
+          if make verify-images; then echo "published=all" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = pull_request ]; then make planned-images
+          else exit 1
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+      - name: Install Lean and compile the website contracts
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: proofs
+      - name: Refuse audit tools with a known vulnerability
+        run: npm audit --prefix tools
+      - name: Kernel-check the rendered release
+        id: proof
+        run: |
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
+          make verify-website
+      - name: Retain the replayable release evidence
+        if: ${{ !cancelled() && steps.proof.outputs.evidence != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: website-lean-certificate
+          include-hidden-files: true
+          path: |
+            ${{ steps.proof.outputs.evidence }}/Certificate.lean
+            ${{ steps.proof.outputs.evidence }}/Routing.lean
+            ${{ steps.proof.outputs.evidence }}/measurements.json
+            ${{ steps.proof.outputs.evidence }}/layout.json
+            ${{ steps.proof.outputs.evidence }}/result.json
+            ${{ steps.proof.outputs.evidence }}/public.sha256
+            ${{ steps.proof.outputs.evidence }}/.lighthouseci/lhr-*.json
+      - name: Package the tested website
+        run: |
+          tar -czf website.tar.gz public wrangler.jsonc tools/package.json tools/package-lock.json scripts/check_live_speed.py
+          sha256sum website.tar.gz > website.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tested-website
+          path: |
+            website.tar.gz
+            website.sha256
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.images == 'all' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+    concurrency:
+      group: website-${{ github.event_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: tested-website
+      - name: Verify and unpack the tested website
+        run: |
+          sha256sum -c website.sha256
+          tar -xzf website.tar.gz
+      - name: Install the locked deploy tool
+        run: npm ci --prefix tools --ignore-scripts --no-audit --no-fund
+      - name: Publish the preview
+        if: github.event_name == 'pull_request'
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> public/_headers
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          tools/node_modules/.bin/wrangler deploy --env=""
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Publish the production Worker
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tools/node_modules/.bin/wrangler deploy --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Measure the deployed preview
+        if: github.event_name == 'pull_request'
+        run: |
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
+          python3 scripts/check_live_speed.py --origin https://beonux-website-preview.team-rousseau-account.workers.dev --out speed
+      - name: Keep the speed reports
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: deployed-speed
+          path: speed

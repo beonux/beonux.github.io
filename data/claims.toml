@@ -1,0 +1,155 @@
+# What the site says about other products, where we read it and when.
+# Read the source again before moving a date. scripts/check-claims.py stops the build after 90 days.
+
+[[claim]]
+page = "solutions"
+system = "Windows 11"
+en = "Keep Windows if a work app, Excel add-in or multiplayer game requires it."
+fr = "Gardez Windows si un logiciel métier, un complément Excel ou un jeu en ligne l’exige."
+sources = ["https://www.microsoft.com/en-us/windows/"]
+checked = 2026-12-28
+found = "Advice, not a statement about Windows. The page still presents Windows 11 as the latest version."
+
+[[claim]]
+page = "solutions"
+system = "macOS"
+en = "If your projects depend on Mac apps, test a copy in a Linux app first."
+fr = "Si vos projets dépendent d’applis Mac, essayez-en une copie dans une appli Linux."
+sources = ["https://www.apple.com/os/macos/"]
+checked = 2026-12-28
+found = "Advice, not a statement about macOS. The page now presents macOS 27; the row names no version."
+
+[[claim]]
+page = "solutions"
+system = "ChromeOS Flex"
+en = "Check Google’s certified models for the Mac or PC you want to reuse."
+fr = "Cherchez votre modèle de Mac ou de PC dans la liste des modèles certifiés par Google."
+sources = ["https://chromeos.google/products/chromeos-flex/", "https://support.google.com/chromeosflex/answer/11513094"]
+checked = 2026-12-28
+found = "Google installs Flex on existing PCs and Macs, and keeps a list of the models it certifies."
+
+[[claim]]
+page = "solutions"
+system = "Debian"
+en = "Debian Stable changes little between releases."
+fr = "Debian Stable change peu d’une version à l’autre."
+sources = ["https://www.debian.org/intro/why_debian", "https://www.debian.org/releases/"]
+checked = 2026-12-28
+found = "Debian calls the release stable, supports each one for five years, and sends readers to testing or unstable for newer software."
+
+[[claim]]
+page = "solutions"
+system = "Ubuntu"
+en = "Ubuntu LTS brings years of updates and certified laptops."
+fr = "Ubuntu LTS offre des années de mises à jour et des portables certifiés."
+sources = ["https://ubuntu.com/download/desktop", "https://ubuntu.com/certified/laptops"]
+checked = 2026-12-28
+found = "Five years of free updates for an LTS release, and a searchable list of certified laptops."
+
+[[claim]]
+page = "solutions"
+system = "Linux Mint"
+en = "Mint puts a familiar menu and panel on screen."
+fr = "Mint affiche un menu et un panneau familiers."
+sources = ["https://linuxmint.com/", "https://github.com/linuxmint/cinnamon", "https://cinnamon-spices.linuxmint.com/applets"]
+checked = 2026-12-28
+found = "Its Cinnamon desktop keeps a traditional layout, with a menu and a panel that takes applets. “Familiar” is our word."
+
+[[claim]]
+page = "solutions"
+system = "Zorin OS"
+en = "Zorin offers layouts that feel like the system you left."
+fr = "Zorin propose des dispositions proches du système que vous quittez."
+sources = ["https://zorin.com/os/"]
+checked = 2026-12-28
+found = "Its Appearance app changes the layout to feel like Windows, macOS or Linux."
+
+[[claim]]
+page = "solutions"
+system = "Fedora"
+en = "Fedora Workstation pairs GNOME with current tools."
+fr = "Fedora Workstation associe GNOME à des outils récents."
+sources = ["https://fedoraproject.org/workstation/"]
+checked = 2026-12-28
+found = "Fedora describes Workstation as the edition with the latest GNOME desktop."
+
+[[claim]]
+page = "solutions"
+system = "Silverblue"
+en = "Silverblue is the closest in spirit, with a protected system and a way back."
+fr = "Silverblue est le plus proche, avec un système protégé et un retour possible."
+sources = ["https://fedoraproject.org/atomic-desktops/silverblue/"]
+checked = 2026-12-28
+found = "An atomic desktop whose failed updates do not apply, and which keeps the previous system to go back to. “Closest” is our judgement."
+
+[[claim]]
+page = "solutions"
+system = "CachyOS"
+en = "CachyOS tunes Arch packages for your processor."
+fr = "CachyOS adapte les paquets Arch à votre processeur."
+sources = ["https://cachyos.org/"]
+checked = 2026-12-28
+found = "Based on Arch, with packages compiled for x86-64-v3, x86-64-v4 and Zen 4."
+
+[[claim]]
+page = "solutions"
+system = "Arch Linux"
+en = "Arch lets you assemble each part."
+fr = "Arch vous laisse assembler chaque partie."
+sources = ["https://archlinux.org/about/", "https://wiki.archlinux.org/title/Arch_Linux"]
+checked = 2026-12-28
+found = "The wiki describes a minimal base system to which the user adds only what they need. The About page did not answer on this date."
+
+[[claim]]
+page = "solutions"
+system = "Pop!_OS"
+en = "Pop!_OS tiles windows to fit the screen."
+fr = "Pop!_OS range les fenêtres en mosaïque dans l’écran."
+sources = ["https://system76.com/pop", "https://system76.com/support/pop-basics/"]
+checked = 2026-12-28
+found = "Automatic tiling, which the user can switch on or off for each workspace."
+
+[[claim]]
+page = "solutions"
+system = "Bazzite"
+en = "Bazzite is made for play, with Steam ready to go."
+fr = "Bazzite est pensé pour le jeu, avec Steam prêt à lancer."
+sources = ["https://bazzite.gg/"]
+checked = 2026-12-28
+found = "An operating system for gamers that comes with Steam installed."
+
+[[claim]]
+page = "solutions"
+system = "Steam"
+en = "Steam runs many Windows games through Proton."
+fr = "Steam lance de nombreux jeux Windows grâce à Proton."
+sources = ["https://partner.steamgames.com/doc/steamhardware/proton"]
+checked = 2026-12-28
+found = "Proton runs Windows games on Linux. Anti-cheat works only where the developer turns it on, so some games stay blocked."
+
+[[claim]]
+page = "intel-mac"
+system = "Apple T2 chip"
+en = "Many Macs from 2018 to 2020 have an Apple T2 chip."
+fr = "Beaucoup de Mac de 2018 à 2020 ont une puce Apple T2."
+sources = ["https://support.apple.com/en-gb/103265", "https://support.apple.com/fr-fr/103265"]
+checked = 2026-12-28
+found = "Apple lists MacBook Pro and MacBook Air from 2018 to 2020, Mac mini 2018, Mac Pro 2019, iMac 27-inch 2020 and iMac Pro."
+
+[[claim]]
+page = "solutions"
+system = "Omarchy"
+en = "Omarchy is an Arch desktop you drive from the keyboard. It fits windows to the screen, and a scrolling mode is one key away."
+fr = "Omarchy est un bureau Arch qui se pilote au clavier. Il ajuste les fenêtres à l’écran, et une touche active un mode défilant."
+sources = ["https://omarchy.org/"]
+checked = 2026-12-28
+found = "Arch with Hyprland tiling. Its manual lists a key that switches a workspace to a scrolling layout."
+
+[[claim]]
+page = "solutions"
+system = "Zirconium"
+en = "Zirconium already pairs niri with a read-only Fedora system."
+fr = "Zirconium associe déjà niri à un système Fedora en lecture seule."
+sources = ["https://github.com/zirconium-dev/zirconium"]
+checked = 2026-12-28
+found = "A Fedora bootc image with niri."

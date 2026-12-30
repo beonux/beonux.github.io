@@ -1,0 +1,97 @@
+/* Print, for A4. The text block is 155 by 250.8 millimetres: a golden rectangle. What is left of the sheet
+   is shared by the same ratio, 17.6 above and 28.6 below. Spaces step by it too: 4, 6.2, 10, 16.2 and 26.2 points.
+   Paper keeps the words and pictures. Menus, buttons, forms, films and demonstrations stay on the screen.
+   The screen rules are many and specific, so the ones here are marked important instead of repeating them. */
+@page {
+  size: A4 portrait;
+  margin: 17.6mm 27.5mm 28.6mm;
+  @bottom-left { content: "beonux.com"; font: 8pt "Beonux Sans", sans-serif; color: #55586c; }
+  @bottom-right { content: counter(page); font: 8pt "Beonux Sans", sans-serif; color: #55586c; }
+}
+@media print {
+  :root, :root[data-theme] { --ink: #000; --ink-soft: #333; --hair: .5pt solid #b9bbc8; color-scheme: light; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  /* The unused #paper gives this list more weight than any rule below. */
+  :is(#paper, .site-footer, .crumbs, .chapter-nav, .contact-routes, .intro-actions, .gallery-controls, .reel-controls, .machines, .stage-note, .movement, .boot-study, .home-film, .tour-film,
+    dialog, main form, main button, main select, main input, .device-scene > label, .type-specimen > section:has(.controls), .text-action, .btn, .brand-symbol, .reel-card > img, .small-thing .keys,
+    .day-night .night, .capture-disclosure > summary) { display: none !important; }
+
+  html, body { margin: 0; padding: 0; background: #fff; font-size: 10pt; line-height: 1.5; }
+  main :is(article, section, header, .edition-frame, .prologue, .prologue-copy, .intro-copy, .tour-opening > div, .study-copy, .chapter-copy, .statement, .reel, .type-specimen, .movement-notes) {
+    display: block !important; width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; container-type: normal !important; overflow: visible !important; text-align: start !important; justify-items: normal !important; }
+  main .edition-frame > section, main .closer-look > .detail-gallery, main .type-specimen > section { width: auto !important; margin: 16.2pt 0 0 !important; }
+  main .edition-frame > :is(.guide-row, .tour-chapter, .window-study, .recovery-feature, .machine-fit, .live-journey, .start-guide, .comparison, .reel), main .closer-look > .detail-gallery { padding: 10pt 0 0 !important; border-top: var(--hair) !important; }
+
+  /* Four sizes: 26.2 points for the title, 16.2 for a chapter, 10 for reading, 8 for notes. */
+  main :is(h1, h2, h3, h4, p, li, figcaption, caption, summary) { max-width: 38em !important; color: #000 !important; text-align: start !important; text-wrap: pretty; }
+  main h1 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 26.2pt !important; line-height: 1.12 !important; letter-spacing: -.02em !important; }
+  main .prologue .name { margin: 0 0 4pt !important; font-size: 10pt !important; letter-spacing: 0 !important; }
+  main .lead { max-width: 30em !important; margin: 0 !important; font-size: 12.7pt !important; line-height: 1.45 !important; color: #333 !important; }
+  main h2 { margin: 0 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: #4349c8 !important; }
+  main .tagline, main .reel h2 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 16.2pt !important; line-height: 1.2 !important; letter-spacing: -.015em !important; color: #000 !important; }
+  main :is(h3, h4) { margin: 10pt 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; }
+  main :is(p, li):not(.lead, .tagline) { font-size: 10pt !important; font-weight: 400; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  main p:not(.lead, .tagline) { margin: 0 0 6.2pt !important; }
+  main :is(ul, ol) { margin: 0 0 6.2pt !important; padding: 0 0 0 16.2pt !important; }
+  main li { min-height: 0 !important; margin: 0 0 2pt !important; padding: 0 !important; }
+  main a { display: inline !important; min-width: 0 !important; min-height: 0 !important; color: #000 !important; text-decoration: underline; text-decoration-thickness: .5pt; }
+
+  /* Cards and questions: two equal columns under a fine line. The words need no picture behind them. */
+  .reel-track, .gallery-track, .question-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10pt !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  main :is(.reel-card, .detail-card, .question) { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 6.2pt 0 0 !important;
+    overflow: visible !important; background: none !important; border: 0 !important; border-top: var(--hair) !important; border-radius: 0 !important; container-type: normal !important; break-inside: avoid; }
+  .reel-card .card-copy, .detail-card figcaption { position: static !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+  main :is(.reel-card, .detail-card, .question) h3:first-of-type { margin-top: 0 !important; }
+  .question h3 a { display: inline !important; padding: 0 !important; }
+  .task-route { padding: 0 !important; list-style: none; }
+  .task-route > li, .task-route > li > div { display: block !important; border: 0 !important; break-inside: avoid; }
+  main .key-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4pt 10pt !important; padding: 0 !important; }
+  main .key-list > li { display: grid !important; grid-template-columns: 1fr 1.618fr !important; gap: 6.2pt !important; align-items: center; }
+  .key-list span { height: auto !important; justify-content: flex-start !important; gap: 2pt !important; }
+  .key-list kbd { min-width: 16.2pt !important; height: 16.2pt !important; padding: 0 4pt !important; border: var(--hair) !important; border-radius: 3pt !important; background: none !important; font-size: 8pt !important; }
+  main :is(.test-sheet, .pilot-sheet) { display: block !important; margin: 10pt 0 0 !important; padding: 10pt !important; border: var(--hair) !important; border-radius: 4pt !important; background: none !important; break-inside: avoid; }
+  main .test-sheet legend { float: left; width: 100%; padding: 0 !important; font-size: 10pt !important; font-weight: 600; }
+  main .test-sheet label { display: block !important; clear: both; min-height: 0 !important; margin: 0 !important; padding: 4pt 0 0 !important; border: 0 !important; font-size: 10pt !important; font-weight: 400 !important; }
+  main .test-sheet label::before { content: ""; display: inline-block; width: 7pt; height: 7pt; margin-inline-end: 6.2pt; border: .5pt solid #000; }
+
+  /* Every answer of the computer picker stands beside the computer it speaks of. */
+  main section.fit-picker:is(.fit-picker, #paper) { display: grid !important; grid-template-columns: 1fr 1.618fr; margin-top: 6.2pt !important; }
+  .fit-picker > .group-title { grid-column: 1 / -1; }
+  .fit-picker > :is(label, .machine-result) { display: block !important; position: static !important; margin: 0 !important; padding: 4pt 0 0 !important; border: 0 !important; border-top: var(--hair) !important; border-radius: 0 !important; background: none !important; color: #000 !important; font-size: 10pt !important; }
+  .fit-picker > label { grid-column: 1; font-weight: 600 !important; }
+  .fit-picker > .machine-result { grid-column: 2; }
+  .fit-picker > label[for="machine-pc"], .result-pc { grid-row: 2; }
+  .fit-picker > label[for="machine-mac"], .result-mac { grid-row: 3; }
+  .fit-picker > label[for="machine-arm"], .result-arm { grid-row: 4; }
+
+  /* Tables, pictures and diagrams stay whole where a page can hold them. */
+  main table { display: table !important; width: 100% !important; max-width: none !important; margin: 6.2pt 0 10pt !important; border: 0 !important; border-collapse: collapse; }
+  main .table-wrap { margin: 0 !important; overflow: visible !important; border: 0 !important; }
+  main :is(th, td) { padding: 4pt 10pt 4pt 0 !important; font-size: 9pt !important; line-height: 1.4 !important; text-align: start !important; vertical-align: top !important; border: 0 !important; border-bottom: var(--hair) !important; background: none !important; color: #000 !important; }
+  main tbody th { width: 28% !important; white-space: normal !important; }
+  main thead { display: table-header-group; }
+  main caption { padding: 0 0 4pt !important; font-size: 9pt !important; font-weight: 600 !important; }
+  main :is(tr, figure, pre) { break-inside: avoid; }
+  main figure { width: auto !important; max-width: none !important; margin: 10pt 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+  main .capture img, main .control-detail img { display: block !important; width: 95.8mm !important; max-width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 4pt !important; }
+  .day-night > div { display: block !important; }
+  main .device-scene:is(.device-scene, #paper) { padding-top: 10pt !important; }
+  .machine-photo { width: 95.8mm !important; min-height: 0 !important; margin: 0 !important; }
+  .mermaid-figure img { width: auto !important; max-width: 95.8mm !important; max-height: 62mm !important; margin: 0 !important; }
+  .mermaid-figure img.for-dark { display: none !important; }
+  .mermaid-figure img.for-light { display: block !important; }
+  main :is(figcaption, figcaption p, .mermaid-legend, .mermaid-legend li, .mermaid-figure p):is(*, #paper) { margin: 4pt 0 0 !important; padding: 0 !important; font-size: 8pt !important; line-height: 1.4 !important; color: #333 !important; }
+  main .detail-card figcaption:is(*, #paper), main .detail-card figcaption p:is(*, #paper) { margin: 0 !important; font-size: 10pt !important; line-height: 1.5 !important; color: #000 !important; }
+  main pre { max-width: none !important; margin: 0 0 6.2pt !important; padding: 6.2pt !important; border: var(--hair) !important; border-radius: 3pt !important; background: none !important; overflow: visible !important; }
+  main pre, main pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; font-size: 8pt !important; line-height: 1.5 !important; }
+
+  /* A title never ends a page, and a paragraph never leaves a line on its own. */
+  main :is(h1, h2, h3, h4, caption, .tagline) { break-after: avoid; break-inside: avoid; }
+  main :is(p, li) { orphans: 3; widows: 3; }
+  main .gallery-note:is(.gallery-note, #paper) { margin: 6.2pt 0 0 !important; }
+  main p:has(+ :is(ul, ol, pre, .table-wrap)) { break-after: avoid; }
+  main .tour-chapter, main .window-study { break-inside: avoid; }
+  main .task-route, main :is(ul, ol):has(> li:nth-child(-n+4):last-child) { break-inside: avoid; }
+  details { display: block; }
+  details::details-content { content-visibility: visible; block-size: auto; opacity: 1; }
+}

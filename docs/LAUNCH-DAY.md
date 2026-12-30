@@ -1,0 +1,72 @@
+# Launch day
+
+This page takes beonux.com from its temporary redirect to the website, and back again if something is wrong. Launch day has no date yet: it comes when the signed image is ready ([decision 11](adr/0011-hold-the-launch-for-the-signed-image.md)). The owner makes every change in Cloudflare and GitHub, or approves it. Cloudflare's settings were read on 27 December 2026.
+
+## How things stand before launch
+
+- One Cloudflare redirect rule, "Temporary redirect for unlaunched domain to sebastienrousseau.com", sends every HTTPS address on the domain to the personal site with a 302.
+- `beonux.com` points to a placeholder (192.0.2.1). Only the website's Worker can answer there, so **the redirect must stay on until the Worker is deployed**.
+- No Worker route exists yet. The first production deploy adds `beonux.com/*`.
+- The rule also covers other names. After launch, `calendar`, `docs`, `drive`, `groups`, `mail`, `sites` and `start` go to Google again. `doc` points to the placeholder, so rule A below covers it.
+
+## Before launch day
+
+1. Done on 28 December 2026: the owner read both languages, written for launch day, and signed off (P0.6).
+2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
+
+3. Done on 27 December 2026: in Cloudflare, under beonux.com, Rules, Redirect Rules, three rules sit **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet. Plain HTTP already reaches the rules, and all three were tested that way.
+
+| Rule | When | Go to |
+| --- | --- | --- |
+| A. Other names to the main address | `http.host in {"www.beonux.com" "doc.beonux.com"}` | `concat("https://beonux.com", http.request.uri.path)` |
+| B. Remove index.html | `http.host eq "beonux.com" and ends_with(http.request.uri.path, "/index.html")` | `concat("https://beonux.com", substring(http.request.uri.path, 0, -10))` |
+| C. Add the final slash | `http.host eq "beonux.com" and not ends_with(http.request.uri.path, "/") and not http.request.uri.path contains "." and not starts_with(http.request.uri.path, "/cdn-cgi/") and not http.request.uri.path in {"/pricing" "/fr/pricing" "/fonts/specimen" "/fonts/specimen-fr"}` | `concat("https://beonux.com", http.request.uri.path, "/")` |
+
+Rule C leaves four retired addresses to the Worker, which sends each to its replacement in one step.
+
+4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
+5. Every statement in `data/launch-proof.toml` has a link to its evidence and a date. Until then the production build stops at its first step. See what is missing with `python3 scripts/check-launch-proof.py --production`.
+6. The homepage no longer says that Audio Player is not out yet: shorten `apps_note` in `i18n/en.toml` and `i18n/fr.toml` once the record `players` has its evidence.
+
+## The handbook and the press room
+
+`wiki.beonux.com` and `media.beonux.com` launch the same way, each from its own repository. Their hosting files were tried on this Mac on 29 December 2026. Neither name has a DNS record, so nobody can reach them yet. The owner does these steps before launch day:
+
+1. In GitHub, in `beonux-wiki` and `beonux-press`, create the environments `preview` and `production`. Give each the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Limit `production` to `main`.
+2. In Cloudflare, let that token edit Workers scripts and the routes of beonux.com.
+3. After the first production deployment, add a proxied A record to 192.0.2.1 for `wiki` and one for `media`. The Worker answers in its place. While the temporary rule is on, both names still go to the personal site.
+4. Check that `https://wiki.beonux.com/no-such-page/` and `https://media.beonux.com/fr/no-such-page/` answer 404 in the right language.
+
+Both show the 41 pictures and films of the homepage row, which wait for the signed image: `make live-pictures` stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
+
+## On launch day
+
+| Step | Who | What | How to know it worked | How to undo it |
+| --- | --- | --- | --- | --- |
+| 1 | Owner | Merge pull request 7 with a merge commit, which keeps the signed commits | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
+| 2 | GitHub | Test and deploy to production, in about 15 minutes | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Remove the route. The redirect still answers |
+| 3 | Owner | Turn off the temporary redirect rule. Do not delete it | `https://beonux.com/` shows the website | **Turn the rule on again** |
+| 4 | Claude | Run the live check below | It reports no fault | Step 3's undo, then fix |
+| 5 | Owner | Open the homepage, French homepage, tour and Availability on a phone and a computer | They look like the preview | Step 3's undo |
+
+If step 2 fails on the speed score alone, run the failed job again before changing anything. If it fails twice, stop: the redirect is still on and visitors see no difference.
+
+Step 4 compares the live site with the package that run tested, never with a new local build. `RUN` is the number of the production run:
+
+```sh
+gh run download RUN -n tested-website -D /tmp/beonux-live
+tar -xzf /tmp/beonux-live/website.tar.gz -C /tmp/beonux-live
+python3 scripts/check_live.py --public /tmp/beonux-live/public
+```
+
+It checks every published file byte for byte, the retired addresses, `www`, `http`, the final slash, the 404 page and the security headers. It also checks that search engines may list the site.
+
+## After the switch
+
+1. Protect `main`, so that the checks are compulsory (P0.9).
+2. Tag and publish release 0.0.1 (P0.10).
+3. Submit the sitemap to Google, Bing and Ahrefs (P0.11).
+4. Measure the live site: `npm ci --prefix tools --ignore-scripts`, then `python3 scripts/check_live_speed.py --origin https://beonux.com --out /tmp/beonux-speed`.
+5. After a week without a fault, delete the temporary rule. Until then it is the way back.
+
+A later release that goes wrong is undone in Cloudflare: Workers, `beonux-website`, Deployments, then roll back to the previous version. The first release has no previous version, so its way back is the temporary rule.

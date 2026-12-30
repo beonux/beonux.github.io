@@ -1,0 +1,16 @@
+{{#extends "base"}}
+{{#block "main"}}
+<article id="chapters" class="article-content edition-frame tour-guide">
+  <header class="tour-opening prologue"><div><nav class="crumbs" aria-label="[[page.breadcrumb]]"><a href="{{locale_path}}">Beonux</a><span aria-hidden="true">/</span><span aria-current="page">{{eyebrow}}</span></nav><h1>{{headline}}</h1></div><p class="lead">{{lead}}</p></header>
+  <section class="tour-chapter" id="film"><h2>[[tour.film_label]]</h2><p class="tagline">[[home.film_title]]</p>
+<video class="tour-film" controls playsinline preload="none" width="1920" height="1080" poster="https://cloudcdn.pro/beonux/v1/images/home/film-poster[[home.row_suffix]]-0.0.1.webp" aria-label="[[home.film_title]]">
+<source src="https://cloudcdn.pro/beonux/v1/images/home/film[[home.row_suffix]]-540-0.0.1.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://cloudcdn.pro/beonux/v1/images/home/film[[home.row_suffix]]-1080-0.0.1.mp4" type="video/mp4">
+<track kind="captions" srclang="[[home.film_language]]" label="[[home.film_captions]]" src="/captions/film-[[home.film_language]].vtt">
+</video>
+<p>[[home.film_note]]</p>
+<details class="capture-disclosure"><summary>[[tour.scenes_title]]</summary><ol>[[tour.scenes]]</ol></details></section>
+  {{> partials/window-study}}
+  {{!content}}
+</article>
+{{/block}}

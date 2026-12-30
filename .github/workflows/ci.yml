@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate site source & ssg.toml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned linter
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28
+        with:
+          version: 2026.12.10
+          install_args: ruff
+      - name: Lint and hold the complexity ceiling
+        run: make lint
+      - name: Check README structure and links
+        run: python3 scripts/check-readme.py
+      - name: Compare our shortcuts with the keys of the desktop
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
+          python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
+      - name: Validate ssg.toml & content pages
+        run: |
+          python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
+          for f in content/index.md content/platform.md content/solutions.md content/live-usb.md content/press.md content/contact.md content/404.md content/fr/index.md content/fr/platform.md content/fr/solutions.md content/fr/live-usb.md content/fr/press.md content/fr/contact.md content/fr/404.md CNAME; do
+            test -f "$f"
+          done
+          python3 -m py_compile scripts/check-readme.py scripts/check-readability-and-layout.py
+          echo "[check] beonux.github.io source checks passed."
+
+  bench:
+    name: Benchmark against the version before
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install the pinned site generator
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28
+        with:
+          version: 2026.12.10
+      - name: Fail when a step is clearly slower than before
+        run: python3 scripts/bench.py since HEAD^

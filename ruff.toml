@@ -1,0 +1,14 @@
+# Ruff's default rules plus the complexity ceiling from the portfolio standard.
+target-version = "py311"
+line-length = 140
+
+[lint]
+extend-select = ["C901", "PLR0915"]
+# The name check is a copy of the standards' own file, whose rules include this one.
+external = ["S603"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-statements = 40

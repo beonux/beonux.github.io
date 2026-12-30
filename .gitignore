@@ -1,0 +1,12 @@
+public/
+*.swp
+.DS_Store
+proofs/.lake/
+.wrangler/
+.lighthouseci/
+.site-audit/
+_layouts/styles.css
+tools/node_modules/
+
+# What GitHub says about downloads. The workflow writes it.
+/downloads.json

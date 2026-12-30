@@ -1,0 +1,26 @@
+{
+  // The top level is the preview Worker; env.production serves beonux.com.
+  "$schema": "tools/node_modules/wrangler/config-schema.json",
+  "name": "beonux-website-preview",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    "production": {
+      "name": "beonux-website",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "beonux.com/*", "zone_name": "beonux.com" }],
+      "assets": {
+        "directory": "./public",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+      }
+    }
+  }
+}

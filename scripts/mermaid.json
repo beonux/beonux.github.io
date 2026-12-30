@@ -1,0 +1,8 @@
+{
+  "theme": "base",
+  "deterministicIds": true,
+  "deterministicIDSeed": "beonux-guide",
+  "flowchart": { "htmlLabels": true, "padding": 8, "nodeSpacing": 48, "rankSpacing": 48 },
+  "state": { "htmlLabels": true, "nodeSpacing": 20, "rankSpacing": 48 },
+  "sequence": { "actorMargin": 12, "width": 104, "messageMargin": 34, "mirrorActors": false }
+}
