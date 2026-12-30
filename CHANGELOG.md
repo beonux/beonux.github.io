@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
+- Set the spaces and the sizes of titles in the golden ratio, held by a test. The header, the opening and small text keep their places.
+- Keep every program within 500 lines and every function within 60, held by a test.
+- Say on the release page how often Beonux was downloaded, with the day of the count, once there is a release.
 - Say on the homepage that support for Macs with an M1 or M2 chip is coming.
 - Take out four files of Lean proofs that were copied from another repository. The one that checks the built pages stays.
 - Name the services that song lyrics may come from, once they are turned on.
