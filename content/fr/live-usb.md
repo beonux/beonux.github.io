@@ -90,7 +90,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <tr><th scope="row">Processeur</th><td>Intel Core de 2013 ou plus récent, ou AMD Ryzen.</td></tr>
 <tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Le pilote de NVIDIA n’est pas encore inclus.</td></tr>
 <tr><th scope="row">Mémoire</th><td>8 Go conseillés. Nous testons avec 4 Go, dans une machine virtuelle.</td></tr>
-<tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Désactivez Secure Boot dans le même menu.</td></tr>
+<tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Ajoutez la clé de Beonux dans le même menu.</td></tr>
 <tr><th scope="row">Clé USB</th><td>8 Go ou plus</td></tr>
 <tr><th scope="row">Disque, pour installer</th><td>Au moins 30 Go, sur un disque que vous pouvez effacer</td></tr>
 <tr><th scope="row"><a href="/fr/intel-mac/">Mac Intel</a></th><td>Devrait marcher sur la plupart des modèles de fin 2013 à 2020. Nous n’en avons encore essayé aucun.</td></tr>
@@ -98,7 +98,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 </tbody>
 </table>
 
-Avant de désactiver Secure Boot, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Gardez-la ailleurs que sur ce PC, car Windows peut la demander au démarrage suivant.
+Avant d’ajouter la clé de Beonux, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Gardez-la ailleurs que sur ce PC, car Windows peut la demander au démarrage suivant. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/84792a09f7d6580b50fee72c98e92ee80ec323eb/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
 
 Sous Windows, ouvrez Paramètres, Système, puis Informations système pour lire le nom du processeur. Sur Mac, ouvrez le menu Apple, puis À propos de ce Mac.
 
@@ -219,7 +219,7 @@ L’installateur prend tout un disque et efface son contenu. Il ne peut pas le p
 
 <h3>Après un essai sur clé USB</h3>
 
-Éteignez, retirez la clé et rallumez. Windows ou macOS s’ouvre comme avant. Sur un PC, réactivez Secure Boot si vous l’aviez désactivé.
+Éteignez, retirez la clé et rallumez. Windows ou macOS s’ouvre comme avant.
 
 <h3>Après une installation sur un disque de rechange</h3>
 

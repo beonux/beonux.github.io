@@ -85,7 +85,7 @@ Faites-le avant chaque étape ci-dessous.
 Beonux tournait depuis la clé : votre système habituel est toujours sur son disque.
 
 1. Éteignez et retirez la clé.
-2. Sur un PC, réactivez Secure Boot dans les réglages de démarrage. C’est le verrou sur ce qui peut démarrer le PC.
+2. Sur un PC, retirez la clé de Beonux des réglages de démarrage si vous le souhaitez. Secure Boot est resté activé.
 3. Certains Mac ont une puce T2, la puce Apple qui contrôle le démarrage. Sur ceux-là, choisissez de nouveau Sécurité maximale dans l’[utilitaire Sécurité au démarrage](https://support.apple.com/fr-fr/102522).
 4. Rallumez. Windows ou macOS s’ouvre comme avant.
 
@@ -116,7 +116,7 @@ Installer Beonux sur votre seul disque a effacé Windows. Il vous en faut une no
 1. Sur un autre PC, créez une clé USB avec l’[outil de Microsoft](https://support.microsoft.com/fr-fr/windows/create-installation-media-for-windows-99a58364-8c02-206f-aa6f-40c3b507420d). Il faut au moins 8 Go, et la clé sera effacée.
 2. Démarrez votre PC sur cette clé.
 3. Choisissez le disque de Beonux. Il sera effacé.
-4. Réactivez Secure Boot, puis recopiez vos fichiers.
+4. Recopiez vos fichiers. Retirez la clé de Beonux des réglages de démarrage si vous le souhaitez. Secure Boot est resté activé.
 
 </div>
 </section>

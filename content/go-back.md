@@ -85,7 +85,7 @@ Do this before every step below.
 Beonux ran from the stick, so your usual system is still on its drive.
 
 1. Shut down and pull out the stick.
-2. On a PC, turn on Secure Boot again in the startup settings. It is the lock on what can start your PC.
+2. On a PC, take the Beonux key out of the startup settings if you like. Secure Boot stayed on.
 3. Some Macs have a T2 chip, the Apple chip that controls startup. On those, choose Full Security again in [Startup Security Utility](https://support.apple.com/en-gb/102522).
 4. Start the computer. Windows or macOS opens as before.
 
@@ -116,7 +116,7 @@ Installing Beonux on your only drive erased Windows, so you need a new copy.
 1. On another PC, make a USB stick with [Microsoft’s tool](https://support.microsoft.com/en-us/windows/create-installation-media-for-windows-99a58364-8c02-206f-aa6f-40c3b507420d). It needs at least 8 GB and erases the stick.
 2. Start your PC from that stick.
 3. Choose the drive with Beonux. This erases it.
-4. Turn on Secure Boot again, then copy your files back.
+4. Copy your files back. Take the Beonux key out of the startup settings if you like. Secure Boot stayed on.
 
 </div>
 </section>

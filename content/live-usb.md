@@ -90,7 +90,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <tr><th scope="row">Processor</th><td>Intel Core from 2013 or later, or AMD Ryzen.</td></tr>
 <tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA’s own driver is not included yet.</td></tr>
 <tr><th scope="row">Memory</th><td>8 GB advised. We test with 4 GB, in a virtual machine.</td></tr>
-<tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Turn Secure Boot off in the same menu.</td></tr>
+<tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Add the Beonux key in the same menu.</td></tr>
 <tr><th scope="row">USB stick</th><td>8 GB or more</td></tr>
 <tr><th scope="row">Disk, to install</th><td>At least 30 GB, on a drive you can erase</td></tr>
 <tr><th scope="row"><a href="/intel-mac/">Intel Mac</a></th><td>Should run on most models from late 2013 to 2020. We haven’t tried one yet.</td></tr>
@@ -98,7 +98,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 </tbody>
 </table>
 
-Before you turn Secure Boot off, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Keep it somewhere other than this PC, because Windows may ask for it at its next start.
+Before you add the Beonux key, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Keep it somewhere other than this PC, because Windows may ask for it at its next start. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/84792a09f7d6580b50fee72c98e92ee80ec323eb/content/installation.md#add-the-beonux-key-once).
 
 On Windows, open Settings, System, then About to read the name of your processor. On a Mac, open the Apple menu, then About This Mac.
 
@@ -219,7 +219,7 @@ When it finishes, take out the stick and restart.
 
 <h3>After a USB trial</h3>
 
-Shut down, pull out the stick and start your computer. Windows or macOS opens as before. On a PC, turn Secure Boot on again if you turned it off.
+Shut down, pull out the stick and start your computer. Windows or macOS opens as before.
 
 <h3>After installing on a spare drive</h3>
 

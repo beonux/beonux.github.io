@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Add the Beonux key to a PC instead of turning Secure Boot off, and answer a security report within 14 days.
 - Load less before anyone scrolls: at most 700 KB on every page, held by a check. The film of the opening loads once its window comes into view.
 - Hold the format of the Python code in CI, next to its style. A function whose description only repeats its name no longer passes.
 - Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Name the script that copies the Wi-Fi files from macOS.
