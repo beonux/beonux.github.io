@@ -157,7 +157,7 @@ start_with_your_mac_model = "It should run on most Intel Macs from late 2013 to 
 check_an_intel_mac = "Find your Mac"
 the_standard_image_targets_x86 = "Yes for most PCs from the last ten years. NVIDIA’s own driver is not included yet, and no NVIDIA card has been tried."
 check_the_standard_build = "Check your PC"
-an_m_series_mac_uses = "Not today: there is no version for Macs with an Apple chip. You can still look around in your browser."
+an_m_series_mac_uses = "Not today. Support for Macs with an M1 or M2 chip is coming. You can still look around in your browser."
 explore_the_desktop_tour = "Take the tour"
 tagline = "Probably. Let’s check."
 
