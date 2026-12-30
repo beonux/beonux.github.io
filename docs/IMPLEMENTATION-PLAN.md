@@ -2,12 +2,12 @@
 
 **The website is well built and nobody can visit it: launch, proof from real machines and a business decision stand between it and 10, not more polish.**
 
-This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-12-26, including 114 uncommitted paths. It averages 7.0 on the five engineering categories, 6.3 on the Repository Standard and 7.3 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
+This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-12-26, including 114 uncommitted paths. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.3 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
 
 | Field | Value |
 | --- | --- |
 | Status | Draft, for the owner's review |
-| As of | 2026-12-29 |
+| As of | 2026-12-30 |
 | Baseline | `beonux/beonux.github.io` at `bbe4a8a` on `feat/v0.0.1`; no release |
 | Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
@@ -21,7 +21,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` as it stood on 2026-
 | --- | --- | --- |
 | Website average | 7.7 / 10 | section 5, 15 categories, scored 2026-12-27 |
 | Pages reachable at beonux.com | 0 of 22 | `curl -q -sI`, 2026-12-26 |
-| Lowest Lighthouse performance score | 99 | 78 reports, GitHub run 51997343222 on `c088982`, 2026-12-26 |
+| Lowest Lighthouse performance score | 99 | 108 reports, GitHub run 52732957430 on `52624ba`, 2026-12-30 |
 
 **Engineering Scorecard:**
 
@@ -38,9 +38,11 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ## 1. Status
 
-### Status on 2026-12-29
+### Status on 2026-12-30
 
-The site is written in English and French and signed on `feat/v0.0.1`. It is not live: beonux.com still redirects to another site, and the preview answers 404. 56 homepage pictures and films are not on cloudcdn.pro, so the site build fails on GitHub. The pictures and films wait for the signed image, because the final ones are taken on it. The launch waits for the same image and has no date (D3, 2026-12-28). The handbook and the press room have their hosting files, but no address and no publishing key yet. `docs/LAUNCH-DAY.md` lists those steps.
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub today, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. 56 pictures and films are not on cloudcdn.pro, because the final ones are taken on the signed image. The launch waits for the same image and has no date (D3, 2026-12-28).
+
+Today the homepage, the download check, the USB guide, the Mac page and the search were reviewed in the three answers of section 19 of the standards. That work is on `night/2026-12-30-day`, unsigned, and waits for the owner.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -49,19 +51,19 @@ The site is written in English and French and signed on `feat/v0.0.1`. It is not
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the 33 Python scripts. Browser JavaScript and shell scripts are not measured | `make coverage`, 2026-12-29 |
-| Lighthouse, 26 pages, 78 runs | Accessibility and best practices 100. With live images on GitHub, performance 100 in every run of 22 pages and 99 or 100 on the two homepages and the two Intel Mac pages. SEO 100 on 22 public pages; 66 on the four error and retired pages, which are hidden from search on purpose | GitHub run 51997343222 on `c088982` |
-| Accessibility | 104 axe runs without a violation, light and dark | Release check |
+| Script coverage | Tests run every counted line of the Python scripts (2,860) and of the browser JavaScript (335). Shell scripts are not measured | `make coverage`, 2026-12-30 |
+| Lighthouse, 36 pages, 108 runs | Performance 99 or 100 in every run, with 56 pictures still missing. Best practices is below 100 only on pages that wait for those pictures | GitHub run 52732957430 on `52624ba` |
+| Accessibility | 144 axe runs without a violation, light and dark | The same run |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 56 files answer 404 on cloudcdn.pro | `make verify-images`, 2026-12-29 |
+| Images | 60 files are not on cloudcdn.pro yet, as planned | `make planned-images`, 2026-12-30 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `make verify-images`: 56 files answer 404, 2026-12-29 (F2) | 56 homepage pictures and films, after the signed image. The diagrams went live on 2026-12-29 |
-| P0.2 Pass the whole release check on the final site | Partial | GitHub run 52283300157 passed on `aaebe50`, 2026-12-28; the rewritten site stops at the missing pictures (F3) | A full run on the final site, once P0.1 is done |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `make planned-images`: 60 files wait, 2026-12-30 (F2) | 56 homepage pictures and films, after the signed image, and 4 redrawn diagrams of the release page |
+| P0.2 Pass the whole release check on the final site | Partial | GitHub run 52732957430 passed on `52624ba`, 2026-12-30 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
-| P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 on 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
+| P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
@@ -69,14 +71,15 @@ The site is written in English and French and signed on `feat/v0.0.1`. It is not
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The owner switches the rule on after the launch (D8) |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
-| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 18 statements, 2026-12-29 (F26) | Read each source again within 90 days |
+| P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 17 statements, 2026-12-30 (F26) | Read each source again within 90 days |
 
-The pages are written for launch day. `data/launch-proof.toml` lists the 26 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
+The pages are written for launch day. `data/launch-proof.toml` lists the 29 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
 ### Earlier Status
 
+- 2026-12-29: six decisions made, the diagrams went live, and the site build stopped at the missing pictures.
 - 2026-12-28: the site was finished, signed off and shown on a working preview, with every picture live. The homepage was then rewritten and got new pictures.
 - 2026-12-26, evening: the rewrite was finished and the images were live; the work was not yet committed.
 - 2026-12-26, morning: first audit. It stated 6.6, but its 15 scores average 6.3.
@@ -189,7 +192,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 | --- | --- | --- | --- |
 | Architecture and Features | 8/10 | No live images; dead style rules not yet removed | P0.1, P1.4 |
 | Performance and Resources | 8/10 | Lab figures only, with local images | P0.2, P1.9 |
-| Security and Supply Chain | 7/10 | The token's right to use beonux.com is untested; unlocked tools | P0.4, P1.6 |
+| Security and Supply Chain | 7/10 | The token's right to use beonux.com is untested | P0.4 |
 | Verification and Reliability | 8/10 | No compulsory check | P0.2, P0.9 |
 | Product, DX and Observability | 4/10 | Not live, no image, no outside proof, no business model | P0.5, P1.1, P1.2, P1.3 |
 
@@ -326,14 +329,14 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | # | Category | Score | Evidence | Gate That Holds It |
 | --- | --- | --- | --- | --- |
 | C1 | Identity and README | 7 | README, badges and licence checked; no website demo recipe or published release to point to | `check-readme.py` |
-| C2 | Documentation | 7 | Architecture, threat model, runbook and verification guide; no decision records (F24) | `make check`, partly |
+| C2 | Documentation | 8 | Architecture, threat model, runbook, verification guide and 18 decision records (F24) | `make check`, partly |
 | C3 | Build and Install UX | 8 | One Makefile and a mise pin; the full check needs Chrome and Lean installed | `pages.yml` |
 | C4 | Releases and Pre-built Binaries | 2 | No tag or release (F16) | None |
 | C5 | Packaging and Distribution | n/a | Does not apply: a website has no package | None |
 | C6 | Quality Gates in CI | 8 | Broad checks, none required on `main` (F13) | None until P0.9 |
-| C7 | Supply Chain and Security | 7 | Pinned actions, SBOM, fuzzing; tool dependencies unlocked (F18); Scorecard 6.9 | `scorecard.yml` |
+| C7 | Supply Chain and Security | 7 | Pinned actions, SBOM, fuzzing, locked tools (F18); five open alerts that need the launch or a second person; Scorecard 6.9 | `scorecard.yml` |
 | C8 | Community and Governance | 5 | All community files present; one maintainer and no outside contributor (F28) | None |
-|  | **Average** | **6.3** | Seven scored categories |  |
+|  | **Average** | **6.4** | Seven scored categories |  |
 
 **The 10/10 bar per category:**
 
@@ -349,6 +352,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
+| 2026-12-30 | 7.0 | 6.4 | Documentation from 7 to 8: the decision records exist. Nothing else moved, because the site is not live. Website average stays 7.7 |
 | 2026-12-26, evening | 7.0 | 6.3 | First plan. Website average 7.3 after the rewrite, catalogue, search and Lean work |
 | 2026-12-27 | 7.0 | 6.3 | Not re-scored. Website average 7.7 after the sign-off and the live preview |
 | 2026-12-26, morning | n/a | n/a | First audit, website categories only: 6.3 on average |
@@ -387,7 +391,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F15 | Low | Architecture and Features | Headers are set in the repository, where the website standard asks for a zone rule. `wrangler.jsonc` replaced `wrangler.toml`. | `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
 | F16 | Medium | Product, DX and Observability | There is no tag or release, and branch history disagrees with the launch version. | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` | Verified | P0.10 |
 | F17 | Low | Product, DX and Observability | Search registration is unfinished. Three Google verification records exist; which accounts own them was not checked. | `dig TXT beonux.com`, 2026-12-26 | Verified | P0.11 |
-| F18 | Medium | Security and Supply Chain | Audit and deploy tools are not locked beyond their top-level version. | `Makefile` target `verify-website`; two `npx --yes wrangler@4.173.1` steps in `pages.yml` | Read | P1.6 |
+| F18 | Medium | Security and Supply Chain | Audit and deploy tools were not locked beyond their top-level version. They are now. | `tools/package-lock.json`; `npm ci` in `pages.yml` and `Makefile`; `npm audit`: 0 vulnerabilities, 2026-12-30 | Verified | P1.6 |
 | F19 | Low | Performance and Resources | Two typeface pages are much heavier than the rest. | Lighthouse: 1,184,183 bytes against a median of 448,334 | Verified | P1.7 |
 | F20 | High | Product, DX and Observability | Nothing watches the live domain. | No scheduled live check in `.github/workflows/` | Read | P1.8 |
 | F21 | Medium | Performance and Resources | There is no speed or search data from real visitors. | The site is not live at its domain (F1) | Verified | P1.9 |
@@ -430,7 +434,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P1.3 State how the project pays its way | Added | Partial | Write the chosen model into the plan and, if public, one plain page | The model, its first measurable target and its date are in section 4, and any public offer has a working next step |
 | P1.4 Split the stylesheet and remove dead rules | Added | Partial | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
 | P1.5 Use one hosting file and one source of headers | Added | Partial | Move `wrangler.toml` to `wrangler.jsonc`, and keep security headers in one agreed place | A dry run lists the same routes and assets as before, and each security header appears exactly once on the live site |
-| P1.6 Lock the audit tools | Added | Partial | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
+| P1.6 Lock the audit tools | Added | Done | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
 | P1.7 Make the typeface pages lighter | Added | Partial | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
 | P1.8 Check the live site every day | Added | Partial | A scheduled job reads the live pages, headers, redirects, certificate, sitemap, images and outbound links | It passes for 28 days, and a deliberate fault on the preview opens one issue |
 | P1.9 Report real speed and search results every 28 days | Added | Open | Record field Core Web Vitals, clicks, impressions and indexed pages in one dated table | Two reports in a row show all measured pages in Google's good range and no indexing error, or say plainly that traffic is too low to measure |
@@ -1051,3 +1055,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-28 | Status refreshed, claims register added (P2.1), first picture decided (P1.10, D6) |
 | 1 | 2026-12-29 | Status refreshed: pictures, release check and preview are open again (P0.1, P0.2, P0.4) |
 | 1 | 2026-12-29, evening | Six open decisions made (D1, D5, D8, D9, D10, D11), D22 opened, diagrams live, figures measured again |
+| 1 | 2026-12-30 | Status refreshed after the green release check; Documentation scored again; review by section 19 begun |
