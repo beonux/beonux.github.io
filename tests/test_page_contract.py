@@ -183,6 +183,19 @@ class TestSearchMetadata(unittest.TestCase):
         self.assertIn('property="og:locale" content="fr_FR"', head)
 
 
+class TestDownloadCheck(unittest.TestCase):
+    """Send a reader only to files that the release has."""
+
+    def test_the_download_steps_name_the_files_of_the_release(self):
+        """Both languages use the final names, and no page speaks of the old ISO or its script."""
+        for folder in ("content", "content/fr"):
+            steps = (ROOT / folder / "release.md").read_text()
+            for name in ("SHA256SUMS.asc", "beonux-release.pub", "gpg --verify"):
+                self.assertIn(name, steps)
+        for page in (ROOT / "content").rglob("*.md"):
+            self.assertNotRegex(page.read_text(), r"verify-iso|beonux-iso|\.iso\b|\bISO\b(?! \d)", page)
+
+
 class TestReleaseNotice(unittest.TestCase):
     """Give a reader who likes Beonux one way to hear about the first image."""
 

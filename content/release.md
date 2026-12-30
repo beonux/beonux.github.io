@@ -133,7 +133,7 @@ On Windows or a Mac, use the first two lines, because you have checked the code 
 ```mermaid
 flowchart TB
     accTitle: From download to USB
-    download["<b>Get the ISO</b><br/>Take SHA256SUMS and its .asc"]:::ingress
+    download["<b>Get the file</b><br/>Take SHA256SUMS and its .asc"]:::ingress
     shield["<b>Check the signature</b><br/>If it fails, stop here"]:::security
     usb["<b>Write the USB</b><br/>This erases the stick"]:::control
     download --> shield --> usb
@@ -146,7 +146,7 @@ Figure 1. From download to USB - check the signature before you write the stick,
 
 **Legend:** blue: what you download; green: a check; amber: a step that changes the stick; solid line: the order.
 
-**Terms & units:** ISO: one file that holds a whole system. SHA-256: a fingerprint of the file. .asc: the file with our signature. USB: the stick your computer starts from.
+**Terms & units:** SHA-256: a fingerprint of the file. .asc: the file with our signature. USB: the stick your computer starts from.
 
 </section>
 

@@ -133,7 +133,7 @@ Sous Windows ou sur un Mac, les deux premières lignes suffisent, car vous avez 
 ```mermaid
 flowchart TB
     accTitle: De l’image à la clé USB
-    download["<b>Obtenir l’ISO</b><br/>Prenez SHA256SUMS et son .asc"]:::ingress
+    download["<b>Obtenir le fichier</b><br/>Prenez SHA256SUMS et son .asc"]:::ingress
     shield["<b>Vérifier la signature</b><br/>En cas d’échec, arrêtez"]:::security
     usb["<b>Écrire sur la clé</b><br/>Cette étape efface la clé"]:::control
     download --> shield --> usb
@@ -146,7 +146,7 @@ Figure 1. De l’image à la clé USB - vérifiez la signature avant d’écrire
 
 **Légende :** bleu : ce que vous téléchargez; vert : un contrôle; ambre : une étape qui modifie la clé; trait plein : l’ordre.
 
-**Termes et unités :** ISO : un fichier qui contient tout un système. SHA-256 : une empreinte du fichier. .asc : le fichier de notre signature. USB : la clé qui démarre votre ordinateur.
+**Termes et unités :** SHA-256 : une empreinte du fichier. .asc : le fichier de notre signature. USB : la clé qui démarre votre ordinateur.
 
 </section>
 
