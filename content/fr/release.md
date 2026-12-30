@@ -121,10 +121,11 @@ Voyez d’abord si le fichier est arrivé entier. Comparez son SHA-256 à la som
 
 Cela ne dit pas qui l’a créé. Une signature prouve que personne n’a modifié le fichier en route. Gardez ensemble l’ISO, son fichier .sha256 et son fichier .sig.
 
-Voici l’empreinte de notre clé. Notre [manuel](https://github.com/beonux/beonux-wiki/blob/74997343859f0b068dcba1d1aa97c074f5cf4fda/content/fr/installation.md) la montre aussi, et les deux doivent être identiques.
+Voici l’empreinte de notre clé. Notre [manuel](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/fr/installation.md) la montre aussi, et les deux doivent être identiques.
 
 ```text
-E6A8 C8FD EBD4 A081 C22C 58F9 6BA7 11AF 81E1 56AE
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
 ```
 
 Sur Linux, ouvrez le [dépôt ISO](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Remplacez ISO par l’emplacement du fichier et KEY par celui de [notre clé publique](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).

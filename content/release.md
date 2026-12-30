@@ -121,10 +121,11 @@ First, see that the file arrived whole. Compare its SHA-256 with the checksum on
 
 That does not show who made it. A signature proves that nobody changed the file on its way to you. Keep the ISO, its .sha256 file and its .sig file together.
 
-This is the fingerprint of our key. Our [handbook](https://github.com/beonux/beonux-wiki/blob/74997343859f0b068dcba1d1aa97c074f5cf4fda/content/installation.md) shows it too, and the two must match.
+This is the fingerprint of our key. Our [handbook](https://github.com/beonux/beonux-wiki/blob/edd0931175325480740b91d9711089a157fac7c5/content/installation.md) shows it too, and the two must match.
 
 ```text
-E6A8 C8FD EBD4 A081 C22C 58F9 6BA7 11AF 81E1 56AE
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
 ```
 
 On Linux, open the [ISO repository](https://github.com/beonux/beonux-iso/tree/d101b9e877a793cf053efbadc510e531155a547d). Replace ISO with the path of your download, and KEY with the path of [our public key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
