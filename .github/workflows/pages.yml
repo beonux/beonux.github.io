@@ -12,6 +12,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.images.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -28,7 +30,15 @@ jobs:
       - name: Refuse a script line that no test runs
         run: make coverage
       - name: Compare published images with their sources
-        run: make verify-images
+        id: images
+        # A pull request may wait for the images planned for launch day. It then publishes no preview.
+        run: |
+          if make verify-images; then echo "published=all" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = pull_request ]; then make planned-images
+          else exit 1
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
       - name: Install Lean and compile the website contracts
         uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
         with:
@@ -68,7 +78,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: needs.build.outputs.images == 'all' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     environment: ${{ github.event_name == 'push' && 'production' || 'preview' }}
     concurrency:

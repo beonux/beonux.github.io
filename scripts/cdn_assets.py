@@ -6,6 +6,7 @@ Published files are immutable: change an image and it needs a new version in its
     cdn_assets.py check        every CDN image in public/ has a source, and none is self-hosted
     cdn_assets.py stage DIR    copy the referenced sources to DIR under their published names
     cdn_assets.py verify [DIR]  compare each published file with its source, for the site in DIR
+    cdn_assets.py planned      the same, but name the files that data/launch-images.txt plans for launch day
 """
 import re
 import shutil
@@ -19,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://cloudcdn.pro/beonux/v1/images/"
 VERSION = "0.0.1"
+PLANNED = ROOT / "data/launch-images.txt"
+NOT_THERE = "not on cloudcdn.pro"
 PUBLISHED = re.compile(re.escape(BASE) + r"([A-Za-z0-9_./-]+\.[a-z0-9]+)")
 SELF_HOSTED = re.compile(r"""(?:["'(\s,]|https://beonux\.com)(/images/[^\s"')]+)""")
 ACTIVE_SVG = re.compile(r"<\s*(?:[\w.-]+:)?(?:script|foreignobject|iframe|embed|object)\b", re.IGNORECASE)
@@ -86,7 +89,7 @@ def compare_published(name):
     try:
         published = fetch(name)
     except OSError as error:
-        return f"{name}: {error}"
+        return f"{name}: {NOT_THERE} (404)" if getattr(error, "code", None) == 404 else f"{name}: {error}"
     return None if published == source_of(name).read_bytes() else f"{name}: differs from its source"
 
 
@@ -96,6 +99,16 @@ def verify(public):
         return [f"{public}: no published image is used there"]
     with ThreadPoolExecutor(8) as pool:
         return [problem for problem in pool.map(compare_published, referenced(public)) if problem]
+
+
+def planned(public):
+    """Name the files that wait for launch day. Report any other fault, and a plan for a file no page uses."""
+    names = PLANNED.read_text(encoding="utf-8").split()
+    waiting = {f"{name}: {NOT_THERE} (404)" for name in names}
+    found = verify(public)
+    print(f"[cdn] {len(waiting & set(found))} images are not uploaded yet, as planned for launch day.")
+    unused = [f"{name}: planned for launch day, but no page uses it" for name in names if name not in referenced(public)]
+    return [problem for problem in found if problem not in waiting] + unused
 
 
 def main(arguments):
@@ -109,6 +122,8 @@ def main(arguments):
         case ["verify", directory]:
             public = Path(directory)
             problems = verify(public)
+        case ["planned"]:
+            problems = planned(public)
         case ["stage", directory]:
             problems = check(public)
             if not problems:
