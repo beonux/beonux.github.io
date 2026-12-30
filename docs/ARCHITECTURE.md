@@ -3,7 +3,7 @@
 ## Overview
 
 `beonux/beonux.github.io` provides the Bilingual EN/FR static website built with `ssg`, 10/10 quality gate enforcement, and readability/layout verification.
-Every build, test, formal proof, and supply-chain verification step executes
+Every build, test and supply-chain verification step executes
 deterministically with zero unapproved third-party dependencies.
 
 ## System Boundaries
@@ -43,9 +43,9 @@ fingerprint of a file.
 ## Core Components
 
 - **Domain Boundary:** Markdown content sources, static site generator templates, generated HTML/CSP assets, and Cloudflare Workers static asset deployment.
-- **Formal Specification (`proofs/BeonuxSiteProofs`):** Lean 4.37.1 proofs
-  verifying version monotonicity, 6-locale i18n totality, domain invariants,
-  and formal security properties (`Security.lean`) with zero `sorry`/`admit`/`axiom`.
+- **Release certificate (`proofs/BeonuxSiteProofs/Website.lean`):** the rules for
+  every page, written in Lean 4.37.1. `make verify-website` measures the pages, and
+  Lean must accept the result.
 - **Fuzzing (`fuzz/`):** ClusterFuzzLite targets with deterministic seed corpora
   for continuous PR and batch fuzzing.
 - **Report messages (`scripts/i18n_catalog.py`):** Messages for the checks in six
@@ -68,7 +68,7 @@ fingerprint of a file.
    mutating persistent state.
 3. **Zero Listening Ports:** No runtime component opens an unauthenticated
    network listener.
-4. **100% Verification Discipline:** Automated tests, formal proofs, fuzzing,
+4. **100% Verification Discipline:** Automated tests, the certificate of the pages, fuzzing,
    linting and benchmarks run as blocking CI gates. CI measures each change
    against the version before it, on one computer. `make bench` compares with
    the record of the maintainer's computer, and shows a slow drift.

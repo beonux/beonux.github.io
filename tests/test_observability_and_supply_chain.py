@@ -29,7 +29,6 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         self.assertEqual(data["schema"], "beonux.telemetry.v1")
         self.assertEqual(data["repository"], "beonux.github.io")
         self.assertTrue(data["lean_sorry_free"])
-        self.assertTrue(data["security_proofs"])
         self.assertTrue(data["workflows_sha_pinned"])
         self.assertTrue(data["reuse_present"])
         self.assertTrue(data["licenses_dir"])
@@ -39,8 +38,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         self.assertTrue(data["runbook_doc"])
         self.assertTrue(data["scorecard_workflow"])
         self.assertTrue(data["codeql_workflow"])
-        self.assertTrue(data["lean_workflow"])
-        self.assertGreaterEqual(int(data["lean_theorems"]), 16)
+        self.assertEqual(data["lean_theorems"], 8)
         self.assertGreaterEqual(int(data["fuzz_targets"]), 2)
 
         buf = io.StringIO()

@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
 - Say on the homepage that support for Macs with an M1 or M2 chip is coming.
+- Take out four files of Lean proofs that were copied from another repository. The one that checks the built pages stays.
 - Name the services that song lyrics may come from, once they are turned on.
 - Say which music and films the two players open.
 - Say on the Mac page that nobody has tried Beonux on a Mac yet, and shorten the USB guide.

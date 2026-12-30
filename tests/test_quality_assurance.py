@@ -64,14 +64,14 @@ class TestQualityAssurance(unittest.TestCase):
         tc = (ROOT / "proofs/lean-toolchain").read_text(encoding="utf-8").strip()
         self.assertRegex(tc, r"^leanprover/lean4:v\d+\.\d+\.\d+$")
         lean_files = sorted(glob.glob(str(ROOT / "proofs/**/*.lean"), recursive=True))
-        self.assertGreaterEqual(len(lean_files), 4)
+        self.assertEqual([Path(name).name for name in lean_files], ["BeonuxSiteProofs.lean", "Website.lean"])
         theorems = 0
         for lf in lean_files:
             src = Path(lf).read_text(encoding="utf-8")
             self.assertNotRegex(src, r"\b(sorry|admit|axiom)\b", f"forbidden escape in {lf}")
             theorems += len(re.findall(r"^\s*theorem\s+\w+", src, re.MULTILINE))
         self.assertGreaterEqual(theorems, 8)
-        wf = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
+        wf = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         self.assertIn("leanprover/lean-action@", wf)
 
     def test_every_workflow_action_is_pinned_to_a_commit(self):
