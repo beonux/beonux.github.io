@@ -53,7 +53,7 @@ html.no-js .site-header { position: static; }
   line-height: 1.52;
 }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.55rem; }
-.edition-frame .btn { border-radius: 2rem; padding-inline: 1.4rem; }
+.edition-frame .btn { padding-inline: 1.4rem; }
 .text-action {
   display: inline-flex; gap: .486em; align-items: center; min-height: 44px;
   color: var(--accent); text-decoration: none; font-weight: 620;
@@ -152,7 +152,7 @@ html.no-js .site-header { position: static; }
 .movement-notes p { margin: 1rem auto 0; }
 .movement label, .boot-study label {
   display: inline-flex; min-height: 44px; align-items: center; margin: .146rem .186rem .146rem 0;
-  padding: .382rem 1rem; border: 1px solid var(--line-soft); border-radius: 2rem;
+  padding: .382rem 1rem; border: 1px solid var(--line); border-radius: 8px;
   color: var(--ink-soft); font-size: .94rem; cursor: pointer;
 }
 :is(.movement,.boot-study) input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }

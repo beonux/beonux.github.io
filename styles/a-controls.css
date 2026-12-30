@@ -1,0 +1,18 @@
+/* The states of a control, as in every window of Beonux: docs/CONTROLS.md of beonux-common.
+   This file is the same on the website, the handbook and the press site. */
+main :is(input[type="text"], select) { padding-inline: .618rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.find, .chip, .copy-btn { border-radius: 8px; }
+.chip { border: 1px solid var(--line); }
+.btn:not(.btn-primary) { border-color: var(--line); background: var(--surface); color: var(--ink); }
+
+/* A press shows at once. The ground changes, and nothing moves. */
+:is(button, .btn, .ap-lang-toggle, .chip, .choice-input + label, .movement label, .boot-study label):active { box-shadow: inset 0 0 0 99rem rgb(128 128 128 / .18); }
+
+/* Off looks off: no ground, a thin line, quiet words. It does not fade away. */
+button:disabled, .gallery-controls button:disabled { border-color: var(--line-soft, var(--hair)); background: none; color: var(--ink-muted); cursor: default; }
+button:disabled:active { box-shadow: none; }
+
+/* The line grows under the pointer, where there is one. */
+@media (hover: hover) {
+  :is(.ap-lang-toggle, .theme-toggle, #ssg-search-btn, .gallery-controls button, .chip, .btn:not(.btn-primary), main :is(input[type="text"], select)):hover:not(:disabled, :active) { box-shadow: inset 0 0 0 1px var(--line); }
+}

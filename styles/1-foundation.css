@@ -55,7 +55,7 @@
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(253, 251, 247, 0.84);
     --on-accent-soft: var(--accent);
-    --line: #9A8D83;
+    --line: #85776B;
     --line-soft: rgba(74, 58, 46, 0.12);
     --focus: var(--accent);
     --wash: var(--surface);
@@ -84,7 +84,7 @@
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(30, 32, 54, 0.78);
     --on-accent-soft: var(--accent);
-    --line: #76779A;
+    --line: #7E80A8;
     --line-soft: rgba(168, 172, 230, 0.16);
     --focus: var(--accent);
     --wash: var(--surface);
@@ -113,7 +113,7 @@
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(30, 32, 54, 0.78);
     --on-accent-soft: var(--accent);
-    --line: #76779A;
+    --line: #7E80A8;
     --line-soft: rgba(168, 172, 230, 0.16);
     --focus: var(--accent);
     --wash: var(--surface);

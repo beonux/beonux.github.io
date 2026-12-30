@@ -150,7 +150,6 @@ main:has(.home-story) { overflow-x: clip; }
 .gallery-controls:not([hidden]) { display: flex; gap: .486rem; }
 .gallery-controls button { display: grid; place-items: center; font: inherit; font-size: 1.272rem; width: 44px; height: 44px;
   border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
-.gallery-controls button:disabled { opacity: .45; cursor: default; }
 .gallery-track { display: flex; align-items: flex-start; gap: clamp(1rem, 2vw, 2.618rem); overflow-x: auto;
   overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: .3rem .236rem 1rem; }
 .detail-card { flex: 0 0 min(72%, 76rem); min-width: 0; margin: 0; scroll-snap-align: start; }
@@ -233,9 +232,8 @@ main:has(.home-story) { overflow-x: clip; }
 .type-specimen section { padding-block:clamp(2.058rem,5vw,5.388rem); border-top:1px solid var(--line); }
 .type-specimen .controls { display:flex; flex-wrap:wrap; gap:1.272rem; align-items:center; }
 .type-specimen :is(select,input) { display:block; font:inherit; accent-color:var(--ink); }
-.type-specimen select { padding:.382rem; }
 .type-specimen :is(#sample,.case-proof) { font-weight:600; font-size:clamp(1.272rem,3vw,2.618rem); line-height:1.3; overflow-wrap:anywhere; }
-.type-specimen #sample { padding:.382em; border:1px solid var(--line); }
+.type-specimen #sample { margin-top:1rem; padding:.382em; border:1px solid var(--line); border-radius:8px; }
 .type-specimen .signature { font: 500 clamp(2.75rem,10vw,7rem)/1.1 var(--font-sans); }
 .type-specimen dl > div { display:flex; flex-wrap:wrap; gap:1rem; }
 .site-nav > #ssg-search-btn { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:50%; cursor:pointer; }
