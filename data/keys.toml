@@ -5,10 +5,9 @@
 [desktop]
 "Mod+Alt+2" = "Go to workspace 2"
 "Mod+Alt+E" = "Files"
-"Mod+Alt+F" = "Make the window as wide as the screen"
+"Mod+Alt+F" = "Change the width of the window"
 "Mod+Alt+I" = "Notifications"
 "Mod+Alt+Left" = "Go to the window on the left"
-"Mod+Alt+R" = "Change the width of the window"
 "Mod+Alt+Right" = "Go to the window on the right"
 "Mod+Alt+Space" = "Control centre"
 "Mod+Alt+V" = "Clipboard"

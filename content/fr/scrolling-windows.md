@@ -114,13 +114,12 @@ Vous pouvez utiliser niri lui-même sur d’autres systèmes. [CachyOS](https://
 <h2>Les touches à connaître</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Quatre raccourcis suffisent.</p>
+<p class="tagline">Trois raccourcis suffisent.</p>
 
 Sur un clavier PC, ⌘ est la touche Windows et ⌥ est Alt.
 
 - **⌥ ⌘ + flèche gauche ou droite :** aller à la fenêtre de gauche ou de droite.
-- **⌥ ⌘ + R :** changer la largeur d’une fenêtre.
-- **⌥ ⌘ + F :** lui donner toute la largeur.
+- **⌥ ⌘ + F :** changer la largeur d’une fenêtre.
 - **⌘ + Tab :** voir toutes les fenêtres à la fois.
 
 </div>

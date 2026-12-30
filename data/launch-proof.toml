@@ -152,8 +152,8 @@ needs = "a recording of the first hour of an image with the new default, showing
 [[statement]]
 id = "shortcuts"
 page = "scrolling-windows"
-en = "**⌥ ⌘ + F:** give a window the full width."
-fr = "**⌥ ⌘ + F :** lui donner toute la largeur."
+en = "**⌥ ⌘ + F:** change the width of a window."
+fr = "**⌥ ⌘ + F :** changer la largeur d’une fenêtre."
 needs = "every shortcut on the homepage, the tour and this page pressed on the final image, with its number"
 
 [[statement]]

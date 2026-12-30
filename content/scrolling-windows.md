@@ -114,13 +114,12 @@ You can use niri itself on other systems. [CachyOS](https://wiki.cachyos.org/ins
 <h2>The keys to know</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Four shortcuts are enough.</p>
+<p class="tagline">Three shortcuts are enough.</p>
 
 On a PC keyboard, ⌘ is the Windows key and ⌥ is Alt.
 
 - **⌥ ⌘ + left or right arrow:** go to the window on the left or right.
-- **⌥ ⌘ + R:** switch the width of a window.
-- **⌥ ⌘ + F:** give a window the full width.
+- **⌥ ⌘ + F:** change the width of a window.
 - **⌘ + Tab:** see every window at once.
 
 </div>
