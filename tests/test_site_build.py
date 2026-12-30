@@ -88,6 +88,12 @@ class TestAnswers(unittest.TestCase):
         self.assertIn('"text": "Because."', head)
         self.assertEqual(page_rewrites.add_questions(self.HEAD, [], "https://beonux.com/"), self.HEAD)
 
+    def test_search_knows_each_guide_section(self):
+        """A section is found by its heading and opened at its place on the page."""
+        html = ('<section class="guide-row comparison" id="mini">\n<h2>iMac &amp; <b>mini</b></h2></section>'
+                '<section class="other" id="x"><h2>Not a guide</h2></section>')
+        self.assertEqual(page_rewrites.guide_sections(html, "/mac/"), [{"title": "iMac & mini", "url": "/mac/#mini"}])
+
     def test_unanswered_question_fails(self):
         """A question without its answer stops the build."""
         with self.assertRaisesRegex(ValueError, "Why"):
