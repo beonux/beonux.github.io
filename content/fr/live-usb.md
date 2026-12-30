@@ -87,8 +87,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <caption>Ce qu’il faut à votre ordinateur</caption>
 <thead><tr><th scope="col">Élément</th><th scope="col">Il vous faut</th></tr></thead>
 <tbody>
-<tr><th scope="row">Processeur</th><td>Intel Core de 2013 ou plus récent, ou AMD Ryzen. Les spécialistes appellent ce niveau x86-64-v3.</td></tr>
-<tr><th scope="row">Puces AMD récentes</th><td>Zen 4 et Zen 5 ont leur propre version, appelée znver4.</td></tr>
+<tr><th scope="row">Processeur</th><td>Intel Core de 2013 ou plus récent, ou AMD Ryzen.</td></tr>
 <tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Le pilote de NVIDIA n’est pas encore inclus.</td></tr>
 <tr><th scope="row">Mémoire</th><td>8 Go conseillés. Nous testons avec 4 Go, dans une machine virtuelle.</td></tr>
 <tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Désactivez Secure Boot dans le même menu.</td></tr>
@@ -130,26 +129,13 @@ Linux ne peut pas promettre chaque appareil. C’est pourquoi la clé USB vient 
 </div>
 </section>
 
-<section class="guide-row" id="desktop-pc">
-<h2>PC de bureau et portables</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Essayez vos écrans et vos enceintes de tous les jours.</p>
-
-Branchez les écrans, les enceintes et le réseau de tous les jours. Faites glisser une fenêtre d’un écran à l’autre. Le texte est-il net ? Le son sort-il au bon endroit ?
-
-Sur un portable, débranchez le chargeur. Fermez le capot, prenez un café, rouvrez. Le Wi-Fi devrait vous attendre.
-
-</div>
-</section>
-
 <section class="guide-row" id="usb">
 <h2>La clé USB</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Trois étapes, et elle est prête.</p>
 
-Une image ISO contient un système complet dans un seul fichier. Un outil la copie sur une clé, et votre ordinateur peut démarrer dessus. Cette opération efface toute la clé.
+Le téléchargement est le système entier, dans un seul fichier. Un outil le copie sur une clé, et votre ordinateur peut démarrer dessus. Cette opération efface toute la clé.
 
 1. <a class="page-link" href="/fr/release/#media">Téléchargez la version de votre processeur</a>
 2. [Vérifiez sa signature](/fr/release/#verify) pour savoir qu’elle vient de nous.
@@ -191,6 +177,19 @@ Figure 1. La première session live - démarrez sur la clé, essayez le bureau e
 
 **Termes et unités :** Live : un système qui tourne depuis la clé. Wi-Fi : votre réseau sans fil.
 
+</section>
+
+<section class="guide-row" id="desktop-pc">
+<h2>Essayer vos écrans et le son</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Avec vos appareils de tous les jours.</p>
+
+Branchez les écrans, les enceintes et le réseau de tous les jours. Faites glisser une fenêtre d’un écran à l’autre. Le texte est-il net ? Le son sort-il au bon endroit ?
+
+Sur un portable, débranchez le chargeur. Fermez le capot, prenez un café, rouvrez. Le Wi-Fi devrait vous attendre.
+
+</div>
 </section>
 
 <section class="guide-row" id="install">

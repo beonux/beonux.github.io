@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
+- Say on the Mac page that nobody has tried Beonux on a Mac yet, and shorten the USB guide.
 - Let the search lead to each section of a guide.
 - Put the check of a download right behind the download, in two short questions.
 - Mark the visitor’s kind of computer on the homepage, offer three choices instead of four, and answer three questions about computers in one.

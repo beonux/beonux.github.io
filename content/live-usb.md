@@ -87,8 +87,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <caption>What your computer needs</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">You need</th></tr></thead>
 <tbody>
-<tr><th scope="row">Processor</th><td>Intel Core from 2013 or later, or AMD Ryzen. Experts call this level x86-64-v3.</td></tr>
-<tr><th scope="row">Newer AMD chips</th><td>Zen 4 and Zen 5 have a version of their own, called znver4.</td></tr>
+<tr><th scope="row">Processor</th><td>Intel Core from 2013 or later, or AMD Ryzen.</td></tr>
 <tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA’s own driver is not included yet.</td></tr>
 <tr><th scope="row">Memory</th><td>8 GB advised. We test with 4 GB, in a virtual machine.</td></tr>
 <tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Turn Secure Boot off in the same menu.</td></tr>
@@ -130,26 +129,13 @@ Linux can’t promise every device. That is why the USB stick comes first: try y
 </div>
 </section>
 
-<section class="guide-row" id="desktop-pc">
-<h2>Desktop PCs and notebooks</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Try the screens and speakers you use every day.</p>
-
-Plug in the screens, speakers and network you use every day. Drag a window from one monitor to the other. Is the text sharp? Does the sound come from the right place?
-
-On a laptop, pull out the charger. Close the lid, make a coffee and open it again. Wi-Fi should be waiting for you.
-
-</div>
-</section>
-
 <section class="guide-row" id="usb">
 <h2>The USB stick</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Three steps, and it’s ready.</p>
 
-An ISO is a complete system in one file. A USB writing tool turns it into a stick your computer can start from. Writing it erases everything on that stick.
+The download is the whole system in one file. A USB writing tool puts it on a stick that your computer can start from. That erases everything on the stick.
 
 1. <a class="page-link" href="/release/#media">Download the version for your processor</a>
 2. [Check its signature](/release/#verify), so you know it is ours.
@@ -191,6 +177,19 @@ Figure 1. The first live session - start from the stick, try the desktop and wri
 
 **Terms & units:** Boot: to start a computer. USB: the stick your computer starts from. Wi-Fi: your wireless network.
 
+</section>
+
+<section class="guide-row" id="desktop-pc">
+<h2>Try your screens and sound</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Use the things you use every day.</p>
+
+Plug in the screens, speakers and network you use every day. Drag a window from one monitor to the other. Is the text sharp? Does the sound come from the right place?
+
+On a laptop, pull out the charger. Close the lid, make a coffee and open it again. Wi-Fi should be waiting for you.
+
+</div>
 </section>
 
 <section class="guide-row" id="install">

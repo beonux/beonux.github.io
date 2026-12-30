@@ -117,8 +117,8 @@ needs = "the link on the release, system and press pages moved from the 0.0.1 dr
 [[statement]]
 id = "mac-table"
 page = "intel-mac"
-en = "If yours is in the last column, you [change one setting first](#t2)."
-fr = "Si le vôtre est dans la dernière colonne, [changez d’abord un réglage](#t2)."
+en = "Beonux should run on the Macs in this table, but we haven’t tried one yet."
+fr = "Beonux devrait marcher sur les Mac de ce tableau, mais nous n’en avons encore essayé aucun."
 needs = "a start from USB on named Macs from this table, with the tested ones marked in it"
 
 [[statement]]
