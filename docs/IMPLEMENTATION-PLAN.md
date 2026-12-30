@@ -47,7 +47,8 @@ Tonight every drawn window left the site. The opening, "Your windows", the film,
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
 | Release | None | `git tag`; `gh release list` |
-| Default branch CI | Green at `07c5b44` | `gh run list --branch main` |
+| Default branch | `main` holds one empty commit, `07c5b44`, since it was reset on 2026-12-24. The site is on pull request 7 only | `gh api repos/beonux/beonux.github.io/activity?ref=refs/heads/main`, 2026-12-30 |
+| Release branch CI | Green at `c70074e`: 11 checks pass, the deployment is skipped | `gh pr checks 7`, 2026-12-30 |
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
@@ -69,7 +70,7 @@ Tonight every drawn window left the site. The opening, "Your windows", the film,
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
 | P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The owner switches the rule on after the launch (D8) |
-| P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` (F16) | The whole item; needs P0.5 |
+| P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` is an empty commit until the launch merge (F16) | The whole item; needs P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 | P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 17 statements, 2026-12-30 (F26) | Read each source again within 90 days |
 
@@ -124,7 +125,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 
 **What it does.** The site explains Beonux, a Linux desktop for Intel and AMD computers, in English and French. It has a homepage and guides for the desktop, compatibility, USB trials, Intel Macs, system design and release status. It works without JavaScript and sets no tracking script.
 
-**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 34 content files, 136 source images (21 MB), 262 unit tests, two Lean files and seven workflows.
+**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 34 content files, 136 source images (21 MB), 269 unit tests, two Lean files and seven workflows.
 
 **Family.** The operating system lives in `beonux-core` and its sibling repositories. Section 12 lists them.
 
@@ -138,7 +139,8 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 | First audit: about 290 self-hosted images | 52 image tags in the source; none left | Resolved: addresses now use cloudcdn.pro |
 | First audit: no motion or video | A film existed and is now on the homepage | Resolved |
 | First audit: add software and FAQ markup | The software type needs a rating or price | Resolved: wrong premise, F30 |
-| `AGENTS.md`: the launch version is 0.0.1 | `main` contains the merge of `feat/v0.0.2` | Resolved: 0.0.1 (D10) |
+| `AGENTS.md`: the launch version is 0.0.1 | A branch named `feat/v0.0.2` was merged on 2026-12-24; `main` was reset the same day | Resolved: 0.0.1 (D10) |
+| This plan, until 2026-12-30: `main` keeps the old stylesheet and the merge of `feat/v0.0.2` | `main` holds no file | Resolved: F12, F14, F16 and F20 corrected |
 | Family plan: four members | At least 11 public system repositories | P2.4 |
 
 ## 4. Commercial Lens
@@ -203,7 +205,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 **Blockers.**
 
-- Until the launch merge, `main` keeps the old 2,106-line stylesheet (F12).
+- The final pictures are not on cloudcdn.pro yet (F2).
 - The place of the security headers differs from the standard (F15, D11).
 
 **Plan blind spots.** The first audit counted about 290 self-hosted images. The source had 52 image tags; the larger figure counted built pages.
@@ -243,7 +245,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 - Deployment environments and tokens are missing (F5).
 - The locked audit and deploy tools are not merged (F18).
-- The token-permission fix is not merged (F14).
+- The token-permission alert stays open until Scorecard runs on `main` again, after the launch merge (F14).
 
 **Plan blind spots.** The build proves its own files, while a zone rule on the same domain sent every visitor elsewhere (F1).
 
@@ -258,7 +260,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 #### Verification and Reliability: 8 to 10
 
-**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 218 unit tests pass, and no Lean file uses `sorry`.
+**Strong.** Each release is measured in a real browser and checked by Lean: 264 theorems about 26 pages, plus 26 general ones. 269 unit tests pass, and no Lean file uses `sorry`.
 
 **Blockers.**
 
@@ -387,15 +389,15 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
 | F10 | Medium | Product, DX and Observability | An interested reader had no way to be told when an image is ready. Fixed on 2026-12-27. | Opening, release and USB pages in `public/` | Read | P0.8 |
 | F11 | High | Product, DX and Observability | No page says how the project is paid for. Sponsorship was chosen on 2026-12-29 (D5). | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
-| F12 | Medium | Architecture and Features | The stylesheet on `main` is four times the size limit. On `feat/v0.0.1` ten files replace it, the longest with 318 lines. | `wc -l styles/*.css`, 2026-12-29 | Verified | P1.4 |
+| F12 | Medium | Architecture and Features | The stylesheet had 2,106 lines, four times the size limit. Ten files replace it, the longest with 318 lines. | `wc -l styles/*.css`, 2026-12-30 | Verified | P1.4 |
 | F13 | High | Verification and Reliability | `main` is not protected, so no check is compulsory. | `gh api .../branches/main/protection`: Branch not protected | Verified | P0.9 |
 | F14 | Medium | Security and Supply Chain | A workflow token has broader permission than it needs; the fix is on `feat/v0.0.1` but not merged. | Code-scanning alert `TokenPermissionsID`; `cflite-pr.yml` | Verified | P0.3 |
 | F15 | Low | Architecture and Features | Headers are set in the repository, where the website standard asks for a zone rule. `wrangler.jsonc` replaced `wrangler.toml`. | `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
-| F16 | Medium | Product, DX and Observability | There is no tag or release, and branch history disagrees with the launch version. | `git tag` is empty; `main` at `07c5b44` contains the merge of `feat/v0.0.2` | Verified | P0.10 |
+| F16 | Medium | Product, DX and Observability | There is no tag or release, and `main` is an empty commit. | `git tag` is empty; `gh api repos/beonux/beonux.github.io/commits/main`: `07c5b44`, 2026-12-30 | Verified | P0.10 |
 | F17 | Low | Product, DX and Observability | Search registration is unfinished. Three Google verification records exist; which accounts own them was not checked. | `dig TXT beonux.com`, 2026-12-26 | Verified | P0.11 |
 | F18 | Medium | Security and Supply Chain | Audit and deploy tools were not locked beyond their top-level version. They are now. | `tools/package-lock.json`; `npm ci` in `pages.yml` and `Makefile`; `npm audit`: 0 vulnerabilities, 2026-12-30 | Verified | P1.6 |
 | F19 | Low | Performance and Resources | Two typeface pages are much heavier than the rest. | Lighthouse: 1,184,183 bytes against a median of 448,334 | Verified | P1.7 |
-| F20 | High | Product, DX and Observability | Nothing watches the live domain. | No scheduled live check in `.github/workflows/` | Read | P1.8 |
+| F20 | High | Product, DX and Observability | Nothing watches the live domain yet. The daily check exists, but GitHub runs scheduled jobs from `main` only, so it starts with the launch merge. | `.github/workflows/live.yml` on `feat/v0.0.1`; `main` holds no file, 2026-12-30 | Verified | P1.8 |
 | F21 | Medium | Performance and Resources | There is no speed or search data from real visitors. | The site is not live at its domain (F1) | Verified | P1.9 |
 | F22 | Medium | Product, DX and Observability | The opening showed an ageing niche machine, then drawn windows. Since 2026-12-30 it shows pictures of the real desktop. Whether readers understand it is not tested. | `_layouts/index.html`, `images/home/CREDITS.md` | Read | P1.10 |
 | F23 | Medium | Product, DX and Observability | No outside reader has been observed. | No record in `docs/` | Read | P1.11 |
@@ -494,7 +496,7 @@ make verify-website
 
 #### P0.3. Commit and push the finished work
 
-- **Problem:** F4 and F14. The work is signed and pushed, but `build` on pull request 7 has not passed. The token-permission fix for the code-scanning alert reaches `main` with the launch merge.
+- **Problem:** F4 and F14. The work is signed and pushed, and `build` on pull request 7 passes (run 52792383833 on `c70074e`). The token-permission fix for the code-scanning alert reaches `main` with the launch merge.
 - **Change:** Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7.
 - **Files:** The whole working tree; one script at `/tmp/beonux.github.io/`.
 - **Interface:** None.
@@ -620,7 +622,7 @@ gh api repos/beonux/beonux.github.io/branches/main/protection
 
 #### P0.10. Publish the first tagged release
 
-- **Problem:** F16. The repository has no tag and no release. `main` already carries a merged branch named `feat/v0.0.2`, while `AGENTS.md` sets the launch at 0.0.1.
+- **Problem:** F16. The repository has no tag and no release. `main` is an empty commit; the launch merge fills it, and `AGENTS.md` sets the launch at 0.0.1.
 - **Change:** Tag `v0.0.1` on the launch commit, with the tested package, its checksum, the SBOM and the Lean certificate attached.
 - **Files:** `CHANGELOG.md`, `scripts/sbom.py`, `.github/workflows/pages.yml`.
 - **Interface:** Signed tag `v0.0.1`; release title `beonux.github.io 0.0.1`.
