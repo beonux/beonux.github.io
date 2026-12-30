@@ -208,6 +208,20 @@ window.visits = (() => {
     must(sample.style.fontWeight === '700' && one('#value').value === '700', 'the weight does not change');
   }
 
+  const marked = () => one('[name=machine]:checked').id;
+
+  async function onPc() {
+    must(marked() === 'machine-pc', 'a PC is not marked as a PC');
+  }
+
+  async function onMac() {
+    must(marked() === 'machine-mac', 'a Mac is not marked as a Mac');
+  }
+
+  async function onAppleChip() {
+    await until(() => marked() === 'machine-arm', 'an Apple chip is not marked');
+  }
+
   async function bare() {
     const [first, second, third] = document.querySelectorAll('details.ap-lang');
     first.open = true;
@@ -227,5 +241,5 @@ window.visits = (() => {
   }
 
   return {homepage, reel, still, noFilm, gallery, menu, menuGrows, theme, savedTheme, noStorage, language, search,
-    searchFails, specimen, bare, empty};
+    searchFails, specimen, onPc, onMac, onAppleChip, bare, empty};
 })();

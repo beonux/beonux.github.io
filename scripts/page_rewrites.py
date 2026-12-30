@@ -62,6 +62,12 @@ def guide_questions(html):
     return parser.links
 
 
+def guide_sections(html, route):
+    """List the named sections of one guide, so that search leads to the place and not only to the page."""
+    return [{"title": unescape(re.sub(r"<[^>]+>", "", title)).strip(), "url": f"{route}#{anchor}"}
+            for anchor, title in re.findall(r'<section class="guide-row[^"]*" id="([^"]+)">\s*<h2[^>]*>(.*?)</h2>', html, re.DOTALL)]
+
+
 def add_questions(head, questions, canonical):
     """Describe the visible questions and answers as an FAQPage."""
     if not questions:

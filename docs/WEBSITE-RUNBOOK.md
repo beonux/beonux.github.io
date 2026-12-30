@@ -47,7 +47,7 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [x] JSON-LD valid. Parsed by the page contract (2026-12-26).
 - [x] llms.txt. Published at the root.
 - [ ] Every external link 200. 37 answered (2026-12-26). One Microsoft page refuses automated requests with 403, so open it once in a browser. The site has no form.
-- [ ] Image alt, width and height; social cards. 56 homepage pictures and films wait for the signed image: `make verify-images` (2026-12-29).
+- [ ] Image alt, width and height; social cards. 60 pictures and films wait for launch day: `make verify-images` (2026-12-29).
 
 ## 5. Search consoles
 

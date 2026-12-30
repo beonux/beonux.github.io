@@ -1,3 +1,7 @@
+diagrams/da7017f657a93c28-dark.svg
+diagrams/da7017f657a93c28-light.svg
+diagrams/f03a81b583172831-dark.svg
+diagrams/f03a81b583172831-light.svg
 home/film-1080-0.0.1.mp4
 home/film-540-0.0.1.mp4
 home/film-fr-1080-0.0.1.mp4

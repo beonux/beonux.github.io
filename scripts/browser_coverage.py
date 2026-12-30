@@ -39,10 +39,23 @@ PLAN = [
     ("search", "/", 1440, ""),
     ("searchFails", "/", 1440, "offline"),
     ("specimen", "/typeface/", 1440, ""),
+    ("onPc", "/", 1440, "pc"),
+    ("onPc", "/", 390, "ipad"),
+    ("onMac", "/", 1440, "safari"),
+    ("onMac", "/", 1440, "intelchip"),
+    ("onAppleChip", "/", 1440, "applechip"),
     ("bare", "/bare.html", 390, "noobserver"),
     ("empty", "/empty.html", 390, ""),
 ]
+COMPUTER = ("for (const [name, value] of Object.entries({platform: '%s', maxTouchPoints: %d, userAgentData: %s}))"
+            " Object.defineProperty(navigator, name, {get: () => value});")
+CHIP = "{getHighEntropyValues: async () => ({architecture: '%s'})}"
 PRELUDES = {
+    "pc": COMPUTER % ("Win32", 0, CHIP % "x86"),
+    "ipad": COMPUTER % ("MacIntel", 5, "undefined"),
+    "safari": COMPUTER % ("MacIntel", 0, "undefined"),
+    "intelchip": COMPUTER % ("MacIntel", 0, CHIP % "x86"),
+    "applechip": COMPUTER % ("MacIntel", 0, CHIP % "arm"),
     "fast": "const slow = setInterval; window.setInterval = (run, wait) => slow(run, Math.min(wait, 200));",
     "refuseplay": "HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
     "saved": "localStorage.setItem('theme', 'dark');",

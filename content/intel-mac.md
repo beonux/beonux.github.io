@@ -69,24 +69,24 @@ nav_mac: "true"
 
 <p class="tagline">Two clicks to find out.</p>
 
+Beonux should run on the Macs in this table, but we haven’t tried one yet. Start from a USB stick, and leave macOS where it is.
+
 Open the Apple menu and choose About This Mac. If you see an Intel processor, read on. If you see an M-series chip, [take the tour in your browser](/tour/) instead.
 
-Then find the model and year in this table. If yours is in the last column, you [change one setting first](#t2).
+Then find the model and year. If yours is in the last column, see [which setting to change](#t2).
 
 <table>
 <caption>Intel Macs by model and year</caption>
-<thead><tr><th scope="col">Mac</th><th scope="col">Ready to try</th><th scope="col">T2 chip</th></tr></thead>
+<thead><tr><th scope="col">Mac</th><th scope="col">As it is</th><th scope="col">One setting</th></tr></thead>
 <tbody>
 <tr><th scope="row">MacBook Air</th><td>2013 to 2017</td><td>2018 to 2020</td></tr>
 <tr><th scope="row">MacBook Pro</th><td>Late 2013 to 2017</td><td>2018 to 2020</td></tr>
-<tr><th scope="row">MacBook, 12-inch</th><td>2015 to 2017</td><td>None</td></tr>
+<tr><th scope="row">MacBook 12"</th><td>2015 to 2017</td><td>None</td></tr>
 <tr><th scope="row">iMac</th><td>Late 2013 to 2019</td><td>27-inch from 2020, and iMac Pro</td></tr>
 <tr><th scope="row">Mac mini</th><td>Late 2014</td><td>2018</td></tr>
 <tr><th scope="row">Mac Pro</th><td>None: the 2013 processor is too old</td><td>2019</td></tr>
 </tbody>
 </table>
-
-The 13-inch MacBook Air from 2019, [MacBookAir8,2](https://support.apple.com/en-gb/102869), has a T2 chip.
 
 </div>
 

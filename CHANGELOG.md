@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file.
 
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
+- Say on the homepage that support for Macs with an M1 or M2 chip is coming.
+- Name the services that song lyrics may come from, once they are turned on.
+- Say which music and films the two players open.
+- Say on the Mac page that nobody has tried Beonux on a Mac yet, and shorten the USB guide.
+- Let the search lead to each section of a guide.
+- Put the check of a download right behind the download, in two short questions.
+- Mark the visitor’s kind of computer on the homepage, offer three choices instead of four, and answer three questions about computers in one.
 - Show the fingerprint of our public key on the release page, and say that there is no version for Macs with an Apple chip today.
 - Name the pictures planned for launch day in the picture check, and publish nothing until all are there.
 - Describe every picture, keep whole pages in reading modes, and measure the contrast of every gallery text.

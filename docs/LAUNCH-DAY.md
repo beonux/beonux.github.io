@@ -26,6 +26,7 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 
 4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
 5. Every statement in `data/launch-proof.toml` has a link to its evidence and a date. Until then the production build stops at its first step. See what is missing with `python3 scripts/check-launch-proof.py --production`.
+6. The homepage no longer says that Audio Player is not out yet: shorten `apps_note` in `i18n/en.toml` and `i18n/fr.toml` once the record `players` has its evidence.
 
 ## The handbook and the press room
 

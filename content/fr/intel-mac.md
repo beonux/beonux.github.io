@@ -69,13 +69,15 @@ nav_mac: "true"
 
 <p class="tagline">Deux clics pour savoir.</p>
 
+Beonux devrait marcher sur les Mac de ce tableau, mais nous n’en avons encore essayé aucun. Démarrez depuis une clé USB, et laissez macOS à sa place.
+
 Dans le menu Apple, choisissez À propos de ce Mac. Avec un processeur Intel, continuez. Avec une puce M, faites plutôt la [visite dans votre navigateur](/fr/tour/).
 
-Cherchez ensuite le modèle et l’année dans ce tableau. Si le vôtre est dans la dernière colonne, [changez d’abord un réglage](#t2).
+Cherchez ensuite le modèle et l’année. Si le vôtre est dans la dernière colonne, voyez [quel réglage changer](#t2).
 
 <table>
 <caption>Les Mac Intel par modèle et par année</caption>
-<thead><tr><th scope="col">Mac</th><th scope="col">Prêt</th><th scope="col">Puce T2</th></tr></thead>
+<thead><tr><th scope="col">Mac</th><th scope="col">Tel quel</th><th scope="col">Un réglage</th></tr></thead>
 <tbody>
 <tr><th scope="row">MacBook Air</th><td>De 2013 à 2017</td><td>De 2018 à 2020</td></tr>
 <tr><th scope="row">MacBook Pro</th><td>De fin 2013 à 2017</td><td>De 2018 à 2020</td></tr>
@@ -85,8 +87,6 @@ Cherchez ensuite le modèle et l’année dans ce tableau. Si le vôtre est dans
 <tr><th scope="row">Mac Pro</th><td>Aucun : le processeur de 2013 est trop ancien</td><td>2019</td></tr>
 </tbody>
 </table>
-
-Le MacBook Air 13 pouces de 2019, [MacBookAir8,2](https://support.apple.com/fr-fr/102869), a une puce T2.
 
 </div>
 

@@ -137,15 +137,6 @@ checked = 2026-12-28
 found = "Apple lists MacBook Pro and MacBook Air from 2018 to 2020, Mac mini 2018, Mac Pro 2019, iMac 27-inch 2020 and iMac Pro."
 
 [[claim]]
-page = "intel-mac"
-system = "MacBook Air 2019"
-en = "The 13-inch MacBook Air from 2019, [MacBookAir8,2]"
-fr = "Le MacBook Air 13 pouces de 2019, [MacBookAir8,2]"
-sources = ["https://support.apple.com/en-gb/102869", "https://support.apple.com/fr-fr/102869"]
-checked = 2026-12-28
-found = "Apple lists the MacBook Air (Retina, 13-inch, 2019) with the model identifier MacBookAir8,2."
-
-[[claim]]
 page = "solutions"
 system = "Omarchy"
 en = "Omarchy is an Arch desktop you drive from the keyboard. It fits windows to the screen, and a scrolling mode is one key away."

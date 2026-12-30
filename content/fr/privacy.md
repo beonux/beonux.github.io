@@ -70,6 +70,8 @@ chapter_cta: "Comprendre la recherche"
 
 La recherche se fait dans votre navigateur. Il télécharge un index, puis cherche vos mots sans les envoyer ailleurs. Fermez l’onglet et ils disparaissent.
 
+La page d’accueil demande à votre navigateur si vous avez un Mac ou un PC. Elle coche alors la bonne réponse. Cela aussi reste dans votre navigateur.
+
 Nous retenons une seule chose : le thème choisi, gardé sur votre appareil sous `theme`. Choisissez le thème système pour l’effacer. Pour le bureau lui-même, lisez le [guide du système](/fr/platform/).
 
 </div>
@@ -127,6 +129,7 @@ Cette page parle du site. Le bureau va aussi en ligne.
 - **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord.
 - **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
+- **Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages. Le titre, l’artiste, l’album et la durée du morceau peuvent alors partir vers six services. Ce sont Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou et YouTube Music. Vous pouvez désactiver chacun d’eux.
 - **Applis :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque appli a ses propres connexions.
 
 Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des applis, leurs images venaient du site imgproxy.flathub.org.

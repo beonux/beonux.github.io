@@ -101,6 +101,16 @@
     if (reel) enableReel(reel, still);
   }
 
+  /* Mark the visitor's kind of computer. Only some browsers know which chip a Mac has; the answer stays here. */
+  function enablePicker(mac, arm) {
+    if (!/^Mac/.test(navigator.platform) || navigator.maxTouchPoints > 1) return;
+    mac.checked = true;
+    if (!navigator.userAgentData) return;
+    navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (known) {
+      if (mac.checked && known.architecture === 'arm') arm.checked = true;
+    });
+  }
+
   ready(function () {
     var root = document.documentElement;
 
@@ -127,6 +137,8 @@
 
     enableSearch();
     enableHomepage();
+    var mac = document.getElementById('machine-mac');
+    if (mac) enablePicker(mac, document.getElementById('machine-arm'));
 
     var track = document.getElementById('desktop-gallery');
     if (track) {
@@ -349,7 +361,7 @@ function enableSearch() {
   let pages;
   let questions = [];
   let loading;
-  const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/wi.fi/g, 'wifi');
   const ignored = new Set(text.ignored.split(' '));
   const words = text => (fold(text).match(/[a-z0-9]+/g) || []).filter(word => !ignored.has(word));
   function render() {
@@ -367,8 +379,9 @@ function enableSearch() {
     }).filter(hit => hit.score).sort((a,b) => b.score-a.score);
     const shortcuts = questions.filter(question => {
       const label = words(question.title);
-      return terms.every(term => label.includes(term));
-    }).sort((a, b) => words(a.title).length - words(b.title).length);
+      return terms.every(term => label.some(word => word.startsWith(term)));
+    }).sort((a, b) => words(a.title).length - words(b.title).length ||
+      fold(a.title).indexOf(terms[0]) - fold(b.title).indexOf(terms[0]));
     const destinations = new Set();
     const candidates = terms.length ? [...shortcuts, ...hits.map(hit => hit.page)] : questions.slice(0, 4);
     const ordered = candidates.filter(result => {

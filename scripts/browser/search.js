@@ -24,6 +24,12 @@
   const mac = dialog.querySelector('li a');
   if (mac?.pathname !== (french ? '/fr' : '') + '/intel-mac/' || mac.hash !== '#desktop-mac')
     return 'Mac mini question missed its guide section';
+  for (const [term, place] of [['wifi', '/live-usb/#works'], [french ? 'mise à jour' : 'update', '/platform/#update'],
+    [french ? 'installer' : 'install', '/live-usb/#install'], [french ? 'vérifier' : 'verify', '/release/#verify']]) {
+    query(term);
+    const first = dialog.querySelector('li a');
+    if (first?.pathname + first?.hash !== (french ? '/fr' : '') + place) return `${term} missed its guide section`;
+  }
   query('qzxqzxqzx');
   if (dialog.querySelector('li') ||
       !dialog.querySelector('[role=status]').textContent.includes(french ? 'Aucun résultat' : 'No results'))

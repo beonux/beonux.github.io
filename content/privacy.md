@@ -70,6 +70,8 @@ chapter_cta: "Read about search"
 
 Search runs in your browser. It downloads an index, then looks for your words without sending them anywhere. Close the tab and they’re gone.
 
+The homepage asks your browser if you use a Mac or a PC. It then marks the right answer for you. That stays in your browser too.
+
 We remember one thing: the theme you choose, saved on your device under `theme`. Pick the system theme to clear it. For the desktop itself, read the [system guide](/platform/).
 
 </div>
@@ -127,6 +129,7 @@ This page is about the website. The desktop goes online too.
 - **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so.
 - **Weather:** it comes from Open-Meteo, for the city of your time zone or the place you choose. Finding your place on the map uses other services.
 - **Music:** the player card can fetch cover pictures from Apple Music, iTunes and YouTube.
+- **Lyrics:** they stay off until you turn them on in the settings. The song’s title, artist, album and length may then go to six services. They are Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou and YouTube Music. You can switch off each one.
 - **Apps:** Bazaar gets them, and their pictures, from Flathub. It also contacts its own site, usebazaar.org. Each app makes its own connections.
 
 We also recorded two test versions, for about an hour each. They contacted the clock services, Open-Meteo and GitHub. With the app store open, they contacted Flathub and usebazaar.org too. When we looked at apps in the store, their pictures came from imgproxy.flathub.org.

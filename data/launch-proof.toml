@@ -7,13 +7,13 @@ id = "download"
 page = "release"
 en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest)"
 fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest)"
-needs = "a published, signed image at this address (a preview release does not appear there), in both versions, each with its .sha256 and .sig file (beonux-core P0.7)"
+needs = "a published, signed image at this address (a preview release does not appear there), in both versions, with SHA256SUMS, SHA256SUMS.asc and beonux-release.pub (beonux-core P0.7)"
 
 [[statement]]
 id = "signature"
 page = "release"
-en = "Two minutes to know the file is ours."
-fr = "Deux minutes pour savoir qu’elle vient de nous."
+en = "Make sure the file is ours."
+fr = "Assurez-vous que le fichier vient de nous."
 needs = "the published key, and the commands on the page run against the published files (beonux-core P0.7)"
 
 [[statement]]
@@ -117,8 +117,8 @@ needs = "the link on the release, system and press pages moved from the 0.0.1 dr
 [[statement]]
 id = "mac-table"
 page = "intel-mac"
-en = "If yours is in the last column, you [change one setting first](#t2)."
-fr = "Si le vôtre est dans la dernière colonne, [changez d’abord un réglage](#t2)."
+en = "Beonux should run on the Macs in this table, but we haven’t tried one yet."
+fr = "Beonux devrait marcher sur les Mac de ce tableau, mais nous n’en avons encore essayé aucun."
 needs = "a start from USB on named Macs from this table, with the tested ones marked in it"
 
 [[statement]]
@@ -190,3 +190,17 @@ page = "news"
 en = "Beonux 0.0.1 is here"
 fr = "Beonux 0.0.1 est là"
 needs = "the released image, and the date of the release added to this post in both languages (the owner approved the text on 30 December 2026)"
+
+[[statement]]
+id = "players"
+page = "solutions"
+en = "Audio Player finds the music on your computer and sorts it by album, artist and song."
+fr = "Lecteur audio trouve la musique de votre ordinateur et la range par album, artiste et morceau."
+needs = "both players in the released image, with one file of each kind in the table played there to its end (the decoder tests of beonux-music and beonux-video pass; the window of Video Player and its subtitles were tried in image 0.0.1-dev.219)"
+
+[[statement]]
+id = "lyrics"
+page = "privacy"
+en = "**Lyrics:** they stay off until you turn them on in the settings."
+fr = "**Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages."
+needs = "a record of the connections of the released image, once with lyrics off and once with them on, that names these six services and no other (so far read in the source of the shell only)"

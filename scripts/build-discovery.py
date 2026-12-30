@@ -71,7 +71,7 @@ def rewrite_page(route, messages, widget_styles):
         head = rewrites.hide_from_search(head)
     target.write_text(head + "</head>" + body)
     return {"title": title, "description": unescape(description), "url": route, "language": language,
-            "listed": name != "404", "content": rewrites.article_text(body),
+            "listed": name != "404", "content": rewrites.article_text(body), "sections": rewrites.guide_sections(body, route),
             "modified": rewrites.modified_date(head), "alternates": alternates}
 
 
@@ -99,9 +99,10 @@ def write_sitemap(name, pages):
 
 
 def write_search_index(directory, pages):
-    """Publish the articles and guide questions one language can search."""
+    """Publish the articles, homepage questions and guide sections one language can search."""
     questions = [{"title": question["title"], "url": question["url"]}
                  for question in rewrites.guide_questions((directory / "index.html").read_text())]
+    questions += [section for page in pages for section in page["sections"]]
     entries = [{key: page[key] for key in ("title", "description", "url", "content")} for page in pages]
     (directory / "search-index.json").write_text(
         json.dumps({"entries": entries, "questions": questions}, ensure_ascii=False))
