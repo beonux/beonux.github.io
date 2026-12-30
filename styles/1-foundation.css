@@ -127,17 +127,17 @@
   :root {
     /* A fluid scale, so 200% zoom and 320px both stay on the ramp. */
     --step--1: clamp(0.86rem, 0.83rem + 0.16vw, 0.95rem);
-    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
-    --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
-    --step-2: clamp(1.5rem, 1.34rem + 0.8vw, 2rem);
-    --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.9rem);
-    --step-4: clamp(2.3rem, 1.8rem + 2.6vw, 4rem);
+    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.128rem);
+    --step-1: clamp(1.272rem, 1.18rem + 0.4vw, 1.435rem);
+    --step-2: clamp(1.618rem, 1.46rem + 0.8vw, 2.058rem);
+    --step-3: clamp(2.058rem, 1.76rem + 1.5vw, 2.952rem);
+    --step-4: clamp(2.618rem, 2.1rem + 2.6vw, 4.236rem);
 
     --measure: 68ch;
     --radius: 14px;
     --radius-lg: 24px;
-    --gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
-    --section-y: clamp(3rem, 2rem + 5vw, 6rem);
+    --gap: clamp(1rem, 0.8rem + 1vw, 1.618rem);
+    --section-y: clamp(3.33rem, 2rem + 5vw, 5.388rem);
 
     --font-sans: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
     --font-display: "Beonux Sans", "Beonux Sans Fallback", system-ui, sans-serif;
@@ -216,7 +216,7 @@
     font-size: var(--step-0);
     line-height: 1.65;
     /* Clears the fixed search trigger the generator injects. */
-    padding-block-end: 4.5rem;
+    padding-block-end: 4.236rem;
   }
 
   body::before {
@@ -299,7 +299,7 @@
 
   th,
   td {
-    padding: 0.7rem 0.8rem;
+    padding: .618rem .786rem;
     border-block-end: 1px solid var(--line-soft);
     text-align: start;
   }
