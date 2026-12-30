@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
 - Name the pictures planned for launch day in the picture check, and publish nothing until all are there.
 - Show what windows side by side are for with a trip on a Beonux desktop: a checklist, flight results and a hotel booking.
