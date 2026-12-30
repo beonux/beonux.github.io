@@ -1,38 +1,58 @@
 <section class="window-study" id="windows">
   <div class="study-copy">
-    <h2>[[window_study.scrolling_windows]]</h2>
+    <h2>[[window_study.name]]</h2>
     <p class="tagline">[[window_study.tagline]]</p>
-    <p>[[window_study.your_notes_fill_one_column]]</p>
-    <p>[[window_study.for_the_shortcuts_below_super]]</p>
+    <p>[[window_study.intro]]</p>
   </div>
   <section class="movement" role="group" aria-labelledby="movement-title">
-    <h3 id="movement-title" class="group-title">[[window_study.try_the_window_layout]]</h3>
-    <input type="radio" name="movement" id="move-read" checked><label for="move-read">[[window_study.read_and_write]]</label>
-    <input type="radio" name="movement" id="move-shell"><label for="move-shell">[[window_study.open_a_terminal]]</label>
-    <input type="radio" name="movement" id="move-focus"><label for="move-focus">[[window_study.focus_on_the_draft]]</label>
-    <div class="movement-canvas" aria-hidden="true">
-      <div class="movement-strip">
-        <div class="paper-window notes-window">
-          <span class="paper-app">[[window_study.draft]]</span>
-          <strong>[[window_study.draft_title]]</strong><span class="file-name">~/Documents/chapter-one.md</span>
-          <div class="notebook-entry"><b>[[window_study.draft_opening]]</b><span>[[window_study.draft_opening_text]]</span></div>
-          <div class="notebook-entry"><b>[[window_study.draft_scene]]</b><span>[[window_study.draft_scene_text]]</span></div>
-        </div>
-        <div class="paper-window reference-window">
-          <span class="paper-app">[[window_study.reference]]</span>
-          <strong>[[window_study.reference_title]]</strong>
-          <ol><li>[[window_study.reference_first]]</li><li>[[window_study.reference_second]]</li><li>[[window_study.reference_third]]</li></ol>
-        </div>
-        <div class="paper-window terminal-window">
-          <span class="paper-app"><span class="brand-symbol symbol-terminal" aria-hidden="true"></span> Kitty</span><strong>[[window_study.terminal_title]]</strong>
-          <code>$ wc -w chapter-one.md</code><span class="terminal-cursor"></span>
+    <h3 id="movement-title" class="group-title">[[window_study.try_it]]</h3>
+    <input type="radio" name="movement" id="move-two" checked><label for="move-two">[[window_study.show_two]]</label>
+    <input type="radio" name="movement" id="move-third"><label for="move-third">[[window_study.show_third]]</label>
+    <input type="radio" name="movement" id="move-wide"><label for="move-wide">[[window_study.show_wide]]</label>
+    <div class="screen" aria-hidden="true">
+      <div class="screen-bar"><i class="start"><svg viewBox="0 0 24 24"><path d="M7.5 4v12.5a3 3 0 0 0 3 3h3.5a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3H7.5"/></svg></i><span class="spaces"><b>1</b><i>2</i><i>3</i><i>4</i></span><span class="bar-state"><svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19zM16 9.5l5 5m0-5-5 5"/></svg><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10.5 21h3"/></svg><b>15:41</b><b>[[window_study.bar_day]]</b></span></div>
+      <div class="movement-canvas">
+        <div class="movement-strip">
+          <div class="app-window notes-window">
+            <div class="app-bar">[[window_study.notes_app]]</div>
+            <p class="app-title">[[window_study.notes_title]]</p>
+            <ul class="todo">
+              <li class="done">[[window_study.todo_passport]]</li>
+              <li class="done">[[window_study.todo_hotel]]</li>
+              <li>[[window_study.todo_flights]]</li>
+              <li>[[window_study.todo_dinner]]</li>
+              <li>[[window_study.todo_camera]]</li>
+            </ul>
+          </div>
+          <div class="app-window flights-window">
+            <div class="web-tabs"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>[[window_study.search]]</span></div>
+            <div class="web-bar"><svg class="web-arrows" viewBox="0 0 66 18"><path d="M13 9H3m4-4.5L2.5 9 7 13.5M27 9h10m-4-4.5L37.5 9 33 13.5M62 9a6 6 0 1 1-2-4.5m1-3v3.5h-3.5"/></svg><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>[[window_study.search]]</span></div>
+            <p class="web-kinds"><span>[[window_study.search_all]]</span><b>[[window_study.search_flights]]</b><span>[[window_study.search_maps]]</span></p>
+            <p class="web-dates">[[window_study.search_dates]]</p>
+            <ul class="flights">
+              <li><b>[[window_study.flight_one]]</b><span>[[window_study.flight_length]]</span><span class="extra">[[window_study.flight_bag]]</span><strong>[[window_study.price_one]]</strong><i class="extra">[[window_study.choose]]</i></li>
+              <li class="picked"><b>[[window_study.flight_two]]</b><span>[[window_study.flight_length]]</span><span class="extra">[[window_study.flight_bag]]</span><strong>[[window_study.price_two]]</strong><i class="extra">[[window_study.choose]]</i></li>
+              <li><b>[[window_study.flight_three]]</b><span>[[window_study.flight_length]]</span><span class="extra">[[window_study.flight_bag]]</span><strong>[[window_study.price_three]]</strong><i class="extra">[[window_study.choose]]</i></li>
+            </ul>
+          </div>
+          <div class="app-window hotel-window">
+            <div class="app-bar">[[window_study.hotel_file]]</div>
+            <div class="pdf-page">
+              <p class="app-title">[[window_study.hotel_title]]</p>
+              <p>[[window_study.hotel_dates]]</p>
+              <svg class="town-map" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><path class="park" d="M262 0h84l22 46-58 30-50-22zM20 96l64-10 14 64H12z"/><path class="river" d="M128-10c-34 40 42 52 22 92s-46 34-34 78"/><path class="road" d="M-10 62 410 34M-10 128l420-30M58-10l28 170M212-10l-16 170M300-10l34 170M196 78l214 82"/><path class="pin" d="M236 92c-15-19-22-28-22-38a22 22 0 0 1 44 0c0 10-7 19-22 38z"/><circle class="pin-dot" cx="236" cy="54" r="8"/></svg>
+              <p class="stay"><span><b>[[window_study.hotel_in]]</b>[[window_study.hotel_in_text]]</span><span><b>[[window_study.hotel_out]]</b>[[window_study.hotel_out_text]]</span></p>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="screen-dock"><i class="start"><svg viewBox="0 0 24 24"><path d="M7.5 4v12.5a3 3 0 0 0 3 3h3.5a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3H7.5"/></svg></i><i class="dock-files"><svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16M13 9h4m-4 3.5h4M13 16h4"/></svg></i><i class="dock-terminal"><svg viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></svg></i><i class="dock-web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-5 5-5 12 0 17 5-5 5-12 0-17z"/></svg></i><i class="dock-settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="7.8" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="3.06 3.06"/></svg></i></div>
     </div>
+    <div class="screen-stand" aria-hidden="true"></div>
     <div class="movement-notes">
-      <p class="state-read">[[window_study.new_columns_start_at_half]]</p>
-      <p class="state-shell">[[window_study.with_the_guide_selected_super]]</p>
-      <p class="state-focus">[[window_study.select_the_draft_and_press]]</p>
+      <p class="state-two">[[window_study.note_two]]</p>
+      <p class="state-third">[[window_study.note_third]]</p>
+      <p class="state-wide">[[window_study.note_wide]]</p>
     </div>
   </section>
 </section>
