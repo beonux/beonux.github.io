@@ -12,7 +12,7 @@ Measured **36** built pages (18 EN, 18 FR). Failing pages: **0**.
 | `/fr/everyday-problems/` | FR | 89.9 | 17w | 3 | 25w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/go-back/` | FR | 81.7 | 18w | 4 | 26w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/` | FR | 96.7 | 18w | 4 | 4w | 4.3% | y=257..461 | **PASS** | — |
-| `/fr/intel-mac/` | FR | 83.5 | 19w | 4 | 31w | 0.0% | y=296..514 | **PASS** | — |
+| `/fr/intel-mac/` | FR | 83.0 | 19w | 4 | 31w | 0.0% | y=296..514 | **PASS** | — |
 | `/fr/live-usb/` | FR | 81.5 | 18w | 4 | 27w | 3.1% | y=296..488 | **PASS** | — |
 | `/fr/news/` | FR | 92.4 | 13w | 4 | 16w | 0.0% | y=296..436 | **PASS** | — |
 | `/fr/platform/` | FR | 88.9 | 19w | 4 | 31w | 1.6% | y=296..488 | **PASS** | — |
@@ -27,7 +27,7 @@ Measured **36** built pages (18 EN, 18 FR). Failing pages: **0**.
 | `/fr/windows-10/` | FR | 91.7 | 14w | 3 | 28w | 0.0% | y=296..488 | **PASS** | — |
 | `/go-back/` | EN | 82.9 | 19w | 4 | 25w | 0.0% | y=296..462 | **PASS** | — |
 | `/` | EN | 95.5 | 18w | 4 | 4w | 0.9% | y=257..461 | **PASS** | — |
-| `/intel-mac/` | EN | 85.6 | 18w | 4 | 28w | 2.0% | y=296..488 | **PASS** | — |
+| `/intel-mac/` | EN | 84.3 | 18w | 4 | 28w | 0.0% | y=296..488 | **PASS** | — |
 | `/live-usb/` | EN | 85.3 | 18w | 4 | 31w | 1.5% | y=296..488 | **PASS** | — |
 | `/news/` | EN | 92.7 | 14w | 4 | 14w | 4.5% | y=296..400 | **PASS** | — |
 | `/platform/` | EN | 82.0 | 19w | 4 | 28w | 1.7% | y=296..488 | **PASS** | — |

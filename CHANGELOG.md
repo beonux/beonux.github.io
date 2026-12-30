@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Name the script that copies the Wi-Fi files from macOS.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release, code name Prodigy.
 - Set the spaces and the sizes of titles in the golden ratio, held by a test. The header, the opening and small text keep their places.

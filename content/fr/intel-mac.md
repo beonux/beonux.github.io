@@ -120,11 +120,13 @@ Figure 1. Vérifier un Mac Intel - trouvez le modèle, vérifiez ses deux puces,
 
 Beaucoup de Mac de 2018 à 2020 ont une puce Apple T2. C’est elle qui autorise le démarrage. Dans Informations système, cherchez-la sous Contrôleur ou iBridge, ou consultez la [liste des Mac T2 d’Apple](https://support.apple.com/fr-fr/103265).
 
-Beonux contient les pilotes qu’il faut à ces Mac pour le clavier, le pavé tactile et le son. Le Wi-Fi demande aussi des fichiers qui appartiennent à Apple, et nous n’avons pas le droit de les fournir. Vous les copiez depuis votre propre macOS : faites-le avant de l’effacer.
+Beonux contient les pilotes qu’il faut à ces Mac pour le clavier, le pavé tactile et le son. Le Wi-Fi demande aussi des fichiers qui appartiennent à Apple, et nous n’avons pas le droit de les fournir. Un [petit script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) les copie depuis votre propre macOS : lancez-le avant de l’effacer.
 
 Tout ne marche pas aussi bien ici, d’après le [projet t2linux](https://wiki.t2linux.org/state/), qui crée ces pilotes. Le micro intégré est faible, et la veille pose problème sur certains modèles. Sur d’autres, le Bluetooth grésille avec un Wi-Fi en 2,4 GHz : choisissez un réseau en 5 GHz.
 
-Pour le démarrer, redémarrez le Mac et maintenez ⌘ + R. Dans l’[utilitaire Sécurité au démarrage](https://support.apple.com/fr-fr/102522), choisissez Aucune sécurité et autorisez les supports externes. La protection du Mac baisse : notez d’abord les réglages en place. Pour revenir à macOS pour de bon, choisissez de nouveau Sécurité maximale.
+Pour le démarrer, redémarrez le Mac et maintenez ⌘ + R. Dans l’[utilitaire Sécurité au démarrage](https://support.apple.com/fr-fr/102522), choisissez Aucune sécurité et autorisez les supports externes. Votre Mac ne vérifie alors plus ce qui démarre, macOS compris. Une personne qui a votre Mac en main pourrait y démarrer un autre système.
+
+Pour revenir en arrière, ouvrez la même fenêtre, choisissez Sécurité maximale et interdisez les supports externes. macOS démarre comme avant, et Beonux ne démarre plus.
 
 </div>
 </section>

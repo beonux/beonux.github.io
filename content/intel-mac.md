@@ -120,11 +120,13 @@ Figure 1. Check an Intel Mac - find the model, check its two chips, then test ea
 
 Many Macs from 2018 to 2020 have an Apple T2 chip. It controls what can start the Mac. In System Information, look for it under Controller or iBridge, or check [Apple’s list of T2 Macs](https://support.apple.com/en-gb/103265).
 
-Beonux includes the drivers these Macs need for the keyboard, trackpad and sound. Wi-Fi also needs files that belong to Apple, and we may not share them. You copy them from your own macOS, so do that before you erase it.
+Beonux includes the drivers these Macs need for the keyboard, trackpad and sound. Wi-Fi also needs files that belong to Apple, and we may not share them. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your own macOS, so run it before you erase macOS.
 
 Some things work less well here, says the [t2linux project](https://wiki.t2linux.org/state/), which makes these drivers. The built-in microphone is quiet, and some models have trouble with sleep. On some, Bluetooth stutters on 2.4 GHz Wi-Fi, so choose a 5 GHz network.
 
-To start it, restart the Mac and hold ⌘ + R. In [Startup Security Utility](https://support.apple.com/en-gb/102522), choose No Security and allow external media. This lowers the protection of your Mac, so note what was selected before. To go back to macOS for good, choose Full Security again.
+To start it, restart the Mac and hold ⌘ + R. In [Startup Security Utility](https://support.apple.com/en-gb/102522), choose No Security and allow external media. Your Mac then no longer checks what starts, and that includes macOS. Somebody with your Mac in hand could start another system on it.
+
+To undo it, open the same window, choose Full Security and disallow external media. macOS starts as before, and Beonux no longer does.
 
 </div>
 </section>

@@ -26,8 +26,8 @@ needs = "an installed system on a named Mac with a T2 chip: keyboard, trackpad a
 [[statement]]
 id = "t2-wifi"
 page = "intel-mac"
-en = "You copy them from your own macOS"
-fr = "Vous les copiez depuis votre propre macOS"
+en = "copies them from your own macOS"
+fr = "les copie depuis votre propre macOS"
 needs = "the copy steps written down and followed on a named Mac with a T2 chip (beonux-core P1.39, test 3)"
 
 [[statement]]
