@@ -90,7 +90,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| D22 | What is the first sponsorship target, and by when? | A: cover the yearly running costs within six months of launch. B: a number of sponsors. C: no target in the first quarter | A: it is the smallest target that keeps the project running. The owner must add up the costs first | P1.3 |
+| None | Every decision is made | n/a | n/a | n/a |
 
 ### Made
 
@@ -118,6 +118,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 | D10 | The first release is 0.0.1 | 2026-12-29 | P0.10 has its number; `docs/adr/0018-launch-as-0-0-1.md` |
 | D11 | Security headers are set in the repository | 2026-12-29 | P1.5 keeps `_headers`; a change to the standard is proposed; `docs/adr/0013-headers-in-the-repository.md` |
 | D23 | wrangler 4.173.1, with a lock file, publishes the handbook and the press room | 2026-12-29 | Both have their hosting files; `docs/adr/0001-publish-on-cloudflare.md` in each repository |
+| D22 | Sponsors cover the yearly running costs within six months of launch | 2026-12-30 | P1.3 has its target; the owner adds up the costs, then the amount goes here; `docs/adr/0016-sponsorship.md` |
 
 ## 3. Snapshot
 
@@ -148,7 +149,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 | Why us | The desktop, its typeface, icons and release checks are built together, and the site can prove its own measurements. Few projects publish that. |
 | Why now | Windows 10 left standard support on 2025-10-14, so many working PCs need a decision. The launch follows the signed image. |
 | Why this investment | The site is ahead of the product. From here, a day spent on a signed image or a hardware test raises more scores than a day spent on design. |
-| Expected returns | Sponsorship (D5); the first target and its date are open (D22). First measures: pages indexed, completed USB trials, outside hardware reports. No revenue figure is assumed here. |
+| Expected returns | Sponsorship (D5). First target: sponsors cover the yearly running costs within six months of launch (D22). The amount is not added up yet. First measures: pages indexed, completed USB trials, outside hardware reports. No revenue figure is assumed here. |
 
 **Not in scope commercially:** selling reader data, advertising, paid placement in the comparison, and any claim of support that nobody staffs.
 
@@ -285,7 +286,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 - The domain redirects (F1) and nothing reported it (F20).
 - No image or hardware result (F6, F7).
-- No page about sponsorship, and no target (F11, D22).
+- No page about sponsorship, and the amount to reach is not added up (F11, D22).
 - No reviewed copy and no observed reader (F8, F23).
 
 **Plan blind spots.** The site was treated as the product. Readers come for a system they can run.
@@ -320,7 +321,7 @@ These are the 15 categories of the website audit. A score moves to 10 when the l
 | 12 | Launch readiness | 7 | New pictures, the preview, the cutover and the release remain | P0.1, P0.4, P0.5, P0.10, P1.8 | Needs the owner's accounts |
 | 13 | Code quality | 8 | Every source file within limits; tools locked | P0.3, P1.4, P1.6 | None |
 | 14 | Own standards | 7.5 | All standard files, runbook, protection and one family plan | P0.9, P1.5, P1.12, P1.13, P2.4 | Code review needs a second maintainer |
-| 15 | Business | 2 | A chosen model with a first target that is met | P1.3, P2.3 | Needs a target, then sponsors |
+| 15 | Business | 2 | A chosen model with a first target that is met | P1.3, P2.3 | Needs the sum of the costs, then sponsors |
 
 The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Google, Ubuntu and CachyOS. Completing P0 fixes most of launch readiness and SEO. User journey, trust and business move only with P1 and P2.
 
@@ -364,7 +365,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | --- | --- | --- | --- |
 | Trust and proof | 5 | About 7 with documents alone | A signed image and results from people outside the project |
 | User journey | 5.5 | About 7 without a download | P1.1 |
-| Business | 2 | 2 without a public page and a target | D22, then a target that is met |
+| Business | 2 | 2 without a public page and a target | The amount (D22), then a target that is met |
 | Search ranking | Not indexed | Not ours to set | Live pages, useful content, links from others and time |
 | Field speed | None | Unmeasured until visits are high enough | Visitors |
 | Scorecard Code-Review and Contributors | 0 and 0 | 0 with one maintainer | A second maintainer |
@@ -701,7 +702,7 @@ make check
 - **Breaking:** None.
 - **Rollback:** Remove the page.
 - **Website categories lifted:** Business.
-- **Effort:** M · **Depends on:** D22 · **Owner:** Sebastien Rousseau (page, target), Claude (draft)
+- **Effort:** M · **Depends on:** the yearly costs (D22) · **Owner:** Sebastien Rousseau (page, costs), Claude (draft)
 
 ```sh
 make check
