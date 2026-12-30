@@ -151,7 +151,7 @@ Ensuite, lancez une visio. Beonux ne permet pas encore de partager l’écran : 
 
 Lecteur audio trouve la musique de votre ordinateur et la range par album, artiste et morceau. Un album s’écoute sans blanc entre deux morceaux, comme il a été conçu.
 
-Lecteur vidéo ouvre un film et le lit jusqu’au bout. Si le film contient des sous-titres, il peut les afficher.
+Lecteur vidéo donne à sa fenêtre la forme du film, sans bandes noires autour. Il peut afficher les sous-titres, ceux du film ou ceux d’un fichier à côté.
 
 <table>
 <caption>Ce qu’ouvrent les deux lecteurs</caption>

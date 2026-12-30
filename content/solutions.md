@@ -151,7 +151,7 @@ Next, join a call. You can’t share your screen from Beonux yet, so keep your o
 
 Audio Player finds the music on your computer and sorts it by album, artist and song. An album plays without a gap between two songs, the way it was made.
 
-Video Player opens a film and plays it to the end. If the film holds subtitles, it can show them.
+Video Player gives its window the shape of the film, so no black bars surround it. It can show subtitles, from inside the film or from a file beside it.
 
 <table>
 <caption>What the two players open</caption>

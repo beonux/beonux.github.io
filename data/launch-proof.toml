@@ -196,7 +196,7 @@ id = "players"
 page = "solutions"
 en = "Audio Player finds the music on your computer and sorts it by album, artist and song."
 fr = "Lecteur audio trouve la musique de votre ordinateur et la range par album, artiste et morceau."
-needs = "both players in the released image, with one file of each kind in the table played there to its end (the decoder tests of beonux-music and beonux-video pass; the image is not named yet)"
+needs = "both players in the released image, with one file of each kind in the table played there to its end (the decoder tests of beonux-music and beonux-video pass; the window of Video Player and its subtitles were tried in image 0.0.1-dev.219)"
 
 [[statement]]
 id = "lyrics"
