@@ -62,7 +62,7 @@ chapter_anchor: "why"
 chapter_cta: "See if it suits you"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#why">Is it for you?</a><a href="#switch">Your first day</a><a href="#work">Work and study</a><a href="#games">Games</a><a href="#compare">Windows, macOS and ChromeOS</a><a href="#linux">Other Linux desktops</a><a href="#appimages">For developers</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#why">Is it for you?</a><a href="#switch">Your first day</a><a href="#work">Work and study</a><a href="#players">Music and films</a><a href="#games">Games</a><a href="#compare">Windows, macOS and ChromeOS</a><a href="#linux">Other Linux desktops</a><a href="#appimages">For developers</a></nav>
 
 <section class="guide-row" id="why">
 <h2>Is it for you?</h2>
@@ -139,6 +139,30 @@ The idea of the row comes from [niri](https://github.com/niri-wm/niri), an open-
 Every job has one: the invoice, the thesis, the budget with too many tabs. Open a copy in LibreOffice, change a line and save it. If the columns line up, you’re off to a good start. LibreOffice is free and runs on Windows and macOS too, so you can test this today.
 
 Next, join a call. You can’t share your screen from Beonux yet, so keep your other computer for that. If your work depends on an Excel macro or a specialist app, test exactly that before you move.
+
+</div>
+</section>
+
+<section class="guide-row comparison" id="players">
+<h2>Music and films</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Keep the files you have.</p>
+
+Audio Player finds the music on your computer and sorts it by album, artist and song. An album plays without a gap between two songs, the way it was made.
+
+Video Player opens a film and plays it to the end. If the film holds subtitles, it can show them.
+
+<table>
+<caption>What the two players open</caption>
+<thead><tr><th scope="col">You have</th><th scope="col">Kinds of file</th></tr></thead>
+<tbody>
+<tr><th scope="row">Music</th><td>MP3, AAC, FLAC, ALAC, Ogg Vorbis and Opus</td></tr>
+<tr><th scope="row">Films</th><td>MP4, MKV, WebM, AVI, TS and MPG</td></tr>
+</tbody>
+</table>
+
+A film’s name doesn’t say everything about what is inside. Try one of yours from the USB stick.
 
 </div>
 </section>

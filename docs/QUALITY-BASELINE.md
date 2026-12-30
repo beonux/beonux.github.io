@@ -21,7 +21,7 @@ Measured **36** built pages (18 EN, 18 FR). Failing pages: **0**.
 | `/fr/privacy/` | FR | 88.5 | 17w | 4 | 26w | 0.0% | y=296..462 | **PASS** | — |
 | `/fr/release/` | FR | 93.0 | 19w | 4 | 21w | 4.1% | y=296..426 | **PASS** | — |
 | `/fr/scrolling-windows/` | FR | 86.1 | 18w | 3 | 27w | 4.3% | y=296..488 | **PASS** | — |
-| `/fr/solutions/` | FR | 84.2 | 18w | 4 | 20w | 3.6% | y=296..462 | **PASS** | — |
+| `/fr/solutions/` | FR | 85.3 | 18w | 4 | 20w | 4.4% | y=296..462 | **PASS** | — |
 | `/fr/tour/` | FR | 97.2 | 15w | 4 | 10w | 4.1% | y=332..494 | **PASS** | — |
 | `/fr/typeface/` | FR | 85.5 | 15w | 3 | 26w | 3.8% | y=296..452 | **PASS** | — |
 | `/fr/windows-10/` | FR | 91.7 | 14w | 3 | 28w | 0.0% | y=296..488 | **PASS** | — |
@@ -36,7 +36,7 @@ Measured **36** built pages (18 EN, 18 FR). Failing pages: **0**.
 | `/privacy/` | EN | 85.7 | 19w | 4 | 24w | 0.0% | y=296..462 | **PASS** | — |
 | `/release/` | EN | 91.5 | 17w | 4 | 23w | 0.0% | y=296..426 | **PASS** | — |
 | `/scrolling-windows/` | EN | 85.3 | 19w | 3 | 23w | 4.3% | y=296..462 | **PASS** | — |
-| `/solutions/` | EN | 86.6 | 18w | 4 | 19w | 1.2% | y=296..462 | **PASS** | — |
+| `/solutions/` | EN | 86.7 | 18w | 4 | 19w | 2.3% | y=296..462 | **PASS** | — |
 | `/tour/` | EN | 95.0 | 18w | 3 | 12w | 2.8% | y=332..449 | **PASS** | — |
 | `/typeface/` | EN | 83.4 | 16w | 3 | 24w | 3.8% | y=296..426 | **PASS** | — |
 | `/windows-10/` | EN | 93.3 | 16w | 3 | 28w | 6.2% | y=296..488 | **PASS** | — |
