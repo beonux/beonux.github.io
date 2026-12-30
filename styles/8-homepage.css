@@ -37,26 +37,22 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 /* Each screen has its own row of windows. The laptop's row ends, and the same keys go on to the display.
    --u is one unit of the screen, and --from is where the view rests on its row. */
 .pane { container-type: inline-size; }
-.laptop .pane { --u: calc(100cqi / 1472); --top: 54; --from: 620; }
-.display .pane { --u: calc(100cqi / 1600); --top: 52; --from: 1664; }
+/* One unit is one point of the desktop. The windows stand where they stand on the real one. */
+.laptop .pane { --u: calc(100cqi / 1728); --from: 1591; }
+.display .pane { --u: calc(100cqi / 1920); --from: 1592; }
 .row { position: absolute; inset: 0; will-change: transform; }
-.win { position: absolute; left: calc((var(--x) - var(--from)) * var(--u)); top: calc(var(--top) * var(--u)); width: calc(var(--w) * var(--u)); aspect-ratio: var(--w) / 780; }
-.win.guide { --x: 16; --w: 816; }
-.win.mail { --x: 848; --w: 606; }
-.win.term { --x: 16; --w: 816; }
-.win.music { --x: 1470; --w: 606; }
-.win.photos { --x: 848; --w: 816; }
-.win.browser { --x: 1680; --w: 640; }
-.win.video { --x: 2336; --w: 912; }
+.win { --x: 13; --w: 1047; position: absolute; left: calc((var(--x) - var(--from)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); aspect-ratio: var(--w) / 960; }
+.win:is(.settings, .photo) { --x: 1077; }
+.win.songs { --x: 2141; --w: 1165; }
+.win.film { --x: 2141; --w: 1358; }
 /* Beonux rings every window, and the one in use more brightly. Never thinner than the eye can follow at this size. */
-.win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(16 * var(--u)); pointer-events: none; }
+.win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(13 * var(--u)); pointer-events: none; }
 .win::before { box-shadow: 0 0 0 max(.5px, var(--u)) #6b6e94; }
 .win::after { box-shadow: 0 0 0 max(1.5px, 2 * var(--u)) #9ca2ff, 0 0 0 max(2px, 3 * var(--u)) #000; opacity: 0; }
-.win.video::after { opacity: 1; }
-.win > img, .web-page > img { width: 100%; height: auto; }
-.web-page { position: absolute; inset: 12.56% .16% 1.05%; overflow: hidden; border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u)); z-index: 1; }
-/* The holiday film lies on its own still, and shows once it plays. */
-.playing { position: absolute; left: .11%; top: 6.92%; width: 99.78%; height: auto; border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u)); opacity: 0; }
+.win:is(.songs, .film)::after { opacity: 1; }
+.win > img { width: 100%; height: auto; }
+/* The film lies on its own still, and shows once it plays. */
+.playing { position: absolute; left: 0; top: 10.21%; width: 100%; height: auto; opacity: 0; }
 .moving .playing { opacity: 1; }
 .look-light { display: block; }
 .look-dark { display: none; }
@@ -148,32 +144,30 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
   main .edition-frame.home-story .prologue .lead { font-size: 1rem; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* Option, Command and right arrow, five times: the laptop's row moves to its last window, the next press goes
-     on to the display, and three more move the display's own row to the web page and the film. */
-  .laptop .row { --start: 620; }
-  .display .row { --start: 1664; }
+  /* Option, Command and right arrow, five times: along the laptop's row to its last window, on to the display,
+     and along the display's own row to the film. A row moves only as far as the next window needs, as on the real one. */
+  .laptop .row { --start: 1591; }
+  .display .row { --start: 1592; }
   .row { transform: translateX(calc(var(--start) * var(--u))); }
   .moving .laptop .row { animation: along-laptop 24s cubic-bezier(.45,0,.1,1) infinite; }
   .moving .display .row { animation: along-display 24s cubic-bezier(.45,0,.1,1) infinite; }
-  .moving .web-page > img { animation: read-page 24s cubic-bezier(.45,0,.1,1) infinite; }
   .moving .press kbd { animation: press 24s ease-out infinite; }
   .moving .win::after { animation: 24s step-end infinite; }
-  .moving .win.mail::after { animation-name: use-mail; }
-  @keyframes use-mail { 0%, 97% { opacity: 1; } 8% { opacity: 0; } }
-  .moving .win.music::after { animation-name: use-music; }
-  @keyframes use-music { 0%, 19% { opacity: 0; } 8% { opacity: 1; } }
-  .moving .win.term::after { animation-name: use-term; }
-  @keyframes use-term { 0%, 26% { opacity: 0; } 19% { opacity: 1; } }
-  .moving .win.photos::after { animation-name: use-photos; }
-  @keyframes use-photos { 0%, 37% { opacity: 0; } 26% { opacity: 1; } }
-  .moving .win.browser::after { animation-name: use-browser; }
-  @keyframes use-browser { 0%, 48% { opacity: 0; } 37% { opacity: 1; } }
-  .moving .win.video::after { animation-name: use-video; }
-  @keyframes use-video { 0%, 97% { opacity: 0; } 48% { opacity: 1; } }
-  .paused .web-page > img, .paused .row, .paused .win::after, .paused .press kbd { animation-play-state: paused; }
-  @keyframes along-laptop { 0%, 8% { transform: translateX(calc(620 * var(--u))); } 12%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(620 * var(--u))); } }
-  @keyframes along-display { 0%, 26% { transform: translateX(calc(1664 * var(--u))); } 30%, 37% { transform: translateX(calc(1208 * var(--u))); } 41%, 48% { transform: translateX(calc(928 * var(--u))); } 52%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(1664 * var(--u))); } }
-  @keyframes read-page { 0%, 57% { transform: none; } 63%, 68% { transform: translateY(-22%); } 74%, 98% { transform: translateY(-42.8%); } 99%, 100% { transform: none; } }
+  .moving .win.plan::after { animation-name: use-plan; }
+  @keyframes use-plan { 0%, 97% { opacity: 1; } 8% { opacity: 0; } }
+  .moving .win.settings::after { animation-name: use-settings; }
+  @keyframes use-settings { 0%, 19% { opacity: 0; } 8% { opacity: 1; } }
+  .moving .win.songs::after { animation-name: use-songs; }
+  @keyframes use-songs { 0%, 26% { opacity: 0; } 19% { opacity: 1; } }
+  .moving .win.files::after { animation-name: use-files; }
+  @keyframes use-files { 0%, 37% { opacity: 0; } 26% { opacity: 1; } }
+  .moving .win.photo::after { animation-name: use-photo; }
+  @keyframes use-photo { 0%, 48% { opacity: 0; } 37% { opacity: 1; } }
+  .moving .win.film::after { animation-name: use-film; }
+  @keyframes use-film { 0%, 97% { opacity: 0; } 48% { opacity: 1; } }
+  .paused .row, .paused .win::after, .paused .press kbd { animation-play-state: paused; }
+  @keyframes along-laptop { 0%, 8% { transform: translateX(calc(1591 * var(--u))); } 12%, 19% { transform: translateX(calc(1182 * var(--u))); } 23%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(1591 * var(--u))); } }
+  @keyframes along-display { 0%, 37% { transform: translateX(calc(1592 * var(--u))); } 41%, 48% { transform: translateX(calc(1375 * var(--u))); } 52%, 94% { transform: none; } 99%, 100% { transform: translateX(calc(1592 * var(--u))); } }
   @keyframes press { 0%, 7%, 10%, 18%, 21%, 25%, 28%, 36%, 39%, 47%, 50%, 100% { transform: none; box-shadow: 0 3px 0 var(--line); color: var(--ink); } 8%, 9%, 19%, 20%, 26%, 27%, 37%, 38%, 48%, 49% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } }
   .machine.laptop { animation: step-in 1100ms cubic-bezier(.2,.8,.2,1) both; }
   @keyframes step-in { from { opacity: 0; transform: translateX(-9cqi); } }

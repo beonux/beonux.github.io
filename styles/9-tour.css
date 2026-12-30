@@ -20,7 +20,6 @@ main .edition-frame.tour-guide .tour-opening h1 { max-width: none; font-size: cl
 .tour-guide .window-study > .study-copy > * { grid-column: 1; }
 .tour-guide .window-study > .study-copy > p:not(.tagline) { max-width: 46ch; }
 .tour-guide .movement { text-align: center; }
-.tour-guide .movement-canvas { text-align: start; }
 .tour-guide .movement-notes p { margin-inline: auto; }
 .day-night > div { position: relative; }
 .day-night .night { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
