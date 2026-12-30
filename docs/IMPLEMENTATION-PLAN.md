@@ -379,7 +379,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
-| F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-iso/releases`: 0 | Verified | P1.1 |
+| F6 | High | Product, DX and Observability | There is no signed image to download. | `gh api repos/beonux/beonux-core/releases`: 0 | Verified | P1.1 |
 | F7 | High | Product, DX and Observability | No result from a physical machine is published. | `content/press.md` describes virtual-machine captures; no hardware record in the repository | Read | P1.2 |
 | F8 | High | Product, DX and Observability | No person has signed off the copy in either language. | `content/press.md` and `content/fr/press.md` | Read | P0.6 |
 | F9 | Medium | Verification and Reliability | No Windows screen reader and no Firefox reading mode has been used. VoiceOver with Safari passes. | `docs/ACCESSIBILITY-RECORD.md`, 2026-12-27 | Read | P0.7 |
@@ -429,7 +429,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
-| P1.1 Offer a signed image | Added | Blocked | Replace the status note with a real download once `beonux-iso` publishes one: size, version, checksum, signature and instructions | A person on macOS and one on Windows each follow the page from download to a verified USB stick without help |
+| P1.1 Offer a signed image | Added | Blocked | Replace the status note with a real download once `beonux-core` publishes one: size, version, checksum, signature and instructions | A person on macOS and one on Windows each follow the page from download to a verified USB stick without help |
 | P1.2 Publish results from real machines | Added | Blocked | Test at least three machines and show what worked, what did not and on which build | Three machines, one of them an Intel Mac, each with ten checks, a build number, a date and a tester |
 | P1.3 State how the project pays its way | Added | Partial | Write the chosen model into the plan and, if public, one plain page | The model, its first measurable target and its date are in section 4, and any public offer has a working next step |
 | P1.4 Split the stylesheet and remove dead rules | Added | Partial | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
@@ -654,8 +654,8 @@ dig +short TXT beonux.com @1.1.1.1
 
 #### P1.1. Offer a signed image
 
-- **Problem:** F6. `beonux-iso` has no release. The main journey, download then check then boot, has no first step.
-- **Change:** Replace the status note with a real download once `beonux-iso` publishes one: size, version, checksum, signature and instructions.
+- **Problem:** F6. `beonux-core` has no release. The main journey, download then check then boot, has no first step.
+- **Change:** Replace the status note with a real download once `beonux-core` publishes one: size, version, checksum, signature and instructions.
 - **Files:** `content/release.md`, `content/live-usb.md`, French files, `_layouts/index.html`, `scripts/page_rewrites.py`.
 - **Interface:** One download action; figures read from the release, never typed by hand.
 - **Test first:** The command prints `0`.
@@ -664,10 +664,10 @@ dig +short TXT beonux.com @1.1.1.1
 - **Breaking:** None.
 - **Rollback:** Return to the status note and withdraw the release.
 - **Website categories lifted:** User journey; Trust; Content.
-- **Effort:** L · **Depends on:** the image work in `beonux-iso` · **Owner:** Sebastien Rousseau (image, signing), Claude (pages)
+- **Effort:** L · **Depends on:** the image work in `beonux-core` · **Owner:** Sebastien Rousseau (image, signing), Claude (pages)
 
 ```sh
-gh api repos/beonux/beonux-iso/releases --jq length
+gh api repos/beonux/beonux-core/releases --jq length
 ```
 
 #### P1.2. Publish results from real machines
@@ -1026,11 +1026,10 @@ The plan is complete when:
 | Repository | Role | Latest Release | Plan Coverage |
 | --- | --- | --- | --- |
 | `beonux/beonux.github.io` | Website | None | This plan |
-| `beonux/beonux-core` | System source, lead | None | `beonux - Plan` |
+| `beonux/beonux-core` | System source and image, lead; P1.1 depends on it | None | `beonux - Plan` |
 | `beonux/beonux-ai` | Offline assistant, off until turned on | None | Not listed yet |
 | `beonux/beonux-makiniri` | Scrolling window manager for the Mac | None | Not listed yet |
 | `beonux/beonux-decisions` | Update and rollback rules, in Rust | None | Not listed yet |
-| `beonux/beonux-iso` | Image; P1.1 depends on it | None | Family plan, to refresh |
 | `beonux/beonux-shell` | Desktop | None | `beonux - Plan` |
 | `beonux/beonux-icons` | Icons | None | `beonux - Plan` |
 | `beonux/beonux-settings`, `-upgrade`, `-recovery`, `-calamares`, `-plymouth`, `-press`, `-wiki` | System parts and documents | None | Family plan, to refresh |
