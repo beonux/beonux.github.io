@@ -72,6 +72,27 @@
       }
     }
   };
+  // A control with a line or a ground needs air: 8 to its neighbours, the smallest step between two parts.
+  const AIR = 8;
+  const framed = element => {
+    const {borderTopWidth, borderTopColor, backgroundColor} = getComputedStyle(element);
+    return backgroundColor !== 'rgba(0, 0, 0, 0)' || (borderTopWidth !== '0px' && borderTopColor !== 'rgba(0, 0, 0, 0)');
+  };
+  const away = (one, other) => {
+    const across = Math.max(one.left, other.left) - Math.min(one.right, other.right);
+    const down = Math.max(one.top, other.top) - Math.min(one.bottom, other.bottom);
+    return (across >= 0) === (down >= 0) ? AIR : Math.max(across, down);
+  };
+  const tight = [];
+  const buttons = [...document.querySelectorAll('button, .btn, .chip, select, textarea, input:not([type=radio], [type=checkbox], [type=hidden])')].filter(shown);
+  const words = [...document.querySelectorAll('h1, h2, h3, p, label, output')].filter(part => shown(part) && !part.querySelector('button, select, input, .btn'));
+  for (const button of buttons.filter(framed)) {
+    for (const part of [...buttons, ...words]) {
+      if (part.contains(button) || button.contains(part)) continue;
+      const air = away(button.getBoundingClientRect(), part.getBoundingClientRect());
+      if (air < AIR - .5) tight.push(`${name(button)} ${air.toFixed(1)} from ${name(part)}`);
+    }
+  }
   look('');
   document.querySelectorAll('details:not([open])').forEach(part => { part.open = true; });
   await settle();
@@ -112,6 +133,6 @@
     }
   }
   scrollTo(0, 0);
-  return {checked, small: [...small.values()], hoverOnly, endless, broken: [...broken], cut: [...cut],
+  return {checked, tight, small: [...small.values()], hoverOnly, endless, broken: [...broken], cut: [...cut],
           sideways: document.documentElement.scrollWidth > innerWidth + 1};
 })()

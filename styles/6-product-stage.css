@@ -230,10 +230,11 @@ main:has(.home-story) { overflow-x: clip; }
 :root[data-theme="dark"] .mermaid-figure .for-light { display:none; }
 :root[data-theme="dark"] .mermaid-figure .for-dark { display:block; }
 .type-specimen section { padding-block:clamp(2.058rem,5vw,5.388rem); border-top:1px solid var(--line); }
-.type-specimen .controls { display:flex; flex-wrap:wrap; gap:1.272rem; align-items:center; }
-.type-specimen :is(select,input) { display:block; font:inherit; accent-color:var(--ink); }
+.type-specimen .controls { gap:21px 13px; margin-top:34px; }
+.type-specimen .controls label { display:grid; grid-template-columns:auto 1fr; gap:8px; font-size:.8125rem; line-height:21px; color:var(--ink-muted); }
+.type-specimen :is(select,input) { display:block; grid-column:1/-1; font:inherit; font-size:.9375rem; accent-color:var(--accent); }
 .type-specimen :is(#sample,.case-proof) { font-weight:600; font-size:clamp(1.272rem,3vw,2.618rem); line-height:1.3; overflow-wrap:anywhere; }
-.type-specimen #sample { margin-top:1rem; padding:.382em; border:1px solid var(--line); border-radius:8px; }
+.type-specimen #sample { margin-block:21px 8px; padding:21px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
 .type-specimen .signature { font: 500 clamp(2.75rem,10vw,7rem)/1.1 var(--font-sans); }
 .type-specimen dl > div { display:flex; flex-wrap:wrap; gap:1rem; }
 .site-nav > #ssg-search-btn { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:50%; cursor:pointer; }

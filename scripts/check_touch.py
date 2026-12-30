@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a finger cannot use a page: small targets, hover-only parts, broken words, sideways scrolling."""
+"""Fail when a finger cannot use a page: small targets, no air, hover-only parts, broken words, sideways scrolling."""
 
 from __future__ import annotations
 
@@ -40,6 +40,7 @@ def faults(seen: dict) -> list[str]:
     """Put what one page got wrong into words."""
     return (
         [f"under 44x44: {target}" for target in seen["small"]]
+        + [f"less than 8 of air: {pair}" for pair in seen["tight"]]
         + [f"shown only on hover: {rule}" for rule in seen["hoverOnly"]]
         + [f"film without a stop button: {film}" for film in seen["endless"]]
         + [f"cut off at the edge: {target}" for target in seen["cut"]]

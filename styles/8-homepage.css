@@ -110,7 +110,7 @@ main .edition-frame.home-story .card-private p + h3 { margin-top: clamp(1.618rem
 .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--ink-soft); transition: width 300ms; }
 .dots button[aria-current]::before { width: 40px; background: var(--ink); }
 .dots button[aria-current] { padding-inline: 6px; }
-@media (max-width: 24rem) { .reel-controls { gap: .236rem; } .dots { padding-inline: 0; } .dots button[aria-current]::before { width: 24px; } }
+@media (max-width: 24rem) { .reel-controls { gap: .236rem; } .dots { padding-inline: 0; } .dots, .reel-controls .motion-toggle { background: none; } .dots button[aria-current]::before { width: 24px; } }
 
 .gallery-heading { align-items: end; }
 main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25rem/1.625rem var(--font-display); color: var(--accent); }
