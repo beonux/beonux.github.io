@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import contextlib
+import gzip
 import http.server
 import json
 import os
@@ -145,6 +146,31 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         """Discard the access log."""
 
 
+class PackedHandler(QuietHandler):
+    """Also pack text for the way, as Cloudflare does. Speed is measured with it."""
+
+    protocol_version = "HTTP/1.1"
+    TEXT = frozenset({".html", ".css", ".js", ".json", ".svg", ".xml", ".txt", ".md"})
+
+    def do_GET(self) -> None:
+        """Answer with a packed text, or with the file as it is."""
+        path = Path(self.translate_path(self.path))
+        path = path / "index.html" if path.is_dir() and self.path.partition("?")[0].endswith("/") else path
+        if path.suffix not in self.TEXT or not path.is_file() or "gzip" not in self.headers.get("Accept-Encoding", ""):
+            super().do_GET()
+            return
+        packed = gzip.compress(path.read_bytes())
+        self.send_response(200)
+        for name, value in {
+            "Content-Type": self.guess_type(str(path)),
+            "Content-Encoding": "gzip",
+            "Content-Length": str(len(packed)),
+        }.items():
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(packed)
+
+
 class LocalServer(http.server.ThreadingHTTPServer):
     """A server where many connections can wait: a busy computer answers late, and five places are too few."""
 
@@ -152,12 +178,12 @@ class LocalServer(http.server.ThreadingHTTPServer):
 
 
 @contextlib.contextmanager
-def serve(directory: Path):
+def serve(directory: Path, answer=QuietHandler):
     """Serve a directory on an ephemeral localhost port and yield its origin."""
 
     def handler(*args, **kwargs):
         """Bind the handler to the requested directory."""
-        return QuietHandler(*args, directory=str(directory), **kwargs)
+        return answer(*args, directory=str(directory), **kwargs)
 
     server = LocalServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()

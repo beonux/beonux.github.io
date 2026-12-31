@@ -24,7 +24,7 @@ Run `make verify-website` from the website repository. Use Python 3.11 or later,
 Each run writes to a fresh directory under `.site-audit/`. The release workflow retains the successful evidence as the `website-lean-certificate` artifact. The packed website is built in the same job after the verification step.
 
 - `Certificate.lean` contains the concrete observations and propositions for every page. `Routing.lean` covers HTML file coverage, redirects and the shared error page.
-- `measurements.json` holds the inputs in a readable form. `layout.json` includes individual axe outcomes. The raw Lighthouse JSON reports remain under `.lighthouseci/`.
+- `measurements.json` holds the inputs in a readable form. `layout.json` includes individual axe outcomes. The raw Lighthouse JSON reports remain under `lighthouse/`.
 - `result.json` records the coverage totals and fingerprints. The verifier checks the entire public tree before and after collection. A changed tree fails the run.
 
 To replay a saved certificate from the same website revision, run `lake build` inside `proofs/`. Run `lake env lean /absolute/path/to/Certificate.lean` and `lake env lean /absolute/path/to/Routing.lean`. The release propositions use kernel reduction. Dropping a route or sample, breaking an alternate, or changing a measurement beyond its specified bound makes the corresponding proposition fail.

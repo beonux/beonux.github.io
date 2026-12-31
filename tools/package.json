@@ -4,8 +4,8 @@
   "description": "Audit and deploy tools for beonux.com, locked with every transitive package. Nothing here ships to the site.",
   "license": "MIT OR Apache-2.0",
   "devDependencies": {
-    "@lhci/cli": "0.18.0",
     "axe-core": "4.14.1",
+    "lighthouse": "13.9.0",
     "wrangler": "4.173.1"
   }
 }

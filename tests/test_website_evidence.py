@@ -356,16 +356,18 @@ class TestRun(SmallSite):
             started.append(Path(command[0]).name)
             if "--evidence" in command:
                 write(command[command.index("--evidence") + 1], json.dumps(self.rows))
-            elif command[0] == "lhci":
-                for route in routes:
-                    write(cwd / f".lighthouseci/lhr-{len(route)}.json", json.dumps(report(route)))
+            elif command[0] == "lighthouse":
+                route = command[1].partition("localhost")[2].lstrip(":0123456789")
+                if route in routes:
+                    place = next(word for word in command if word.startswith("--output-path="))
+                    write(Path(place.partition("=")[2]), json.dumps(report(route)))
             elif tool:
                 tool()
 
         audits = self.root / ".site-audit"
         with (
             mock.patch.multiple(VERIFY, ROOT=self.root, PUBLIC=self.public, AUDITS=audits, inventory=lambda: ROUTES),
-            mock.patch.object(VERIFY.shutil, "which", return_value="lhci"),
+            mock.patch.object(VERIFY.shutil, "which", return_value="lighthouse"),
             mock.patch("builtins.print"),
             mock.patch.object(VERIFY.subprocess, "check_output", return_value="/axe.js\n"),
             mock.patch.object(VERIFY.subprocess, "run", program),
@@ -376,9 +378,9 @@ class TestRun(SmallSite):
     def test_a_good_release_keeps_its_evidence(self):
         """Both certificates go to Lean, and the result names the measured tree."""
         directory, started = self.run_release()
-        self.assertEqual(started[1:], ["lhci", "lake", "lake"])
+        self.assertEqual(started[1:], ["lighthouse"] * 6 + ["lake", "lake"])
         result = json.loads((directory / "result.json").read_text())
-        self.assertEqual((result["routes"], result["browser_layouts"], result["axe_runs"], result["lighthouse_runs"]), (2, 6, 8, 2))
+        self.assertEqual((result["routes"], result["browser_layouts"], result["axe_runs"], result["lighthouse_runs"]), (2, 6, 8, 6))
         self.assertEqual((directory / "public.sha256").read_text().strip(), result["public_sha256"])
 
     def test_a_site_that_changes_during_the_check_is_refused(self):

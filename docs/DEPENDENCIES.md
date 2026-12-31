@@ -6,12 +6,12 @@ Nothing on this list reaches a reader, or a computer that runs Beonux. It helps 
 
 ## Packages
 
-The lock files hold 374 packages. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
+The lock files hold 216 packages. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
-| `@lhci/cli` | `tools/package-lock.json` | Runs Lighthouse on every finished page: speed, accessibility and search basics. It brings 235 of the packages. |
 | `axe-core` | `tools/package-lock.json` | Finds faults of accessibility on each page in a real browser. |
+| `lighthouse` | `tools/package-lock.json` | Measures every finished page three times as a phone: speed, accessibility and search basics. It brings most of the packages. |
 | `wrangler` | `tools/package-lock.json` | Publishes on Cloudflare. Cloudflare may change the interface behind it, so our own tool would break. Approved by the owner on 29 December 2026. |
 
 ## Programs

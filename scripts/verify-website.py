@@ -9,11 +9,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from devtools import PackedHandler, serve
 from website_evidence import collect_pages, lighthouse_reports, routing_certificate, write_certificate
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 AUDITS = ROOT / ".site-audit"
+RUNS = 3
 
 
 def public_digest():
@@ -52,10 +54,22 @@ def inventory():
     return sorted(paths)
 
 
-def axe_path(lhci):
+def axe_path(lighthouse):
     """Use the npm audit toolchain's pinned local copy of axe-core."""
     command = "console.log(require.resolve('axe-core/axe.min.js',{paths:[process.argv[1]]}))"
-    return subprocess.check_output(["node", "-e", command, str(Path(lhci).resolve().parent)], text=True).strip()
+    return subprocess.check_output(["node", "-e", command, str(Path(lighthouse).resolve().parent)], text=True).strip()
+
+
+def measure_speed(lighthouse, directory, routes):
+    """Load each page three times as a phone, one after another, and keep every report."""
+    directory.mkdir()
+    with serve(PUBLIC, PackedHandler) as origin:
+        origin = origin.replace("127.0.0.1", "localhost")
+        for number, route in enumerate(routes):
+            for turn in range(RUNS):
+                report = directory / f"lhr-{number:03}-{turn}.json"
+                options = ["--quiet", "--output=json", f"--output-path={report}", "--chrome-flags=--headless=new --disable-gpu"]
+                subprocess.run([lighthouse, origin + route, *options], cwd=directory, check=True)
 
 
 def announce_evidence(run_dir):
@@ -73,8 +87,8 @@ def speed_table(pages):
 
 def run():
     """Generate fresh observations and stop publication whenever any proof or collection fails."""
-    lhci = shutil.which("lhci")
-    if not lhci:
+    lighthouse = shutil.which("lighthouse")
+    if not lighthouse:
         sys.exit("Run make verify-website to use the pinned browser audit tools.")
     AUDITS.mkdir(exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="release-", dir=AUDITS))
@@ -91,13 +105,13 @@ def run():
             "--evidence",
             run_dir / "layout.json",
             "--axe",
-            axe_path(lhci),
+            axe_path(lighthouse),
         ],
         cwd=ROOT,
         check=True,
     )
-    subprocess.run([lhci, "collect", "--config=" + str(ROOT / "scripts/lighthouse-all.cjs")], cwd=run_dir, check=True)
-    reports = lighthouse_reports(run_dir / ".lighthouseci")
+    measure_speed(lighthouse, run_dir / "lighthouse", expected)
+    reports = lighthouse_reports(run_dir / "lighthouse")
     if sorted(reports) != expected:
         raise ValueError("Lighthouse coverage does not match the site inventory")
     pages = collect_pages(PUBLIC, json.loads((run_dir / "layout.json").read_text()), reports)

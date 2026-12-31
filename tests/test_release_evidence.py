@@ -23,7 +23,7 @@ class TestEvidence(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT) as audits, tempfile.NamedTemporaryFile() as output:
             with (
                 mock.patch.object(VERIFY, "AUDITS", Path(audits)),
-                mock.patch.object(VERIFY.shutil, "which", return_value="lhci"),
+                mock.patch.object(VERIFY.shutil, "which", return_value="lighthouse"),
                 mock.patch.object(VERIFY, "public_digest", side_effect=RuntimeError("stop")),
                 mock.patch.dict(os.environ, {"GITHUB_OUTPUT": output.name}),
                 mock.patch("builtins.print"),

@@ -1,5 +1,6 @@
 """Tests for the DevTools client the browser checks use."""
 
+import gzip
 import json
 import socket
 import struct
@@ -8,15 +9,41 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from devtools import CDPClient, stop_browser
+from devtools import CDPClient, PackedHandler, serve, stop_browser
 
 
 def server_frame(opcode, payload):
     """Encode one short unmasked frame, as Chrome sends it."""
     return struct.pack("!BB", 0x80 | opcode, len(payload)) + payload
+
+
+class TestPackedPages(unittest.TestCase):
+    """Speed is measured with the pages as small as Cloudflare sends them."""
+
+    def fetch(self, origin, address, **headers):
+        """The body of one answer, and how it was packed."""
+        with urllib.request.urlopen(urllib.request.Request(origin + address, headers=headers), timeout=5) as answer:
+            return answer.read(), answer.headers["Content-Encoding"], answer.headers["Content-Type"]
+
+    def test_text_is_packed_and_a_picture_is_not(self):
+        """A visitor who cannot unpack gets the text as it is. A page that is missing stays missing."""
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "tour").mkdir()
+            Path(folder, "tour/index.html").write_bytes(b"<p>Hello</p>" * 50)
+            Path(folder, "a.webp").write_bytes(b"picture")
+            with serve(Path(folder), PackedHandler) as origin:
+                body, packed, kind = self.fetch(origin, "/tour/", **{"Accept-Encoding": "gzip, br"})
+                self.assertEqual((gzip.decompress(body), packed, kind), (b"<p>Hello</p>" * 50, "gzip", "text/html"))
+                self.assertLess(len(body), 100)
+                self.assertEqual(self.fetch(origin, "/tour/")[:2], (b"<p>Hello</p>" * 50, None))
+                self.assertEqual(self.fetch(origin, "/a.webp", **{"Accept-Encoding": "gzip"})[:2], (b"picture", None))
+                with self.assertRaisesRegex(urllib.error.HTTPError, "404"):
+                    self.fetch(origin, "/gone/", **{"Accept-Encoding": "gzip"})
 
 
 class TestKeepAlive(unittest.TestCase):

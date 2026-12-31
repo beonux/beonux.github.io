@@ -71,7 +71,7 @@ jobs:
             ${{ steps.proof.outputs.evidence }}/layout.json
             ${{ steps.proof.outputs.evidence }}/result.json
             ${{ steps.proof.outputs.evidence }}/public.sha256
-            ${{ steps.proof.outputs.evidence }}/.lighthouseci/lhr-*.json
+            ${{ steps.proof.outputs.evidence }}/lighthouse/lhr-*.json
       - name: Package the tested website
         run: |
           tar -czf website.tar.gz public wrangler.jsonc tools/package.json tools/package-lock.json scripts/check_live_speed.py
