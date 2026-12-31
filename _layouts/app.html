@@ -8,7 +8,7 @@
       <h1>{{headline}}</h1>
       <p class="lead">{{lead}}</p>
     </div>
-    {{#if app_window}}<figure class="app-window"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-light{{app_window_language}}-0.0.1.webp" width="1047" height="960" alt="{{app_window_shows}}"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-dark{{app_window_language}}-0.0.1.webp" width="1047" height="960" alt="{{app_window_shows}}"></figure>{{/if}}
+    {{#if app_window}}<figure class="app-window"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-light{{app_window_language}}-0.0.1.webp" width="{{app_window_width}}" height="960" alt="{{app_window_shows}}"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-dark{{app_window_language}}-0.0.1.webp" width="{{app_window_width}}" height="960" alt="{{app_window_shows}}"></figure>{{/if}}
     {{#if app_picture}}<figure class="app-window"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/{{app_picture}}-light{{app_window_language}}-1600-0.0.1.webp" width="1600" height="1000" alt="{{app_window_shows}}"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/{{app_picture}}-dark{{app_window_language}}-1600-0.0.1.webp" width="1600" height="1000" alt="{{app_window_shows}}"></figure>{{/if}}
     {{#if app_symbol}}<div class="app-window"><img class="app-symbol" src="https://cloudcdn.pro/beonux/v1/images/apps/{{app_slug}}-0.0.1.svg" width="233" height="233" alt="[[apps.symbol]] {{headline}}"></div>{{/if}}
   </header>

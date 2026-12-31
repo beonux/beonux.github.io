@@ -62,6 +62,7 @@ app_slug: "audio-player"
 app_is: "app"
 app_small_icon: "true"
 app_window: "window-songs"
+app_window_width: "1165"
 app_window_language: "-fr"
 app_window_shows: "Lecteur audio montre six albums et le morceau en cours."
 ---

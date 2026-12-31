@@ -300,7 +300,7 @@ window.visits = (() => {
     const rows = () => [...page.querySelectorAll('.parts-list > li')];
     const names = () => rows().map(row => one('strong', row).textContent);
     const look = words => { field.value = words; field.dispatchEvent(new Event('input', {bubbles: true})); };
-    await until(() => !form.hidden, 'the search of the parts does not come');
+    await until(() => !form.inert, 'the search of the parts does not come');
     must(rows().length === 40, 'the first forty parts are not there');
     one('.parts-more', page).click();
     must(rows().length > 40 && document.activeElement === one('summary', rows()[40]), 'the rest does not come');
@@ -353,7 +353,7 @@ window.visits = (() => {
     const page = one('#parts');
     const field = page.querySelector('form').elements.q;
     const look = words => { field.value = words; field.dispatchEvent(new Event('input', {bubbles: true})); };
-    await until(() => !one('form', page).hidden, 'the search of the parts does not come');
+    await until(() => !one('form', page).inert, 'the search of the parts does not come');
     for (const [name, label] of [['curl'], ['Boat', 'unknown']]) {
       look(name);
       one('.parts-list summary', page).click();

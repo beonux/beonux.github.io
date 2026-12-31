@@ -41,7 +41,7 @@ def controls(entries: list[dict], words: dict) -> str:
     places = sorted({part["from"] for part in entries} - {"other"})
     makers = [(maker, name) for maker, name in MAKERS.items() if any(part["maker"] == maker for part in entries)]
     return (
-        '<form class="parts-search" role="search" hidden>'
+        '<form class="parts-search" role="search" inert>'
         f'<label class="parts-field"><span>{escape(words["field"])}</span>'
         f'<input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="{escape(words["hint"])}"></label>'
         + choice("kind", words["kind"], words["every"], kinds)

@@ -62,6 +62,7 @@ app_slug: "video-player"
 app_is: "app"
 app_small_icon: "true"
 app_window: "window-film"
+app_window_width: "1358"
 app_window_language: "-fr"
 app_window_shows: "Lecteur vidéo montre un film : une personne et un chien dans une barque sur un lac."
 ---

@@ -62,6 +62,7 @@ app_slug: "preview"
 app_is: "app"
 app_small_icon: "true"
 app_window: "window-photo"
+app_window_width: "1047"
 app_window_language: "-fr"
 app_window_shows: "Aperçu montre la photo d’un paon."
 ---

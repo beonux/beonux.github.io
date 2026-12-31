@@ -1,7 +1,8 @@
 /* The search on "What Beonux is made of". Every distance is a step of the golden ratio: 5, 8, 13, 21, 34. */
 .parts { width: 100%; margin-block: 34px 55px; }
 .parts-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; align-items: end; }
-.parts-search[hidden], .parts-more[hidden] { display: none; }
+/* The search stands in its place from the start, and can be used once the list is there. Without scripts it never comes. */
+.no-js .parts-search, .parts-search[hidden], .parts-more[hidden] { display: none; }
 .parts-search label > span { display: block; margin-block-end: 5px; font-size: .9375rem; color: var(--ink-soft); }
 .parts-search :is(input[type="search"], select) { width: 100%; font: inherit; }
 .parts-search .parts-field { grid-column: 1 / -1; }

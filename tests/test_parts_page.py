@@ -53,7 +53,7 @@ class TestPartsPage(unittest.TestCase):
             page = (self.public / folder / "index.html").read_text(encoding="utf-8")
             self.assertIn(sentence, page)
             self.assertIn(f'data-list="/{folder}/parts.json"', page)
-            self.assertIn('<form class="parts-search" role="search" hidden>', page)
+            self.assertIn('<form class="parts-search" role="search" inert>', page)
             listed = json.loads((self.public / folder / "parts.json").read_text(encoding="utf-8"))["parts"]
             self.assertEqual(page.count("<li>"), sum(part["direct"] for part in listed))
 

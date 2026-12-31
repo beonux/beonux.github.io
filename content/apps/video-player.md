@@ -62,6 +62,7 @@ app_slug: "video-player"
 app_is: "app"
 app_small_icon: "true"
 app_window: "window-film"
+app_window_width: "1358"
 app_window_language: ""
 app_window_shows: "Video Player shows a film: a person and a dog in a boat on a lake."
 ---

@@ -1,7 +1,12 @@
 /* The page of one app: its window, what it is good at, and its facts. Every distance is a step of the golden ratio: 8, 13, 21, 34. */
 .app-icon { width: 89px; height: 89px; }
-.app-window { display: grid; place-items: center; margin: 0; min-width: 0; }
-.app-window > img:not(.app-symbol) { width: auto; max-width: 100%; height: auto; max-height: min(610px, 62dvh); border-radius: 13px; box-shadow: 0 21px 55px rgb(12 12 22 / .21); }
+.app-window { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; margin: 0; min-width: 0; }
+/* A picture has its room before it arrives, so that nothing below it moves. Its shape is that of the file. */
+.app-window > [width="1047"] { --shape: 1047 / 960; }
+.app-window > [width="1165"] { --shape: 1165 / 960; }
+.app-window > [width="1358"] { --shape: 1358 / 960; }
+.app-window > [width="1600"] { --shape: 1600 / 1000; }
+.app-window > img:not(.app-symbol) { width: min(100%, min(610px, 62dvh) * (var(--shape))); height: auto; aspect-ratio: var(--shape); border-radius: 13px; box-shadow: 0 21px 55px rgb(12 12 22 / .21); }
 .app-symbol { width: min(233px, 55vw); height: auto; }
 .app-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; padding-block: 55px; border-block-end: 1px solid var(--line-soft); }
 .app-details > section { display: grid; align-content: start; gap: 13px; }

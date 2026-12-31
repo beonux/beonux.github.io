@@ -62,6 +62,7 @@ app_slug: "system-settings"
 app_is: "app"
 app_small_icon: "true"
 app_window: "window-settings"
+app_window_width: "1047"
 app_window_language: "-fr"
 app_window_shows: "Paramètres système montre la page Apparence."
 ---

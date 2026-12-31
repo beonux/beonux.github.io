@@ -170,7 +170,10 @@
   }).then(answer => {
     parts = answer.parts;
     search = globalThis.beonuxSearch(parts, answer.same, named);
-    form.hidden = false;
+    form.inert = false;
     arrive();
-  }).catch(() => { status.textContent = text.failed; });
+  }).catch(() => {
+    form.hidden = true;
+    status.textContent = text.failed;
+  });
 })();
