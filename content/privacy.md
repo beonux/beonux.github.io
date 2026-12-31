@@ -126,7 +126,7 @@ This page is about the website. The desktop goes online too.
 
 - **Clock:** it asks Cloudflare and two public time services, in Germany and Sweden.
 - **Website names:** your router looks up their addresses. For encrypted lookups at Cloudflare, turn on Private lookups in System Settings. Turn it off for a hotel’s Wi-Fi sign-in page.
-- **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so.
+- **Updates:** it looks on GitHub soon after it starts, then once a day. It installs nothing until you say so. GitHub is also asked when you look for a newer list of parts.
 - **Weather:** it comes from Open-Meteo, for the city of your time zone or the place you choose. Finding your place on the map uses other services.
 - **Music:** the player card can fetch cover pictures from Apple Music, iTunes and YouTube.
 - **Lyrics:** they stay off until you turn them on in the settings. The song’s title, artist, album and length may then go to six services. They are Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou and YouTube Music. You can switch off each one.

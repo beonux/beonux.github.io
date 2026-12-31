@@ -58,7 +58,7 @@ During the day the site became a part of the system it describes:
 - **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
 - **216 packages instead of 374.** Our own script starts Lighthouse, so Lighthouse CI is gone.
 
-The handbook will live at docs.beonux.com and has 13 manuals of our apps and parts. The owner has not seen their names and lead lines yet.
+The handbook will live at docs.beonux.com and has 13 manuals of our apps and parts. The owner approved their names and lead lines, and they go online with the release.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |

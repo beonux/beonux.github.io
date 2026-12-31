@@ -126,7 +126,7 @@ Cette page parle du site. Le bureau va aussi en ligne.
 
 - **Heure :** il la demande à Cloudflare et à deux services publics, en Allemagne et en Suède.
 - **Noms des sites :** votre box cherche leurs adresses. Pour une recherche chiffrée chez Cloudflare, activez « Private lookups » dans Paramètres système. Coupez-la pour la page de connexion du Wi-Fi d’un hôtel.
-- **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord.
+- **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord. GitHub est aussi contacté quand vous cherchez une liste de composants plus récente.
 - **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
 - **Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages. Le titre, l’artiste, l’album et la durée du morceau peuvent alors partir vers six services. Ce sont Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou et YouTube Music. Vous pouvez désactiver chacun d’eux.
