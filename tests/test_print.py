@@ -9,6 +9,19 @@ CSS = (ROOT / "styles/z-print.css").read_text(encoding="utf-8")
 SHEET = (210, 297)
 
 
+def light(colour: str) -> float:
+    """Return the relative luminance of a colour, as WCAG 2.2 defines it."""
+    parts = [int(colour[at : at + 2], 16) / 255 for at in (0, 2, 4)]
+    red, green, blue = (part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def contrast(one: str, two: str) -> float:
+    """Return the contrast of two colours."""
+    low, high = sorted((light(one), light(two)))
+    return (high + 0.05) / (low + 0.05)
+
+
 class TestPaper(unittest.TestCase):
     """The sheet, its margins and what stays off it."""
 
@@ -33,6 +46,13 @@ class TestPaper(unittest.TestCase):
         for rule in (r"tr, figure[^}]*break-inside: avoid", r"h1, h2, h3, h4, caption[^}]*break-after: avoid", r"orphans: 3; widows: 3"):
             with self.subTest(rule=rule):
                 self.assertRegex(CSS, rule)
+
+    def test_every_ink_of_a_printed_page_reaches_seven_to_one(self) -> None:
+        """The printed page is white. The lines between rows are no text."""
+        for colour in set(re.findall(r"[ {]color: #([0-9a-f]{6}|[0-9a-f]{3})\b", CSS)):
+            whole = colour if len(colour) == 6 else "".join(2 * digit for digit in colour)
+            with self.subTest(colour=colour):
+                self.assertGreaterEqual(contrast(whole, "ffffff"), 7)
 
 
 if __name__ == "__main__":
