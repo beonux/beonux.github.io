@@ -2,8 +2,10 @@
 (async () => {
   await document.fonts.ready;
   await new Promise(requestAnimationFrame);
+  // Besides level AA, every text reaches 7 to 1, and large text 4.5 to 1 (level AAA, 1.4.6).
   const report = await axe.run(document, {runOnly: {type: 'tag', values:
-    ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+    ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},
+    rules: {'color-contrast-enhanced': {enabled: true}}});
   function luminance(rgb) {
     const channels = rgb.match(/[\d.]+/g).map(Number);
     if (channels.length !== 3) throw new Error('Expected opaque sRGB caption colours');

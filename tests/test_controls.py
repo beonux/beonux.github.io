@@ -32,6 +32,18 @@ class TestControls(unittest.TestCase):
             for ground in grounds:
                 self.assertGreaterEqual(contrast(line, ground), 3, f"{line} on {ground}")
 
+    def test_every_colour_of_text_reaches_seven_to_one(self) -> None:
+        """WCAG 1.4.6, level AAA, in each look. The quiet text of the light one had 5.49 until 31 December 2026."""
+        css = (ROOT / "styles/1-foundation.css").read_text(encoding="utf-8")
+        looks = [dict(re.findall(r"--([a-z-]+): (#[0-9A-Fa-f]{6});", part)) for part in css.split("--bg:")[1:4]]
+        grounds = re.findall(r"--bg: (#[0-9A-Fa-f]{6});", css)
+        self.assertEqual(len(grounds), 3, "light, dark, and dark by the system")
+        for ground, look in zip(grounds, looks, strict=True):
+            for name in ("ink", "ink-soft", "ink-muted", "accent"):
+                for under in (ground, look["bg-soft"], look["surface"], look["surface-soft"]):
+                    self.assertGreaterEqual(contrast(look[name], under), 7, f"--{name} {look[name]} on {under}")
+            self.assertGreaterEqual(contrast(look["accent-ink"], look["accent-fill"]), 7, "the words on the main button")
+
     def test_no_page_has_two_main_buttons(self) -> None:
         """One button at the most says what to do next."""
         pages = sorted((ROOT / "public").rglob("index.html"))
