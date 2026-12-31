@@ -5,6 +5,7 @@
 import contextlib
 import importlib.util
 import io
+import runpy
 import tempfile
 import unittest
 from itertools import pairwise
@@ -71,3 +72,13 @@ class MakeOpeningTests(unittest.TestCase):
         self.assertLess(there["settings"], OPENING.ARRIVES)
         self.assertEqual(list(back), ["notes", "songs", "film", "calendar", "photo"])
         self.assertLessEqual(max(back.values()) + OPENING.POP, OPENING.LENGTH)
+
+    def test_the_make_opening_program_ends_without_a_fault(self):
+        """The Makefile reads only its exit code."""
+        with (
+            mock.patch("sys.argv", ["make_opening.py", "check"]),
+            contextlib.redirect_stdout(io.StringIO()),
+            self.assertRaises(SystemExit) as end,
+        ):
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        self.assertEqual(end.exception.code, 0)

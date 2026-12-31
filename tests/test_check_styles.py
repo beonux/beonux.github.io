@@ -5,6 +5,7 @@
 import contextlib
 import importlib.util
 import io
+import runpy
 import tempfile
 import unittest
 from pathlib import Path
@@ -67,3 +68,13 @@ class CheckStylesTests(unittest.TestCase):
     def test_a_website_without_pages_never_passes(self):
         """A wrong folder would otherwise look like a clean result."""
         self.assertEqual(self.report("main { color: red; }", page="")[0], 1)
+
+    def test_the_check_styles_program_ends_without_a_fault(self):
+        """The Makefile reads only its exit code."""
+        with (
+            mock.patch("sys.argv", ["check_styles.py"]),
+            contextlib.redirect_stdout(io.StringIO()),
+            self.assertRaises(SystemExit) as end,
+        ):
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        self.assertEqual(end.exception.code, 0)

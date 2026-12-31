@@ -31,10 +31,10 @@ SOURCES = {
 AT_ONCE = 4
 # Name of the visit, page, width, and what is different about this visitor's browser.
 PLAN = [
-    ("homepage", "/", 1440, "motion player"),
+    ("homepage", "/", 1440, "motion"),
     ("reel", "/", 1440, "motion fast"),
     ("still", "/", 1440, ""),
-    ("noFilm", "/", 1440, "motion refuseplay"),
+    ("lostPicture", "/", 1440, "motion nopicture"),
     ("gallery", "/", 390, ""),
     ("gallery", "/", 1440, "motion"),
     ("menu", "/tour/", 390, ""),
@@ -70,10 +70,7 @@ PRELUDES = {
     "intelchip": COMPUTER % ("MacIntel", 0, CHIP % "x86"),
     "applechip": COMPUTER % ("MacIntel", 0, CHIP % "arm"),
     "fast": "const slow = setInterval; window.setInterval = (run, wait) => slow(run, Math.min(wait, 200));",
-    "refuseplay": "HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
-    "player": "const on = new Set(); const media = HTMLMediaElement.prototype; media.pause = function () { on.delete(this); };"
-    " media.play = async function () { on.add(this); };"
-    " Object.defineProperty(media, 'paused', {get() { return !on.has(this); }});",
+    "nopicture": "HTMLImageElement.prototype.decode = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
     "saved": "localStorage.setItem('theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "needed": "const real = window.fetch; window.fetch = async address => { const list = await (await real(address)).json();"
