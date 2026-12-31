@@ -65,6 +65,12 @@ class NotesTests(unittest.TestCase):
                 self.notes(text, SAID)
             self.assertIn("* **Fast**: it", self.notes(text))
 
+    def test_a_heading_with_its_day_passes(self) -> None:
+        """Also one that says the word "released" beside the day."""
+        for words in ("2026-12-31", "released 2026-12-31"):
+            text = TOP.format("0.0.2").replace("[0.0.2]", f"[0.0.2] - {words}") + TWO
+            self.assertIn("* **Fast**: it", self.notes(text, SAID))
+
     def test_a_trial_says_that_it_is_one(self) -> None:
         """It may take what has no version yet. A release may not."""
         self.assertIn("a trial of tool 0.0.2", self.notes(TOP.format("Unreleased") + TWO))
