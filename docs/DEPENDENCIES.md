@@ -10,8 +10,8 @@ The lock files hold 216 packages. `dependency-baseline.json` keeps that number a
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
-| `axe-core` | `tools/package-lock.json` | Finds faults of accessibility on each page in a real browser. |
-| `lighthouse` | `tools/package-lock.json` | Measures every finished page three times as a phone: speed, accessibility and search basics. It brings most of the packages. |
+| `axe-core` | `tools/package-lock.json` | Finds faults of accessibility on each page in a real browser. Approved by the owner on 31 December 2026, in the form of the beonux-core session. |
+| `lighthouse` | `tools/package-lock.json` | Measures every finished page three times as a phone: speed, accessibility and search basics. It brings most of the packages. Approved by the owner on 31 December 2026, in the form of the beonux-core session. |
 | `wrangler` | `tools/package-lock.json` | Publishes on Cloudflare. Cloudflare may change the interface behind it, so our own tool would break. Approved by the owner on 29 December 2026. |
 
 ## Programs
