@@ -140,6 +140,8 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 | D10 | The first release is 0.0.1 | 2026-12-29 | P0.10 has its number; `docs/adr/0018-launch-as-0-0-1.md` |
 | D11 | Security headers are set in the repository | 2026-12-29 | P1.5 keeps `_headers`; a change to the standard is proposed; `docs/adr/0013-headers-in-the-repository.md` |
 | D23 | wrangler 4.173.1, with a lock file, publishes the handbook and the press room | 2026-12-29 | Both have their hosting files; `docs/adr/0001-publish-on-cloudflare.md` in each repository |
+| D24 | Pages of one app or part need 100 words, and the list of all parts four paragraphs | 2026-12-31 | P0.2 can pass with the new pages; `docs/adr/0020-short-pages-for-apps.md` |
+| D25 | One quiet page may stand on beonux.com before the launch | 2026-12-31 | An exception to D3 for this page only; `docs/adr/0021-a-quiet-page-before-launch.md` |
 | D22 | Sponsors cover the yearly running costs within six months of launch | 2026-12-30 | P1.3 has its target; the owner adds up the costs, then the amount goes here; `docs/adr/0016-sponsorship.md` |
 
 ## 3. Snapshot

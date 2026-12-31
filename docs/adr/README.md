@@ -23,3 +23,5 @@ Each record says what was decided, why, and what follows from it. A decision tha
 - [17. Join the family plan after launch](0017-join-the-family-plan-after-launch.md)
 - [18. Launch as version 0.0.1](0018-launch-as-0-0-1.md)
 - [19. One program makes the release](0019-one-program-makes-the-release.md)
+- [20. Keep the pages of apps short](0020-short-pages-for-apps.md)
+- [21. Show one quiet page before the launch](0021-a-quiet-page-before-launch.md)

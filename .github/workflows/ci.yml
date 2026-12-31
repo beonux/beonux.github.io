@@ -76,6 +76,30 @@ jobs:
           version: 2026.12.10
       - run: make test
 
+  release-check:
+    name: The whole release check
+    # pages.yml runs it for the signed branch. Here a night's work meets the same rules, and nothing is published.
+    if: startsWith(github.ref_name, 'night/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned site generator
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28
+        with:
+          version: 2026.12.10
+      - name: Install Lean and compile the website contracts
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: proofs
+      - name: Hold every page to the rules of a release
+        run: |
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
+          make verify-website
+
   bench:
     name: Benchmark against the version before
     runs-on: ubuntu-latest

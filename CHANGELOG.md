@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Run the whole release check on night branches too, and allow short pages for apps and parts.
 - Lead from each app and part to the others, name every link in the footer, and shorten or complete the descriptions for search engines.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.

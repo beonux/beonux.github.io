@@ -172,9 +172,20 @@ structure Reader where
   hiddenProse : List String
   deriving Repr
 
+/-- A page of one app or part stands below the list of all parts, and its trail names that step. -/
+def belowTheList (route : String) : Bool :=
+  let path := if route.startsWith "/fr/" then (route.drop 3).toString else route
+  path.startsWith "/apps/" || (path.startsWith "/made-of/" && path != "/made-of/")
+
+/-- A page of one app or part is short on purpose, and the list of all parts is a list
+(docs/adr/0020-short-pages-for-apps.md). Every other page has five paragraphs and 150 words. -/
+def leastParagraphs (route : String) : Nat := if route == "/made-of/" || route == "/fr/made-of/" then 4 else 5
+
+def leastWords (route : String) : Nat := if belowTheList route then 100 else 150
+
 def Reader.complete (r : Reader) (route : String) : Bool :=
   r.articles == 1 && r.outsideWords == 0 && r.linkHeavy.isEmpty && r.hiddenProse.isEmpty &&
-  (route.endsWith "/404/" || (r.paragraphs ≥ 5 && r.articleWords ≥ 150))
+  (route.endsWith "/404/" || (r.paragraphs ≥ leastParagraphs route && r.articleWords ≥ leastWords route))
 
 structure Crumb where
   position : Nat
@@ -215,11 +226,6 @@ def isoDate (s : String) : Bool :=
 def unsupportedTypes : List String := ["SoftwareApplication", "Product", "Review", "AggregateRating", "Offer"]
 
 def homeRoute (route : String) : Bool := route == "/" || route == "/fr/"
-
-/-- A page of one app or part stands below the list of all parts, and its trail names that step. -/
-def belowTheList (route : String) : Bool :=
-  let path := if route.startsWith "/fr/" then (route.drop 3).toString else route
-  path.startsWith "/apps/" || (path.startsWith "/made-of/" && path != "/made-of/")
 
 def Discovery.trailOK (d : Discovery) (route : String) : Bool :=
   if homeRoute route || route.endsWith "/404/" then d.crumbs.isEmpty && d.visibleTrail == "" else

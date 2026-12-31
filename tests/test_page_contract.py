@@ -92,6 +92,16 @@ class TestBuiltPages(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual([facts[key] for key in ("articles", "outsideWords", "linkHeavy", "hiddenProse")], [1, 0, [], []])
 
+    def test_no_page_is_too_thin_for_a_reading_mode(self):
+        """Pages of one app or part are short on purpose, and the list of parts is a list: docs/adr/0020."""
+        for name, root in self.pages.items():
+            route = name.removeprefix("fr/")
+            if route != "404":
+                facts = contract.reader_facts(root.find("main")[0])
+                with self.subTest(page=name):
+                    self.assertGreaterEqual(facts["paragraphs"], 4 if route == "made-of" else 5)
+                    self.assertGreaterEqual(facts["articleWords"], 100 if route.startswith(("apps/", "made-of/")) else 150)
+
     def test_every_built_picture_has_a_description(self):
         """An empty one counts as missing."""
         self.assertEqual(
