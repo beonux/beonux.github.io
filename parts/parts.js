@@ -73,6 +73,7 @@
       cell.append(...content);
       table.append(element('dt', label), cell);
     };
+    if (part.page) add(text.page, link(part.name, part.page));
     if (part.why) add(text.why, part.why);
     add(text.version, part.version || text.unknown);
     add(text.licence, part.licence);

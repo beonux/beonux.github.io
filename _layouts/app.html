@@ -1,0 +1,16 @@
+{{#extends "base"}}
+{{#block "main"}}
+<article id="chapters" class="article-content edition-frame app-page">
+  <header class="edition-intro">
+    <div class="intro-copy">
+      <nav class="crumbs" aria-label="[[page.breadcrumb]]"><a href="{{locale_path}}">Beonux</a><span aria-hidden="true">/</span><a href="{{locale_path}}made-of/#kind=app&amp;maker=beonux">[[apps.group]]</a><span aria-hidden="true">/</span><span aria-current="page">{{headline}}</span></nav>
+      {{#if app_window}}<img class="app-icon" src="https://cloudcdn.pro/beonux/v1/images/apps/{{app_slug}}-0.0.1.svg" width="89" height="89" alt="">{{/if}}
+      <h1>{{headline}}</h1>
+      <p class="lead">{{lead}}</p>
+    </div>
+    {{#if app_window}}<figure class="app-window"><img class="look-light" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-light{{app_window_language}}-0.0.1.webp" width="1047" height="960" alt="{{app_window_shows}}"><img class="look-dark" src="https://cloudcdn.pro/beonux/v1/images/home/{{app_window}}-dark{{app_window_language}}-0.0.1.webp" width="1047" height="960" alt="{{app_window_shows}}"></figure>{{/if}}
+    {{#if app_symbol}}<div class="app-window"><img class="app-symbol" src="https://cloudcdn.pro/beonux/v1/images/apps/{{app_slug}}-0.0.1.svg" width="233" height="233" alt=""></div>{{/if}}
+  </header>
+  {{!content}}
+</article>
+{{/block}}

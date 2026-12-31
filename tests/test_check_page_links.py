@@ -56,6 +56,13 @@ class TestPageLinks(unittest.TestCase):
         )
         self.assertEqual(said[-1], "page links: 10 in 2 pages, 1 to other websites (not asked for), 4 broken")
 
+    def test_a_link_into_a_search_names_a_real_choice(self) -> None:
+        """A word may be anything. A kind must be one that the form of the page offers."""
+        (self.root / "fr" / "index.html").write_text('<input name="q"><select name="kind"><option value="app"></select>')
+        for link, code in (("#q=any+word&kind=app", 0), ("#kind=film", 1), ("#colour=red", 1)):
+            (self.root / "index.html").write_text(f'<a href="fr/{link}">Search</a>')
+            self.assertEqual(self.answer()[0], code, link)
+
     def test_a_website_without_broken_links_passes_and_an_empty_one_fails(self) -> None:
         """An empty folder means that nothing was built, and that is no success."""
         (self.root / "index.html").write_text('<a href="fr/">Good</a>')

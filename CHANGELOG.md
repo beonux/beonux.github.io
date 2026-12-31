@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Add the page "What Beonux is made of": every part with its reason, licence, version and source, and a search that forgives mistakes.
+- Give each app that we make a page of its own, with its window, what it is good at, and its facts from the list of parts.
+- Find our apps under Applications in the search. The work of other people stays in the list of parts, one line away.
+- Move both computers of the opening together: a film crosses from the laptop to the display and back, as a window does in Beonux.
 - Give the website the launcher of Beonux as its search. The words stay in the field, the arrows choose, Return opens, Escape closes.
 - Give every control the sizes, colours and states of the ones in Beonux, on a sheet that the four websites share.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.

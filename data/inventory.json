@@ -2,7 +2,7 @@
  "format": 1,
  "version": "0.0.1-dev.259",
  "date": "2026-12-31",
- "count": 68,
+ "count": 72,
  "parts": [
   {
    "id": "package/amd-ucode",
@@ -2064,6 +2064,145 @@
    "texts": [
     "spdx/CC0-1.0.txt"
    ]
+  },
+  {
+   "id": "package/alacritty",
+   "name": "alacritty",
+   "version": "0.17.0-1.2",
+   "kind": "app",
+   "what": {
+    "en": "Another terminal, fast and plain.",
+    "fr": "Un autre terminal, rapide et sans fioritures."
+   },
+   "licence": "Apache-2.0 AND MIT",
+   "licence_known": false,
+   "source": "https://github.com/alacritty/alacritty",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 8393389,
+   "texts": [
+    "alacritty/alacritty.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=alacritty",
+   "why": {
+    "en": "Some people know it and want it at hand.",
+    "fr": "Certains le connaissent et veulent l’avoir sous la main."
+   },
+   "words": {
+    "en": "terminal console command line",
+    "fr": "terminal console commande"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/beonux-calendar",
+   "name": "Calendar",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Keeps your days and events on this computer.",
+    "fr": "Garde vos journées et vos rendez-vous sur cet ordinateur."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://github.com/beonux/beonux-calendar",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 900255,
+   "texts": [
+    "beonux-calendar/LICENSE",
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-calendar",
+   "why": {
+    "en": "Your dates stay with you: no account and no server.",
+    "fr": "Vos dates restent chez vous : ni compte, ni serveur."
+   },
+   "words": {
+    "en": "date event appointment month agenda ics",
+    "fr": "date événement rendez-vous mois agenda ics"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Calendar",
+    "fr": "Calendrier"
+   }
+  },
+  {
+   "id": "package/beonux-clock",
+   "name": "Clock",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Shows the time around the world, with alarms, timers and a stopwatch.",
+    "fr": "Donne l’heure partout dans le monde, avec alarmes, minuteurs et chronomètre."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-clock",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 1548525,
+   "texts": [
+    "beonux-clock/Apache-2.0.txt",
+    "beonux-clock/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-clock",
+   "why": {
+    "en": "An alarm rings even when no window is open.",
+    "fr": "Une alarme sonne même quand aucune fenêtre n’est ouverte."
+   },
+   "words": {
+    "en": "alarm timer stopwatch world time zone",
+    "fr": "alarme réveil minuteur chronomètre fuseau heure"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Clock",
+    "fr": "Horloge"
+   }
+  },
+  {
+   "id": "package/gnome-disk-utility",
+   "name": "Disks",
+   "version": "46.1-3.1",
+   "kind": "app",
+   "what": {
+    "en": "Shows, formats and checks disks and sticks.",
+    "fr": "Affiche, formate et vérifie les disques et les clés USB."
+   },
+   "licence": "GPL-2.0-or-later",
+   "licence_known": true,
+   "source": "https://apps.gnome.org/DiskUtility/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 6895854,
+   "texts": [
+    "spdx/GPL-2.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=gnome-disk-utility",
+   "why": {
+    "en": "A new stick can be made ready without a command.",
+    "fr": "Une nouvelle clé se prépare sans commande."
+   },
+   "words": {
+    "en": "disk usb stick drive format partition",
+    "fr": "disque clé usb formater partition"
+   },
+   "names": {
+    "en": "Disks",
+    "fr": "Disques"
+   }
   }
  ]
 }

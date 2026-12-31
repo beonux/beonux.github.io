@@ -29,16 +29,30 @@
   function enableStage(stage) {
     var held = false;
     var seen = false;
-    var shown = false;
-    var film = stage.querySelector('video');
+    var begun = false;
+    var films = Array.from(stage.querySelectorAll('video'));
+    /* The film rests on the laptop and loads once it crosses to the display, the first in the page.
+       From then on it goes on where the other screen has it. */
+    function follow(film) {
+      var other = films[1 - films.indexOf(film)];
+      if (film.paused && !other.paused) film.currentTime = other.currentTime;
+    }
     function settle() {
       var paused = held || !seen;
       stage.classList.toggle('paused', paused);
-      if (paused || !shown) film.pause(); else film.play().catch(function () { /* The still stays in its place. */ });
+      films.forEach(function (film) {
+        if (paused || !begun || !film.shown) film.pause();
+        else { follow(film); film.play().catch(function () { /* The still stays in its place. */ }); }
+      });
     }
     pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
     new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
-    new IntersectionObserver(function (entries) { shown = entries[0].isIntersecting; settle(); }).observe(film);
+    var views = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target.shown = entry.isIntersecting; });
+      begun = begun || films[0].shown;
+      settle();
+    });
+    films.forEach(function (film) { views.observe(film); });
     stage.classList.add('moving');
   }
 

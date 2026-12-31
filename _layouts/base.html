@@ -123,7 +123,7 @@
 
     {{> header}}
     <dialog class="launcher" id="site-search" aria-label="[[search.js_label]]" data-index="{{locale_path}}search-index.json" data-list="{{locale_path}}made-of/parts.json" data-made="{{locale_path}}made-of/"
-      data-label="[[search.js_label]]" data-page="[[search.pages]]" data-answer="[[search.answers]]" data-part="[[search.parts]]" data-all="[[search.all_parts]]" data-found="[[search.found]]"
+      data-label="[[search.js_label]]" data-page="[[search.pages]]" data-answer="[[search.answers]]" data-app="[[apps.group]]" data-part="[[search.parts]]" data-all="[[search.all_parts]]" data-found="[[search.found]]"
       data-none="[[search.js_none]]" data-loading="[[search.js_loading]]" data-failed="[[search.js_failed]]" data-ignored="[[search.js_ignored]]">
       <div class="launcher-panel">
         <div class="launcher-top">
@@ -139,8 +139,8 @@
         <div class="launcher-foot">
           <fieldset><legend class="visually-hidden">[[search.show]]</legend>
             <label><input type="radio" name="launcher-mode" value="" checked><span>[[search.all]]</span></label>
+            <label><input type="radio" name="launcher-mode" value="app"><span>[[search.apps]]</span></label>
             <label><input type="radio" name="launcher-mode" value="page"><span>[[search.pages]]</span></label>
-            <label><input type="radio" name="launcher-mode" value="answer"><span>[[search.answers]]</span></label>
             <label><input type="radio" name="launcher-mode" value="part"><span>[[search.parts]]</span></label>
           </fieldset>
           <p class="launcher-keys" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M7 19V5M3 9l4-4 4 4M17 5v14M13 15l4 4 4-4"/></svg> [[search.key_choose]]</span><span><svg viewBox="0 0 24 24"><path d="M20 6v7H5M9 9l-4 4 4 4"/></svg> [[search.key_open]]</span><span><b>Esc</b> [[search.key_close]]</span></p>

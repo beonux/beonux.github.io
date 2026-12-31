@@ -7,7 +7,7 @@
 @media (max-height: 800px) { .launcher-panel { margin-block-start: 13px; } }
 .launcher svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .launcher-top { display: flex; gap: 8px; }
-.launcher-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; min-height: 44px; padding-inline: 13px 0; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+.launcher-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; min-height: 44px; padding-inline: 13px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
 .launcher-field:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .launcher-field > svg { color: var(--accent); }
 .launcher-field input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1.125rem; }
@@ -19,7 +19,7 @@
 .launcher-heading { padding: 8px 13px 5px; color: var(--accent); font-size: .9375rem; font-weight: 600; }
 .launcher-row { display: flex; align-items: center; gap: 13px; min-height: 55px; padding: 5px 13px; border: 2px solid transparent; border-radius: 13px; color: var(--ink); text-decoration: none; transition: none; }
 .launcher-row[aria-selected="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
-.launcher-row > svg { width: 21px; height: 21px; }
+.launcher-row > svg { width: 34px; padding-inline: 6.5px; }
 .launcher-words { display: grid; min-width: 0; }
 .launcher-words > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .launcher-words strong { font-weight: 600; }

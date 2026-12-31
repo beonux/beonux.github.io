@@ -29,12 +29,13 @@
   const short = title => title.split(' | ')[0];
 
   function gather(index, list) {
-    const pages = index.entries.map(page => ({...blank, type: 'page', name: short(page.title), what: page.description, needed_by: [page.content], url: page.url}));
+    const apps = new Set(list.parts.map(part => part.page));
+    const pages = index.entries.filter(page => !apps.has(page.url)).map(page => ({...blank, type: 'page', name: short(page.title), what: page.description, needed_by: [page.content], url: page.url}));
     const names = new Map(pages.map(page => [page.url, page.name]));
     const answers = index.questions.map(({title, url}) => ({...blank, type: 'answer', name: title, what: names.get(url.split('#')[0]) || '', url}));
-    const parts = list.parts.map(part => ({...part, type: 'part',
-      url: `${text.made}#${new URLSearchParams({q: part.name, id: part.id})}`}));
-    return [...answers, ...pages, ...parts];
+    const parts = list.parts.map(part => ({...part, type: part.page ? 'app' : part.own ? 'part' : 'other',
+      url: part.page || `${text.made}#${new URLSearchParams({q: part.name, id: part.id})}`}));
+    return [...parts.filter(part => part.page), ...answers, ...pages, ...parts.filter(part => !part.page)];
   }
 
   function symbol(type) {
@@ -45,6 +46,14 @@
     path.setAttribute('d', SHAPES[type]);
     drawing.append(path);
     return drawing;
+  }
+
+  function picture(address) {
+    const icon = document.createElement('img');
+    icon.src = address;
+    icon.alt = '';
+    icon.width = icon.height = 34;
+    return icon;
   }
 
   function made(name, className, words) {
@@ -63,21 +72,20 @@
     const words = made('span', 'launcher-words');
     words.append(made('strong', '', entry.name));
     if (entry.what) words.append(made('span', '', entry.what));
-    if (entry.foreign) words.lastChild.lang = 'en';
-    link.append(symbol(entry.type), words);
+    link.append(entry.icon ? picture(entry.icon) : symbol(entry.type), words);
     options.push(link);
     return link;
   }
 
-  function section(type, found, question, most) {
+  function section(type, found, question, most, others) {
     const group = made('div', 'launcher-group');
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', text[type]);
     const heading = made('div', 'launcher-heading', text[type]);
     heading.setAttribute('aria-hidden', 'true');
     group.append(heading, ...found.slice(0, most).map(option));
-    if (type === 'part' && found.length > most) {
-      group.append(option({type, name: text.all.replace('{n}', found.length), what: '', url: `${text.made}#${new URLSearchParams({q: question})}`}));
+    if (type === 'part' && (others || found.length > most)) {
+      group.append(option({type, name: text.all.replace('{q}', question), what: '', url: `${text.made}#${new URLSearchParams({q: question})}`}));
     }
     return group;
   }
@@ -102,25 +110,33 @@
     return [...sums].filter(([, sum]) => sum * 2 > best);
   }
 
-  const KINDS = ['answer', 'page', 'part'];
+  const MODES = {app: ['app'], page: ['page', 'answer'], part: ['part']};
+  const KINDS = ['app', 'answer', 'page', 'part'];
   const late = entry => KINDS.indexOf(entry.type) * 100 + entry.name.split(' ').length;
+
+  /* The words of a question that say something. */
+  const telling = question => question.split(/\s+/).filter(word => word && !ignored.has(word.toLowerCase().replace(/\W+$/, '')));
 
   /* What fits, by its kind. The kind with the best answer comes first, as it does in Beonux; of two equal ones, an answer before a part and
      a short name before a long one. */
-  function find(question, mode) {
-    const words = question.split(/\s+/).filter(word => word && !ignored.has(word.toLowerCase().replace(/\W+$/, '')));
+  function find(question, words, mode) {
     const groups = new Map();
     const seen = new Set();
     if (question && !words.length) return groups;
     const order = question ? rank(words).sort((one, two) => two[1] - one[1] || late(entries[one[0]]) - late(entries[two[0]])) : rank(words);
     for (const [at] of order) {
       const entry = entries[at];
-      if (seen.has(entry.url) || (mode ? entry.type !== mode : !question && entry.type === 'part')) continue;
+      if (seen.has(entry.url) || entry.type === 'other' || (mode ? !MODES[mode].includes(entry.type) : !question && entry.type === 'part')) continue;
       seen.add(entry.url);
       if (!groups.has(entry.type)) groups.set(entry.type, []);
       groups.get(entry.type).push(entry);
     }
     return groups;
+  }
+
+  /* What others made does not crowd the answers. One line leads to it, in the list of all parts. */
+  function hasOthers(words, mode) {
+    return words.length > 0 && (!mode || mode === 'part') && search(words.join(' ')).some(([at]) => entries[at].type === 'other');
   }
 
   function render() {
@@ -130,8 +146,12 @@
     const question = field.value.trim();
     const mode = modes.find(one => one.checked).value;
     options = [];
-    const groups = [...find(question, mode)].map(([type, found]) => section(type, found, question, mode ? MANY : FEW));
-    results.replaceChildren(...groups);
+    const words = telling(question);
+    const groups = find(question, words, mode);
+    const others = hasOthers(words, mode);
+    if (others && !groups.has('part')) groups.set('part', []);
+    const most = type => mode || (!question && type === 'app') ? MANY : FEW;
+    results.replaceChildren(...[...groups].map(([type, found]) => section(type, found, question, most(type), others)));
     results.scrollTop = 0;
     status.textContent = options.length ? text.found.replace('{n}', options.length) : text.none;
     status.classList.toggle('visually-hidden', options.length > 0);

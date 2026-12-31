@@ -1,0 +1,19 @@
+/* The page of one app: its window, what it is good at, and its facts. Every distance is a step of the golden ratio: 8, 13, 21, 34. */
+.app-icon { width: 89px; height: 89px; }
+.app-window { display: grid; place-items: center; margin: 0; min-width: 0; }
+.app-window > img:not(.app-symbol) { width: auto; max-width: 100%; height: auto; max-height: min(610px, 62dvh); border-radius: 13px; box-shadow: 0 21px 55px rgb(12 12 22 / .21); }
+.app-symbol { width: min(233px, 55vw); height: auto; }
+.app-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; padding-block: 55px; border-block-end: 1px solid var(--line-soft); }
+.app-details > section { display: grid; align-content: start; gap: 13px; }
+.edition-frame .app-details h2 { font-size: 1.618rem; line-height: 1.272; }
+.app-details p { margin: 0; color: var(--ink-soft); line-height: 1.618; }
+.app-facts { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 55fr); gap: 13px 21px; align-items: baseline; margin: 0; }
+.app-facts dt { color: var(--ink-soft); }
+.app-facts dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+.app-facts a { display: inline-block; min-height: 44px; padding-block: 8px; }
+.launcher-row > img { flex: none; width: 34px; height: 34px; }
+@media (max-width: 55rem) {
+  .app-details { grid-template-columns: 1fr; }
+  .app-facts { grid-template-columns: 1fr; gap: 5px; }
+  .app-facts dd { margin-block-end: 8px; }
+}

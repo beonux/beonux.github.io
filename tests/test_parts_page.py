@@ -13,6 +13,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import app_pages
 import parts_page
 
 ORIGIN = tomllib.loads((ROOT / "parts/origin.toml").read_text(encoding="utf-8"))
@@ -35,6 +36,10 @@ class TestPartsPage(unittest.TestCase):
         for folder in ("made-of", "fr/made-of"):
             (self.public / folder).mkdir(parents=True)
             (self.public / folder / "index.html").write_text(f'{parts_page.PLACE}<script src="/parts/parts.js" defer></script>')
+        for source in (ROOT / "content").rglob("apps/*.md"):
+            page = self.public / source.relative_to(ROOT / "content").with_suffix("") / "index.html"
+            page.parent.mkdir(parents=True)
+            page.write_text(app_pages.PLACE)
 
     def run_main(self) -> None:
         """Fill the site as the build does."""

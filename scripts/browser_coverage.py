@@ -71,8 +71,9 @@ PRELUDES = {
     "applechip": COMPUTER % ("MacIntel", 0, CHIP % "arm"),
     "fast": "const slow = setInterval; window.setInterval = (run, wait) => slow(run, Math.min(wait, 200));",
     "refuseplay": "HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
-    "player": "HTMLMediaElement.prototype.play = async () => { window.playing = true; };"
-    " HTMLMediaElement.prototype.pause = () => { window.playing = false; };",
+    "player": "const on = new Set(); const media = HTMLMediaElement.prototype; media.pause = function () { on.delete(this); };"
+    " media.play = async function () { on.add(this); };"
+    " Object.defineProperty(media, 'paused', {get() { return !on.has(this); }});",
     "saved": "localStorage.setItem('theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "needed": "const real = window.fetch; window.fetch = async address => { const list = await (await real(address)).json();"

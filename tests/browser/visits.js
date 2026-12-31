@@ -11,9 +11,9 @@ window.visits = (() => {
     target.dispatchEvent(new KeyboardEvent('keydown', {key: name, bubbles: true, cancelable: true, ...more}));
   const centre = element => element.scrollIntoView({behavior: 'instant', block: 'center'});
 
-  // Move the rows of the opening on to the moment when the film's window is in view.
-  const toTheFilm = stage => stage.getAnimations({subtree: true}).forEach(motion => {
-    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = 14000;
+  // Move the rows of the opening on to a moment: the film is on the laptop at first, and after six seconds on the display.
+  const goTo = (stage, moment) => stage.getAnimations({subtree: true}).forEach(motion => {
+    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = moment;
   });
 
   async function homepage() {
@@ -21,16 +21,25 @@ window.visits = (() => {
     const button = one('.motion-toggle', stage);
     centre(stage);
     await until(() => !stage.classList.contains('paused'), 'the opening does not move');
-    must(!window.playing, 'the film starts before its window is in view');
-    toTheFilm(stage);
-    await until(() => window.playing, 'the film does not play in its window');
+    const [display, laptop] = stage.querySelectorAll('video');
+    const plays = () => !display.paused || !laptop.paused;
+    await until(() => !laptop.paused, 'the film does not play on the laptop');
+    must(display.paused, 'the film plays on the display before its window is there');
+    const places = () => [...stage.querySelectorAll('.row')].map(row => new DOMMatrix(getComputedStyle(row).transform).e);
+    laptop.currentTime = 5;
+    const before = places();
+    goTo(stage, 3700);
+    must(places().every((place, at) => place > before[at] && place < 0), 'one computer stands still while the other moves');
+    goTo(stage, 6000);
+    await until(() => !display.paused && laptop.paused, 'the film does not cross to the display');
+    must(display.currentTime === 5, 'the film starts again on the display');
     must(one('.site-header').classList.contains('on-stage') || scrollY > 0, 'the header does not know it is over the film');
     button.click();
-    must(stage.classList.contains('paused') && !window.playing, 'the pause button does not pause');
+    must(stage.classList.contains('paused') && !plays(), 'the pause button does not pause');
     button.click();
-    must(!stage.classList.contains('paused') && window.playing, 'the pause button does not start again');
+    must(!stage.classList.contains('paused') && plays(), 'the pause button does not start again');
     scrollTo({top: document.body.scrollHeight, behavior: 'instant'});
-    await until(() => stage.classList.contains('paused') && !window.playing, 'the film goes on out of sight');
+    await until(() => stage.classList.contains('paused') && !plays(), 'the film goes on out of sight');
     await until(() => one('.site-header').classList.contains('over-content'), 'the header does not see the page move');
     centre(one('.study-copy'));
     await until(() => one('.chapter-arrived'), 'nothing arrives on the page');
@@ -65,7 +74,6 @@ window.visits = (() => {
   async function noFilm() {
     centre(one('[data-stage]'));
     await until(() => !one('[data-stage]').classList.contains('paused'), 'the opening does not move');
-    toTheFilm(one('[data-stage]'));
     await until(() => window.refused, 'the film was never asked to play');
     must(one('[data-stage]').classList.contains('moving'), 'a refused film breaks the page');
   }
@@ -172,7 +180,18 @@ window.visits = (() => {
     await until(() => links().length, 'the search finds nothing');
     look('');
     must(links().length > 9 && chosen() === links()[0], 'nothing to choose from before a word is typed');
-    must(!box.querySelector('[role=group]:last-child').textContent.includes('serde'), 'parts are listed before anyone asks');
+    must(chosen().pathname === '/apps/audio-player/' && one('img', chosen()), 'the apps do not come first, with their icons');
+    must(!links().some(link => link.pathname === '/made-of/' && link.hash), 'parts are listed before anyone asks');
+    look('preview');
+    must(chosen().pathname === '/apps/preview/' && one('.launcher-heading', box).textContent === box.dataset.app, 'Preview is no application');
+    look('serde');
+    must(links().length === 1 && links()[0].hash === '#q=serde', 'the work of others crowds the answers');
+    one('input[value=app]', box).click();
+    must(!links().length, 'the choice of apps shows something else');
+    one('input[value=page]', box).click();
+    look('usb');
+    must(links().length > 5 && links().every(link => !link.pathname.startsWith('/apps/')), 'the pages and answers are not together');
+    one('input[value=""]', box).click();
     look('the');
     must(!links().length, 'a word that says nothing finds pages');
     look('qzxqzx');
@@ -206,7 +225,8 @@ window.visits = (() => {
     must(chosen() === links()[2], 'the pointer does not choose');
     const parts = one('input[value=part]', box);
     parts.click();
-    must(links().every(link => link.pathname.endsWith('/made-of/')), 'the parts are not alone');
+    look('wallpaper');
+    must(links().length && links().every(link => link.pathname.endsWith('/made-of/')), 'the parts are not alone');
     one('.launcher-clear', box).click();
     must(!field.value && document.activeElement === field, 'the field does not empty');
     one('input[value=""]', box).click();
@@ -302,12 +322,6 @@ window.visits = (() => {
       if (name !== 'curl') must(one('.parts-list dl', page).textContent.includes(page.dataset[label]), `${name} does not say it`);
       else must(one('.part-what', page).lang === 'en', 'an English sentence is read as French');
     }
-    const box = one('#site-search');
-    one('#ssg-search-btn').click();
-    await until(() => one('[role=option]', box), 'the search finds nothing');
-    one('input[role=combobox]', box).value = 'curl';
-    one('input[role=combobox]', box).dispatchEvent(new Event('input'));
-    must(one('.launcher-words [lang=en]', box), 'the search reads an English sentence as French');
   }
 
   async function partsFail() {

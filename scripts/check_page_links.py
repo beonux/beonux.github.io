@@ -14,7 +14,7 @@ import sys
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 ADDRESSES = ("href", "src", "poster")
 
@@ -27,9 +27,15 @@ class Page(HTMLParser):
         super().__init__()
         self.names: set[str] = set()
         self.links: list[str] = []
+        self.fields: dict[str, set[str]] = {}  # A field for words has no choices.
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        """Keep the name of an element and each address in it."""
+        """Keep the name of an element, each address in it, and what a form lets people choose."""
+        said = dict(attrs)
+        if tag in ("input", "select") and said.get("name"):
+            self.fields[said["name"]] = set()
+        elif tag == "option" and self.fields and said.get("value"):
+            self.fields[[*self.fields][-1]].add(said["value"])
         for key, value in attrs:
             if key in ("id", "name") and value:
                 self.names.add(value)
@@ -54,6 +60,15 @@ def file_for(root: Path, page: Path, address: str) -> Path:
     return target / "index.html" if target.is_dir() else target
 
 
+def fits(target: Path, name: str) -> bool:
+    """Whether a page has this place, or a search with these choices: made-of/#kind=app&maker=beonux."""
+    page = read(target)
+    chosen = parse_qsl(name)
+    return (
+        name in page.names or bool(chosen) and all(key in page.fields and value in (page.fields[key] or {value}) for key, value in chosen)
+    )
+
+
 def fault_in(root: Path, page: Path, link: str) -> str:
     """What is wrong with a link inside the website, or nothing."""
     parts = urlsplit(link)
@@ -61,7 +76,7 @@ def fault_in(root: Path, page: Path, link: str) -> str:
     if not target.is_file():
         return "leads to nothing"
     name = unquote(parts.fragment)
-    if name and target.suffix == ".html" and name not in read(target).names:
+    if name and target.suffix == ".html" and not fits(target, name):
         return "leads to a part that is not there"
     return ""
 

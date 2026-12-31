@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "parts"))
 
+import app_pages
 from parts_list import MAKERS, make_list, read_inventory, read_words
 
 SCRIPTS = ("search.js", "launcher.js", "parts.js")
@@ -66,10 +67,11 @@ def fallback(part: dict, words: dict) -> str:
     )
 
 
-def section(entries: list[dict], words: dict, address: str) -> str:
+def section(entries: list[dict], words: dict, address: str, language: str) -> str:
     """The whole component for one page."""
     said = ("found", "none", "failed", "why", "version", "licence", "maker", "author", "source", "package", "inside", "needed", "unknown")
     data = "".join(f' data-{name}="{escape(words[name])}"' for name in said)
+    data += f' data-page="{escape(app_pages.read_messages(language)["about"])}"'
     rows = "".join(fallback(part, words) for part in entries if part["direct"])
     return (
         f'<section id="parts" class="parts" data-parts data-list="{address}"{data}>{controls(entries, words)}'
@@ -83,14 +85,15 @@ def fill(public: Path, inventory: dict) -> None:
     words = read_words()
     for language, folder in (("en", ""), ("fr", "fr/")):
         made = make_list(inventory, language)
-        entries = made["parts"]
+        entries = made["parts"] = app_pages.join(made["parts"], folder)
         answer = json.dumps(made, ensure_ascii=False, separators=(",", ":"))
         page = public / folder / "made-of" / "index.html"
         page.with_name("parts.json").write_text(answer, encoding="utf-8")
         text = page.read_text(encoding="utf-8")
         if text.count(PLACE) != 1:
             raise ValueError(f"{page} has no place for the parts")
-        page.write_text(text.replace(PLACE, section(entries, words[language], f"/{folder}made-of/parts.json")), encoding="utf-8")
+        page.write_text(text.replace(PLACE, section(entries, words[language], f"/{folder}made-of/parts.json", language)), encoding="utf-8")
+        app_pages.fill(public, entries, words[language], folder)
 
 
 def name_scripts(public: Path) -> None:
