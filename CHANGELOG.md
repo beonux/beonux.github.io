@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Add the page "What Beonux is made of": every part with its reason, licence, version and source, and a search that forgives mistakes.
+- Give the website the launcher of Beonux as its search. The words stay in the field, the arrows choose, Return opens, Escape closes.
+- Give every control the sizes, colours and states of the ones in Beonux, on a sheet that the four websites share.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files and between the finished pages in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.

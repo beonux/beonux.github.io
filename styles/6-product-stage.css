@@ -175,17 +175,7 @@ main:has(.home-story) { overflow-x: clip; }
   .detail-card { break-inside: avoid; }
 }
 
-.site-search { position: fixed; inset: 15vh auto auto 50%; transform: translateX(-50%); margin: 0; width: min(34rem, 94vw); max-height: 75vh; padding: 1.618rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 1rem; }
-.site-search input::placeholder { color: var(--ink-muted); opacity: 1; }
-.site-search::backdrop { background-color: rgb(12 12 22 / .62); }
-.site-search .search-heading { display:flex; align-items:center; justify-content:space-between; gap: 1rem; }
-.site-search h2 { font-size: 1.272rem; margin: 0; }
-.site-search button { min-width: 44px; min-height: 44px; font-size: 1.618rem; background: transparent; color: inherit; border: 0; cursor: pointer; }
-.site-search input { width:100%; padding:.786rem; font:inherit; background: var(--bg); color:inherit; border:1px solid var(--line); border-radius:.5rem; }
-.site-search #ssg-search-results { list-style:none; padding:0; margin:0; overflow:auto; max-height:38vh; }
-.site-search #ssg-search-results a { display:block; padding:.618rem .236rem; color:inherit; }
-.site-search .search-status { font-size:.95rem; margin:.618rem 0; }
-.site-search:not([open]), .no-js #ssg-search-btn { display:none; }
+.no-js #ssg-search-btn { display:none; }
 .brand-symbol { display:inline-block; width: 3rem; height:3rem; background: center/contain no-repeat; }
 .symbol-laptop { background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/laptop-0.0.1.svg"); }
 .symbol-terminal { width:1.5rem; height:1.5rem; background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/terminal-0.0.1.svg"); }

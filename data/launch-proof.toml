@@ -211,3 +211,10 @@ page = "platform"
 en = "Some basic tools come from other Rust projects: `sudo-rs` for administrator rights, `ntpd-rs` for the clock, and uutils for everyday commands."
 fr = "Des outils de base viennent d’autres projets Rust. `sudo-rs` gère les droits d’administrateur, `ntpd-rs` règle l’heure et uutils fournit les commandes courantes."
 needs = "the released image, where sudo, the service that sets the clock, and ls in a terminal answer as these three programs (so far read in the package list of beonux-core only)"
+
+[[statement]]
+id = "parts"
+page = "made-of"
+en = "The build of the system writes this list, so it names what is really inside."
+fr = "Cette liste est écrite pendant la fabrication du système : elle nomme ce qui s’y trouve vraiment."
+needs = "inventory.json of the published release in data/inventory.json, with the address of that file on the release (until then the page holds a test list of 68 parts)"

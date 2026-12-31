@@ -1,0 +1,39 @@
+/* The search on "What Beonux is made of". Every distance is a step of the golden ratio: 5, 8, 13, 21, 34. */
+.parts { width: 100%; margin-block: 34px 55px; }
+.parts-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; align-items: end; }
+.parts-search[hidden], .parts-more[hidden] { display: none; }
+.parts-search label > span { display: block; margin-block-end: 5px; font-size: .9375rem; color: var(--ink-soft); }
+.parts-search :is(input[type="search"], select) { width: 100%; font: inherit; }
+.parts-search .parts-field { grid-column: 1 / -1; }
+.parts-search .parts-field input[type] { min-height: 55px; padding-inline: 21px; font-size: 1.272rem; }
+.parts-search .btn { grid-column: 4; justify-self: end; }
+.parts-search .switch { grid-column: 1 / 4; }
+.parts-search .switch > span { margin: 0; color: var(--ink); }
+.part-name { font: inherit; cursor: pointer; }
+.parts-status { min-height: 1.618em; margin-block: 21px 8px; color: var(--ink-soft); }
+.parts-list { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.parts-list li { margin: 0; border-bottom: 1px solid var(--line-soft); content-visibility: auto; contain-intrinsic-size: auto 55px; }
+.parts-list summary { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 55fr) minmax(0, 21fr) 13px; gap: 21px; align-items: baseline; min-height: 44px; padding: 13px 8px; cursor: pointer; list-style: none; }
+.parts-list summary::-webkit-details-marker { display: none; }
+.parts-list summary::after { content: "+"; color: var(--accent); font-weight: 600; }
+.parts-list details[open] > summary::after { content: "\2212"; }
+.parts-list strong, .parts-list dd { overflow-wrap: break-word; }
+.parts-list dd > * { min-width: 0; }
+.parts-list dd a { display: inline-block; min-height: 44px; padding-block: 8px; }
+.part-licence { font-size: .9375rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.parts-list dl { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 55fr) minmax(0, 21fr) 13px; gap: 8px 21px; align-items: baseline; margin: 0; padding: 5px 8px 21px; }
+.parts-list dt { grid-column: 1; }
+.parts-list dd { grid-column: 2 / -1; }
+.parts-list dt { color: var(--ink-soft); }
+.parts-list dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.parts-more { margin-block-start: 21px; }
+@media (max-width: 48rem) {
+  .parts-search { grid-template-columns: 1fr 1fr; }
+  .parts-search :is(.switch, .btn) { grid-column: auto; }
+  .parts-list summary { grid-template-columns: minmax(0, 1fr) 13px; gap: 5px 13px; }
+  .parts-list summary::after { grid-area: 1 / 2; }
+  .parts-list summary > span { grid-column: 1 / -1; }
+  .parts-list dl { grid-template-columns: 1fr; gap: 5px; }
+  .parts-list :is(dt, dd) { grid-column: 1; }
+  .parts-list dd { margin-block-end: 8px; }
+}

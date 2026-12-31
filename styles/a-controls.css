@@ -1,13 +1,23 @@
-/* Controls, as in every window of Beonux: docs/CONTROLS.md of beonux-common.
-   This part is the same on all four sites. Every distance is a step of the golden ratio: 5, 8, 13, 21, 34. */
-.btn { padding-inline: 21px; }
-.btn:not(.btn-primary) { border-color: var(--line); background: var(--surface); color: var(--ink); }
-.find, .chip, .copy-btn { border-radius: 8px; }
-.chip { gap: 8px; padding-inline: 13px; border: 1px solid var(--line); }
+/* Controls, as in every window of Beonux: docs/CONTROLS.md and look/src/style.css of beonux-common.
+   This part is the same on all four sites. Every distance is a step of the golden ratio: 5, 8, 13, 21, 34.
+   On a web page a control is 44 high to see, too: no window around it gives the finger room. */
+:root {
+  --page: var(--bg); --card: var(--surface); --raised: var(--surface-soft);
+  --pressed: inset 0 0 0 1px var(--accent);
+}
+
+/* A button with words. One on each page is the main one, and it alone has the accent as its ground. */
+:root .btn { min-height: 44px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
+:root .btn.btn-primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
+:root :is(.chip, .copy-btn, .find, .part-name, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span) { border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
+:root :is(.chip, .part-name) { gap: 8px; min-height: 44px; padding-inline: 13px; border: 1px solid var(--line); }
 .doc-actions { gap: 8px; }
 @media (max-width: 30rem) { .masthead-tools, .header-inner .site-nav { gap: 0; } }
-main :is(input[type="text"], select) { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--surface); color: var(--ink); }
+
+/* What a person types into, and one of a few. */
+main :is(input[type="text"], input[type="search"], select) { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--raised); color: var(--ink); }
 main input::placeholder { color: var(--ink-muted); opacity: 1; }
+main select { font-weight: 500; }
 
 /* The arrow of a list stands as far from its edge as the words do from theirs. */
 main select {
@@ -16,22 +26,40 @@ main select {
   background-repeat: no-repeat; background-size: 6px 6px; background-position: right 18px center, right 13px center;
 }
 
+/* On or off: 42 by 26 to see. The knob moves, and the ground takes the accent. */
+.switch { display: inline-flex; align-items: center; gap: 13px; min-height: 44px; cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 42px; height: 26px; margin: 0; border: 1px solid var(--line); border-radius: 13px; background: radial-gradient(circle at 12px 50%, var(--line) 7.5px, transparent 8px) var(--raised); cursor: pointer; }
+.switch input:checked { border-color: var(--accent-fill); background: radial-gradient(circle at 28px 50%, var(--accent-ink) 7.5px, transparent 8px) var(--accent-fill); }
+
 /* The bar at the top holds its controls, so none of them has a line or a ground of its own. */
 :root .ap-lang-toggle { gap: 8px; padding-inline: 13px; border-color: transparent; background: none; }
 :root #mode-toggle#mode-toggle.theme-toggle, :root .site-nav > #ssg-search-btn#ssg-search-btn { border-color: transparent; background: none; }
 :root .site-nav .nav-toggle.nav-toggle { border-color: transparent; background: none; }
-:root .ap-lang[open] > .ap-lang-toggle { background: color-mix(in srgb, currentColor 10%, transparent); }
+:root .ap-lang[open] > .ap-lang-toggle { background: var(--raised); }
 
-/* A press shows at once. The ground changes, and nothing moves. */
-:is(button, .btn, .chip, .choice-input + label, .movement label, .boot-study label):active { box-shadow: inset 0 0 0 99rem rgb(128 128 128 / .18); }
-:root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle):active { background: color-mix(in srgb, currentColor 18%, transparent); box-shadow: none; }
+/* Chosen: the accent is the ground, and the words have the colour made for it. */
+:root :is(.choice-input:checked + label, .movement input:checked + label, .boot-study input:checked + label, .launcher-foot input:checked + span) { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); }
+
+/* A press shows at once: the ground changes, the line has the accent, and nothing moves. */
+:root :is(.btn, .chip, .copy-btn, .part-name, .gallery-controls button, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span):active { border-color: var(--accent); background: var(--card); color: var(--ink); box-shadow: var(--pressed); }
+:root .btn.btn-primary:active { border-color: var(--accent-ink); background: var(--accent-fill); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent-ink); }
+:root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn, .launcher-clear):active { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Reached with the keyboard: a line of 2 in the colour of the text. */
+:root :is(a, button, .btn, summary, select, .switch input):focus-visible,
+:root :is(.choice-input, .movement input, .boot-study input):focus-visible + label,
+:root .launcher-foot input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+:root main :is(input[type="text"], input[type="search"]):focus-visible { border-color: var(--accent); outline: none; box-shadow: var(--pressed); }
 
 /* Off looks off: no ground, a thin line, quiet words. It does not fade away. */
 button:disabled, .btn:disabled, .gallery-controls button:disabled { border-color: var(--line-soft, var(--hair)); background: none; color: var(--ink-muted); cursor: default; }
-button:disabled:active { box-shadow: none; }
+:root button:disabled:active { box-shadow: none; }
 
 /* Under the pointer the line grows, or a control without one gets a ground. */
 @media (hover: hover) {
-  :is(.gallery-controls button, .chip, .btn:not(.btn-primary), main :is(input[type="text"], select)):hover:not(:disabled, :active) { box-shadow: inset 0 0 0 1px var(--line); }
-  :root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn):hover:not(:active) { background: color-mix(in srgb, currentColor 10%, transparent); }
+  :root :is(.gallery-controls button, .chip, .part-name, .btn:not(.btn-primary), .launcher-foot input:not(:checked) + span, .switch input, main select):hover:not(:disabled, :active) { box-shadow: inset 0 0 0 1px var(--line); }
+  :root main :is(input[type="text"], input[type="search"]):hover:not(:focus-visible) { box-shadow: inset 0 0 0 1px var(--line); }
+  :root .btn.btn-primary:hover:not(:active) { box-shadow: inset 0 0 0 1px var(--accent-ink); }
+  :root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn, .launcher-clear):hover:not(:active) { background: var(--raised); }
 }
+@media (forced-colors: active) { :root :is(a, button, .btn, summary, select, input, label):focus-visible { outline: 3px solid Highlight; } }

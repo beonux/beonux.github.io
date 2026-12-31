@@ -1,0 +1,2069 @@
+{
+ "format": 1,
+ "version": "0.0.1-dev.259",
+ "date": "2026-12-31",
+ "count": 68,
+ "parts": [
+  {
+   "id": "package/amd-ucode",
+   "name": "amd-ucode",
+   "version": "1:20261224-3",
+   "kind": "firmware",
+   "what": {
+    "en": "Repairs for AMD processors, loaded at each start.",
+    "fr": "Correctifs pour les processeurs AMD, chargés à chaque démarrage."
+   },
+   "licence": "LicenseRef-amd-ucode",
+   "licence_known": false,
+   "source": "https://gitlab.com/kernel-firmware/linux-firmware",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 617401,
+   "texts": [
+    "amd-ucode/LICENSE.amd-ucode"
+   ],
+   "package": "https://packages.cachyos.org/?search=amd-ucode",
+   "why": {
+    "en": "It closes security faults of the processor.",
+    "fr": "Ils ferment des failles de sécurité du processeur."
+   },
+   "words": {
+    "en": "microcode amd processor cpu security",
+    "fr": "microcode amd processeur sécurité"
+   }
+  },
+  {
+   "id": "package/apparmor",
+   "name": "apparmor",
+   "version": "5.0.2-2.1",
+   "kind": "system",
+   "what": {
+    "en": "Limits what a program may do, even when it is attacked.",
+    "fr": "Limite ce qu’un programme peut faire, même quand il est attaqué."
+   },
+   "licence": "GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.1-only",
+   "licence_known": true,
+   "source": "https://gitlab.com/apparmor/apparmor",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 4348395,
+   "texts": [
+    "spdx/GPL-2.0-only.txt",
+    "spdx/LGPL-2.0-only.txt",
+    "spdx/LGPL-2.1-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=apparmor",
+   "why": {
+    "en": "One faulty program does not open the whole computer.",
+    "fr": "Un programme défaillant n’ouvre pas tout l’ordinateur."
+   },
+   "words": {
+    "en": "security sandbox protection",
+    "fr": "sécurité protection isolement"
+   }
+  },
+  {
+   "id": "package/bash",
+   "name": "bash",
+   "version": "5.3.20-3",
+   "kind": "tool",
+   "what": {
+    "en": "The usual command line of Linux.",
+    "fr": "La ligne de commande habituelle de Linux."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://www.gnu.org/software/bash/bash.html",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 10231908,
+   "texts": [
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=bash",
+   "why": {
+    "en": "Scripts ask for it.",
+    "fr": "Les scripts la demandent."
+   },
+   "words": {
+    "en": "shell command line script",
+    "fr": "shell commande script"
+   }
+  },
+  {
+   "id": "package/bazaar",
+   "name": "bazaar",
+   "version": "0.10.2-1.1",
+   "kind": "app",
+   "what": {
+    "en": "The shop for apps from Flathub.",
+    "fr": "La boutique des apps de Flathub."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://apps.gnome.org/Bazaar/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 5488217,
+   "texts": [
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=bazaar",
+   "why": {
+    "en": "New apps come with one click.",
+    "fr": "Une nouvelle app s’installe d’un clic."
+   },
+   "words": {
+    "en": "app store install software flathub",
+    "fr": "boutique apps installer logiciel flathub"
+   }
+  },
+  {
+   "id": "package/beonux-ai",
+   "name": "Beonux AI",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "The assistant that works without the internet. It is off until you turn it on.",
+    "fr": "L’assistant qui fonctionne sans internet. Il est coupé tant que vous ne l’activez pas."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-ai",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 128559,
+   "texts": [
+    "beonux-ai/Apache-2.0.txt",
+    "beonux-ai/LICENSE",
+    "beonux-ai/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-ai",
+   "why": {
+    "en": "Your questions stay on your computer.",
+    "fr": "Vos questions restent sur votre ordinateur."
+   },
+   "words": {
+    "en": "assistant ai chat question offline",
+    "fr": "assistant ia question hors-ligne"
+   },
+   "language": "Python",
+   "names": {
+    "en": "Beonux AI",
+    "fr": "Beonux AI"
+   }
+  },
+  {
+   "id": "package/beonux-calculator",
+   "name": "Calculator",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Works out a whole sum as you type it, and does not round on the way.",
+    "fr": "Calcule une opération entière pendant que vous la tapez, sans arrondir en route."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://github.com/beonux/beonux-calculator",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 727626,
+   "texts": [
+    "beonux-calculator/LICENSE",
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-calculator",
+   "why": {
+    "en": "A computer needs a calculator from the first day.",
+    "fr": "Un ordinateur a besoin d’une calculatrice dès le premier jour."
+   },
+   "words": {
+    "en": "sum maths percent convert units",
+    "fr": "calcul somme pourcentage convertir unités maths"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Calculator",
+    "fr": "Calculatrice"
+   }
+  },
+  {
+   "id": "package/beonux-ctl",
+   "name": "beonux",
+   "version": "0.0.1-1",
+   "kind": "tool",
+   "what": {
+    "en": "Says how this computer stands, and starts an update.",
+    "fr": "Dit comment va cet ordinateur et lance une mise à jour."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-core",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 446038,
+   "texts": [
+    "beonux-ctl/Apache-2.0.txt",
+    "beonux-ctl/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-ctl",
+   "why": {
+    "en": "One command for everything about the system itself.",
+    "fr": "Une seule commande pour tout ce qui touche au système."
+   },
+   "words": {
+    "en": "status health doctor update",
+    "fr": "état santé diagnostic mise jour"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "beonux",
+    "fr": "beonux"
+   }
+  },
+  {
+   "id": "package/beonux-fonts",
+   "name": "Beonux Fonts",
+   "version": "0.0.1-1",
+   "kind": "font",
+   "what": {
+    "en": "Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.",
+    "fr": "Beonux Sans, sa version pour le terminal, et des caractères pour d’autres langues, les symboles et les emojis."
+   },
+   "licence": "OFL-1.1",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-fonts",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 111540967,
+   "texts": [
+    "beonux-fonts/beonux-display.txt",
+    "beonux-fonts/beonux-edition.txt",
+    "beonux-fonts/beonux-lettering.txt",
+    "beonux-fonts/beonux-sans-languages.txt",
+    "beonux-fonts/beonux-sans-mono.txt",
+    "beonux-fonts/beonux-sans.txt",
+    "beonux-fonts/beonux-serif.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-fonts",
+   "why": {
+    "en": "Every text in Beonux is set in them.",
+    "fr": "Tous les textes de Beonux s’affichent avec elles."
+   },
+   "words": {
+    "en": "font typeface letters emoji symbols",
+    "fr": "police typographie caractères lettres emoji symboles"
+   },
+   "names": {
+    "en": "Beonux Fonts",
+    "fr": "Polices Beonux"
+   }
+  },
+  {
+   "id": "package/beonux-install",
+   "name": "Install Beonux",
+   "version": "0.0.1-1",
+   "kind": "system",
+   "what": {
+    "en": "Puts Beonux on the disk and encrypts it.",
+    "fr": "Place Beonux sur le disque et le chiffre."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-core",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 578125,
+   "texts": [
+    "beonux-install/Apache-2.0.txt",
+    "beonux-install/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-install",
+   "why": {
+    "en": "You try Beonux from a stick first, and install it when you like it.",
+    "fr": "Vous essayez d’abord Beonux depuis une clé, et vous l’installez s’il vous plaît."
+   },
+   "words": {
+    "en": "install disk encryption setup",
+    "fr": "installer disque chiffrement"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Install Beonux",
+    "fr": "Installer Beonux"
+   }
+  },
+  {
+   "id": "package/beonux-makiniri",
+   "name": "makiniri",
+   "version": "0.0.1-1",
+   "kind": "desktop",
+   "what": {
+    "en": "Places the windows, and draws everything on the screen.",
+    "fr": "Place les fenêtres et dessine tout ce qui s’affiche à l’écran."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://github.com/beonux/beonux-makiniri",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 7445169,
+   "texts": [
+    "beonux-makiniri/LICENSE",
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-makiniri",
+   "why": {
+    "en": "Windows stay side by side in a row, and none covers another.",
+    "fr": "Les fenêtres restent côte à côte sur une rangée, sans se recouvrir."
+   },
+   "words": {
+    "en": "window manager compositor tiling wayland screen",
+    "fr": "gestionnaire fenêtres compositeur wayland écran"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "makiniri",
+    "fr": "makiniri"
+   }
+  },
+  {
+   "id": "package/beonux-music",
+   "name": "Audio Player",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Plays the music on this computer.",
+    "fr": "Lit la musique de cet ordinateur."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-music",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 2802094,
+   "texts": [
+    "beonux-music/Apache-2.0.txt",
+    "beonux-music/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-music",
+   "why": {
+    "en": "Songs play without an account.",
+    "fr": "Vos morceaux se lisent sans compte."
+   },
+   "words": {
+    "en": "music song album playlist mp3 flac sound",
+    "fr": "musique chanson morceau album liste mp3 flac son"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Audio Player",
+    "fr": "Lecteur audio"
+   }
+  },
+  {
+   "id": "package/beonux-preview",
+   "name": "Preview",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Shows pictures and PDF files.",
+    "fr": "Affiche les images et les fichiers PDF."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://github.com/beonux/beonux-preview",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 1414687,
+   "texts": [
+    "beonux-preview/LICENSE",
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-preview",
+   "why": {
+    "en": "Photos and papers open with a click, and the part that reads the file works in a closed space.",
+    "fr": "Photos et documents s’ouvrent d’un clic, et la partie qui lit le fichier travaille dans un espace fermé."
+   },
+   "words": {
+    "en": "photo picture image pdf document heic jpeg png",
+    "fr": "photo image pdf document heic jpeg png"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Preview",
+    "fr": "Aperçu"
+   }
+  },
+  {
+   "id": "package/beonux-shell",
+   "name": "Beonux Shell",
+   "version": "0.0.1-1",
+   "kind": "desktop",
+   "what": {
+    "en": "The bar, the launcher, the dock, messages, the lock screen and the control centre.",
+    "fr": "La barre, le lanceur, le Dock, les notifications, l’écran de verrouillage et le centre de contrôle."
+   },
+   "licence": "MIT AND (Apache-2.0 OR MIT) AND GPL-3.0-only AND LicenseRef-Beonux-Icons",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-shell",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 123901103,
+   "texts": [
+    "beonux-shell/LICENSE",
+    "beonux-shell/LICENSE-APACHE",
+    "beonux-shell/LICENSE-DCommon",
+    "beonux-shell/LICENSE-DMS",
+    "beonux-shell/LICENSE-Icons",
+    "beonux-shell/LICENSE-MIT",
+    "spdx/Apache-2.0.txt",
+    "spdx/GPL-3.0-only.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-shell",
+   "why": {
+    "en": "It is what you see and use when no app is open.",
+    "fr": "C’est ce que vous voyez et utilisez quand aucune app n’est ouverte."
+   },
+   "words": {
+    "en": "bar dock launcher notifications lock screen control centre",
+    "fr": "barre dock lanceur notifications verrouillage centre contrôle"
+   },
+   "language": "QML and Go",
+   "names": {
+    "en": "Beonux Shell",
+    "fr": "Beonux Shell"
+   }
+  },
+  {
+   "id": "package/beonux-system-settings",
+   "name": "System Settings",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Changes how Beonux looks and works.",
+    "fr": "Change l’aspect et le fonctionnement de Beonux."
+   },
+   "licence": "MIT",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-settings",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 3338625,
+   "texts": [
+    "beonux-system-settings/LICENSE"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-system-settings",
+   "why": {
+    "en": "One place for everything that can be changed.",
+    "fr": "Un seul endroit pour tout ce qui se règle."
+   },
+   "words": {
+    "en": "settings preferences options control panel configuration",
+    "fr": "réglages préférences options configuration"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "System Settings",
+    "fr": "Paramètres système"
+   }
+  },
+  {
+   "id": "package/beonux-system-tools",
+   "name": "Update and Recovery",
+   "version": "0.0.1-1",
+   "kind": "system",
+   "what": {
+    "en": "Updates Beonux, goes back to the version before, and helps when it does not start.",
+    "fr": "Met Beonux à jour, revient à la version précédente et aide quand il ne démarre pas."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-upgrade",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 538220,
+   "texts": [
+    "beonux-system-tools/recovery/Apache-2.0.txt",
+    "beonux-system-tools/recovery/LICENSE",
+    "beonux-system-tools/recovery/MIT.txt",
+    "beonux-system-tools/upgrade/Apache-2.0.txt",
+    "beonux-system-tools/upgrade/LICENSE",
+    "beonux-system-tools/upgrade/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-system-tools",
+   "why": {
+    "en": "If an update goes wrong, you go back.",
+    "fr": "Si une mise à jour ne va pas, vous revenez en arrière."
+   },
+   "words": {
+    "en": "update upgrade rollback recovery repair",
+    "fr": "mise jour version retour dépannage réparer"
+   },
+   "language": "Rust and shell",
+   "names": {
+    "en": "Update and Recovery",
+    "fr": "Mise à jour et dépannage"
+   }
+  },
+  {
+   "id": "package/beonux-terminal",
+   "name": "Terminal",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "The window in which you type commands.",
+    "fr": "La fenêtre où l’on tape des commandes."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-terminal",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 1506913,
+   "texts": [
+    "beonux-terminal/Apache-2.0.txt",
+    "beonux-terminal/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-terminal",
+   "why": {
+    "en": "Recovery, updates and the installer use it too.",
+    "fr": "Le dépannage, les mises à jour et l’installation y passent aussi."
+   },
+   "words": {
+    "en": "command line console shell prompt",
+    "fr": "commande ligne console shell invite"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Terminal",
+    "fr": "Terminal"
+   }
+  },
+  {
+   "id": "package/beonux-video",
+   "name": "Video Player",
+   "version": "0.0.1-1",
+   "kind": "app",
+   "what": {
+    "en": "Plays films and clips.",
+    "fr": "Lit les films et les clips."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-video",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 1902316,
+   "texts": [
+    "beonux-video/Apache-2.0.txt",
+    "beonux-video/MIT.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-video",
+   "why": {
+    "en": "A film opens with a click, and the part that reads the file works in a closed space.",
+    "fr": "Un film s’ouvre d’un clic, et la partie qui lit le fichier travaille dans un espace fermé."
+   },
+   "words": {
+    "en": "film movie clip mp4 mkv subtitles",
+    "fr": "film vidéo clip mp4 mkv sous-titres"
+   },
+   "language": "Rust",
+   "names": {
+    "en": "Video Player",
+    "fr": "Lecteur vidéo"
+   }
+  },
+  {
+   "id": "package/beonux-wallpapers",
+   "name": "Beonux Wallpapers",
+   "version": "0.0.1-1",
+   "kind": "picture",
+   "what": {
+    "en": "Six photos and drawings for the desktop, each for dark and light.",
+    "fr": "Six photos et dessins pour le bureau, chacun en clair et en sombre."
+   },
+   "licence": "CC0-1.0 AND (MIT OR Apache-2.0)",
+   "licence_known": false,
+   "source": "https://github.com/beonux/beonux-wallpapers",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 33057978,
+   "texts": [
+    "beonux-wallpapers/Apache-2.0.txt",
+    "beonux-wallpapers/CC0-1.0.txt",
+    "beonux-wallpapers/CREDITS.md",
+    "beonux-wallpapers/LICENSE",
+    "beonux-wallpapers/MIT.txt",
+    "beonux-wallpapers/wallpapers.toml",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-wallpapers",
+   "why": {
+    "en": "The desktop looks finished at the first start.",
+    "fr": "Le bureau est beau dès le premier démarrage."
+   },
+   "words": {
+    "en": "background desktop photo wallpaper",
+    "fr": "fond écran bureau photo image"
+   },
+   "names": {
+    "en": "Beonux Wallpapers",
+    "fr": "Fonds d’écran Beonux"
+   }
+  },
+  {
+   "id": "package/bluez",
+   "name": "bluez",
+   "version": "5.88-1.1",
+   "kind": "system",
+   "what": {
+    "en": "Connects headphones, mice and keyboards by Bluetooth.",
+    "fr": "Connecte casques, souris et claviers en Bluetooth."
+   },
+   "licence": "GPL-2.0-only",
+   "licence_known": true,
+   "source": "http://www.bluez.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 2204052,
+   "texts": [
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=bluez",
+   "why": {
+    "en": "Bluetooth would not work without it.",
+    "fr": "Sans lui, pas de Bluetooth."
+   },
+   "words": {
+    "en": "bluetooth headphones mouse keyboard",
+    "fr": "bluetooth casque souris clavier"
+   }
+  },
+  {
+   "id": "package/ca-certificates-mozilla",
+   "name": "ca-certificates-mozilla",
+   "version": "3.135-1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "MPL-2.0",
+   "licence_known": true,
+   "source": "https://firefox-source-docs.mozilla.org/security/nss/index.html",
+   "maker": "arch",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 1029619,
+   "texts": [
+    "spdx/MPL-2.0.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=ca-certificates-mozilla"
+  },
+  {
+   "id": "package/cryptsetup",
+   "name": "cryptsetup",
+   "version": "2.8.9-1.1",
+   "kind": "system",
+   "what": {
+    "en": "Encrypts the disk.",
+    "fr": "Chiffre le disque."
+   },
+   "licence": "GPL-2.0-or-later",
+   "licence_known": true,
+   "source": "https://gitlab.com/cryptsetup/cryptsetup/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 4113323,
+   "texts": [
+    "spdx/GPL-2.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=cryptsetup",
+   "why": {
+    "en": "A thief gets the computer and not your files.",
+    "fr": "Un voleur emporte l’ordinateur, pas vos fichiers."
+   },
+   "words": {
+    "en": "encryption luks disk password",
+    "fr": "chiffrement luks disque mot passe"
+   }
+  },
+  {
+   "id": "package/cups",
+   "name": "cups",
+   "version": "2:2.4.21-1",
+   "kind": "system",
+   "what": {
+    "en": "Prints on paper and into PDF files.",
+    "fr": "Imprime sur papier et en PDF."
+   },
+   "licence": "Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause",
+   "licence_known": false,
+   "source": "https://openprinting.github.io/cups/",
+   "maker": "arch",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 13470790,
+   "texts": [
+    "cups/LICENSE",
+    "cups/NOTICE",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=cups",
+   "why": {
+    "en": "Every app prints through it.",
+    "fr": "Toutes les apps impriment par lui."
+   },
+   "words": {
+    "en": "printer print paper pdf",
+    "fr": "imprimante imprimer papier pdf"
+   }
+  },
+  {
+   "id": "package/curl",
+   "name": "curl",
+   "version": "8.24.0-1.1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "curl",
+   "licence_known": false,
+   "source": "https://curl.se/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 2719887,
+   "texts": [
+    "curl/COPYING"
+   ],
+   "package": "https://packages.cachyos.org/?search=curl"
+  },
+  {
+   "id": "package/fd",
+   "name": "fd",
+   "version": "10.5.2-1.1",
+   "kind": "tool",
+   "what": {
+    "en": "Finds files by their name.",
+    "fr": "Trouve des fichiers par leur nom."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": false,
+   "source": "https://github.com/sharkdp/fd",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 3538082,
+   "texts": [
+    "fd/LICENSE-MIT",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=fd",
+   "why": {
+    "en": "Simpler than find.",
+    "fr": "Plus simple que find."
+   },
+   "words": {
+    "en": "search find file",
+    "fr": "chercher trouver fichier"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/flatpak",
+   "name": "flatpak",
+   "version": "1:1.18.6-1.1",
+   "kind": "system",
+   "what": {
+    "en": "Installs apps from Flathub and keeps each in its own space.",
+    "fr": "Installe les apps de Flathub et garde chacune dans son espace."
+   },
+   "licence": "LGPL-2.1-or-later",
+   "licence_known": true,
+   "source": "https://flatpak.org",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 9111148,
+   "texts": [
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=flatpak",
+   "why": {
+    "en": "An app is added or removed without touching the system.",
+    "fr": "Une app s’ajoute ou se retire sans toucher au système."
+   },
+   "words": {
+    "en": "app install sandbox flathub",
+    "fr": "app installer flathub isolement"
+   }
+  },
+  {
+   "id": "package/fprintd",
+   "name": "fprintd",
+   "version": "1.94.5-2.1",
+   "kind": "system",
+   "what": {
+    "en": "Checks a finger instead of a password.",
+    "fr": "Vérifie un doigt au lieu d’un mot de passe."
+   },
+   "licence": "GPL-2.0-or-later",
+   "licence_known": true,
+   "source": "https://fprint.freedesktop.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 984585,
+   "texts": [
+    "spdx/GPL-2.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=fprintd",
+   "why": {
+    "en": "It does nothing until you set a finger up.",
+    "fr": "Il ne fait rien tant que vous n’avez pas ajouté de doigt."
+   },
+   "words": {
+    "en": "fingerprint reader finger sign in",
+    "fr": "empreinte doigt lecteur connexion"
+   }
+  },
+  {
+   "id": "package/ghostscript",
+   "name": "ghostscript",
+   "version": "10.08.1-1.1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "AGPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://www.ghostscript.com/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 45994578,
+   "texts": [
+    "ghostscript/LICENSE",
+    "spdx/AGPL-3.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=ghostscript"
+  },
+  {
+   "id": "package/git",
+   "name": "git",
+   "version": "2.98.0-2",
+   "kind": "tool",
+   "what": {
+    "en": "Keeps every version of a project.",
+    "fr": "Garde chaque version d’un projet."
+   },
+   "licence": "GPL-2.0-only",
+   "licence_known": true,
+   "source": "https://git-scm.com/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 39771575,
+   "texts": [
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=git",
+   "why": {
+    "en": "Nearly all programs are written with it.",
+    "fr": "Presque tous les programmes s’écrivent avec lui."
+   },
+   "words": {
+    "en": "version control github source code",
+    "fr": "versions github code source"
+   }
+  },
+  {
+   "id": "package/gnome-keyring",
+   "name": "gnome-keyring",
+   "version": "1:51.1-1.1",
+   "kind": "system",
+   "what": {
+    "en": "Keeps the passwords that apps save, locked with your own.",
+    "fr": "Garde les mots de passe des apps, protégés par le vôtre."
+   },
+   "licence": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "licence_known": true,
+   "source": "https://gitlab.gnome.org/GNOME/gnome-keyring",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 3843147,
+   "texts": [
+    "spdx/GPL-2.0-or-later.txt",
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=gnome-keyring",
+   "why": {
+    "en": "Browsers and mail apps need a safe place for passwords.",
+    "fr": "Navigateurs et messageries ont besoin d’un endroit sûr."
+   },
+   "words": {
+    "en": "password store secrets keyring",
+    "fr": "mot passe trousseau secrets"
+   }
+  },
+  {
+   "id": "package/gsfonts",
+   "name": "gsfonts",
+   "version": "20200910-6",
+   "kind": "font",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "AGPL-3.0-only WITH PS-or-PDF-font-exception-20170817",
+   "licence_known": true,
+   "source": "https://github.com/ArtifexSoftware/urw-base35-fonts",
+   "maker": "arch",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 3256017,
+   "texts": [
+    "spdx/AGPL-3.0-only.txt",
+    "spdx/PS-or-PDF-font-exception-20170817.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=gsfonts"
+  },
+  {
+   "id": "package/ipp-usb",
+   "name": "ipp-usb",
+   "version": "0.9.34-2.1",
+   "kind": "system",
+   "what": {
+    "en": "Finds a printer on a USB cable.",
+    "fr": "Trouve une imprimante branchée en USB."
+   },
+   "licence": "BSD-2-Clause",
+   "licence_known": false,
+   "source": "https://github.com/OpenPrinting/ipp-usb",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 6531666,
+   "texts": [
+    "ipp-usb/LICENSE"
+   ],
+   "package": "https://packages.cachyos.org/?search=ipp-usb",
+   "why": {
+    "en": "Such a printer works without a driver of its maker.",
+    "fr": "Elle fonctionne sans pilote du fabricant."
+   },
+   "words": {
+    "en": "printer usb driver scanner",
+    "fr": "imprimante usb pilote scanner"
+   },
+   "language": "Go"
+  },
+  {
+   "id": "package/iwd",
+   "name": "iwd",
+   "version": "3.12-2.1",
+   "kind": "system",
+   "what": {
+    "en": "Connects to Wi-Fi.",
+    "fr": "Se connecte au Wi-Fi."
+   },
+   "licence": "LGPL-2.1-or-later",
+   "licence_known": true,
+   "source": "https://git.kernel.org/cgit/network/wireless/iwd.git/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 2327902,
+   "texts": [
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=iwd",
+   "why": {
+    "en": "Small and quick, and made for this one job.",
+    "fr": "Petit, rapide, et conçu pour cette seule tâche."
+   },
+   "words": {
+    "en": "wifi wireless network internet",
+    "fr": "wifi sans-fil réseau internet"
+   }
+  },
+  {
+   "id": "package/libfprint",
+   "name": "libfprint",
+   "version": "1.94.100-2.1",
+   "kind": "driver",
+   "what": {
+    "en": "Speaks to fingerprint readers.",
+    "fr": "Communique avec les lecteurs d’empreintes."
+   },
+   "licence": "LGPL-2.1-or-later",
+   "licence_known": true,
+   "source": "https://fprint.freedesktop.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 2371087,
+   "texts": [
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=libfprint",
+   "why": {
+    "en": "Signing in with a finger needs it.",
+    "fr": "La connexion avec un doigt en a besoin."
+   },
+   "words": {
+    "en": "fingerprint reader finger",
+    "fr": "empreinte doigt lecteur"
+   }
+  },
+  {
+   "id": "package/libheif",
+   "name": "libheif",
+   "version": "1.23.7-2.1",
+   "kind": "library",
+   "what": {
+    "en": "Opens the photos that phones take.",
+    "fr": "Ouvre les photos prises par les téléphones."
+   },
+   "licence": "LGPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://github.com/strukturag/libheif",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 3292542,
+   "texts": [
+    "spdx/LGPL-3.0-or-later.txt",
+    "spdx/GPL-3.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=libheif",
+   "why": {
+    "en": "Preview shows HEIC and AVIF pictures with it.",
+    "fr": "Aperçu s’en sert pour les images HEIC et AVIF."
+   },
+   "words": {
+    "en": "photo iphone heic avif picture",
+    "fr": "photo iphone heic avif image"
+   }
+  },
+  {
+   "id": "package/linux-cachyos",
+   "name": "Linux (CachyOS)",
+   "version": "7.4.0-6",
+   "kind": "system",
+   "what": {
+    "en": "The kernel, the part between the programs and the machine.",
+    "fr": "Le noyau : il fait le lien entre les programmes et la machine."
+   },
+   "licence": "GPL-2.0-only",
+   "licence_known": true,
+   "source": "https://github.com/CachyOS/linux-cachyos",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 159372044,
+   "texts": [
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=linux-cachyos",
+   "why": {
+    "en": "This build is made for recent processors.",
+    "fr": "Cette version est faite pour les processeurs récents."
+   },
+   "words": {
+    "en": "kernel linux cachyos",
+    "fr": "noyau linux cachyos"
+   },
+   "names": {
+    "en": "Linux (CachyOS)",
+    "fr": "Linux (CachyOS)"
+   }
+  },
+  {
+   "id": "package/linux-firmware-atheros",
+   "name": "linux-firmware-atheros",
+   "version": "1:20261224-3",
+   "kind": "firmware",
+   "what": {
+    "en": "Firmware for Wi-Fi and Bluetooth of Qualcomm.",
+    "fr": "Micrologiciel pour le Wi-Fi et le Bluetooth de Qualcomm."
+   },
+   "licence": "LicenseRef-WHENCE AND GPL-2.0-only AND LicenseRef-qca AND LicenseRef-qcom AND LicenseRef-atheros-firmware AND LicenseRef-open-ath9k-htc-firmware AND LicenseRef-QualcommAtheros",
+   "licence_known": false,
+   "source": "https://gitlab.com/kernel-firmware/linux-firmware",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 60368424,
+   "texts": [
+    "linux-firmware-atheros/LICENCE.atheros-firmware",
+    "linux-firmware-atheros/LICENCE.open-ath9k-htc-firmware",
+    "linux-firmware-atheros/LICENSE.QualcommAtheros-ar3k",
+    "linux-firmware-atheros/LICENSE.QualcommAtheros-ath10k",
+    "linux-firmware-atheros/LICENSE.qcom",
+    "linux-firmware-atheros/NOTICE.qca",
+    "linux-firmware-atheros/NOTICE.qcom",
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=linux-firmware-atheros",
+   "why": {
+    "en": "Wi-Fi in many laptops does not work without it.",
+    "fr": "Le Wi-Fi de nombreux portables ne fonctionne pas sans lui."
+   },
+   "words": {
+    "en": "firmware wifi bluetooth qualcomm atheros",
+    "fr": "micrologiciel firmware wifi bluetooth qualcomm atheros"
+   }
+  },
+  {
+   "id": "package/linux-firmware-intel",
+   "name": "linux-firmware-intel",
+   "version": "1:20261224-3",
+   "kind": "firmware",
+   "what": {
+    "en": "Firmware for Intel graphics, Wi-Fi and Bluetooth.",
+    "fr": "Micrologiciel pour la partie graphique, le Wi-Fi et le Bluetooth d’Intel."
+   },
+   "licence": "LicenseRef-WHENCE AND Apache-2.0 AND GPL-2.0-only AND LicenseRef-HP AND LicenseRef-IntcSST2 AND LicenseRef-adsp-sst AND LicenseRef-e100 AND LicenseRef-fw-sst-0f28 AND LicenseRef-lenovo AND LicenseRef-ibt-firmware AND LicenseRef-iwlwifi-firmware AND LicenseRef-qat-firmware AND LicenseRef-hfi1-firmware AND LicenseRef-ipu3-firmware AND LicenseRef-dell AND LicenseRef-i915 AND LicenseRef-ice AND LicenseRef-intel AND LicenseRef-ivsc AND LicenseRef-ixp4xx AND LicenseRef-xe",
+   "licence_known": false,
+   "source": "https://gitlab.com/kernel-firmware/linux-firmware",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 101630805,
+   "texts": [
+    "linux-firmware-intel/LICENCE.HP",
+    "linux-firmware-intel/LICENCE.IntcSST2",
+    "linux-firmware-intel/LICENCE.adsp-sst",
+    "linux-firmware-intel/LICENCE.e100",
+    "linux-firmware-intel/LICENCE.fw-sst-0f28",
+    "linux-firmware-intel/LICENCE.ibt-firmware",
+    "linux-firmware-intel/LICENCE.iwlwifi-firmware",
+    "linux-firmware-intel/LICENCE.lenovo",
+    "linux-firmware-intel/LICENCE.qat-firmware",
+    "linux-firmware-intel/LICENSE.dell",
+    "linux-firmware-intel/LICENSE.hfi1-firmware",
+    "linux-firmware-intel/LICENSE.i915",
+    "linux-firmware-intel/LICENSE.ice",
+    "linux-firmware-intel/LICENSE.ice-enhanced",
+    "linux-firmware-intel/LICENSE.intel",
+    "linux-firmware-intel/LICENSE.intel-vpu",
+    "linux-firmware-intel/LICENSE.ipu3-firmware",
+    "linux-firmware-intel/LICENSE.ivsc",
+    "linux-firmware-intel/LICENSE.ixp4xx",
+    "linux-firmware-intel/LICENSE.xe",
+    "spdx/Apache-2.0.txt",
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=linux-firmware-intel",
+   "why": {
+    "en": "Wi-Fi in most Intel laptops does not work without it.",
+    "fr": "Le Wi-Fi de la plupart des portables Intel ne fonctionne pas sans lui."
+   },
+   "words": {
+    "en": "firmware intel wifi bluetooth graphics",
+    "fr": "micrologiciel firmware intel wifi bluetooth graphique"
+   }
+  },
+  {
+   "id": "package/llama-cpp",
+   "name": "llama.cpp",
+   "version": "1.2.0-1.1",
+   "kind": "system",
+   "what": {
+    "en": "Runs a language model on this computer.",
+    "fr": "Fait tourner un modèle de langage sur cet ordinateur."
+   },
+   "licence": "MIT",
+   "licence_known": false,
+   "source": "https://github.com/ggml-org/llama.cpp",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 25840141,
+   "texts": [
+    "llama-cpp/LICENSE"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/llama-cpp",
+   "why": {
+    "en": "Beonux AI answers with it.",
+    "fr": "Beonux AI répond grâce à lui."
+   },
+   "words": {
+    "en": "ai model language assistant",
+    "fr": "ia modèle langage assistant"
+   },
+   "names": {
+    "en": "llama.cpp",
+    "fr": "llama.cpp"
+   }
+  },
+  {
+   "id": "package/mesa",
+   "name": "mesa",
+   "version": "3:26.3.3-1",
+   "kind": "driver",
+   "what": {
+    "en": "Draws with the graphics chip.",
+    "fr": "Dessine avec la puce graphique."
+   },
+   "licence": "MIT AND BSD-3-Clause AND SGI-B-2.0",
+   "licence_known": false,
+   "source": "https://www.mesa3d.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 67097641,
+   "texts": [
+    "mesa/license.rst"
+   ],
+   "package": "https://packages.cachyos.org/?search=mesa",
+   "why": {
+    "en": "The desktop, films and games need it.",
+    "fr": "Le bureau, les films et les jeux en ont besoin."
+   },
+   "words": {
+    "en": "graphics gpu opengl driver",
+    "fr": "graphique gpu opengl pilote"
+   }
+  },
+  {
+   "id": "package/mise",
+   "name": "mise",
+   "version": "2026.12.22-1.1",
+   "kind": "tool",
+   "what": {
+    "en": "Fetches the languages and tools that a project asks for.",
+    "fr": "Récupère les langages et les outils qu’un projet demande."
+   },
+   "licence": "MIT",
+   "licence_known": false,
+   "source": "https://mise.jdx.dev",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 206456478,
+   "texts": [
+    "mise/LICENSE"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/mise",
+   "why": {
+    "en": "Each project gets its own version, without touching the system.",
+    "fr": "Chaque projet a sa propre version, sans toucher au système."
+   },
+   "words": {
+    "en": "developer python node version manager",
+    "fr": "développeur python node versions"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/nautilus",
+   "name": "Files",
+   "version": "51.2-1.1",
+   "kind": "app",
+   "what": {
+    "en": "Shows your files and folders.",
+    "fr": "Affiche vos fichiers et vos dossiers."
+   },
+   "licence": "GPL-3.0-or-later",
+   "licence_known": true,
+   "source": "https://apps.gnome.org/Nautilus/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 14644336,
+   "texts": [
+    "spdx/GPL-3.0-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=nautilus",
+   "why": {
+    "en": "Copying, moving and opening files is daily work.",
+    "fr": "Copier, déplacer et ouvrir des fichiers, c’est le quotidien."
+   },
+   "words": {
+    "en": "file manager folder explorer finder",
+    "fr": "gestionnaire fichiers dossier explorateur finder"
+   },
+   "names": {
+    "en": "Files",
+    "fr": "Fichiers"
+   }
+  },
+  {
+   "id": "package/neovim",
+   "name": "neovim",
+   "version": "0.13.0-1.1",
+   "kind": "app",
+   "what": {
+    "en": "Edits text in the terminal, with the keys of Vim.",
+    "fr": "Modifie du texte dans le terminal, avec les touches de Vim."
+   },
+   "licence": "Apache-2.0 AND LicenseRef-vim",
+   "licence_known": false,
+   "source": "https://neovim.io",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 33556623,
+   "texts": [
+    "neovim/LICENSE.txt",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=neovim",
+   "why": {
+    "en": "People who write programs expect it.",
+    "fr": "Les personnes qui programment s’attendent à le trouver."
+   },
+   "words": {
+    "en": "editor vim text code",
+    "fr": "éditeur vim texte code"
+   }
+  },
+  {
+   "id": "package/nftables",
+   "name": "nftables",
+   "version": "1:1.1.7-3.1",
+   "kind": "system",
+   "what": {
+    "en": "The firewall.",
+    "fr": "Le pare-feu : il décide qui peut joindre cet ordinateur par le réseau."
+   },
+   "licence": "GPL-2.0-only",
+   "licence_known": true,
+   "source": "https://netfilter.org/projects/nftables/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 1394404,
+   "texts": [
+    "spdx/GPL-2.0-only.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=nftables",
+   "why": {
+    "en": "Another computer connects only if you allow it.",
+    "fr": "Un autre ordinateur ne se connecte que si vous l’autorisez."
+   },
+   "words": {
+    "en": "firewall network security port",
+    "fr": "pare-feu parefeu réseau sécurité port"
+   }
+  },
+  {
+   "id": "package/nss",
+   "name": "nss",
+   "version": "3.135-1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "MPL-2.0",
+   "licence_known": true,
+   "source": "https://firefox-source-docs.mozilla.org/security/nss/index.html",
+   "maker": "arch",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 5749980,
+   "texts": [
+    "spdx/MPL-2.0.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=nss"
+  },
+  {
+   "id": "package/openssh",
+   "name": "openssh",
+   "version": "10.6p2-1.1",
+   "kind": "tool",
+   "what": {
+    "en": "Connects to another computer from the terminal.",
+    "fr": "Se connecte à un autre ordinateur depuis le terminal."
+   },
+   "licence": "0BSD AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LicenseRef-Public-Domain AND MIT",
+   "licence_known": false,
+   "source": "https://www.openssh.com/portable.html",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 8669019,
+   "texts": [
+    "openssh/0BSD.txt",
+    "openssh/BSD-2-Clause.txt",
+    "openssh/LICENCE",
+    "openssh/blowfish.BSD-3-Clause.txt",
+    "openssh/openbsd-compat.BSD-3-Clause.txt",
+    "openssh/openbsd-compat.ISC.txt",
+    "openssh/openbsd-compat.MIT.txt",
+    "openssh/replacement.BSD-2-Clause.txt",
+    "openssh/rijndael.Public-Domain.txt",
+    "openssh/snprintf.Public-Domain.txt",
+    "openssh/ssh.BSD-3-Clause.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=openssh",
+   "why": {
+    "en": "Other computers cannot connect to yours: that part is off.",
+    "fr": "L’inverse est coupé : les autres ne peuvent pas se connecter au vôtre."
+   },
+   "words": {
+    "en": "ssh remote server login",
+    "fr": "ssh distance serveur connexion"
+   }
+  },
+  {
+   "id": "package/pipewire",
+   "name": "pipewire",
+   "version": "1:1.6.12-1",
+   "kind": "system",
+   "what": {
+    "en": "Brings sound to the speakers, and the picture of the camera to apps.",
+    "fr": "Apporte le son aux haut-parleurs et l’image de la caméra aux apps."
+   },
+   "licence": "MIT AND LGPL-2.1-or-later",
+   "licence_known": false,
+   "source": "https://pipewire.org",
+   "maker": "arch",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 1361016,
+   "texts": [
+    "pipewire/COPYING",
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=pipewire",
+   "why": {
+    "en": "Nothing would be heard without it.",
+    "fr": "Sans lui, on n’entendrait rien."
+   },
+   "words": {
+    "en": "sound audio speaker microphone camera",
+    "fr": "son audio haut-parleur micro caméra"
+   }
+  },
+  {
+   "id": "package/pipewire-alsa",
+   "name": "pipewire-alsa",
+   "version": "1:1.6.12-1",
+   "kind": "system",
+   "what": {
+    "en": "Plays the sound of older apps.",
+    "fr": "Lit le son des apps plus anciennes."
+   },
+   "licence": "MIT",
+   "licence_known": false,
+   "source": "https://pipewire.org",
+   "maker": "arch",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 1218,
+   "texts": [
+    "pipewire-alsa/COPYING"
+   ],
+   "package": "https://archlinux.org/packages/?name=pipewire-alsa",
+   "why": {
+    "en": "They speak only to ALSA.",
+    "fr": "Elles ne parlent qu’à ALSA."
+   },
+   "words": {
+    "en": "sound audio alsa",
+    "fr": "son audio alsa"
+   }
+  },
+  {
+   "id": "package/poppler-glib",
+   "name": "poppler-glib",
+   "version": "26.12.0-1.1",
+   "kind": "library",
+   "what": {
+    "en": "Draws the pages of a PDF file.",
+    "fr": "Dessine les pages d’un fichier PDF."
+   },
+   "licence": "GPL-2.0-only AND GPL-3.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND MIT AND HPND-sell-variant",
+   "licence_known": false,
+   "source": "https://poppler.freedesktop.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 3438124,
+   "texts": [
+    "poppler-glib/COPYING",
+    "poppler-glib/COPYING3",
+    "poppler-glib/README-XPDF",
+    "poppler-glib/README.contributors",
+    "spdx/GPL-2.0-only.txt",
+    "spdx/GPL-3.0-or-later.txt",
+    "spdx/LGPL-2.0-or-later.txt",
+    "spdx/LGPL-2.1-or-later.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=poppler-glib",
+   "why": {
+    "en": "Preview shows PDF files with it.",
+    "fr": "Aperçu s’en sert pour les fichiers PDF."
+   },
+   "words": {
+    "en": "pdf document page",
+    "fr": "pdf document page"
+   }
+  },
+  {
+   "id": "package/ripgrep",
+   "name": "ripgrep",
+   "version": "16.0.0-1",
+   "kind": "tool",
+   "what": {
+    "en": "Searches the text in thousands of files at once.",
+    "fr": "Cherche un texte dans des milliers de fichiers à la fois."
+   },
+   "licence": "MIT OR Unlicense",
+   "licence_known": false,
+   "source": "https://github.com/BurntSushi/ripgrep",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 3698389,
+   "texts": [
+    "ripgrep/COPYING",
+    "ripgrep/LICENSE-MIT",
+    "ripgrep/UNLICENSE"
+   ],
+   "package": "https://packages.cachyos.org/?search=ripgrep",
+   "why": {
+    "en": "The dotfiles, editors and agents search with it.",
+    "fr": "Les dotfiles, les éditeurs et les agents cherchent avec lui."
+   },
+   "words": {
+    "en": "search grep text",
+    "fr": "chercher grep texte"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/sqlite",
+   "name": "sqlite",
+   "version": "3.55.0-1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "LicenseRef-Sqlite",
+   "licence_known": false,
+   "source": "https://www.sqlite.org/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 16349523,
+   "texts": [
+    "sqlite/license.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=sqlite"
+  },
+  {
+   "id": "package/starship",
+   "name": "starship",
+   "version": "1.28.1-1.1",
+   "kind": "tool",
+   "what": {
+    "en": "The line in the terminal that says where you are.",
+    "fr": "La ligne du terminal qui dit où vous êtes."
+   },
+   "licence": "ISC",
+   "licence_known": false,
+   "source": "https://starship.rs/",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 13075736,
+   "texts": [
+    "starship/LICENSE"
+   ],
+   "package": "https://packages.cachyos.org/?search=starship",
+   "why": {
+    "en": "It shows the folder and the state of a project at a glance.",
+    "fr": "Elle montre d’un coup d’œil le dossier et l’état d’un projet."
+   },
+   "words": {
+    "en": "prompt terminal",
+    "fr": "invite terminal"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/sudo-rs",
+   "name": "sudo-rs",
+   "version": "0.2.16-1",
+   "kind": "system",
+   "what": {
+    "en": "Runs one command as administrator, after your password.",
+    "fr": "Exécute une commande en administrateur, après votre mot de passe."
+   },
+   "licence": "Apache-2.0 AND MIT",
+   "licence_known": false,
+   "source": "https://github.com/trifectatechfoundation/sudo-rs",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 1634773,
+   "texts": [
+    "sudo-rs/LICENSE-APACHE",
+    "sudo-rs/LICENSE-MIT",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://packages.cachyos.org/?search=sudo-rs",
+   "why": {
+    "en": "It is written in Rust, which rules out many memory faults.",
+    "fr": "Il est écrit en Rust, un langage qui évite de nombreuses erreurs de mémoire."
+   },
+   "words": {
+    "en": "sudo administrator root password",
+    "fr": "sudo administrateur root mot passe"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/uutils-coreutils",
+   "name": "uutils-coreutils",
+   "version": "0.13.0-1",
+   "kind": "tool",
+   "what": {
+    "en": "The basic commands, such as ls, cp and rm.",
+    "fr": "Les commandes de base, comme ls, cp et rm."
+   },
+   "licence": "MIT",
+   "licence_known": false,
+   "source": "https://uutils.github.io/",
+   "maker": "arch",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 16720877,
+   "texts": [
+    "uutils-coreutils/LICENSE"
+   ],
+   "package": "https://archlinux.org/packages/?name=uutils-coreutils",
+   "why": {
+    "en": "They are written in Rust, which rules out many memory faults.",
+    "fr": "Elles sont écrites en Rust, un langage qui évite de nombreuses erreurs de mémoire."
+   },
+   "words": {
+    "en": "commands ls cp mv rm cat",
+    "fr": "commandes ls cp mv rm cat"
+   },
+   "language": "Rust"
+  },
+  {
+   "id": "package/webkitgtk-6.0",
+   "name": "webkitgtk-6.0",
+   "version": "2.54.6-1",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "(AFL-2.0 OR GPL-2.0-or-later) AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-Source-Code AND BSL-1.0 AND bzip2-1.0.6 AND GPL-2.0-only AND GPL-3.0-only WITH Autoconf-exception-3.0 AND GPL-3.0-or-later WITH Bison-exception-2.2 AND ICU AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND MIT AND MPL-1.1 AND MPL-2.0 AND NCSA AND (NCSA OR MIT) AND OFL-1.1 AND SunPro AND Unicode-TOU",
+   "licence_known": false,
+   "source": "https://webkitgtk.org",
+   "maker": "arch",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 143007006,
+   "texts": [
+    "webkitgtk-6.0/LICENSE",
+    "spdx/GPL-2.0-or-later.txt",
+    "spdx/Apache-2.0.txt",
+    "spdx/GPL-2.0-only.txt",
+    "spdx/GPL-3.0-only.txt",
+    "spdx/GPL-3.0-or-later.txt",
+    "spdx/LGPL-2.1-only.txt",
+    "spdx/LGPL-2.1-or-later.txt",
+    "spdx/MPL-1.1.txt",
+    "spdx/MPL-2.0.txt"
+   ],
+   "package": "https://archlinux.org/packages/?name=webkitgtk-6.0"
+  },
+  {
+   "id": "package/wireless-regdb",
+   "name": "wireless-regdb",
+   "version": "2026.09.03-1",
+   "kind": "system",
+   "what": {
+    "en": "Knows which Wi-Fi channels each country allows.",
+    "fr": "Connaît les canaux Wi-Fi autorisés dans chaque pays."
+   },
+   "licence": "LicenseRef-custom",
+   "licence_known": false,
+   "source": "https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb",
+   "maker": "arch",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "size": 22143,
+   "texts": [
+    "wireless-regdb/LICENSE"
+   ],
+   "package": "https://archlinux.org/packages/?name=wireless-regdb",
+   "why": {
+    "en": "Wi-Fi uses the channels that your country allows, and no others.",
+    "fr": "Le Wi-Fi utilise les canaux permis dans votre pays, et pas les autres."
+   },
+   "words": {
+    "en": "wifi country channel",
+    "fr": "wifi pays canal"
+   }
+  },
+  {
+   "id": "package/zlib-ng",
+   "name": "zlib-ng",
+   "version": "2.3.3-4",
+   "kind": "library",
+   "what": {
+    "en": "A part that other parts need."
+   },
+   "licence": "Zlib",
+   "licence_known": false,
+   "source": "https://github.com/zlib-ng/zlib-ng",
+   "maker": "cachyos",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "size": 284539,
+   "texts": [
+    "zlib-ng/LICENSE.md"
+   ],
+   "package": "https://packages.cachyos.org/?search=zlib-ng"
+  },
+  {
+   "id": "library/async-trait/0.1.80",
+   "name": "async-trait",
+   "version": "0.1.80",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": true,
+   "source": "https://github.com/dtolnay/async-trait",
+   "maker": "David Tolnay",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-greetd"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-greetd/texts/62c7a1e35f564068.txt",
+    "beonux-greetd/texts/23f18e03dc49df91.txt"
+   ],
+   "package": "https://crates.io/crates/async-trait"
+  },
+  {
+   "id": "library/itoa/1.0.11",
+   "name": "itoa",
+   "version": "1.0.11",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": true,
+   "source": "https://github.com/dtolnay/itoa",
+   "maker": "David Tolnay",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-greetd"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-greetd/texts/62c7a1e35f564068.txt",
+    "beonux-greetd/texts/23f18e03dc49df91.txt"
+   ],
+   "package": "https://crates.io/crates/itoa"
+  },
+  {
+   "id": "library/poppler-rs/0.26.0",
+   "name": "poppler-rs",
+   "version": "0.26.0",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT",
+   "licence_known": true,
+   "source": "https://gitlab.gnome.org/World/Rust/poppler-rs",
+   "maker": "Bilal Elmoussaoui",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-preview"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-preview/texts/1bda5b2bd481fc1d.txt"
+   ],
+   "package": "https://crates.io/crates/poppler-rs"
+  },
+  {
+   "id": "library/poppler-sys-rs/0.26.0-alpha.0",
+   "name": "poppler-sys-rs",
+   "version": "0.26.0-alpha.0",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT",
+   "licence_known": true,
+   "source": "https://gitlab.gnome.org/World/Rust/poppler-rs",
+   "maker": "Bilal Elmoussaoui",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-preview"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-preview/texts/1bda5b2bd481fc1d.txt"
+   ],
+   "package": "https://crates.io/crates/poppler-sys-rs"
+  },
+  {
+   "id": "library/serde/1.0.198",
+   "name": "serde",
+   "version": "1.0.198",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": true,
+   "source": "https://github.com/serde-rs/serde",
+   "maker": "Erick Tryzelaar, David Tolnay",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-greetd"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-greetd/texts/62c7a1e35f564068.txt",
+    "beonux-greetd/texts/23f18e03dc49df91.txt"
+   ],
+   "package": "https://crates.io/crates/serde"
+  },
+  {
+   "id": "library/serde_core/1.0.230",
+   "name": "serde_core",
+   "version": "1.0.230",
+   "kind": "library",
+   "what": {},
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": true,
+   "source": "https://github.com/serde-rs/serde",
+   "maker": "Erick Tryzelaar, David Tolnay",
+   "ours": false,
+   "direct": false,
+   "needed_by": [],
+   "inside": [
+    "beonux-calculator"
+   ],
+   "language": "Rust",
+   "texts": [
+    "beonux-calculator/texts/62c7a1e35f564068.txt",
+    "beonux-calculator/texts/23f18e03dc49df91.txt"
+   ],
+   "package": "https://crates.io/crates/serde_core"
+  },
+  {
+   "id": "picture/Balloon",
+   "name": "Balloon",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by StockSnap",
+    "fr": "Un fond d’écran de StockSnap"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://pixabay.com/photos/blue-umbrella-parachute-2602906/",
+   "maker": "StockSnap",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "picture/Peak",
+   "name": "Peak",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by Brigitta Schneiter",
+    "fr": "Un fond d’écran de Brigitta Schneiter"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Morning_mood_1_(Unsplash).jpg",
+   "maker": "Brigitta Schneiter",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "picture/Peacock",
+   "name": "Peacock",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by Hannes Wolf",
+    "fr": "Un fond d’écran de Hannes Wolf"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Peacocking_(Unsplash).jpg",
+   "maker": "Hannes Wolf",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "picture/Golden light",
+   "name": "Golden light",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by Sebastien Rousseau",
+    "fr": "Un fond d’écran de Sebastien Rousseau"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://github.com/beonux/beonux-wallpapers",
+   "maker": "Sebastien Rousseau",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "picture/Boat",
+   "name": "Boat",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by Teddy Kelley",
+    "fr": "Un fond d’écran de Teddy Kelley"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Dog_Adventures_in_Nature_(Unsplash).jpg",
+   "maker": "Teddy Kelley",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "picture/Jetty",
+   "name": "Jetty",
+   "version": "",
+   "kind": "picture",
+   "what": {
+    "en": "A wallpaper by Johannes Plenio",
+    "fr": "Un fond d’écran de Johannes Plenio"
+   },
+   "licence": "CC0-1.0",
+   "licence_known": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Plenio_2017-05-24_(Unsplash_qkfxBc2NQ18).jpg",
+   "maker": "Johannes Plenio",
+   "ours": false,
+   "direct": true,
+   "needed_by": [],
+   "texts": [
+    "spdx/CC0-1.0.txt"
+   ]
+  }
+ ]
+}

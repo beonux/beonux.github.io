@@ -20,7 +20,14 @@ from devtools import find_browser, headless_page, serve, wait_until_loaded
 
 ROOT = Path(__file__).resolve().parents[1]
 VISITS = ROOT / "tests/browser"
-SOURCES = {"main.js": "_layouts/main.js", "theme-init.js": "_layouts/theme-init.js", "specimen.js": "fonts/specimen.js"}
+SOURCES = {
+    "main.js": "_layouts/main.js",
+    "theme-init.js": "_layouts/theme-init.js",
+    "specimen.js": "fonts/specimen.js",
+    "launcher.js": "parts/launcher.js",
+    "parts.js": "parts/parts.js",
+    "search.js": "parts/search.js",
+}
 AT_ONCE = 4
 # Name of the visit, page, width, and what is different about this visitor's browser.
 PLAN = [
@@ -38,6 +45,10 @@ PLAN = [
     ("language", "/tour/", 1440, "motion"),
     ("search", "/", 1440, ""),
     ("searchFails", "/", 1440, "offline"),
+    ("parts", "/made-of/", 1440, ""),
+    ("partsByAddress", "/made-of/#q=preview&id=package/beonux-preview&kind=nothing", 390, "needed"),
+    ("partsInFrench", "/fr/made-of/", 1440, ""),
+    ("partsFail", "/made-of/", 1440, "offline"),
     ("specimen", "/typeface/", 1440, ""),
     ("onPc", "/", 1440, "pc"),
     ("onPc", "/", 390, "ipad"),
@@ -64,6 +75,8 @@ PRELUDES = {
     " HTMLMediaElement.prototype.pause = () => { window.playing = false; };",
     "saved": "localStorage.setItem('theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
+    "needed": "const real = window.fetch; window.fetch = async address => { const list = await (await real(address)).json();"
+    " list.parts?.forEach(part => { part.needed_by = ['cups']; }); return {ok: true, json: async () => list}; };",
     "offline": "window.fetch = async () => ({ok: false});",
     "noobserver": "delete window.IntersectionObserver; delete window.ResizeObserver;",
 }
@@ -74,7 +87,7 @@ def readable_copy(public: Path, copy: Path) -> None:
     shutil.copytree(public, copy, dirs_exist_ok=True)
     for name, source in SOURCES.items():
         stem = name.removesuffix(".js")
-        for built in [*copy.glob(f"{stem}.*js"), *copy.glob(f"fonts/{name}")]:
+        for built in [*copy.glob(f"{stem}.*js"), *copy.glob(f"fonts/{name}"), *copy.glob(f"parts/{stem}.*.js")]:
             shutil.copyfile(ROOT / source, built)
     for page in copy.rglob("*.html"):
         text = re.sub(r' integrity="[^"]*"', "", page.read_text(encoding="utf-8"))

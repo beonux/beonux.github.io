@@ -56,7 +56,7 @@ class TestControls(unittest.TestCase):
     def test_a_control_shows_a_press_and_does_not_fade_when_it_is_off(self) -> None:
         """Both states change the ground and the line, never the opacity."""
         css = (ROOT / "styles/a-controls.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r":active \{ box-shadow: inset")
+        self.assertRegex(css, r":active \{ border-color: var\(--accent\)")
         self.assertRegex(css, r"button:disabled[^{]*\{ border-color: [^}]*background: none;")
         every = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "styles").glob("*.css"))
         self.assertNotRegex(every, r":disabled[^{]*\{[^}]*opacity")

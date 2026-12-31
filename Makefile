@@ -9,6 +9,7 @@ build: clean
 	@python3 scripts/build-discovery.py
 	@python3 scripts/name_tables.py public
 	@python3 scripts/download_counts.py public downloads.json
+	@python3 scripts/parts_page.py public data/inventory.json
 	@python3 scripts/french_spaces.py public
 
 check: build

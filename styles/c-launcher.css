@@ -1,0 +1,39 @@
+/* The search of the website: the launcher of Beonux. Its panel is 640 wide and stands above the middle, its rows are 55 high,
+   and every distance is a step of the golden ratio: 2, 5, 8, 13, 21, 34. */
+.launcher { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); }
+.launcher:not([open]) { display: none; }
+.launcher::backdrop { background: rgb(12 12 22 / .62); }
+.launcher-panel { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); width: min(640px, 100vw - 26px); height: min(480px, 100dvh - 26px); margin: max(13px, 28dvh - 21px) auto 0; padding: 13px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); box-shadow: 0 21px 55px rgb(12 12 22 / .34); }
+@media (max-height: 800px) { .launcher-panel { margin-block-start: 13px; } }
+.launcher svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.launcher-top { display: flex; gap: 8px; }
+.launcher-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; min-height: 44px; padding-inline: 13px 0; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+.launcher-field:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.launcher-field > svg { color: var(--accent); }
+.launcher-field input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1.125rem; }
+.launcher-field input::placeholder { color: var(--ink-muted); opacity: 1; }
+.launcher-clear { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.launcher-clear[hidden] { display: none; }
+.launcher-clear svg { width: 18px; height: 18px; }
+.launcher-results { grid-area: 2 / 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior: contain; margin: 8px -11px 8px 0; padding-inline-end: 11px; }
+.launcher-heading { padding: 8px 13px 5px; color: var(--accent); font-size: .9375rem; font-weight: 600; }
+.launcher-row { display: flex; align-items: center; gap: 13px; min-height: 55px; padding: 5px 13px; border: 2px solid transparent; border-radius: 13px; color: var(--ink); text-decoration: none; transition: none; }
+.launcher-row[aria-selected="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
+.launcher-row > svg { width: 21px; height: 21px; }
+.launcher-words { display: grid; min-width: 0; }
+.launcher-words > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launcher-words strong { font-weight: 600; }
+.launcher-words span { color: var(--ink-soft); font-size: .9375rem; }
+.launcher-status { grid-area: 2 / 1; align-self: start; margin: 21px 13px; }
+.launcher-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 13px; }
+.launcher-foot fieldset { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.launcher-foot label { position: relative; cursor: pointer; }
+.launcher-foot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.launcher-foot label span { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding-inline: 13px; border: 1px solid var(--line); border-radius: 8px; font-size: .9375rem; font-weight: 500; }
+.launcher-keys { display: flex; gap: 13px; margin: 0; color: var(--ink-soft); font-size: .9375rem; }
+.launcher-keys span { display: inline-flex; align-items: center; gap: 5px; }
+.launcher-keys svg { width: 16px; height: 16px; }
+.launcher-keys b { font-weight: 600; }
+.launcher-top form { display: none; }
+@media (hover: none), (max-width: 40rem) { .launcher-keys { display: none; } .launcher-top form { display: block; } }
+@media (max-width: 30rem) { .launcher-panel { margin-block-start: 13px; height: min(610px, 100dvh - 26px); } .launcher-foot fieldset { gap: 5px; } .launcher-foot label span { padding-inline: 8px; } }

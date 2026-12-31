@@ -158,54 +158,162 @@ window.visits = (() => {
 
   async function search() {
     const box = one('#site-search');
-    const field = one('input', box);
+    const field = one('input[role=combobox]', box);
     const button = one('#ssg-search-btn');
-    const links = () => [...box.querySelectorAll('li a')];
+    const links = () => [...box.querySelectorAll('[role=option]')];
+    const chosen = () => one('[aria-selected=true]', box);
     const look = words => { field.value = words; field.dispatchEvent(new Event('input')); };
+    const press = (name, more) => key(field, name, more);
     look('usb');
     must(!links().length, 'there are results before the index comes');
-    button.click();
+    press('Enter');
+    press('ArrowDown');
     button.click();
     await until(() => links().length, 'the search finds nothing');
     look('');
-    must(links().length === 4, 'there are no quick links');
+    must(links().length > 9 && chosen() === links()[0], 'nothing to choose from before a word is typed');
+    must(!box.querySelector('[role=group]:last-child').textContent.includes('serde'), 'parts are listed before anyone asks');
     look('the');
     must(!links().length, 'a word that says nothing finds pages');
-    look('Windows 10');
-    const found = links().map(link => link.href);
-    must(found.length && new Set(found).size === found.length, 'a page is listed twice');
     look('qzxqzx');
     must(one('[role=status]', box).textContent === box.dataset.none, 'an empty result is not explained');
-    key(field, 'ArrowDown');
+    press('ArrowDown');
+    look('how do I connect my printer to an old laptop?');
+    must(links()[0].textContent.includes('rinter'), 'a long question finds nothing');
+    look('windows 10');
+    must(links()[0].textContent.includes('Windows 10'), 'the best answer does not lead');
+    look('mit');
+    must(links().at(-1).hash === '#q=mit' || links().some(link => link.hash === '#q=mit'), 'there is no way to all the parts');
     look('usb');
-    must(links().length > 1, 'USB finds too little');
-    key(field, 'a');
-    key(field, 'ArrowDown');
-    must(document.activeElement === links()[0], 'the down arrow does not reach the first result');
-    key(document.activeElement, 'ArrowDown');
-    key(document.activeElement, 'ArrowUp');
-    key(document.activeElement, 'ArrowUp');
-    must(document.activeElement === links().at(-1), 'the up arrow does not go round');
+    must(new Set(links().map(link => link.href)).size === links().length && links().length > 5, 'USB finds too little, or a place twice');
+    press('a');
+    press('ArrowDown');
+    must(chosen() === links()[1] && document.activeElement === field, 'the down arrow does not choose the next one');
+    must(field.getAttribute('aria-activedescendant') === chosen().id, 'a screen reader does not hear what is chosen');
+    press('k', {ctrlKey: true});
+    press('ArrowUp');
+    must(chosen() === links().at(-1) && box.open, 'the up arrow does not go round');
+    press('PageUp');
+    press('PageDown');
+    must(chosen() === links().at(-1), 'a page up and down does not come back');
+    press('j', {ctrlKey: true});
+    press('n', {ctrlKey: true});
+    must(chosen().parentNode === box.querySelectorAll('[role=group]')[1], 'the next group cannot be reached');
+    press('p', {ctrlKey: true});
+    must(chosen() === links()[0], 'the group before cannot be reached');
+    links()[2].dispatchEvent(new PointerEvent('pointermove', {bubbles: true}));
+    one('.launcher-heading', box).dispatchEvent(new PointerEvent('pointermove', {bubbles: true}));
+    must(chosen() === links()[2], 'the pointer does not choose');
+    const parts = one('input[value=part]', box);
+    parts.click();
+    must(links().every(link => link.pathname.endsWith('/made-of/')), 'the parts are not alone');
+    one('.launcher-clear', box).click();
+    must(!field.value && document.activeElement === field, 'the field does not empty');
+    one('input[value=""]', box).click();
+    look('usb');
+    let tab = '';
+    window.open = address => { tab = address; };
+    press('Enter', {metaKey: true});
+    must(tab === links()[0].href && box.open, 'Command and Return do not open a second tab');
     let followed = '';
-    box.addEventListener('click', event => { followed = event.target.href; event.preventDefault(); });
-    field.focus();
+    box.addEventListener('click', event => { followed = event.target.href; event.preventDefault(); }, {once: true});
     const first = links()[0].href;
-    key(field, 'Enter');
-    must(followed === first, 'Enter does not open the first result');
-    key(field, 'Escape');
-    must(!box.open && document.activeElement === button, 'Escape does not close the search and return');
+    press('Enter');
+    must(followed === first && !box.open, 'Enter does not open the first result');
     // The browser reports the closing a moment later, so wait for what it does.
     await until(() => !field.value && document.activeElement === button, 'closing does not empty the search');
     key(document, 'k', {metaKey: true});
     must(box.open, 'the shortcut does not open the search');
     key(document, 'k', {ctrlKey: true});
     must(!box.open, 'the shortcut does not close the search');
+    button.click();
+    one('.launcher-field', box).click();
+    must(box.open, 'a click inside closes the search');
+    box.click();
+    must(!box.open, 'a click beside it does not close the search');
   }
 
   async function searchFails() {
     const box = one('#site-search');
     one('#ssg-search-btn').click();
     await until(() => one('[role=status]', box).textContent === box.dataset.failed, 'a failed search is not explained');
+  }
+
+  async function parts() {
+    const page = one('#parts');
+    const form = one('form', page);
+    const field = form.elements.q;
+    const rows = () => [...page.querySelectorAll('.parts-list > li')];
+    const names = () => rows().map(row => one('strong', row).textContent);
+    const look = words => { field.value = words; field.dispatchEvent(new Event('input', {bubbles: true})); };
+    await until(() => !form.hidden, 'the search of the parts does not come');
+    must(rows().length === 40, 'the first forty parts are not there');
+    one('.parts-more', page).click();
+    must(rows().length > 40 && document.activeElement === one('summary', rows()[40]), 'the rest does not come');
+    look('passwrod');
+    must(rows().length, 'a mistyped word finds nothing');
+    look('zzzzqq');
+    must(!rows().length && one('[role=status]', page).textContent === page.dataset.none, 'an empty list is not explained');
+    key(field, 'a');
+    key(field, 'Escape');
+    must(!field.value && rows().length === 40, 'Escape does not empty the field');
+    form.elements.licence.value = 'font';
+    form.elements.licence.dispatchEvent(new Event('input', {bubbles: true}));
+    must(rows().length && location.hash === '#licence=font', 'the licences do not narrow the list');
+    form.dispatchEvent(new Event('submit', {cancelable: true}));
+    form.reset();
+    await until(() => rows().length === 40 && !location.hash, 'the choices do not go back');
+    form.elements.rust.click();
+    must(rows().length < 40 && names().includes('serde'), 'what is written in Rust is not found');
+    form.elements.rust.click();
+    for (const name of ['poppler-rs', 'serde', 'libheif']) {
+      look(name);
+      one('summary', rows()[0]).click();
+      await until(() => one('dl', rows()[0]), 'a part does not open');
+      one('summary', rows()[0]).click();
+    }
+    look('poppler-rs');
+    one('summary', rows()[0]).click();
+    await until(() => one('.part-name', page), 'a part does not say what it is inside');
+    const inside = one('.part-name', page);
+    inside.click();
+    must(field.value === inside.textContent && names().includes(field.value), 'a name inside a part does not lead there');
+  }
+
+  async function partsByAddress() {
+    await until(() => one('#parts details[open]'), 'the address does not open its part');
+    must(one('#parts details[open] strong').textContent === 'Preview', 'another part is open');
+    must(!one('#parts form').elements.kind.value, 'a kind that nobody knows is chosen');
+    must(one('#parts details[open] dl').textContent.includes(`${one('#parts').dataset.needed}cups`), 'the page does not say what needs a part');
+    location.hash = '#id=nothing';
+    await until(() => !one('#parts details[open]'), 'the page does not follow its address');
+  }
+
+  // In French, a part without a French sentence keeps its English one, and says so to a screen reader.
+  async function partsInFrench() {
+    const page = one('#parts');
+    const field = page.querySelector('form').elements.q;
+    const look = words => { field.value = words; field.dispatchEvent(new Event('input', {bubbles: true})); };
+    await until(() => !one('form', page).hidden, 'the search of the parts does not come');
+    for (const [name, label] of [['curl'], ['Boat', 'unknown']]) {
+      look(name);
+      one('.parts-list summary', page).click();
+      await until(() => one('.parts-list dl', page), 'a part does not open');
+      if (name !== 'curl') must(one('.parts-list dl', page).textContent.includes(page.dataset[label]), `${name} does not say it`);
+      else must(one('.part-what', page).lang === 'en', 'an English sentence is read as French');
+    }
+    const box = one('#site-search');
+    one('#ssg-search-btn').click();
+    await until(() => one('[role=option]', box), 'the search finds nothing');
+    one('input[role=combobox]', box).value = 'curl';
+    one('input[role=combobox]', box).dispatchEvent(new Event('input'));
+    must(one('.launcher-words [lang=en]', box), 'the search reads an English sentence as French');
+  }
+
+  async function partsFail() {
+    const page = one('#parts');
+    await until(() => one('[role=status]', page).textContent === page.dataset.failed, 'a list that does not come is not explained');
+    must(one('form', page).hidden && one('.parts-list li', page), 'the parts on the page itself are gone');
   }
 
   async function specimen() {
@@ -251,5 +359,5 @@ window.visits = (() => {
   }
 
   return {homepage, reel, still, noFilm, gallery, menu, menuGrows, theme, savedTheme, noStorage, language, search,
-    searchFails, specimen, onPc, onMac, onAppleChip, bare, empty};
+    searchFails, parts, partsByAddress, partsInFrench, partsFail, specimen, onPc, onMac, onAppleChip, bare, empty};
 })();

@@ -173,7 +173,7 @@ html.no-js .site-header { position: static; }
 .volume span, .personal-volume span { display: block; margin-bottom: .486rem; font-size: .85rem; }
 .volume strong { font-size: clamp(1.15rem,1.7vw,2.058rem); line-height:1.2; }
 #boot-old:checked ~ .boot-drawing .volume-a, #boot-new:checked ~ .boot-drawing .volume-b,
-#boot-back:checked ~ .boot-drawing .volume-a { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+#boot-back:checked ~ .boot-drawing .volume-a { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 .personal-volume { grid-column: span 2; background: var(--surface-soft); }
 .personal-volume code { color: var(--ink); background: none; padding: 0; overflow-wrap:anywhere; }
 .field-links { display: grid; }

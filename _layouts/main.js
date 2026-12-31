@@ -137,7 +137,6 @@
       });
     }
 
-    enableSearch();
     enableHomepage();
     var mac = document.getElementById('machine-mac');
     if (mac) enablePicker(mac, document.getElementById('machine-arm'));
@@ -351,100 +350,3 @@
   });
 })();
 /* lang-switch:end */
-
-function enableSearch() {
-  const dialog = document.getElementById('site-search');
-  const trigger = document.getElementById('ssg-search-btn');
-  if (!dialog || !trigger) return;
-  const text = dialog.dataset;
-  const input = dialog.querySelector('input');
-  const status = dialog.querySelector('[role=status]');
-  const results = dialog.querySelector('ul');
-  let pages;
-  let questions = [];
-  let loading;
-  const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/wi.fi/g, 'wifi');
-  const ignored = new Set(text.ignored.split(' '));
-  const words = text => (fold(text).match(/[a-z0-9]+/g) || []).filter(word => !ignored.has(word));
-  function render() {
-    results.replaceChildren();
-    if (!pages) return;
-    const terms = [...new Set(words(input.value))];
-    status.textContent = '';
-    if (!terms.length && input.value.trim()) return;
-    const hits = pages.map(page => {
-      const title = fold(page.title);
-      const description = fold(page.description);
-      const body = fold(page.content);
-      const scores = terms.map(term => title.includes(term) ? 10 : description.includes(term) ? 4 : body.includes(term) ? 1 : 0);
-      return {page, score: scores.every(Boolean) ? scores.reduce((a,b) => a+b, 0) : 0};
-    }).filter(hit => hit.score).sort((a,b) => b.score-a.score);
-    const shortcuts = questions.filter(question => {
-      const label = words(question.title);
-      return terms.every(term => label.some(word => word.startsWith(term)));
-    }).sort((a, b) => words(a.title).length - words(b.title).length ||
-      fold(a.title).indexOf(terms[0]) - fold(b.title).indexOf(terms[0]));
-    const destinations = new Set();
-    const candidates = terms.length ? [...shortcuts, ...hits.map(hit => hit.page)] : questions.slice(0, 4);
-    const ordered = candidates.filter(result => {
-      if (destinations.has(result.url)) return false;
-      destinations.add(result.url);
-      return true;
-    });
-    status.textContent = ordered.length ? text.results + ' (' + ordered.length + ')' :
-      text.none;
-    if (!input.value.trim()) status.textContent = text.links;
-    for (const page of ordered) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = page.url;
-      link.textContent = page.title;
-      item.append(link);
-      results.append(item);
-    }
-  }
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.setAttribute('aria-controls', dialog.id);
-  trigger.setAttribute('aria-label', text.label);
-  async function open() {
-    if (!dialog.open) dialog.showModal();
-    input.focus();
-    if (pages || loading) return;
-    status.textContent = text.loading;
-    loading = true;
-    try {
-      const response = await fetch(dialog.dataset.index);
-      if (!response.ok) throw new Error('Search index unavailable');
-      const index = await response.json();
-      pages = index.entries;
-      questions = index.questions || [];
-      render();
-    } catch {
-      status.textContent = text.failed;
-    } finally {
-      loading = false;
-    }
-  }
-  trigger.addEventListener('click', open);
-  input.addEventListener('input', render);
-  dialog.addEventListener('close', () => { input.value = ''; render(); trigger.focus(); });
-  document.addEventListener('keydown', event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      if (dialog.open) dialog.close(); else open();
-    }
-  });
-  dialog.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { event.preventDefault(); dialog.close(); trigger.focus(); return; }
-    const links = Array.from(results.querySelectorAll('a'));
-    if (!links.length) return;
-    if (event.key === 'Enter' && document.activeElement === input) {
-      event.preventDefault(); links[0].click(); return;
-    }
-    if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
-    event.preventDefault();
-    const index = links.indexOf(document.activeElement);
-    const next = event.key === 'ArrowDown' ? (index + 1) % links.length : index <= 0 ? links.length - 1 : index - 1;
-    links[next].focus();
-  });
-}

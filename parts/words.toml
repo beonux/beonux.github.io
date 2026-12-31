@@ -1,0 +1,126 @@
+# The words of the page "What Beonux is made of": what its controls say, and which words mean the same in a search.
+
+[en]
+field = "Search all parts"
+hint = "Try wifi, photos or MIT"
+clear = "Start again"
+kind = "Kind"
+licence = "Licence"
+maker = "Built by"
+rust = "Written in Rust"
+every = "All"
+found = "{n} of {all} parts"
+none = "Nothing fits. Try another word, or start again."
+failed = "The search could not be loaded. The parts we chose ourselves are listed below."
+more = "Show more"
+why = "Why it is here"
+version = "Version"
+source = "Original project"
+place = "Source at"
+package = "Package"
+inside = "Inside"
+needed = "Needed by"
+unknown = "Not stated"
+part_of = "A library inside {names}."
+author = "Written by"
+elsewhere = "Other places"
+
+[en.families]
+open = "Few conditions: MIT, BSD, Apache"
+part = "Changes to its files are shared: LGPL, MPL"
+all = "Changes are shared: GPL"
+font = "For fonts: OFL"
+own = "Terms of its own"
+
+[en.kinds]
+app = "Apps"
+desktop = "Desktop"
+system = "System"
+driver = "Drivers"
+firmware = "Firmware"
+font = "Fonts"
+picture = "Pictures"
+library = "Parts that others need"
+tool = "Tools"
+
+[fr]
+field = "Chercher dans tous les composants"
+hint = "Essayez wifi, photos ou MIT"
+clear = "Recommencer"
+kind = "Type"
+licence = "Licence"
+maker = "Préparé par"
+rust = "Écrit en Rust"
+every = "Tous"
+found = "{n} sur {all} composants"
+none = "Aucun résultat. Essayez un autre mot, ou recommencez."
+failed = "La recherche n’a pas pu être chargée. Les composants que nous avons choisis figurent ci-dessous."
+more = "En voir plus"
+why = "Pourquoi il est là"
+version = "Version"
+source = "Projet d’origine"
+place = "Source sur"
+package = "Paquet"
+inside = "Présent dans"
+needed = "Nécessaire à"
+unknown = "Non précisée"
+part_of = "Une bibliothèque utilisée dans {names}."
+author = "Écrit par"
+elsewhere = "Autres sites"
+
+[fr.families]
+open = "Peu de conditions : MIT, BSD, Apache"
+part = "Fichiers modifiés à partager : LGPL, MPL"
+all = "Modifications à partager : GPL"
+font = "Pour les polices : OFL"
+own = "Conditions propres au projet"
+
+[fr.kinds]
+app = "Apps"
+desktop = "Bureau"
+system = "Système"
+driver = "Pilotes"
+firmware = "Micrologiciels"
+font = "Polices"
+picture = "Images"
+library = "Requis par d’autres"
+tool = "Outils"
+
+# Each line holds words that mean the same to a person. One finds the others, in both languages.
+[same]
+groups = [
+  "wifi wireless wlan internet network reseau",
+  "photo picture image wallpaper fond heic jpeg",
+  "music song audio sound son musique chanson",
+  "film video movie clip",
+  "print printer printing imprimer imprimante impression",
+  "password passphrase secret keyring login mot passe connexion",
+  "fingerprint finger empreinte doigt",
+  "lock encrypt encryption crypt chiffrement chiffrer",
+  "screen display monitor ecran affichage",
+  "graphics gpu graphique",
+  "bluetooth headphone casque",
+  "file folder disk drive fichier dossier disque",
+  "usb stick key cle",
+  "store shop bazaar flathub boutique",
+  "update upgrade version maj mise jour",
+  "font typeface letter police caractere",
+  "terminal shell console command commande",
+  "browser web navigateur",
+  "pdf document reader lecteur",
+  "battery power energy batterie energie",
+  "start boot demarrage demarrer",
+  "kernel noyau",
+  "firewall security securite parefeu",
+  "ai assistant model ia modele",
+  "calendar date agenda calendrier",
+  "calculator sum calcul calculatrice",
+  "clock alarm timer horloge alarme minuteur",
+  "search find chercher recherche",
+  "window desktop fenetre bureau",
+  "keyboard key clavier touche",
+  "light lumiere brightness luminosite",
+  "text editor write texte editeur ecrire",
+  "phone telephone mobile",
+  "language translation langue traduction",
+]
