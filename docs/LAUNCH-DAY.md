@@ -6,7 +6,9 @@ This page takes beonux.com from its temporary redirect to the website, and back 
 
 - One Cloudflare redirect rule, "Temporary redirect for unlaunched domain to sebastienrousseau.com", sends every HTTPS address on the domain to the personal site with a 302.
 - `beonux.com` points to a placeholder (192.0.2.1). Only the website's Worker can answer there, so **the redirect must stay on until the Worker is deployed**.
-- No Worker route exists yet. The first production deploy adds `beonux.com/*`.
+- Since 31 December 2026, 16:27, the Worker `beonux-website` holds one quiet page in English and French, and the route `beonux.com/*` exists ([decision 21](adr/0021-a-quiet-page-before-launch.md)). Its version is `1e12dd0c-f577-4935-8492-18043ece506b`.
+- The owner may switch off the temporary rule to show that page. **From then on, a production deployment is public at once.** See which state holds with `curl -q -sI https://beonux.com/`: 302 is the rule, 200 is the page.
+- While the rule is off, `docs.beonux.com` and `media.beonux.com` do not answer, until their own Workers are deployed. No public page linked to them on 31 December 2026.
 - The rule also covers other names. After launch, `calendar`, `docs`, `drive`, `groups`, `mail`, `sites` and `start` go to Google again. `doc` points to the placeholder, so rule A below covers it.
 
 ## Before launch day
@@ -46,12 +48,12 @@ Both show the pictures and films that `data/launch-images.txt` names, which wait
 | Step | Who | What | How to know it worked | How to undo it |
 | --- | --- | --- | --- | --- |
 | 1 | Owner | Merge pull request 7 with a merge commit, which keeps the signed commits | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
-| 2 | GitHub | Test and deploy to production, in about 15 minutes | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Remove the route. The redirect still answers |
-| 3 | Owner | First check that Workers Routes also lists `docs.beonux.com/*`: without it, that address stops answering. Then turn off the temporary redirect rule. Do not delete it | `https://beonux.com/` shows the website, and `https://docs.beonux.com/` shows the handbook, not the personal site | **Turn the rule on again** |
+| 2 | GitHub | Test and deploy to production, in about 15 minutes. The website takes the place of the quiet page, and with the rule off visitors see it now | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Roll back to the quiet page in Workers, `beonux-website`, Deployments |
+| 3 | Owner | First check that Workers Routes also lists `docs.beonux.com/*`: without it, that address stops answering. Then turn off the temporary redirect rule, if it is still on. Do not delete it | `https://beonux.com/` shows the website, and `https://docs.beonux.com/` shows the handbook, not the personal site | **Turn the rule on again** |
 | 4 | Claude | Run the live check below | It reports no fault | Step 3's undo, then fix |
 | 5 | Owner | Open the homepage, French homepage, tour and Availability on a phone and a computer | They look like the preview | Step 3's undo |
 
-If step 2 fails on the speed score alone, run the failed job again before changing anything. If it fails twice, stop: the redirect is still on and visitors see no difference.
+If step 2 fails on the speed score alone, run the failed job again before changing anything. If it fails twice, stop: nothing was deployed, and visitors see no difference.
 
 Step 4 compares the live site with the package that run tested, never with a new local build. `RUN` is the number of the production run:
 
@@ -71,4 +73,4 @@ It checks every published file byte for byte, the retired addresses, `www`, `htt
 4. Measure the live site: `npm ci --prefix tools --ignore-scripts`, then `python3 scripts/check_live_speed.py --origin https://beonux.com --out /tmp/beonux-speed`.
 5. After a week without a fault, delete the temporary rule. Until then it is the way back.
 
-A later release that goes wrong is undone in Cloudflare: Workers, `beonux-website`, Deployments, then roll back to the previous version. The first release has no previous version, so its way back is the temporary rule.
+A later release that goes wrong is undone in Cloudflare: Workers, `beonux-website`, Deployments, then roll back to the previous version. For the first release, the previous version is the quiet page. The temporary rule is a second way back.

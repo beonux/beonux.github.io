@@ -40,7 +40,7 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ### Status on 2026-12-31
 
-The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-30, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-30, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. Since 2026-12-31 a quiet page waits behind that redirect (D25). The launch waits for the signed image and has no date (D3, 2026-12-28).
 
 In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures come from CI run 52901243040 of `beonux-core` at `e4597cb`, which passed all its tests. They wait for the owner's yes. In the French one with three windows, Notepad shows two tabs too many. This work is on `night/2026-12-31`, unsigned.
 
