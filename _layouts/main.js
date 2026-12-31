@@ -31,8 +31,8 @@
     var seen = false;
     var begun = false;
     var films = Array.from(stage.querySelectorAll('video'));
-    /* The film rests on the laptop and loads once it crosses to the display, the first in the page.
-       From then on it goes on where the other screen has it. */
+    /* The edge between the screens cuts the film at first. It loads once it stands whole on the display, the first in the
+       page. From then on it plays wherever it is seen, and goes on where the other screen has it. */
     function follow(film) {
       var other = films[1 - films.indexOf(film)];
       if (film.paused && !other.paused) film.currentTime = other.currentTime;
@@ -48,10 +48,12 @@
     pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
     new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
     var views = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.target.shown = entry.isIntersecting; });
-      begun = begun || films[0].shown;
+      entries.forEach(function (entry) {
+        entry.target.shown = entry.isIntersecting;
+        begun = begun || (entry.target === films[0] && entry.intersectionRatio > .95);
+      });
       settle();
-    });
+    }, { threshold: [0, .96] });
     films.forEach(function (film) { views.observe(film); });
     stage.classList.add('moving');
   }

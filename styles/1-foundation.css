@@ -40,9 +40,6 @@
 @layer tokens {
   :root, :root[data-theme="light"] {
     --bg: #F2ECE3;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp");
-    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-phone-0.0.1.webp");
-    --fold-opacity: .08;
     --bg-soft: #FBF8F3;
     --surface: #FBF8F3;
     --surface-soft: #FFFFFF;
@@ -70,9 +67,6 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
     --bg: #0D0D18;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp");
-    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
-    --fold-opacity: .23;
     --bg-soft: #16172A;
     --surface: #16172A;
     --surface-soft: #1D1E33;
@@ -100,9 +94,6 @@
   }
   :root[data-theme="dark"] {
     --bg: #0D0D18;
-    --page-fold: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp");
-    --page-fold-phone: url("https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-phone-0.0.1.webp");
-    --fold-opacity: .23;
     --bg-soft: #16172A;
     --surface: #16172A;
     --surface-soft: #1D1E33;
@@ -220,25 +211,6 @@
     line-height: 1.65;
     /* Clears the fixed search trigger the generator injects. */
     padding-block-end: 4.236rem;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--page-fold) center / cover no-repeat;
-    opacity: var(--fold-opacity);
-  }
-
-  /* An upright phone shows only the middle of the wallpaper, so it loads that part alone. */
-  @media (max-width: 50rem) and (max-aspect-ratio: 2/3) {
-    body::before { background-image: var(--page-fold-phone); }
-  }
-
-  @media print, (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-    body::before { content: none; }
   }
 
   h1,

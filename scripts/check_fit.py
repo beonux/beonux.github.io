@@ -36,11 +36,11 @@ WINDOWS = (
 # header, the left edge of the logo, the top of title and button, and left, top and width of the computers.
 # This table is the same in all repositories. Change it in all of them, or in none.
 PLACES = {
-    (1920, 945): (65, 106, 126, 361, 489, 430, 942),
-    (1440, 900): (65, 79, 124, 344, 275, 412, 890),
-    (1280, 720): (65, 70, 117, 307, 325, 371, 631),
-    (820, 1106): (61, 45, 124, 292, 138, 437, 544),
-    (390, 664): (61, 20, 112, 339, 12, 426, 367),
+    (1920, 945): (65, 106, 126, 361, 416, 430, 1088),
+    (1440, 900): (65, 79, 124, 344, 205, 412, 1029),
+    (1280, 720): (65, 70, 117, 307, 275, 371, 729),
+    (820, 1106): (61, 45, 124, 292, 88, 437, 644),
+    (390, 664): (61, 20, 112, 339, 12, 439, 367),
 }
 NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
 PLACES_JS = """(async () => {

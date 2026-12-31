@@ -8,7 +8,8 @@ All notable changes to this project will be documented in this file.
 - Give each app that we make a page of its own, with its window, what it is good at, and its facts from the list of parts.
 - Give the desktop, makiniri, the fonts, the wallpapers, the dotfiles and the updater such a page too.
 - Find our apps under Applications in the search. The work of other people stays in the list of parts, one line away.
-- Move both computers of the opening together: a film crosses from the laptop to the display and back, as a window does in Beonux.
+- Show one row of windows through both computers of the opening. The display goes on where the laptop cuts a window, the row moves until the film stands whole, and a new window opens beside it.
+- Stand every page on a plain ground. The picture behind them had no maker whom we know.
 - Give the website the launcher of Beonux as its search. The words stay in the field, the arrows choose, Return opens, Escape closes.
 - Give every control the sizes, colours and states of the ones in Beonux, on a sheet that the four websites share.
 - Name the handbook by its address, docs.beonux.com, and prepare that name in the launch steps.

@@ -68,7 +68,7 @@ class TestFit(unittest.TestCase):
             return (
                 '<style>::-webkit-scrollbar {width:15px} body {height:3000px} .opening > * {position:absolute;margin:0;line-height:1}</style><div class="opening">'
                 f'<h1 style="top:{title}px;font-size:20px">Title</h1><a class="btn" style="top:344px">Go</a>'
-                '<div class="machines" style="left:calc(50% - 445px);top:412px;width:890px;height:100px"></div></div>'
+                '<div class="machines" style="left:calc(50% - 515px);top:412px;width:1029px;height:100px"></div></div>'
             )
 
         header = '<header class="site-header" style="height:65px"><a class="brand" style="position:absolute;left:79px">B</a></header>'

@@ -47,6 +47,10 @@ home/window-film-dark-0.0.1.webp
 home/window-film-dark-fr-0.0.1.webp
 home/window-film-light-0.0.1.webp
 home/window-film-light-fr-0.0.1.webp
+home/window-notes-dark-0.0.1.webp
+home/window-notes-dark-fr-0.0.1.webp
+home/window-notes-light-0.0.1.webp
+home/window-notes-light-fr-0.0.1.webp
 home/window-photo-dark-0.0.1.webp
 home/window-photo-dark-fr-0.0.1.webp
 home/window-photo-light-0.0.1.webp
@@ -105,7 +109,5 @@ system/launcher-800-0.0.1.webp
 system/launcher-fr-1600-0.0.1.webp
 system/launcher-fr-3456-0.0.1.webp
 system/launcher-fr-800-0.0.1.webp
-wallpapers/beonux-fold-dark-1920-0.0.1.webp
-wallpapers/beonux-fold-light-1920-0.0.1.webp
 wallpapers/peak-dark-1600-0.0.1.webp
 wallpapers/peak-light-1600-0.0.1.webp

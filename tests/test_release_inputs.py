@@ -127,17 +127,15 @@ class TestStandInFont(unittest.TestCase):
             self.assertIn(f'--font-{role}: "Beonux Sans", "Beonux Sans Fallback", system-ui', css)
 
 
-class TestWallpaper(unittest.TestCase):
-    """Phones load a wallpaper cut to their size."""
+class TestGround(unittest.TestCase):
+    """A page stands on a plain ground. A picture behind it costs time, and needs a maker whom we know."""
 
-    def test_each_theme_names_the_phone_crop_of_its_own_wallpaper(self):
-        """A theme without its crop would leave phones with a blank or mismatched background."""
-        css = (ROOT / "styles/1-foundation.css").read_text()
-        full = re.findall(r"--page-fold: url\(\"[^\"]+/beonux-fold-(\w+)-1920-0\.0\.1\.webp\"\)", css)
-        phone = re.findall(r"--page-fold-phone: url\(\"[^\"]+/beonux-fold-(\w+)-phone-0\.0\.1\.webp\"\)", css)
-        self.assertEqual(full, ["light", "dark", "dark"])
-        self.assertEqual(phone, full)
-        self.assertIn("background-image: var(--page-fold-phone);", css)
+    def test_no_page_loads_a_picture_behind_its_text(self):
+        """Two pictures without a known maker lay there until 31 December 2026."""
+        for path in sorted((ROOT / "styles").glob("*.css")):
+            css = path.read_text(encoding="utf-8")
+            self.assertNotRegex(css, r"url\([^)]*/wallpapers/", path.name)
+            self.assertNotIn("beonux-fold", css, path.name)
 
 
 class TestTables(unittest.TestCase):

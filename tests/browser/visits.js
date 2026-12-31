@@ -11,7 +11,7 @@ window.visits = (() => {
     target.dispatchEvent(new KeyboardEvent('keydown', {key: name, bubbles: true, cancelable: true, ...more}));
   const centre = element => element.scrollIntoView({behavior: 'instant', block: 'center'});
 
-  // Move the rows of the opening on to a moment: the film is on the laptop at first, after six seconds on the display, and then it comes back.
+  // Move the rows of the opening on to a moment: both screens hold a part of the film at first, after four seconds it stands whole on the display, and then the row comes back.
   const goTo = (stage, moment) => stage.getAnimations({subtree: true}).forEach(motion => {
     if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = moment;
   });
@@ -24,21 +24,22 @@ window.visits = (() => {
     const [display, laptop] = stage.querySelectorAll('video');
     const plays = () => !display.paused || !laptop.paused;
     must(!plays(), 'the film loads before its window crosses');
-    const places = () => [...stage.querySelectorAll('.row')].map(row => new DOMMatrix(getComputedStyle(row).transform).e);
-    const before = places();
-    goTo(stage, 3700);
-    must(places().every((place, at) => Math.abs(place) < Math.abs(before[at]) && place), 'one computer stands still while the other moves');
-    await until(() => !display.paused && !laptop.paused, 'the film does not play while it crosses');
-    goTo(stage, 6000);
-    await until(() => !display.paused && laptop.paused, 'the film does not cross to the display');
-    const [files, film, photo] = [...stage.querySelectorAll('.display .win')].map(win => win.getBoundingClientRect());
-    const pane = one('.display .pane', stage).getBoundingClientRect();
-    must(film.left > files.right && film.right < photo.left, 'the film does not land between the files and the photo');
-    must(film.left > pane.left && film.right < pane.right, 'the film is not seen whole on the display');
+    const box = name => one(name, stage).getBoundingClientRect();
+    const points = (screen, wide) => box(`.${screen} .pane`).width / wide;
+    const seen = screen => (Math.min(box(`.${screen} .film`).right, box(`.${screen} .pane`).right) - Math.max(box(`.${screen} .film`).left, box(`.${screen} .pane`).left)) / points(screen, screen === 'laptop' ? 1728 : 1920);
+    const whole = () => Math.abs(Math.max(0, seen('laptop')) + Math.max(0, seen('display')) - 851) < 2;
+    must(seen('laptop') > 400 && seen('display') > 400 && whole(), 'the display does not go on where the laptop cuts the film');
+    goTo(stage, 3150);
+    must(whole() && seen('display') > 440, 'the two parts of the film drift apart while the row moves');
+    goTo(stage, 5000);
+    await until(() => !display.paused && laptop.paused, 'the film does not land on the display');
+    must(box('.display .film').left > box('.display .pane').left && box('.display .film').right < box('.display .files').left, 'the film is not seen whole beside the files');
+    goTo(stage, 9000);
+    must(getComputedStyle(one('.display .settings', stage)).opacity === '1' && box('.display .settings').right < box('.display .files').left, 'the files make no room for the new window');
     display.currentTime = 5;
-    goTo(stage, 12500);
+    goTo(stage, 12800);
     await until(() => !laptop.paused, 'the film does not come back to the laptop');
-    must(laptop.currentTime === 5, 'the film starts again on the laptop');
+    must(Math.abs(laptop.currentTime - display.currentTime) < 1, 'the film starts again on the laptop');
     must(one('.site-header').classList.contains('on-stage') || scrollY > 0, 'the header does not know it is over the film');
     button.click();
     must(stage.classList.contains('paused') && !plays(), 'the pause button does not pause');
