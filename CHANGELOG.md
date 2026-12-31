@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.0.1] - 2026-12-20
+## [0.0.1] - unreleased
 
 ### Highlights
 
@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
+- Run every test, and every line of our scripts, on each push. Until now only a pull request did.
 - Add the page "What Beonux is made of": every part with its reason, licence, version and source, and a search that forgives mistakes.
 - Give each app that we make a page of its own, with its window, what it is good at, and its facts from the list of parts.
 - Give the desktop, makiniri, the fonts, the wallpapers, the dotfiles and the updater such a page too.

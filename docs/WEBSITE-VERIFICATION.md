@@ -1,6 +1,6 @@
 # How Beonux verifies a website release
 
-Run `make verify-website` from the website repository. Use Python 3.11 or later, the pinned SSG, Lean 4.37.1 with Lake, Node with npm and a local Chrome installation. Set `CHROME_PATH` to the browser executable if needed. The target builds the site and compiles its Lean contracts before collecting evidence. Allow time for three mobile Lighthouse visits to every route.
+Run `make verify-website` from the website repository. Use Python 3.12 or later, the pinned SSG, Lean 4.37.1 with Lake, Node with npm and a local Chrome installation. Set `CHROME_PATH` to the browser executable if needed. The target builds the site and compiles its Lean contracts before collecting evidence. Allow time for three mobile Lighthouse visits to every route.
 
 ## What a green certificate covers
 

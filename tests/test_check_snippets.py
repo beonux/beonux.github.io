@@ -30,16 +30,17 @@ thing is text here
 
 
 class SnippetTests(unittest.TestCase):
-    """One program with one command, and two pages of the four."""
+    """One program with one command, on pages at the root and in docs."""
 
-    def run_check(self, page: str = PAGE):
+    def run_check(self, page: str = PAGE, more: dict[str, str] | None = None):
         """The check for this README, with what it said."""
         said = io.StringIO()
         with tempfile.TemporaryDirectory() as name, contextlib.redirect_stdout(said):
             folder = Path(name)
             (folder / "docs").mkdir()
             (folder / "README.md").write_text(page, encoding="utf-8")
-            (folder / "docs/USER-MANUAL.md").write_text("Nothing here.\n", encoding="utf-8")
+            for path, text in ({"docs/USER-MANUAL.md": "Nothing here.\n"} | (more or {})).items():
+                (folder / path).write_text(text, encoding="utf-8")
             (folder / "Makefile").write_text("build:\n\ttrue\n", encoding="utf-8")
             words = ["check", "thing=echo look -e", "thing=echo --deep"]
             with mock.patch.object(CHECK, "ROOT", folder), mock.patch("sys.argv", words):
@@ -59,6 +60,12 @@ class SnippetTests(unittest.TestCase):
         ):
             self.assertIn(good, PAGE)
             self.assertEqual(self.run_check(PAGE.replace(good, bad)), (1, said + "\n"))
+
+    def test_every_page_is_read_but_the_list_of_changes(self):
+        """A slip in the runbook was not seen while only four pages were read."""
+        slip = "Run `make biuld`.\n"
+        self.assertEqual(self.run_check(more={"docs/RUNBOOK.md": slip}), (1, "docs/RUNBOOK.md:1: make does not know biuld\n"))
+        self.assertEqual(self.run_check(more={"CHANGELOG.md": slip})[0], 0)
 
     def test_a_program_that_takes_any_word_is_asked_for_its_options_only(self):
         """A search takes every word, and still has no option that nobody wrote."""

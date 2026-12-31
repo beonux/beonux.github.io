@@ -3,8 +3,8 @@
 
     check_snippets.py [NAME=COMMAND ...]
 
-Looked at are the shell blocks and the commands between backticks of README.md,
-DEVELOPMENT.md, CONTRIBUTING.md and docs/USER-MANUAL.md. COMMAND prints what the program NAME knows, such as its
+Looked at are the shell blocks and the commands between backticks of every page
+at the root and in docs/, but for the list of changes, which also tells of what is gone. COMMAND prints what the program NAME knows, such as its
 help. A NAME that is given twice knows what both print. No command of a page is
 run: some of them change a computer.
 
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("README.md", "DEVELOPMENT.md", "CONTRIBUTING.md", "docs/USER-MANUAL.md")
+PAST = "CHANGELOG.md"
 WORD = re.compile(r"-{0,2}[a-z][a-z-]*")
 FREE = "[WORD]"
 
@@ -78,11 +78,11 @@ def main() -> int:
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     programs["make"] = set(re.findall(r"^([a-z][a-z-]*):", makefile, re.MULTILINE))
     seen, faults = 0, []
-    for page in (name for name in PAGES if (ROOT / name).is_file()):
-        for number, line in commands((ROOT / page).read_text(encoding="utf-8")):
+    for page in sorted(path for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md")] if path.name != PAST):
+        for number, line in commands(page.read_text(encoding="utf-8")):
             seen += 1
             said = fault(line, programs)
-            faults += [f"{page}:{number}: {said}"] if said else []
+            faults += [f"{page.relative_to(ROOT)}:{number}: {said}"] if said else []
     print("\n".join(faults) or f"commands on the pages: {seen} looked at, all known")
     return 1 if faults else 0
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Measure reading ease (EN & FR) and real-browser layout/structure across every built page.
 
-Standard library only (Python 3.11+) plus any local Chromium/Chrome binary for
+Standard library only (Python 3.12+) plus any local Chromium/Chrome binary for
 real headless phone (390x844), desktop (1440x900), and no-JS verification.
 
 Usage:

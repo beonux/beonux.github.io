@@ -43,7 +43,7 @@ its commit.
 | A download is not the file that we made | The page names the checksum and the key, and says how to check both | `content/release.md` |
 | A page says something false about another product | Each such statement names its source and the day it was read. After 90 days it has to be read again, or the check stops | `data/claims.toml`, `scripts/check-claims.py` |
 | A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum, and their number may only get smaller | `docs/DEPENDENCIES.md` |
-| Someone changes our work under our name | Every commit is signed, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
+| Someone changes our work under our name | The owner signs what enters a release branch, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
 | A job of GitHub does more than it has to | Each job names its rights, and reads only unless it says why | `.github/workflows/` |
 | The files of a release are not those of the source | They are made twice from the packed source and compared, and GitHub signs who built them | `scripts/release.py` |
 | A broken file stops our programs | Fuzzers try random input, and each input that once failed runs in the tests | `fuzz/` |

@@ -39,7 +39,7 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 
 The README shows the picture of the old desktop until launch day. Change it to `home/share-0.0.1.jpg` once that file is live.
 
-Both show the pictures and films that `data/launch-images.txt` names, which wait for the signed image: `make live-pictures` stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
+Both show the pictures and films that `data/launch-images.txt` names, which wait for the signed image: the target live-pictures in their own Makefiles stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
 
 ## On launch day
 

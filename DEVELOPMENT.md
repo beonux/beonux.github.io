@@ -1,6 +1,6 @@
 # Development (beonux.github.io)
 
-Run `make lint` and `make check` before pushing. CI also runs `make verify-images` and `make verify-website`.
+Run `make lint test coverage` before pushing. CI runs the same on every push, with `python3 scripts/bench.py since HEAD^`. On a pull request it also runs `make verify-images` and `make verify-website`.
 
 - **Interface text** lives in `i18n/en.toml` and `i18n/fr.toml`. Templates refer to it as `[[section.key]]`. The build fails when a key is missing from either file.
 - **Images** are served from cloudcdn.pro. Keep the source under `images/` and refer to it by its published name, for example `system/desktop-dark-800-0.0.1.webp` for `images/system/desktop-dark-800.webp`. Publish it with `python3 scripts/cdn_assets.py stage <cloudcdn.pro>/clients/beonux/v1/images` before the site uses it. A published name never changes content: a changed image needs a new version.

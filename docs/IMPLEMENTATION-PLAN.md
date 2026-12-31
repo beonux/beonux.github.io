@@ -941,7 +941,9 @@ make check
 - **Website categories lifted:** Testing and Lean; Security.
 - **Effort:** M · **Depends on:** P1.8 · **Owner:** Claude
 
-```sh
+The target is part of this item, so it does not exist yet:
+
+```text
 make verify-live
 ```
 
