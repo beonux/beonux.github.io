@@ -15,12 +15,16 @@ check: build
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_markdown_links.py --except content
+	@python3 -I scripts/check_versions.py
+	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-claims.py
 	@python3 scripts/check_keys.py
 	@python3 scripts/check-launch-proof.py
 	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html
+	@python3 -I scripts/check_page_links.py public
 	@test -f public/fr/index.html
 	@test -f public/press/index.html
 	@test -f public/sitemap.xml

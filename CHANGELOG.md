@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
+- Check every link in the Markdown files and between the finished pages in `make check`.
+- Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Add the Beonux key to a PC instead of turning Secure Boot off, and answer a security report within 14 days.
 - Load less before anyone scrolls: at most 700 KB on every page, held by a check. The film of the opening loads once its window comes into view.
 - Hold the format of the Python code in CI, next to its style. A function whose description only repeats its name no longer passes.

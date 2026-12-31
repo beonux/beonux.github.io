@@ -251,6 +251,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md). Keep the detai
 - [Launch research](docs/LAUNCH-RESEARCH.md)
 - [Plan](docs/IMPLEMENTATION-PLAN.md)
 - [Contributing](CONTRIBUTING.md)
+- [What comes from other people](docs/DEPENDENCIES.md)
+- [Check who signed it](docs/VERIFYING.md)
 
 ---
 
