@@ -31,7 +31,6 @@ home/hero-laptop-dark-1120-0.0.1.webp
 home/hero-laptop-dark-560-0.0.1.webp
 home/hero-laptop-light-1120-0.0.1.webp
 home/hero-laptop-light-560-0.0.1.webp
-home/holiday-0.0.1.mp4
 home/laptop-dark-1086-0.0.1.webp
 home/laptop-dark-2172-0.0.1.webp
 home/laptop-light-1086-0.0.1.webp
@@ -39,6 +38,18 @@ home/laptop-light-2172-0.0.1.webp
 home/reel-launcher-0.0.1.webp
 home/reel-launcher-fr-0.0.1.webp
 home/share-0.0.1.jpg
+home/window-balloon-dark-0.0.1.webp
+home/window-balloon-dark-fr-0.0.1.webp
+home/window-balloon-light-0.0.1.webp
+home/window-balloon-light-fr-0.0.1.webp
+home/window-calculator-dark-0.0.1.webp
+home/window-calculator-dark-fr-0.0.1.webp
+home/window-calculator-light-0.0.1.webp
+home/window-calculator-light-fr-0.0.1.webp
+home/window-calendar-dark-0.0.1.webp
+home/window-calendar-dark-fr-0.0.1.webp
+home/window-calendar-light-0.0.1.webp
+home/window-calendar-light-fr-0.0.1.webp
 home/window-files-dark-0.0.1.webp
 home/window-files-dark-fr-0.0.1.webp
 home/window-files-light-0.0.1.webp

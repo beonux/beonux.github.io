@@ -53,7 +53,7 @@ During the day the site became a part of the system it describes:
 - **Search is the launcher.** It looks and behaves like the one on the desktop. It finds pages, apps and every part of Beonux.
 - **What Beonux is made of** lists each part with its licence and source. The list comes from the image itself. A new repository, `beonux-inventory`, holds the search, and the desktop will use the same one.
 - **Fifteen pages more** describe the apps and parts we make.
-- **The opening is one row of windows** through a laptop and a display. The owner approved it, and it goes online only when Beonux does this on two real screens. The system can do it since `beonux-makiniri` `cb5a60a`, tried on two simulated screens only.
+- **The opening is one row of ten windows** that glides through a laptop and a display and back. New windows open with a small pop. The owner chose the movement on 2026-12-31; `scripts/make_opening.py` holds its numbers, and beonux-core builds the same into the system. It goes online only when Beonux does this on two real screens. The system can do it since `beonux-makiniri` `cb5a60a`, tried on two simulated screens only.
 - **The fold wallpaper left the pages.** It is still inside the pictures of both computers, until they are taken again.
 - **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
 - **216 packages instead of 374.** Our own script starts Lighthouse, so Lighthouse CI is gone.

@@ -25,37 +25,19 @@
     });
   }
 
-  /* One motion drives both screens; it rests when nobody can see it. The film loads and plays once its window is in view. */
+  /* One motion drives both screens; it rests when nobody can see it. */
   function enableStage(stage) {
     var held = false;
     var seen = false;
-    var begun = false;
-    var films = Array.from(stage.querySelectorAll('video'));
-    /* The edge between the screens cuts the film at first. It loads once it stands whole on the display, the first in the
-       page. From then on it plays wherever it is seen, and goes on where the other screen has it. */
-    function follow(film) {
-      var other = films[1 - films.indexOf(film)];
-      if (film.paused && !other.paused) film.currentTime = other.currentTime;
-    }
-    function settle() {
-      var paused = held || !seen;
-      stage.classList.toggle('paused', paused);
-      films.forEach(function (film) {
-        if (paused || !begun || !film.shown) film.pause();
-        else { follow(film); film.play().catch(function () { /* The still stays in its place. */ }); }
-      });
-    }
+    function settle() { stage.classList.toggle('paused', held || !seen); }
     pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
     new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
-    var views = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.shown = entry.isIntersecting;
-        begun = begun || (entry.target === films[0] && entry.intersectionRatio > .95);
-      });
-      settle();
-    }, { threshold: [0, .96] });
-    films.forEach(function (film) { views.observe(film); });
-    stage.classList.add('moving');
+    /* The row leaves when every window is there, so that none arrives empty. The windows of the other theme wait. */
+    var windows = Array.from(stage.querySelectorAll('.win img')).filter(function (image) { return getComputedStyle(image).display !== 'none'; });
+    Promise.all(windows.map(function (image) {
+      image.loading = 'eager';
+      return image.decode().catch(function () { /* A window without its picture does not hold the others. */ });
+    })).then(function () { stage.classList.add('moving'); });
   }
 
   function enableReel(reel, still) {

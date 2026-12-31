@@ -218,3 +218,10 @@ page = "made-of"
 en = "The build of the system writes this list, so it names what is really inside."
 fr = "Cette liste est écrite pendant la fabrication du système : elle nomme ce qui s’y trouve vraiment."
 needs = "inventory.json of the published release in data/inventory.json, with the address of that file on the release (until then the page holds a test list of 68 parts)"
+
+[[statement]]
+id = "opening"
+page = "index"
+en = "A laptop and a larger display side by side, both running Beonux"
+fr = "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
+needs = "a film of the released image on two real screens in which one row of ten windows glides through both, new windows open with a pop and the row comes back; and pictures of all ten windows from that image, in both languages and looks (Calendar, Calculator and the second photo are stand-ins until then, and the movement follows the numbers of the system)"

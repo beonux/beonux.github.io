@@ -21,44 +21,34 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 /* The opening is as tall as the window under the header. The words take what they need, and the computers take the
    rest, so the moving picture is never cut off. scripts/check_fit.py measures it at common window sizes. */
 .opening { --free: calc(100svh - 4.125rem - clamp(1.25rem, 3svh, 4.5rem) - .75rem); box-sizing: border-box; width: 100%; display: grid; grid-template-rows: auto minmax(6rem, 1fr); justify-items: center; gap: clamp(.75rem, 2.6svh, 2.5rem);
-  height: min(var(--free), 26rem + max(78.6cqi, min(94cqi, 34rem)) / 2.165); }
+  height: min(var(--free), 26rem + max(88.7cqi, min(94cqi, 34rem)) / 2.523); }
 .room { container-type: size; width: 100%; display: grid; place-items: center; }
 /* Seen straight on, side by side on the same ground, for one row runs through both: they share the width by the golden
-   ratio, and the pair takes the root of the golden share of the page. */
-.machines { position: relative; width: min(max(78.6cqw, min(94cqw, 34rem)), 216.5cqh, 112rem); aspect-ratio: 5138 / 2370; margin: 0; }
+   ratio, and the pair takes the fourth root of the golden share of the page. */
+.machines { position: relative; width: min(max(88.7cqw, min(94cqw, 34rem)), 252.3cqh, 112rem); aspect-ratio: 5138 / 2037; margin: 0; }
 .machines::after { content: ""; position: absolute; inset: auto 3% -1.6% 1%; height: 3.4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(30 22 14 / .3), transparent); z-index: -1; }
 .machine { position: absolute; bottom: 0; isolation: isolate; }
 .machine.display { left: 38.89%; width: 61.11%; }
 .machine.laptop { left: 0; width: 38.2%; filter: drop-shadow(.5cqi .2cqi 1cqi rgb(20 14 8 / .28)); }
 .machine > img { width: 100%; height: auto; }
 .pane { position: absolute; overflow: hidden; }
-.display .pane { left: 1.847%; top: 2.489%; width: 96.306%; height: 71.772%; }
+.display .pane { left: 1.847%; top: 2.897%; width: 96.306%; height: 83.526%; }
 .laptop .pane { left: 7.182%; top: 3.478%; width: 85.635%; height: 84.275%; }
 /* One row of windows runs through both screens. Each screen shows its own part of it: --at says where that part begins.
    So a window that is cut at the edge of the laptop goes on at the edge of the display. One unit, --u, is one point of
-   the desktop. A window takes a quarter or a half of the laptop, and 13 points stand between two. */
+   the desktop. r-row.css says where each window stands and how the row moves; scripts/make_opening.py writes it. */
 .pane { container-type: inline-size; }
 .laptop .pane { --u: calc(100cqi / 1728); --at: 0; }
-.display .pane { --u: calc(100cqi / 1920); --at: 1728; }
-.row { --start: -864; --landed: -444; position: absolute; inset: 0; transform: translateX(calc(var(--start) * var(--u))); will-change: transform; }
-.later { position: absolute; inset: 0; }
-.win { --x: 13; --w: 851; position: absolute; left: calc((var(--x) - var(--at)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(960 * var(--u)); }
-.win.notes { --x: 877; --w: 431; }
-.win.songs { --x: 1321; }
-.win.film { --x: 2185; }
-.win:is(.settings, .files) { --x: 3049; }
-.win.plan { --x: 3913; }
-.win.settings { opacity: 0; }
+.display .pane { --u: calc(100cqi / 1920); }
+.row { position: absolute; inset: 0; will-change: transform; }
+.win { position: absolute; left: calc((var(--x) - var(--at)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(960 * var(--u)); }
 /* Beonux rings every window, and the one in use more brightly. Never thinner than the eye can follow at this size. */
 .win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(13 * var(--u)); pointer-events: none; }
 .win::before { box-shadow: 0 0 0 max(.5px, var(--u)) #6b6e94; }
 .win::after { box-shadow: 0 0 0 max(1.5px, 2 * var(--u)) #9ca2ff, 0 0 0 max(2px, 3 * var(--u)) #000; opacity: 0; }
 .win.songs::after { opacity: 1; }
 .win > img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: calc(12 * var(--u)); }
-.win.film > img { object-position: 50% 0; }
-/* The film lies on its own still, and shows once it plays. */
-.playing { position: absolute; left: 0; top: 10.21%; width: 100%; height: 79.6%; object-fit: cover; opacity: 0; }
-.moving .playing { opacity: 1; }
+.win:is(.film, .plan) > img { object-position: 50% 0; }
 .look-light { display: block; }
 .look-dark { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .look-light { display: none; } :root:not([data-theme="light"]) .look-dark { display: block; } }
@@ -70,15 +60,20 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 .motion-toggle .when-paused, .motion-toggle[aria-pressed="true"] .when-moving { display: none; }
 .motion-toggle[aria-pressed="true"] .when-paused { display: inline; }
 .machines .motion-toggle { position: absolute; right: 0; bottom: 0; z-index: 1; }
-@container (max-height: 7rem) { .machines .motion-toggle { right: -48px; } }
-/* On a phone the button stands below the computers, clear of the display. */
-@media (max-width: 50rem) and (min-height: 30.001rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+/* Beside a small display there is more room than under it. */
+@container (max-height: 23rem) { .machines .motion-toggle { right: -52px; } }
+/* On a phone or a small tablet the button stands below the computers, clear of the display. */
+@media (max-width: 62rem) and (min-height: 30.001rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+@media (max-height: 30rem) and (min-width: 35rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+/* On the shortest phones the button would reach the words below. */
+@media (max-width: 30rem) and (max-height: 41rem) { .opening { margin-bottom: 44px; } }
 
 .edition-frame .machines .press { position: absolute; right: 56px; bottom: 0; height: 44px; display: flex; align-items: center; gap: .4rem; margin: 0; }
 .press .back { opacity: 0; }
 .press span { grid-area: 1 / 1; }
 .press kbd { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: .5rem; font: 550 1rem/1 var(--font-sans); color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--line); }
 @media (max-width: 62rem) { .edition-frame .machines .press { display: none; } }
+@container (max-height: 23rem) { .edition-frame .machines .press { right: 0; } }
 @container (max-height: 18rem) { .edition-frame .machines .press { display: none; } }
 
 .statement { width: var(--edition-width); margin-inline: auto; padding-block: clamp(5.388rem, 20svh, 14.105rem); }
@@ -138,7 +133,7 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
 
 @media (max-width: 50rem) {
   .home-story .prologue { min-height: 0; }
-  .machines { width: min(94cqw, 216.5cqh); }
+  .machines { width: min(94cqw, 252.3cqh); }
   .reel-card { height: min(34rem, 100svh - 5rem); }
   .card-row > img { width: 583%; left: -128%; }
   .card-find > img { height: 84%; transform: none; translate: 0 26%; }
@@ -148,33 +143,12 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
 @media (max-height: 30rem) and (min-width: 35rem) {
   .opening { height: auto; grid-template: auto / 1fr 1fr; align-items: center; }
   .room { height: var(--free); align-self: start; }
-  .machines { width: min(94cqw, 216.5cqh); }
+  .machines { width: min(94cqw, 252.3cqh); }
   main .edition-frame.home-story .prologue h1 { font-size: 1.75rem; }
   main .edition-frame.home-story .prologue .lead { font-size: 1rem; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* The audio player is in use on the laptop. Option, Command and right arrow go to the film, which the edge cuts: the row moves
-     420 points, on both screens at once, until the film stands whole on the display. System Settings opens beside it, and
-     the files make room. The same with left arrow, twice, go back to the audio player, and the row comes back with it. */
-  .moving .row { animation: cross 15s cubic-bezier(.45,0,.1,1) infinite; }
-  @keyframes cross { 0%, 17%, 82%, 100% { transform: translateX(calc(var(--start) * var(--u))); } 25%, 74% { transform: translateX(calc(var(--landed) * var(--u))); } }
-  .moving .later { animation: make-room 15s cubic-bezier(.45,0,.1,1) infinite; }
-  @keyframes make-room { 0%, 42%, 82%, 100% { transform: none; } 47%, 74% { transform: translateX(calc(864 * var(--u))); } }
-  .moving .settings { animation: open 15s cubic-bezier(.2,.8,.2,1) infinite; }
-  @keyframes open { 0%, 43%, 79%, 100% { opacity: 0; transform: scale(.9); } 48%, 75% { opacity: 1; transform: none; } }
-  .moving .songs::after { animation: in-use 15s step-end infinite; }
-  @keyframes in-use { 0%, 74% { opacity: 1; } 17% { opacity: 0; } }
-  .moving .film::after { animation: film-in-use 15s step-end infinite; }
-  @keyframes film-in-use { 0%, 43%, 74% { opacity: 0; } 17%, 69% { opacity: 1; } }
-  .moving .settings::after { animation: settings-in-use 15s step-end infinite; }
-  @keyframes settings-in-use { 0%, 69% { opacity: 0; } 43% { opacity: 1; } }
-  .moving .press kbd { animation: press 15s ease-out infinite; }
-  @keyframes press { 0%, 15%, 19%, 67%, 71%, 72%, 76%, 100% { transform: none; box-shadow: 0 3px 0 var(--line); color: var(--ink); } 16%, 18%, 68%, 70%, 73%, 75% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } }
-  .moving .press span { animation: turn 15s step-end infinite; }
-  @keyframes turn { 0%, 90% { opacity: 1; } 58% { opacity: 0; } }
-  .moving .press .back { animation-name: turn-back; }
-  @keyframes turn-back { 0%, 90% { opacity: 0; } 58% { opacity: 1; } }
-  .paused :is(.row, .later, .win, .press kbd, .press span), .paused .win::after { animation-play-state: paused; }
+  .paused :is(.row, .win, .press kbd, .press span), .paused .win::after { animation-play-state: paused; }
   .machine.laptop { animation: step-in 1100ms cubic-bezier(.2,.8,.2,1) both; }
   @keyframes step-in { from { opacity: 0; transform: translateX(-9cqi); } }
   /* The display arrives from its own side at the same pace. It is never fully clear, so it still counts as the first picture. */
