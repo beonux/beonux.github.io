@@ -145,6 +145,12 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         """Discard the access log."""
 
 
+class LocalServer(http.server.ThreadingHTTPServer):
+    """A server where many connections can wait: a busy computer answers late, and five places are too few."""
+
+    request_queue_size = 128
+
+
 @contextlib.contextmanager
 def serve(directory: Path):
     """Serve a directory on an ephemeral localhost port and yield its origin."""
@@ -153,7 +159,7 @@ def serve(directory: Path):
         """Bind the handler to the requested directory."""
         return QuietHandler(*args, directory=str(directory), **kwargs)
 
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = LocalServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         yield f"http://127.0.0.1:{server.server_address[1]}"

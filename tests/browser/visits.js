@@ -232,7 +232,8 @@ window.visits = (() => {
     const parts = one('input[value=part]', box);
     parts.click();
     look('wallpaper');
-    must(links().length && links().every(link => link.pathname.endsWith('/made-of/')), 'the parts are not alone');
+    must(links().length > 1 && links().every(link => link.pathname.startsWith('/made-of/')), 'the parts are not alone');
+    must(links()[0].pathname === '/made-of/wallpapers/', 'the wallpapers do not open their page');
     one('.launcher-clear', box).click();
     must(!field.value && document.activeElement === field, 'the field does not empty');
     one('input[value=""]', box).click();
