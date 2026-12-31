@@ -91,7 +91,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA’s own driver is not included yet.</td></tr>
 <tr><th scope="row">Memory</th><td>8 GB advised. We test with 4 GB, in a virtual machine.</td></tr>
 <tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Add the Beonux key in the same menu.</td></tr>
-<tr><th scope="row">USB stick</th><td>8 GB or more</td></tr>
+<tr><th scope="row">USB stick</th><td>16 GB or more</td></tr>
 <tr><th scope="row">Disk, to install</th><td>At least 30 GB, on a drive you can erase</td></tr>
 <tr><th scope="row"><a href="/intel-mac/">Intel Mac</a></th><td>Should run on most models from late 2013 to 2020. We haven’t tried one yet.</td></tr>
 <tr><th scope="row">Apple silicon Mac</th><td>No version today: Apple chips are a different kind of processor</td></tr>
@@ -152,9 +152,9 @@ The download is the whole system in one file. A USB writing tool puts it on a st
 
 <p class="tagline">Nothing is installed. Look around.</p>
 
-Choose the stick in your computer’s startup menu. Close the installer window and the desktop is yours. Open an app, play a song, dim the screen.
+Choose the stick in your computer’s startup menu. Sign in with the password `beonux`, then choose a new one. Open an app, play a song, dim the screen.
 
-Files you save here may disappear when you shut down. Don’t open your computer’s own drives. Beonux includes a hardware check for sound, Wi-Fi, brightness and sleep. Write down anything it misses.
+What you save on the stick is not encrypted, so keep private files off it. Don’t open your computer’s own drives. Beonux includes a hardware check for sound, Wi-Fi, brightness and sleep. Write down anything it misses.
 
 </div>
 

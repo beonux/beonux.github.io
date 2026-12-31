@@ -69,8 +69,8 @@ app_symbol: "true"
 <p>Une nouvelle version se place à côté de la vôtre. La vôtre ne change pas.</p>
 </section>
 <section>
-<h2>Trois démarrages pour convaincre.</h2>
-<p>Si la nouvelle version échoue trois fois, Beonux démarre la précédente.</p>
+<h2>Un démarrage pour convaincre.</h2>
+<p>Si la nouvelle version démarre mal, Beonux lance la précédente.</p>
 </section>
 <section>
 <h2>Signé deux fois.</h2>

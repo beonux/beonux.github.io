@@ -188,7 +188,7 @@ Cinq photographes ont offert à tous les photos de ce site. La licence, [CC0](ht
 <tr><th scope="row"><a href="https://unsplash.com/@jplenio">Johannes Plenio</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Johannes_Plenio_2017-05-24_%28Unsplash_qkfxBc2NQ18%29.jpg">Photo sans titre</a></td><td>Fond d’écran : Ponton</td></tr>
 <tr><th scope="row"><a href="https://unsplash.com/@hannes_wolf">Hannes Wolf</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Peacocking_%28Unsplash%29.jpg" lang="en">Peacocking</a></td><td>Fond d’écran : Paon</td></tr>
 <tr><th scope="row"><a href="https://unsplash.com/@brisch27">Brigitta Schneiter</a></th><td><a href="https://commons.wikimedia.org/wiki/File:Morning_mood_1_%28Unsplash%29.jpg" lang="en">Morning mood</a></td><td>Fond d’écran : Sommet</td></tr>
-<tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/" lang="en">Blue umbrella parachute</a></td><td>Fond d’écran : Ballon</td></tr>
+<tr><th scope="row">StockSnap</th><td><a href="https://pixabay.com/photos/blue-umbrella-parachute-2602906/" lang="en">Blue umbrella parachute</a></td><td>Fond d’écran : Montgolfière</td></tr>
 </tbody>
 </table>
 

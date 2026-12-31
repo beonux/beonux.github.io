@@ -69,8 +69,8 @@ app_symbol: "true"
 <p>A new version goes beside the one you use. Yours stays as it is.</p>
 </section>
 <section>
-<h2>Three starts to prove itself.</h2>
-<p>If the new version fails three times, Beonux starts the one before.</p>
+<h2>One start to prove itself.</h2>
+<p>If the new version does not start well, Beonux starts the one before.</p>
 </section>
 <section>
 <h2>Signed twice.</h2>

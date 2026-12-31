@@ -91,7 +91,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Le pilote de NVIDIA n’est pas encore inclus.</td></tr>
 <tr><th scope="row">Mémoire</th><td>8 Go conseillés. Nous testons avec 4 Go, dans une machine virtuelle.</td></tr>
 <tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Ajoutez la clé de Beonux dans le même menu.</td></tr>
-<tr><th scope="row">Clé USB</th><td>8 Go ou plus</td></tr>
+<tr><th scope="row">Clé USB</th><td>16 Go ou plus</td></tr>
 <tr><th scope="row">Disque, pour installer</th><td>Au moins 30 Go, sur un disque que vous pouvez effacer</td></tr>
 <tr><th scope="row"><a href="/fr/intel-mac/">Mac Intel</a></th><td>Devrait marcher sur la plupart des modèles de fin 2013 à 2020. Nous n’en avons encore essayé aucun.</td></tr>
 <tr><th scope="row">Mac à puce Apple</th><td>Pas de version aujourd’hui : les puces Apple sont un autre type de processeur</td></tr>
@@ -152,9 +152,9 @@ Le téléchargement est le système entier, dans un seul fichier. Un outil le co
 
 <p class="tagline">Rien n’est installé. Explorez.</p>
 
-Choisissez la clé dans le menu de démarrage. Fermez la fenêtre d’installation : le bureau est à vous. Ouvrez une app, lancez un morceau, baissez la lumière.
+Choisissez la clé dans le menu de démarrage. Entrez le mot de passe `beonux`, puis choisissez-en un nouveau. Ouvrez une app, lancez un morceau, baissez la lumière.
 
-Les fichiers enregistrés ici peuvent disparaître à l’arrêt. N’ouvrez pas les disques de votre ordinateur. Beonux contient un contrôle du son, du Wi-Fi, de la luminosité et de la veille. Notez ce qui manque.
+Ce que vous enregistrez sur la clé n’est pas chiffré : n’y laissez rien de privé. N’ouvrez pas les disques de votre ordinateur. Beonux contient un contrôle du son, du Wi-Fi, de la luminosité et de la veille. Notez ce qui manque.
 
 </div>
 

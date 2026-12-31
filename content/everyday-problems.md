@@ -126,7 +126,7 @@ You start an update yourself, try it once, then keep it or go back. You do that 
 
 ### Constant alerts
 
-Do Not Disturb keeps all but urgent alerts off your screen, and they wait in a history. You still need to quiet chatty apps one by one.
+Do not disturb keeps all but urgent alerts off your screen, and they wait in a history. You still need to quiet chatty apps one by one.
 
 ### Settings you can’t find
 
