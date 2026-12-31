@@ -94,7 +94,11 @@
     }
   }
   look('');
-  document.querySelectorAll('details:not([open])').forEach(part => { part.open = true; });
+  // A menu moves into view once the browser reports that it is open. A busy computer reports late, so wait for that.
+  const closed = [...document.querySelectorAll('details:not([open])')];
+  const reports = closed.map(part => new Promise(done => part.addEventListener('toggle', done, {once: true})));
+  closed.forEach(part => { part.open = true; });
+  await Promise.all(reports);
   await settle();
   look(' (opened)');
   for (const opener of document.querySelectorAll('button[aria-expanded=false], button[aria-haspopup]')) {
