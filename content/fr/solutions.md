@@ -94,11 +94,11 @@ Rien ne presse. [Démarrez Beonux depuis une clé USB](/fr/live-usb/) et travail
 
 <p class="tagline">Vous en connaissez déjà l’essentiel.</p>
 
-⌘ ou Windows + Espace, un nom, et l’appli s’ouvre. Le dock est en bas.
+⌘ ou Windows + Espace, un nom, et l’app s’ouvre. Le dock est en bas.
 
 Une chose va changer. Vos fenêtres se suivent en rangée, et aucune ne rétrécit quand vous en ouvrez une autre. [Essayez dans la visite](/fr/tour/#windows).
 
-Beonux arrive sans navigateur web, et sa fenêtre d’accueil propose d’installer Chrome. Pour les autres applis, ouvrez Bazaar, la boutique, et cherchez un nom. Elle les trouve sur [Flathub](https://flathub.org/), un grand catalogue d’applis Linux.
+Beonux arrive sans navigateur web, et sa fenêtre d’accueil propose d’installer Chrome. Pour les autres apps, ouvrez Bazaar, la boutique, et cherchez un nom. Elle les trouve sur [Flathub](https://flathub.org/), un grand catalogue d’apps Linux.
 
 </div>
 </section>
@@ -111,7 +111,7 @@ Beonux arrive sans navigateur web, et sa fenêtre d’accueil propose d’instal
 
 <h3>Vos fenêtres gardent leur largeur.</h3>
 
-Ouvrez une troisième appli : la rangée s’allonge sur le côté. Votre texte et vos notes restent aussi larges qu’avant. [Comprendre les fenêtres défilantes](/fr/scrolling-windows/).
+Ouvrez une troisième app : la rangée s’allonge sur le côté. Votre texte et vos notes restent aussi larges qu’avant. [Comprendre les fenêtres défilantes](/fr/scrolling-windows/).
 
 <h3>Vous pouvez revenir en arrière.</h3>
 
@@ -192,7 +192,7 @@ Sur ces systèmes, Steam lance de nombreux jeux Windows grâce à Proton. L’an
 <tbody>
 <tr><th scope="row"><a href="/fr/release/">Beonux</a></th><td>Choisissez Beonux si vous vivez entouré de fenêtres et gardez un second ordinateur. C’est une première version, sans durée de suivi pour l’instant.</td></tr>
 <tr><th scope="row"><a href="https://www.microsoft.com/en-us/windows/">Windows 11</a></th><td>Gardez Windows si un logiciel métier, un complément Excel ou un jeu en ligne l’exige. Testez votre fichier ou une partie avec vos amis avant de changer.</td></tr>
-<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>Si vos projets dépendent d’applis Mac, essayez-en une copie dans une appli Linux. Beonux devrait fonctionner sur les Mac Intel, mais nous n’en avons pas encore essayé. Il n’y a pas de version aujourd’hui pour les Mac à puce Apple. <a href="/fr/intel-mac/">Vérifier un Mac Intel</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.apple.com/os/macos/">macOS</a></th><td>Si vos projets dépendent d’apps Mac, essayez-en une copie dans une app Linux. Beonux devrait fonctionner sur les Mac Intel, mais nous n’en avons pas encore essayé. Il n’y a pas de version aujourd’hui pour les Mac à puce Apple. <a href="/fr/intel-mac/">Vérifier un Mac Intel</a>.</td></tr>
 <tr><th scope="row"><a href="https://chromeos.google/products/chromeos-flex/">ChromeOS Flex</a></th><td>Pensez à Flex si vous travaillez surtout dans le navigateur. Cherchez votre modèle de Mac ou de PC dans la liste des modèles certifiés par Google.</td></tr>
 </tbody>
 </table>
@@ -249,9 +249,9 @@ Microsoft a arrêté le suivi de Windows 10 le 14 octobre 2025. Les PC personnel
 <h2>AppImages</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Une appli. Un fichier. C’est tout.</p>
+<p class="tagline">Une app. Un fichier. C’est tout.</p>
 
-Une AppImage contient une appli entière dans un seul fichier. Rangez-la dans `~/Applications`. Pour supprimer l’appli, supprimez le fichier.
+Une AppImage contient une app entière dans un seul fichier. Rangez-la dans `~/Applications`. Pour supprimer l’app, supprimez le fichier.
 
 N’ouvrez que des fichiers de confiance : une AppImage a tous les droits de votre compte. Voici comment lancer celle qui s’appelle Editor.AppImage.
 
@@ -268,7 +268,7 @@ flowchart TB
     accTitle: Lancer une AppImage
     person["<b>Vérifier la provenance</b><br/>Un fichier de confiance"]:::security
     key["<b>Autoriser l’exécution</b><br/>Avec chmod u+x"]:::control
-    window["<b>Ouvrir l’appli</b><br/>Elle a tous vos droits"]:::ingress
+    window["<b>Ouvrir l’app</b><br/>Elle a tous vos droits"]:::ingress
     person --> key --> window
     classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
     classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
@@ -277,9 +277,9 @@ flowchart TB
 
 Figure 1. Lancer une AppImage - vérifiez d’où vient le fichier avant d’autoriser son exécution.
 
-**Légende :** vert : un contrôle; ambre : un droit que vous donnez; bleu : l’appli que vous ouvrez; trait plein : l’ordre.
+**Légende :** vert : un contrôle; ambre : un droit que vous donnez; bleu : l’app que vous ouvrez; trait plein : l’ordre.
 
-**Termes et unités :** AppImage : une appli entière dans un seul fichier. chmod u+x : la commande qui autorise votre compte à lancer un fichier.
+**Termes et unités :** AppImage : une app entière dans un seul fichier. chmod u+x : la commande qui autorise votre compte à lancer un fichier.
 
 </section>
 

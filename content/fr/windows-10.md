@@ -74,7 +74,7 @@ chapter_cta: "Comparer les quatre choix"
 <thead><tr><th scope="col">Choix</th><th scope="col">Il vous convient si</th></tr></thead>
 <tbody>
 <tr><th scope="row">Rester un peu</th><td>Il vous faut du temps. Le <a href="https://www.microsoft.com/en-us/windows/extended-security-updates">programme prolongé</a> de Microsoft offre des correctifs aux PC personnels jusqu’au 12 octobre 2027.</td></tr>
-<tr><th scope="row">Windows 11</th><td>Vous dépendez d’applis ou de jeux Windows. Vérifiez votre PC avec <a href="https://support.microsoft.com/fr-fr/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844">Contrôle d’intégrité du PC</a>.</td></tr>
+<tr><th scope="row">Windows 11</th><td>Vous dépendez d’apps ou de jeux Windows. Vérifiez votre PC avec <a href="https://support.microsoft.com/fr-fr/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844">Contrôle d’intégrité du PC</a>.</td></tr>
 <tr><th scope="row">Mint ou Zorin</th><td>C’est votre seul ordinateur, et Windows 11 n’y tourne pas.</td></tr>
 <tr><th scope="row">Beonux</th><td>Vous avez un second ordinateur et beaucoup de fenêtres ouvertes.</td></tr>
 </tbody>
@@ -89,7 +89,7 @@ chapter_cta: "Comparer les quatre choix"
 
 <p class="tagline">Trois choses à vérifier dès aujourd’hui.</p>
 
-1. **Vos applis.** Notez les cinq que vous utilisez le plus. Cherchez une version Linux de chacune, ou une version qui marche dans un navigateur.
+1. **Vos apps.** Notez les cinq que vous utilisez le plus. Cherchez une version Linux de chacune, ou une version qui marche dans un navigateur.
 2. **Vos fichiers.** LibreOffice est gratuit et tourne sous Windows. Ouvrez-y dès maintenant des copies de vos documents.
 3. **Vos jeux.** Certains jeux en ligne refusent Linux, et Steam ne marche pas sur Beonux. [Voir comment vérifier les vôtres](/fr/solutions/#games).
 

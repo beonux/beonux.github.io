@@ -130,11 +130,11 @@ Cette page parle du site. Le bureau va aussi en ligne.
 - **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
 - **Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages. Le titre, l’artiste, l’album et la durée du morceau peuvent alors partir vers six services. Ce sont Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou et YouTube Music. Vous pouvez désactiver chacun d’eux.
-- **Applis :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque appli a ses propres connexions.
+- **Apps :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque app a ses propres connexions.
 
-Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des applis, leurs images venaient du site imgproxy.flathub.org.
+Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des apps, leurs images venaient du site imgproxy.flathub.org.
 
-Ces essais ne montrent pas tout. Nous n’avons pas installé d’appli, et des images peuvent venir d’ailleurs. Cette liste n’est peut-être pas encore complète.
+Ces essais ne montrent pas tout. Nous n’avons pas installé d’app, et des images peuvent venir d’ailleurs. Cette liste n’est peut-être pas encore complète.
 
 </div>
 </section>

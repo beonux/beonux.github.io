@@ -125,7 +125,7 @@ needs = "a start from USB on named Macs from this table, with the tested ones ma
 id = "app-store"
 page = "solutions"
 en = "For other apps, open Bazaar, the app store, and search"
-fr = "Pour les autres applis, ouvrez Bazaar, la boutique, et cherchez"
+fr = "Pour les autres apps, ouvrez Bazaar, la boutique, et cherchez"
 needs = "LibreOffice and Firefox installed from Bazaar without a command"
 
 [[statement]]

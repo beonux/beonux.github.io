@@ -49,7 +49,7 @@ slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Visite du bureau Beonux | Ouvrir et ranger vos fenêtres"
-description: "Faites le tour du bureau Beonux dans votre navigateur. Ouvrez une appli en quelques lettres et glissez entre des fenêtres qui gardent leur largeur."
+description: "Faites le tour du bureau Beonux dans votre navigateur. Ouvrez une app en quelques lettres et glissez entre des fenêtres qui gardent leur largeur."
 layout: "tour"
 nav_solutions: ""
 eyebrow: "Visite du bureau"
@@ -61,25 +61,25 @@ en_path: "/tour/"
 fr_path: "/fr/tour/"
 ---
 
-<section class="tour-chapter" id="first"><h2>Votre bureau</h2><p class="tagline">Votre travail au centre. Le reste s’efface.</p><p>Vos applis préférées attendent dans le dock. L’heure et les réglages tiennent dans une fine barre, en haut. Entre les deux, tout est à vous.</p><figure class="capture "><a href="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-3456-0.0.1.webp" aria-label="Le bureau sombre de Beonux, avec une barre en haut et un dock en bas"><img src="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1500px)" width="3456" height="2160" alt="Le bureau sombre de Beonux, avec une barre en haut et un dock en bas" loading="lazy" decoding="async"></a><figcaption>Le bureau à l’ouverture. Sélectionnez-le pour voir chaque détail.</figcaption></figure></section>
+<section class="tour-chapter" id="first"><h2>Votre bureau</h2><p class="tagline">Votre travail au centre. Le reste s’efface.</p><p>Vos apps préférées attendent dans le dock. L’heure et les réglages tiennent dans une fine barre, en haut. Entre les deux, tout est à vous.</p><figure class="capture "><a href="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-3456-0.0.1.webp" aria-label="Le bureau sombre de Beonux, avec une barre en haut et un dock en bas"><img src="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/desktop-dark-fr-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1500px)" width="3456" height="2160" alt="Le bureau sombre de Beonux, avec une barre en haut et un dock en bas" loading="lazy" decoding="async"></a><figcaption>Le bureau à l’ouverture. Sélectionnez-le pour voir chaque détail.</figcaption></figure></section>
 
-<section class="tour-chapter" id="launcher"><h2>Retrouver</h2><p class="tagline">Quelques lettres. Le voilà.</p><p>⌘ + Espace, le début du nom d’une appli, puis Entrée. Inutile de retenir où elle se range.</p><p>Vous cherchez un réglage ? Commencez par un point d’interrogation.</p><figure class="capture "><a href="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-3456-0.0.1.webp" aria-label="Le lanceur : quelques lettres tapées, et Paramètres système trouvé"><img src="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1500px)" width="3456" height="2160" alt="Le lanceur : quelques lettres tapées, et Paramètres système trouvé" loading="lazy" decoding="async"></a></figure>
+<section class="tour-chapter" id="launcher"><h2>Retrouver</h2><p class="tagline">Quelques lettres. Le voilà.</p><p>⌘ + Espace, le début du nom d’une app, puis Entrée. Inutile de retenir où elle se range.</p><p>Vous cherchez un réglage ? Commencez par un point d’interrogation.</p><figure class="capture "><a href="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-3456-0.0.1.webp" aria-label="Le lanceur : quelques lettres tapées, et Paramètres système trouvé"><img src="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-1600-0.0.1.webp" srcset="https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-1600-0.0.1.webp 1600w, https://cloudcdn.pro/beonux/v1/images/system/launcher-fr-3456-0.0.1.webp 3456w" sizes="(max-width: 900px) 94vw, min(90vw, 1500px)" width="3456" height="2160" alt="Le lanceur : quelques lettres tapées, et Paramètres système trouvé" loading="lazy" decoding="async"></a></figure>
 
 ```mermaid
 flowchart TB
-    accTitle: Ouvrir une appli
+    accTitle: Ouvrir une app
     keyboard["<b>⌘ + Espace</b><br/>La touche Windows sur un PC"]:::ingress
     search["<b>Taper quelques lettres</b><br/>Ou ? pour un réglage"]:::control
-    enter["<b>Valider avec Entrée</b><br/>L’appli s’ouvre"]:::security
+    enter["<b>Valider avec Entrée</b><br/>L’app s’ouvre"]:::security
     keyboard --> search --> enter
     classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
     classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
     classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
 ```
 
-Figure 1. Ouvrir une appli - trois gestes au clavier mènent de n’importe quelle fenêtre à l’appli voulue.
+Figure 1. Ouvrir une app - trois gestes au clavier mènent de n’importe quelle fenêtre à l’app voulue.
 
-**Légende :** bleu : le point de départ; ambre : ce que vous tapez; vert : l’appli est ouverte; trait plein : l’ordre.
+**Légende :** bleu : le point de départ; ambre : ce que vous tapez; vert : l’app est ouverte; trait plein : l’ordre.
 
 **Termes et unités :** ⌘ : Commande sur un clavier Apple, ou la touche Windows sur un PC.
 
@@ -91,10 +91,10 @@ Figure 1. Ouvrir une appli - trois gestes au clavier mènent de n’importe quel
 
 <section class="tour-chapter" id="daily"><h2>Copier et capturer</h2><p class="tagline">Une copie écrasée ? Reprenez-la.</p><p>⌥ ⌘ + V montre vos 100 dernières copies, images comprises.</p><p>Envie de montrer ce que vous voyez ? ⌘ + Maj + 4, puis tracez un cadre. L’image arrive dans Images, sous Screenshots.</p></section>
 
-<section class="tour-chapter" id="apps"><h2>Vos applis</h2><p class="tagline">Ajoutez ce qu’il vous faut. Le système ne change pas.</p><p>Déposez une AppImage dans votre dossier Applications : elle s’ouvre comme les autres. C’est un seul fichier, et rien d’autre ne bouge.</p><p>Vous écrivez du code ? Distrobox vous donne un espace à part pour vos outils.</p><p class="page-links"><a href="/fr/solutions/">Vérifier vos applis avant de changer</a></p></section>
+<section class="tour-chapter" id="apps"><h2>Vos apps</h2><p class="tagline">Ajoutez ce qu’il vous faut. Le système ne change pas.</p><p>Déposez une AppImage dans votre dossier Applications : elle s’ouvre comme les autres. C’est un seul fichier, et rien d’autre ne bouge.</p><p>Vous écrivez du code ? Distrobox vous donne un espace à part pour vos outils.</p><p class="page-links"><a href="/fr/solutions/">Vérifier vos apps avant de changer</a></p></section>
 
 <section class="tour-chapter" id="core"><h2>Mises à jour</h2><p class="tagline">Les mises à jour vous attendent.</p><p>La nouvelle version arrive à côté de la vôtre. Essayez-la quand vous voulez. Elle ne vous plaît pas ? Revenez en arrière.</p><p>Vos documents sont rangés ailleurs : ils ne bougent pas.</p><p class="page-links"><a href="/fr/platform/">Voir ce qui est protégé, et ce qui ne l’est pas</a></p></section>
 
-<section class="tour-chapter" id="keys"><h2>Raccourcis</h2><p class="tagline">Cinq raccourcis. Un par jour.</p><p>Sur un clavier PC, ⌘ est la touche Windows et ⌥ est Alt.</p><ul class="key-list"><li><span><kbd>⌘</kbd> <kbd>Espace</kbd></span> Ouvrir une appli</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>→</kbd></span> Aller à la fenêtre suivante</li><li><span><kbd>⌘</kbd> <kbd>Tab</kbd></span> Voir toutes les fenêtres</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>F</kbd></span> Changer la largeur d’une fenêtre</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>2</kbd></span> Aller au deuxième espace de travail</li></ul></section>
+<section class="tour-chapter" id="keys"><h2>Raccourcis</h2><p class="tagline">Cinq raccourcis. Un par jour.</p><p>Sur un clavier PC, ⌘ est la touche Windows et ⌥ est Alt.</p><ul class="key-list"><li><span><kbd>⌘</kbd> <kbd>Espace</kbd></span> Ouvrir une app</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>→</kbd></span> Aller à la fenêtre suivante</li><li><span><kbd>⌘</kbd> <kbd>Tab</kbd></span> Voir toutes les fenêtres</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>F</kbd></span> Changer la largeur d’une fenêtre</li><li><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>2</kbd></span> Aller au deuxième espace de travail</li></ul></section>
 
 <section class="tour-chapter" id="next"><h2>À vous</h2><p class="tagline">Essayez-le sur votre ordinateur.</p><p>Une image ne dit rien de votre pavé tactile ni de vos enceintes. Démarrez Beonux depuis une clé USB pour le savoir. Votre système, lui, ne bouge pas.</p><a class="btn btn-primary" href="/fr/live-usb/">Essayer gratuitement</a></section>

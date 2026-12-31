@@ -152,7 +152,7 @@ Le téléchargement est le système entier, dans un seul fichier. Un outil le co
 
 <p class="tagline">Rien n’est installé. Explorez.</p>
 
-Choisissez la clé dans le menu de démarrage. Fermez la fenêtre d’installation : le bureau est à vous. Ouvrez une appli, lancez un morceau, baissez la lumière.
+Choisissez la clé dans le menu de démarrage. Fermez la fenêtre d’installation : le bureau est à vous. Ouvrez une app, lancez un morceau, baissez la lumière.
 
 Les fichiers enregistrés ici peuvent disparaître à l’arrêt. N’ouvrez pas les disques de votre ordinateur. Beonux contient un contrôle du son, du Wi-Fi, de la luminosité et de la veille. Notez ce qui manque.
 
@@ -163,7 +163,7 @@ Les fichiers enregistrés ici peuvent disparaître à l’arrêt. N’ouvrez pas
 flowchart TB
     accTitle: La première session live
     power["<b>Démarrer sur la clé</b><br/>Dans le menu de démarrage"]:::ingress
-    desktop["<b>Essayer le bureau</b><br/>Une appli, un morceau"]:::control
+    desktop["<b>Essayer le bureau</b><br/>Une app, un morceau"]:::control
     note["<b>Noter ce qui manque</b><br/>Son, Wi-Fi, lumière et veille"]:::storage
     power --> desktop --> note
     classDef ingress fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#0F172A

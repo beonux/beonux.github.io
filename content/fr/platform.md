@@ -125,7 +125,7 @@ Figure 1. Une mise à jour à l’essai - la nouvelle version attend à côté d
 
 <p class="tagline">Essayez tout. Le système ne bouge pas.</p>
 
-Installez, supprimez, essayez. Une appli ordinaire ne peut pas réécrire les fichiers protégés du système. Vos outils changent, les fondations restent.
+Installez, supprimez, essayez. Une app ordinaire ne peut pas réécrire les fichiers protégés du système. Vos outils changent, les fondations restent.
 
 Elle peut toujours modifier les documents de votre compte. Gardez une copie de tout ce qui compte.
 
@@ -153,7 +153,7 @@ Cela protège le système, pas vos documents. Gardez-en une sauvegarde. Pour les
 
 Beonux existe en deux versions. La version standard, x86-64-v3, convient aux puces Intel Core à partir de 2013 et aux AMD Ryzen. L’autre, znver4, est faite pour AMD Zen 4 et Zen 5.
 
-Toutes deux utilisent le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos applis. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
+Toutes deux utilisent le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos apps. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
 
 </div>
 </section>

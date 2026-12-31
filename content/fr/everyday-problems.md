@@ -126,15 +126,15 @@ Vous lancez la mise à jour vous-même, vous l’essayez une fois, puis vous la 
 
 ### Des alertes sans arrêt
 
-« Ne pas déranger » écarte de l’écran les alertes non urgentes, et elles vous attendent dans un historique. Les applis bavardes se calment encore une par une.
+« Ne pas déranger » écarte de l’écran les alertes non urgentes, et elles vous attendent dans un historique. Les apps bavardes se calment encore une par une.
 
 ### Des réglages introuvables
 
-Une seule appli réunit les réglages, avec un champ de recherche. Elle existe en anglais et en français.
+Une seule app réunit les réglages, avec un champ de recherche. Elle existe en anglais et en français.
 
 ### Un ordinateur lent
 
-Vous choisissez les applis à ajouter. Nous n’avons pas encore mesuré l’autonomie d’un portable, donc nous ne promettons rien.
+Vous choisissez les apps à ajouter. Nous n’avons pas encore mesuré l’autonomie d’un portable, donc nous ne promettons rien.
 
 </div>
 </section>
@@ -147,11 +147,11 @@ Vous choisissez les applis à ajouter. Nous n’avons pas encore mesuré l’aut
 
 ### Des fichiers introuvables
 
-Le lanceur ouvre vos applis tout de suite. Il ne trouve vos fichiers qu’après votre accord dans Paramètres système, et cela doit devenir plus simple.
+Le lanceur ouvre vos apps tout de suite. Il ne trouve vos fichiers qu’après votre accord dans Paramètres système, et cela doit devenir plus simple.
 
 ### Le téléphone et les autres appareils
 
-Beonux n’a aucun lien avec votre téléphone. Steam n’y fonctionne pas, et on ne peut pas encore partager son écran en visio. [Vérifiez d’abord vos applis](/fr/solutions/).
+Beonux n’a aucun lien avec votre téléphone. Steam n’y fonctionne pas, et on ne peut pas encore partager son écran en visio. [Vérifiez d’abord vos apps](/fr/solutions/).
 
 </div>
 </section>

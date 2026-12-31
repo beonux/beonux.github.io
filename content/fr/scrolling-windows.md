@@ -131,7 +131,7 @@ Sur un clavier PC, ⌘ est la touche Windows et ⌥ est Alt.
 
 <p class="tagline">Essayez la rangée avant de décider.</p>
 
-Elle aide surtout si vous passez souvent d’une fenêtre à l’autre, comme un texte et ses sources. Avec une seule appli à la fois, vous verrez peu de différence.
+Elle aide surtout si vous passez souvent d’une fenêtre à l’autre, comme un texte et ses sources. Avec une seule app à la fois, vous verrez peu de différence.
 
 <p class="page-links"><a href="/fr/#windows">Déplacer les fenêtres vous-même</a> <a href="/fr/live-usb/">Essayer Beonux sur clé USB</a></p>
 

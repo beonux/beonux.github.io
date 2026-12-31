@@ -69,7 +69,7 @@ chapter_cta: "Sauvegarder d’abord vos fichiers"
 
 <p class="tagline">Gardez tout ce que vous avez créé.</p>
 
-Vos fichiers sont dans des dossiers ordinaires. Copiez-les sur un autre disque ou dans votre espace en ligne. Ouvrez-en un sur un autre ordinateur pour vérifier la copie. Il suffit d’avoir la bonne appli.
+Vos fichiers sont dans des dossiers ordinaires. Copiez-les sur un autre disque ou dans votre espace en ligne. Ouvrez-en un sur un autre ordinateur pour vérifier la copie. Il suffit d’avoir la bonne app.
 
 Faites-le avant chaque étape ci-dessous.
 
