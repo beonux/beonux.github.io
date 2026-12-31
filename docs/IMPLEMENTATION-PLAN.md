@@ -2,12 +2,12 @@
 
 **The website is well built and nobody can visit it: launch, proof from real machines and a business decision stand between it and 10, not more polish.**
 
-This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch on top of it, as they stood on 2026-12-30. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.7 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
+This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch on top of it, as they stood on 2026-12-31. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.7 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
 
 | Field | Value |
 | --- | --- |
 | Status | Draft, for the owner's review |
-| As of | 2026-12-30 |
+| As of | 2026-12-31 |
 | Baseline | `beonux/beonux.github.io` at `bbe4a8a` on `feat/v0.0.1`; no release |
 | Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
@@ -38,11 +38,13 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ## 1. Status
 
-### Status on 2026-12-30
+### Status on 2026-12-31
 
-The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub today, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-30, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
-Tonight every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop. They were taken by CI run 52811723880 of `beonux-core`, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. This work is on `night/2026-12-31`, unsigned. The final pictures come from the release image.
+In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures on the site now are trials from CI run 52824704711 of `beonux-core`. The final ones come from the image of this night and wait for the owner's yes. This work is on `night/2026-12-31`, unsigned.
+
+Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner has not seen the darker accent and grey yet.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -52,16 +54,17 @@ Tonight every drawn window left the site. The opening, "Your windows", the film,
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the Python scripts (3,084) and of the browser JavaScript (335). Shell scripts are not measured | `make coverage`, 2026-12-30 |
+| Script coverage | Tests run every counted line of the Python scripts (3,151) and of the browser JavaScript (337). Shell scripts are not measured | `make coverage`, 2026-12-31 |
 | Lighthouse, 36 pages, 108 runs | Performance 99 or 100 in every run, with 56 pictures still missing. Best practices is below 100 only on pages that wait for those pictures | GitHub run 52732957430 on `52624ba` |
 | Accessibility | 144 axe runs without a violation, light and dark | The same run |
+| Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it is switched on; its first run on GitHub is still to come | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
 | Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 92 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-30 |
+| Images | 94 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 92 files wait, 2026-12-30 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 94 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 52732957430 passed on `52624ba`, 2026-12-30 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
@@ -80,6 +83,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 
 ### Earlier Status
 
+- 2026-12-30: the whole release check passed again on GitHub, the drawn windows left the site, and the owner approved the new opening.
 - 2026-12-29: six decisions made, the diagrams went live, and the site build stopped at the missing pictures.
 - 2026-12-28: the site was finished, signed off and shown on a working preview, with every picture live. The homepage was then rewritten and got new pictures.
 - 2026-12-26, evening: the rewrite was finished and the images were live; the work was not yet committed.
@@ -125,7 +129,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 29 stat
 
 **What it does.** The site explains Beonux, a Linux desktop for Intel and AMD computers, in English and French. It has a homepage and guides for the desktop, compatibility, USB trials, Intel Macs, system design and release status. It works without JavaScript and sets no tracking script.
 
-**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 34 content files, 136 source images (21 MB), 269 unit tests, two Lean files and seven workflows.
+**Stack.** `ssg` builds Markdown and templates; Python scripts from the standard library finish the pages; Lighthouse, axe and Lean check them; Cloudflare Workers will serve them. The tree has 34 content files, 138 source images (21 MB), 271 unit tests, two Lean files and seven workflows.
 
 **Family.** The operating system lives in `beonux-core` and its sibling repositories. Section 12 lists them.
 
@@ -379,7 +383,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 92 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-30 | Verified | P0.1 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 94 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
@@ -1060,3 +1064,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-29 | Status refreshed: pictures, release check and preview are open again (P0.1, P0.2, P0.4) |
 | 1 | 2026-12-29, evening | Six open decisions made (D1, D5, D8, D9, D10, D11), D22 opened, diagrams live, figures measured again |
 | 1 | 2026-12-30 | Status refreshed after the green release check; Documentation scored again; review by section 19 begun |
+| 1 | 2026-12-31 | Status refreshed: contrast of 7 to 1 everywhere, launch files counted again. No score changed |
