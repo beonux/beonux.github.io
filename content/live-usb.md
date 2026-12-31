@@ -109,7 +109,7 @@ On Windows, open Settings, System, then About to read the name of your processor
 <h2>Printer, webcam, sound and Wi-Fi</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Your things, plugged in and tried.</p>
+<p class="tagline">Plug in your things and try them.</p>
 
 <table>
 <caption>What Beonux supports</caption>

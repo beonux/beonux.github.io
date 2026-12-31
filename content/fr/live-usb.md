@@ -109,7 +109,7 @@ Sous Windows, ouvrez Paramètres, Système, puis Informations système pour lire
 <h2>Imprimante, webcam, son et Wi-Fi</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Vos appareils, branchés et essayés.</p>
+<p class="tagline">Branchez vos appareils et essayez-les.</p>
 
 <table>
 <caption>Ce que Beonux prend en charge</caption>
