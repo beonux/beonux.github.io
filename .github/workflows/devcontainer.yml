@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   container:
-    name: make build check release inside the container
+    name: make check-files release inside the container
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -25,4 +25,4 @@ jobs:
           persist-credentials: false
       - run: docker build --tag dev .devcontainer
       - name: Build and check a copy of the repository
-        run: docker run --rm --volume "$PWD:/source:ro" dev bash -c 'cp -r /source ~/work && cd ~/work && make build check release'
+        run: docker run --rm --volume "$PWD:/source:ro" dev bash -c 'cp -r /source ~/work && cd ~/work && make check-files release'

@@ -20,4 +20,4 @@ The checks run on Ubuntu alone. The result is a folder of files that is the same
 
 ## In a container
 
-An editor that knows dev containers opens this repository with everything that `make build check release` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it. The tests that look at the pages in a browser are not part of it, because Ubuntu has no Chromium package outside of Snap. CI runs them.
+An editor that knows dev containers opens this repository with everything that `make check-files release` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it. The tests that look at the pages in a browser are not part of it, because Ubuntu has no Chromium package outside of Snap. CI runs them.

@@ -12,7 +12,9 @@ build: clean
 	@python3 scripts/parts_page.py public data/inventory.json
 	@python3 scripts/french_spaces.py public
 
-check: build
+# Every check that needs no browser, for the container and for a quick look.
+.PHONY: check-files
+check-files: build
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
@@ -37,6 +39,9 @@ check: build
 	@find public -name '*.html' -type f -print | while IFS= read -r page; do \
 		grep -q 'href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>' "$$page" || { echo "Missing author in $$page"; exit 1; }; \
 	done
+	@echo "[check] the files are right. make check looks at them in a browser as well."
+
+check: check-files
 	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 	@python3 scripts/check_touch.py public
 	@python3 scripts/check_fit.py public
