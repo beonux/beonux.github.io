@@ -30,11 +30,11 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 
 ## The handbook and the press room
 
-`docs.beonux.com` and `media.beonux.com` launch the same way, each from its own repository. Their hosting files were tried on this Mac on 29 December 2026. Neither name has a DNS record, so nobody can reach them yet. The owner does these steps before launch day:
+`docs.beonux.com` and `media.beonux.com` launch the same way, each from its own repository. Their hosting files were tried on this Mac on 29 December 2026. On 31 December 2026 `docs` had a DNS record and `media` had none. The temporary rule sends `docs.beonux.com` to the personal site, so every link to a manual leads there until the rule is off. The owner does these steps before launch day:
 
 1. In GitHub, in `beonux-wiki` and `beonux-press`, create the environments `preview` and `production`. Give each the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Limit `production` to `main`.
 2. In Cloudflare, let that token edit Workers scripts and the routes of beonux.com.
-3. After the first production deployment, add a proxied A record to 192.0.2.1 for `docs` and one for `media`. The Worker answers in its place. While the temporary rule is on, both names still go to the personal site.
+3. After the first production deployment, add a proxied A record to 192.0.2.1 for `media`, and check the one for `docs`. The Worker answers in its place. While the temporary rule is on, both names still go to the personal site.
 4. Check that `https://docs.beonux.com/no-such-page/` and `https://media.beonux.com/fr/no-such-page/` answer 404 in the right language.
 
 The README shows the picture of the old desktop until launch day. Change it to `home/share-0.0.1.jpg` once that file is live.
@@ -47,7 +47,7 @@ Both show the pictures and films that `data/launch-images.txt` names, which wait
 | --- | --- | --- | --- | --- |
 | 1 | Owner | Merge pull request 7 with a merge commit, which keeps the signed commits | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
 | 2 | GitHub | Test and deploy to production, in about 15 minutes | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Remove the route. The redirect still answers |
-| 3 | Owner | Turn off the temporary redirect rule. Do not delete it | `https://beonux.com/` shows the website | **Turn the rule on again** |
+| 3 | Owner | First check that Workers Routes also lists `docs.beonux.com/*`: without it, that address stops answering. Then turn off the temporary redirect rule. Do not delete it | `https://beonux.com/` shows the website, and `https://docs.beonux.com/` shows the handbook, not the personal site | **Turn the rule on again** |
 | 4 | Claude | Run the live check below | It reports no fault | Step 3's undo, then fix |
 | 5 | Owner | Open the homepage, French homepage, tour and Availability on a phone and a computer | They look like the preview | Step 3's undo |
 
