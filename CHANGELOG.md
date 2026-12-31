@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
 - Run the whole release check on night branches too, and allow short pages for apps and parts.
 - Lead from each app and part to the others, name every link in the footer, and shorten or complete the descriptions for search engines.
 - Run the tests on a Mac in CI too.

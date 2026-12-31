@@ -46,8 +46,8 @@
     --ink: #2A2320;
     --ink-soft: #4A403A;
     --ink-muted: #4A403A;
-    --accent: #3E429A;
-    --accent-fill: #3E429A;
+    --accent: #393D8F;
+    --accent-fill: #393D8F;
     --fill-edge: var(--accent-fill);
     --accent-ink: #FFFFFF;
     --accent-hover: var(--accent-fill);
@@ -65,8 +65,8 @@
     --surface: #16172A;
     --surface-soft: #1D1E33;
     --ink: #F1F0F8;
-    --ink-soft: #B4B4CE;
-    --ink-muted: #B4B4CE;
+    --ink-soft: #B6B6CF;
+    --ink-muted: #B6B6CF;
     --accent: #ACB2FF;
     --accent-fill: #ACB2FF;
     --fill-edge: var(--accent-fill);
@@ -86,8 +86,8 @@
     --surface: #16172A;
     --surface-soft: #1D1E33;
     --ink: #F1F0F8;
-    --ink-soft: #B4B4CE;
-    --ink-muted: #B4B4CE;
+    --ink-soft: #B6B6CF;
+    --ink-muted: #B6B6CF;
     --accent: #ACB2FF;
     --accent-fill: #ACB2FF;
     --fill-edge: var(--accent-fill);

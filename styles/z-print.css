@@ -27,7 +27,7 @@
   main h1 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 26.2pt !important; line-height: 1.12 !important; letter-spacing: -.02em !important; }
   main .prologue .name { margin: 0 0 4pt !important; font-size: 10pt !important; letter-spacing: 0 !important; }
   main .lead { max-width: 30em !important; margin: 0 !important; font-size: 12.7pt !important; line-height: 1.45 !important; color: #333 !important; }
-  main h2 { margin: 0 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: #3e429a !important; }
+  main h2 { margin: 0 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: #393d8f !important; }
   main .tagline, main .reel h2 { max-width: none !important; margin: 0 0 6.2pt !important; font-size: 16.2pt !important; line-height: 1.2 !important; letter-spacing: -.015em !important; color: #000 !important; }
   main :is(h3, h4) { margin: 10pt 0 2pt !important; font-size: 10pt !important; line-height: 1.4 !important; letter-spacing: 0 !important; }
   main :is(p, li):not(.lead, .tagline) { font-size: 10pt !important; font-weight: 400; line-height: 1.5 !important; letter-spacing: 0 !important; }
