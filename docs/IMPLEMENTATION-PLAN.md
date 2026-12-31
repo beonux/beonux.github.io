@@ -21,7 +21,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch
 | --- | --- | --- |
 | Website average | 7.7 / 10 | section 5, 15 categories, scored 2026-12-27 |
 | Pages reachable at beonux.com | 0 of 64 | `curl -q -sI`, 2026-12-26; `public/sitemap.xml`, 2026-12-31 |
-| Lowest Lighthouse performance score | 99 | 108 reports, GitHub run 52732957430 on `52624ba`, 2026-12-30 |
+| Lowest Lighthouse performance score | 99 | 204 reports, GitHub run 53010646556 on `aad819a`, 2026-12-31 |
 
 **Engineering Scorecard:**
 
@@ -40,7 +40,7 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ### Status on 2026-12-31
 
-The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-30, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. Since 2026-12-31 a quiet page waits behind that redirect (D25). The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-31, on all 68 pages, and now runs on every push to a night branch. The site is not live: beonux.com still redirects to another site, and the preview answers 404. Since 2026-12-31 a quiet page waits behind that redirect (D25). The launch waits for the signed image and has no date (D3, 2026-12-28).
 
 In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures come from CI run 52901243040 of `beonux-core` at `e4597cb`, which passed all its tests. They wait for the owner's yes. In the French one with three windows, Notepad shows two tabs too many. This work is on `night/2026-12-31`, unsigned.
 
@@ -55,6 +55,8 @@ During the day the site became a part of the system it describes:
 - **Fifteen pages more** describe the apps and parts we make.
 - **The opening is one row of ten windows** that glides through a laptop and a display and back. New windows open with a small pop. The owner chose the movement on 2026-12-31; `scripts/make_opening.py` holds its numbers, and beonux-core builds the same into the system. It goes online only when Beonux does this on two real screens. The system can do it since `beonux-makiniri` `cb5a60a`, tried on two simulated screens only.
 - **The fold wallpaper left the pages.** It is still inside the pictures of both computers, until they are taken again.
+- **The text stands still while a page loads.** The first release check of the new pages found 14 whose text jumped (run 53004051881). Each picture and the search now have their room from the start, and a test compares the sizes with the files.
+- **The pages have the darker indigo and the lighter grey of the desktop**, as beonux-core image `96bdd56` shows them.
 - **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
 - **216 packages instead of 374.** Our own script starts Lighthouse, so Lighthouse CI is gone.
 
@@ -71,10 +73,10 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | Open alerts | 0 Dependabot, 0 secret scanning, 5 code scanning: token permissions, branch protection, code review, maintained, best-practices badge | `gh api .../alerts?state=open` |
 | Open issues and PRs | 0 and 1 (#7, release) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.9 on 2026-12-23 | api.securityscorecards.dev |
-| Script coverage | Tests run every counted line of the Python scripts (3,151) and of the browser JavaScript (337). Shell scripts are not measured | `make coverage`, 2026-12-31 |
-| Lighthouse, 36 pages, 108 runs | Performance 99 or 100 in every run, with 56 pictures still missing. Best practices is below 100 only on pages that wait for those pictures | GitHub run 52732957430 on `52624ba` |
-| Accessibility | 144 axe runs without a violation, light and dark | The same run |
-| Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it is switched on; its first run on GitHub is still to come | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
+| Script coverage | Tests run every counted line of the Python scripts (4,661) and of the browser JavaScript (631). Shell scripts are not measured | `make coverage`, 2026-12-31 |
+| Lighthouse, 68 pages, 204 runs | Performance 99 in 19 runs and 100 in 185, with 124 pictures still missing. The slowest largest paint is 2.1 s | GitHub run 53010646556 on `aad819a` |
+| Accessibility | 272 axe runs without a violation, light and dark, with the rule for a contrast of 7 to 1 | The same run |
+| Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it passes on GitHub | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
 | Search titles and descriptions | 64 pages: titles up to 57 characters, descriptions up to 160 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
 | Images | 124 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
@@ -82,7 +84,7 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
 | P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 124 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
-| P0.2 Pass the whole release check on the final site | Partial | GitHub run 52732957430 passed on `52624ba`, 2026-12-30 (F3) | The same run with every picture live, once P0.1 is done |
+| P0.2 Pass the whole release check on the final site | Partial | GitHub run 53010646556 on `aad819a` passed, 2026-12-31 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
 | P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
@@ -441,7 +443,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
 | P0.1 Publish the images on cloudcdn.pro | Modified | Partial | Merge cloudcdn.pro pull request 316, wait for its deploy, then compare every file with its source | `make verify-images` prints `[cdn] 56 images: verify passed.` |
-| P0.2 Pass the whole release check on the final site | Modified | Partial | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs |
+| P0.2 Pass the whole release check on the final site | Modified | Partial | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 68 routes, 204 browser layouts, 272 accessibility runs and 204 Lighthouse runs |
 | P0.3 Commit and push the finished work | Added | Done | Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7 | `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass |
 | P0.4 Turn on the preview deployment | Modified | Partial | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
 | P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 64 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
@@ -506,7 +508,7 @@ make verify-images
 - **Files:** `scripts/verify-website.py`, `proofs/BeonuxSiteProofs/Website.lean`.
 - **Interface:** None.
 - **Test first:** Lean refuses the certificate of run 51997343222 under the old rule, accepts it under D17, and refuses it again when every 99 is lowered to 98.
-- **Done when:** Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs.
+- **Done when:** Exit 0, with `result.json` showing 68 routes, 204 browser layouts, 272 accessibility runs and 204 Lighthouse runs.
 - **Gate:** `Kernel-check the rendered release` step in `pages.yml`.
 - **Breaking:** None.
 - **Rollback:** Not needed: the check changes nothing.
