@@ -60,6 +60,13 @@ class TestFit(unittest.TestCase):
         self.assertNotIn("[fit] / at 1440 by 789", report)
         self.assertIn("/tour/ at 390 by 664: capture is 60 px too tall", report)
 
+    def test_a_picture_is_measured_once_it_stands_still(self):
+        """A slow computer changes the page some time after the window."""
+        slow = "<style>.machines {transition: height .3s linear}</style>" + box("machines", "calc(100vh - 60px)")
+        with mock.patch.object(check_fit, "WINDOWS", ((2560, 1300), (1366, 625))), mock.patch.object(check_fit, "PLACES", {}):
+            code, report = self.run_check({"": slow})
+        self.assertEqual((code, "0 faults" in report), (0, True), report)
+
     def test_an_opening_out_of_place_is_named(self):
         """A title that starts lower than on the other sites, and nothing else, is a fault. A scroll bar is not."""
 

@@ -43,10 +43,21 @@ PLACES = {
     (390, 664): (61, 20, 112, 339, 12, 449, 367),
 }
 NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
-PLACES_JS = """(async () => {
+# A slow computer changes the page some time after the window. So wait until the window has its size and nothing has moved
+# for three pictures. What still moves after five seconds is measured as it is.
+STILL_JS = """(async (wide, high) => {
   await document.fonts.ready;
   scrollTo(0, 0);
-  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const end = performance.now() + 5000;
+  for (let before = '', still = 0; still < 3 && performance.now() < end;) {
+    await new Promise(requestAnimationFrame);
+    const parts = document.querySelectorAll('.opening, .opening h1, .opening .btn, .machines, .tour-film, .capture, .reel-card');
+    const now = [...parts].map(part => Object.values(part.getBoundingClientRect().toJSON())).join();
+    still = now === before && innerWidth === wide && innerHeight === high ? still + 1 : 0;
+    before = now;
+  }
+})"""
+PLACES_JS = """(async () => {
   const box = name => document.querySelector(name)?.getBoundingClientRect();
   const title = document.querySelector('.opening h1'), computers = box('.opening .machines');
   if (!title || !computers) return null;
@@ -58,9 +69,6 @@ PLACES_JS = """(async () => {
 # The opening must end inside the window before anyone scrolls. The rest must fit under the header, which stays.
 # A card holds words too: on a phone on its side it may be taller, so that no word is cut.
 FIT_JS = """(async () => {
-  await document.fonts.ready;
-  scrollTo(0, 0);
-  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
   const head = document.querySelector('.site-header, .masthead')?.offsetHeight ?? 0, wrong = [];
   for (const opening of document.querySelectorAll('.machines')) {
     const over = Math.round(opening.getBoundingClientRect().bottom - innerHeight);
@@ -103,6 +111,7 @@ def measure(cdp: CDPClient, url: str) -> list[str]:
         if number == 0:
             cdp.call("Page.navigate", {"url": url})
             wait_until_loaded(cdp, url)
+        cdp.call("Runtime.evaluate", {"expression": f"{STILL_JS}({width}, {height})", "awaitPromise": True})
         answer = cdp.call("Runtime.evaluate", {"expression": FIT_JS, "awaitPromise": True, "returnByValue": True})
         if "exceptionDetails" in answer:
             raise RuntimeError(f"Fit check failed on {url}: {answer['exceptionDetails']['text']}")
