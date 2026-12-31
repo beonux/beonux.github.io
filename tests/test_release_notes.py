@@ -17,7 +17,7 @@ SPEC = importlib.util.spec_from_file_location("release_notes", SCRIPT)
 NOTES = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(NOTES)
 
-TOP = "# Changelog\n\n## [{}]\n\n### Highlights\n\n"
+TOP = "# Changelog\n\n## [{}] - 2026-12-31\n\n### Highlights\n\n"
 TWO = "* **Fast**: it is quick.\n* **Safe**: it is signed.\n\n### Changes\n\n- One.\n\n## [0.0.1] - before\n"
 SAID = "<!-- by GitHub -->\n## What's Changed\n* One by @a in https://a.example/1\n\n**Full Changelog**: https://a.example/c\n"
 
@@ -58,9 +58,9 @@ class NotesTests(unittest.TestCase):
         self.assertNotIn("- One.", text)
 
     def test_a_heading_without_its_day_stops_a_release(self) -> None:
-        """Both ways to say it are found. A trial may still say so."""
-        for words in ("Unreleased", "not released"):
-            text = TOP.format("0.0.2").replace("[0.0.2]", f"[0.0.2] - {words}") + TWO
+        """Only a day passes, whatever else the heading says. A trial needs none."""
+        for words in ("", " - Unreleased", " - not released", " - not yet released", " - to be released", " - 2026"):
+            text = TOP.format("0.0.2").replace(" - 2026-12-31", words) + TWO
             with self.assertRaisesRegex(SystemExit, "Give it its day"):
                 self.notes(text, SAID)
             self.assertIn("* **Fast**: it", self.notes(text))
@@ -68,13 +68,13 @@ class NotesTests(unittest.TestCase):
     def test_a_heading_with_its_day_passes(self) -> None:
         """Also one that says the word "released" beside the day."""
         for words in ("2026-12-31", "released 2026-12-31"):
-            text = TOP.format("0.0.2").replace("[0.0.2]", f"[0.0.2] - {words}") + TWO
+            text = TOP.format("0.0.2").replace("2026-12-31", words) + TWO
             self.assertIn("* **Fast**: it", self.notes(text, SAID))
 
     def test_a_trial_says_that_it_is_one(self) -> None:
         """It may take what has no version yet. A release may not."""
         self.assertIn("a trial of tool 0.0.2", self.notes(TOP.format("Unreleased") + TWO))
-        with self.assertRaisesRegex(SystemExit, "0.0.2 has 0 highlights"):
+        with self.assertRaisesRegex(SystemExit, "the heading of 0.0.2 has no day"):
             self.notes(TOP.format("Unreleased") + TWO, SAID)
 
     def test_one_highlight_or_five_stop_the_release(self) -> None:

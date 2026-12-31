@@ -21,6 +21,7 @@ Examples of behavior that contributes to a positive environment include:
 
 ## Enforcement
 
-Report abusive, harassing, or otherwise unacceptable behavior in private.
-[beonux.com/contact](https://beonux.com/contact/) has our addresses. Please write
-an email: the form on that page opens a report that everybody can read.
+Report abusive, harassing, or otherwise unacceptable behavior in private, by
+email to [contact@beonux.com](mailto:contact@beonux.com). Our other addresses are
+on [beonux.com/contact](https://beonux.com/contact/). Please do not use the form
+on that page: it opens a report that everybody can read.
