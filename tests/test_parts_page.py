@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -78,6 +79,31 @@ class TestPartsPage(unittest.TestCase):
         row = parts_page.fallback(part, words)
         self.assertNotIn("<script>", row)
         self.assertNotIn("<b>", row)
+
+    def test_a_list_with_a_fault_is_refused(self) -> None:
+        """A list of another format, or a part with a hole, stops the build instead of the reader."""
+        whole = json.loads((ROOT / "data/inventory.json").read_text(encoding="utf-8"))
+        first = whole["parts"][0]
+        for change, why in (
+            ({"format": 2}, "format 2"),
+            ({"parts": [first | {"licence": ""}]}, "incomplete"),
+            ({"parts": [first, first]}, "occurs twice"),
+            ({"parts": [first | {"source": "javascript:run()"}]}, "an address that is none"),
+        ):
+            path = self.public / "list.json"
+            path.write_text(json.dumps(whole | change), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, why):
+                parts_page.read_inventory(path)
+
+    def test_both_programs_run_from_the_command_line(self) -> None:
+        """The build starts them this way."""
+        listed = ROOT / "data/inventory.json"
+        said = subprocess.run(
+            [sys.executable, ROOT / "parts/parts_list.py", listed, "fr"], check=True, capture_output=True, text=True, encoding="utf-8"
+        )
+        self.assertIn("Lecteur audio", {part["name"] for part in json.loads(said.stdout)["parts"]})
+        subprocess.run([sys.executable, ROOT / "scripts/parts_page.py", self.public, listed], check=True, capture_output=True)
+        self.assertTrue((self.public / "parts/latest.json").is_file())
 
     def test_copied_files_are_what_their_repository_holds(self) -> None:
         """The search is made in beonux-inventory. A change here would be lost, or make the two differ."""
