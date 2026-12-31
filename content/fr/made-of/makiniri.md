@@ -74,7 +74,7 @@ app_symbol: "true"
 </section>
 <section>
 <h2>Vos mots de passe restent à vous.</h2>
-<p>Partagez votre écran : les autres ne voient pas la fenêtre des mots de passe. Vous, si.</p>
+<p>Quand une fenêtre demande votre mot de passe, les captures d’écran la laissent de côté.</p>
 </section>
 </div>
 

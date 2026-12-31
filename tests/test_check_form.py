@@ -49,6 +49,15 @@ class TestForm(unittest.TestCase):
         self.assertEqual([fault for _, fault in form.faults("a.md", "Text\n")], ["no title"])
         self.assertEqual(form.faults(".github/a.md", "### What\n"), [(1, "a heading of level 3 after one of level 1")])
 
+    def test_a_question_form_that_github_cannot_read_is_named(self):
+        """A colon and a space inside a bare value end the reading. Quotes and a block of text allow both."""
+        good = "body:\n  - type: input\n    label: 'a: b'\n    value: |\n      c: d: e\n\n      f: g: h\n    id: x\n"
+        self.assertEqual(form.faults(".github/ISSUE_TEMPLATE/a.yml", good), [])
+        self.assertEqual(
+            form.faults(".github/ISSUE_TEMPLATE/a.yml", good + "    description: Say where: here.\n"),
+            [(9, "a value with a colon and no quotes, which GitHub cannot read")],
+        )
+
     def test_the_form_of_each_page_is_told_and_a_fault_ends_it(self):
         """Git says which pages there are, and `--except` leaves some out."""
         with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder):

@@ -130,7 +130,7 @@ Vous lancez la mise à jour vous-même, vous l’essayez une fois, puis vous la 
 
 ### Des réglages introuvables
 
-Une seule appli réunit les réglages, avec un champ de recherche. Elle n’existe qu’en anglais pour l’instant.
+Une seule appli réunit les réglages, avec un champ de recherche. Elle existe en anglais et en français.
 
 ### Un ordinateur lent
 

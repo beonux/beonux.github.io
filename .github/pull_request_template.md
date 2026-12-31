@@ -5,5 +5,5 @@
 ## Verification
 
 - [ ] `make check` / `make test` passes locally
-- [ ] Changes target `feat/v<next-version>` (never `main` directly)
+- [ ] The branch is `feat/v<next-version>`, and nothing was committed on `main` itself
 - [ ] No unapproved dependencies added

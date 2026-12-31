@@ -6,7 +6,8 @@
 A page has one title, and no heading skips a level: a screen reader moves by
 them. A picture says what it shows. A block of code names its language. The
 rows of a table have as many cells as its head. Links are the work of
-check_links.py.
+check_links.py. A form for a report is one that GitHub can read: it shows
+none at all when a bare value holds a colon and a space.
 
     scripts/check_form.py                    every page that Git knows
     scripts/check_form.py --except FOLDER    leaves out a folder or a file
@@ -29,6 +30,7 @@ HEADING = re.compile(r"^(#{1,6})\s+\S")
 TITLE = re.compile(r"<h1\b", re.IGNORECASE)
 CODE = re.compile(r"(`+).*?\1")
 SILENT = re.compile(r"!\[\s*\]\(|<img\b(?=[^>]*\bsrc=)(?![^>]*\balt=[\"'][^\"']+[\"'])[^>]*>", re.IGNORECASE)
+VALUE = re.compile(r"^( *)(?:- )?[\w-]+: +(.*)$")
 RULE = re.compile(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
 
 Line = tuple[int, str]
@@ -84,8 +86,23 @@ def tables(prose: list[Line]) -> Iterator[Line]:
             yield number, f"{cells(line)} cells in a table of {wanted}"
 
 
+def unreadable(text: str) -> Iterator[Line]:
+    """Each bare value of a YAML file with a colon and a space in it. A block of text may hold both."""
+    block = -1
+    for number, line in enumerate(text.splitlines(), 1):
+        if block >= 0 and (not line.strip() or len(line) - len(line.lstrip()) > block):
+            continue
+        found = VALUE.match(line)
+        value = found[2] if found else ""
+        block = len(found[1]) if found and value[0:1] in ("|", ">") else -1
+        if block < 0 and value[0:1] not in ("'", '"') and ": " in value:
+            yield number, "a value with a colon and no quotes, which GitHub cannot read"
+
+
 def faults(name: str, text: str) -> list[Line]:
     """Everything that is wrong in one page, in its order. GitHub gives a template or the text of a release its title."""
+    if name.endswith(".yml"):
+        return list(unreadable(text))
     titled = name.startswith(".github/")
     prose, blocks = split(text)
     found = [(number, "a picture without words for it") for number, line in prose if SILENT.search(line)]
@@ -95,7 +112,9 @@ def faults(name: str, text: str) -> list[Line]:
 
 def pages(left_out: list[str]) -> list[str]:
     """Every page that Git knows, but for those that are left out."""
-    said = subprocess.run(["git", "ls-files", "-z", "--", "*.md", "*.MD"], capture_output=True, text=True, check=True)
+    said = subprocess.run(
+        ["git", "ls-files", "-z", "--", "*.md", "*.MD", "*ISSUE_TEMPLATE/*.yml"], capture_output=True, text=True, check=True
+    )
     names = [name for name in said.stdout.split("\0") if name]
     return [name for name in names if not any(name == out or name.startswith(f"{out}/") for out in left_out)]
 

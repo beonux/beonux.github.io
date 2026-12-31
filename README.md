@@ -71,7 +71,7 @@ cd beonux.github.io
 
 - Git and Make
 - Python 3.12 or newer, with its standard library only
-- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
+- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked --version 0.0.77`)
 - Google Chrome or Chromium, for the checks that open every page
 
 ---

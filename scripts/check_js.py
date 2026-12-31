@@ -164,9 +164,10 @@ class Reader:
         elif word == "{":
             self.block()
         else:
+            first = self.at
             self.expression({";", "}", ""})
-            if self.peek() == ";":
-                self.at += 1
+            if self.peek() == ";" or self.at == first:
+                self.take(";")
 
     def block(self) -> None:
         """Statements between braces."""

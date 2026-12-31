@@ -15,7 +15,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/apps/terminal/` | EN | 93.3 | 15w | 2 | 7w | 0.0% | y=290..368 | **PASS** | — |
 | `/apps/video-player/` | EN | 99.1 | 15w | 2 | 4w | 0.0% | y=395..473 | **PASS** | — |
 | `/contact/` | EN | 77.5 | 15w | 3 | 31w | 5.6% | y=290..446 | **PASS** | — |
-| `/everyday-problems/` | EN | 91.3 | 18w | 3 | 25w | 0.0% | y=290..456 | **PASS** | — |
+| `/everyday-problems/` | EN | 91.5 | 18w | 3 | 25w | 0.0% | y=290..456 | **PASS** | — |
 | `/fr/404/` | FR | 69.7 | 13w | 2 | 18w | 0.0% | y=266..396 | **PASS** | — |
 | `/fr/apps/audio-player/` | FR | 89.5 | 12w | 2 | 6w | 0.0% | y=395..473 | **PASS** | — |
 | `/fr/apps/beonux-ai/` | FR | 93.5 | 12w | 2 | 14w | 11.1% | y=290..394 | **PASS** | — |
@@ -27,7 +27,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/apps/terminal/` | FR | 89.3 | 13w | 2 | 7w | 0.0% | y=290..368 | **PASS** | — |
 | `/fr/apps/video-player/` | FR | 98.5 | 15w | 2 | 6w | 0.0% | y=395..473 | **PASS** | — |
 | `/fr/contact/` | FR | 80.3 | 16w | 3 | 28w | 0.0% | y=290..446 | **PASS** | — |
-| `/fr/everyday-problems/` | FR | 89.9 | 17w | 3 | 25w | 0.0% | y=290..456 | **PASS** | — |
+| `/fr/everyday-problems/` | FR | 90.0 | 17w | 3 | 25w | 0.0% | y=290..456 | **PASS** | — |
 | `/fr/go-back/` | FR | 81.7 | 18w | 4 | 26w | 0.0% | y=290..456 | **PASS** | — |
 | `/fr/` | FR | 97.0 | 18w | 4 | 4w | 4.4% | y=251..454 | **PASS** | — |
 | `/fr/intel-mac/` | FR | 83.0 | 19w | 4 | 31w | 0.0% | y=290..508 | **PASS** | — |
@@ -35,7 +35,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/made-of/dotfiles/` | FR | 95.2 | 16w | 2 | 14w | 0.0% | y=290..420 | **PASS** | — |
 | `/fr/made-of/fonts/` | FR | 95.2 | 18w | 2 | 18w | 11.1% | y=290..420 | **PASS** | — |
 | `/fr/made-of/` | FR | 89.9 | 16w | 3 | 20w | 12.5% | y=290..420 | **PASS** | — |
-| `/fr/made-of/makiniri/` | FR | 100.1 | 14w | 2 | 11w | 0.0% | y=290..394 | **PASS** | — |
+| `/fr/made-of/makiniri/` | FR | 98.1 | 15w | 2 | 11w | 0.0% | y=290..394 | **PASS** | — |
 | `/fr/made-of/shell/` | FR | 93.5 | 16w | 2 | 16w | 0.0% | y=395..499 | **PASS** | — |
 | `/fr/made-of/update-and-recovery/` | FR | 92.9 | 16w | 2 | 16w | 0.0% | y=290..394 | **PASS** | — |
 | `/fr/made-of/wallpapers/` | FR | 101.5 | 15w | 2 | 13w | 0.0% | y=395..499 | **PASS** | — |
@@ -57,7 +57,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/made-of/dotfiles/` | EN | 89.4 | 16w | 2 | 13w | 0.0% | y=290..394 | **PASS** | — |
 | `/made-of/fonts/` | EN | 81.3 | 15w | 2 | 15w | 0.0% | y=290..420 | **PASS** | — |
 | `/made-of/` | EN | 97.3 | 16w | 3 | 24w | 0.0% | y=290..420 | **PASS** | — |
-| `/made-of/makiniri/` | EN | 94.9 | 13w | 2 | 9w | 0.0% | y=290..394 | **PASS** | — |
+| `/made-of/makiniri/` | EN | 93.9 | 14w | 2 | 9w | 0.0% | y=290..394 | **PASS** | — |
 | `/made-of/shell/` | EN | 87.6 | 14w | 2 | 14w | 11.1% | y=395..499 | **PASS** | — |
 | `/made-of/update-and-recovery/` | EN | 88.5 | 15w | 2 | 15w | 0.0% | y=290..394 | **PASS** | — |
 | `/made-of/wallpapers/` | EN | 96.3 | 16w | 2 | 12w | 0.0% | y=395..499 | **PASS** | — |

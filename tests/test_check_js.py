@@ -95,7 +95,8 @@ class CheckJsTests(unittest.TestCase):
 
     def test_what_cannot_be_read_is_named_with_its_line(self):
         """So that a new kind of code never passes unmeasured."""
-        for source, line in (("a();\nclass A {}", 2), ("a();\n\nb(#);", 3), ("f(a", 1), ("switch (a) { case 1 }", 1)):
+        ends = (("f(a", 1), ("a();\n}", 2), ("{ a();\n", 2), ("switch (a) { case 1: b();", 1), ("switch (a) { case 1 }", 1))
+        for source, line in (("a();\nclass A {}", 2), ("a();\n\nb(#);", 3), *ends):
             with self.subTest(source=source):
                 found, faults = JS.report("a.js", source)
                 self.assertEqual(found, [])

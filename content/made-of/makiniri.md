@@ -74,7 +74,7 @@ app_symbol: "true"
 </section>
 <section>
 <h2>Keep passwords to yourself.</h2>
-<p>Share your screen, and others do not see the window with your passwords. You do.</p>
+<p>When a window asks for your password, pictures of the screen leave it out.</p>
 </section>
 </div>
 

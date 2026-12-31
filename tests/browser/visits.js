@@ -340,7 +340,8 @@ window.visits = (() => {
   }
 
   async function partsByAddress() {
-    await until(() => one('#parts details[open]'), 'the address does not open its part');
+    // Its lines come a moment after it opens.
+    await until(() => one('#parts details[open] dl'), 'the address does not open its part');
     must(one('#parts details[open] strong').textContent === 'Preview', 'another part is open');
     must(!one('#parts form').elements.kind.value, 'a kind that nobody knows is chosen');
     must(one('#parts details[open] dl').textContent.includes(`${one('#parts').dataset.needed}cups`), 'the page does not say what needs a part');

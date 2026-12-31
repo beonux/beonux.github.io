@@ -130,7 +130,7 @@ Do Not Disturb keeps all but urgent alerts off your screen, and they wait in a h
 
 ### Settings you can’t find
 
-One app holds the settings, and it has a search field. It’s only in English so far.
+One app holds the settings, and it has a search field. It speaks English and French.
 
 ### A slow computer
 

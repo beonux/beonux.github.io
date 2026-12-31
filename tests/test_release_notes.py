@@ -57,6 +57,14 @@ class NotesTests(unittest.TestCase):
         self.assertNotIn("<!--", text)
         self.assertNotIn("- One.", text)
 
+    def test_a_heading_without_its_day_stops_a_release(self) -> None:
+        """Both ways to say it are found. A trial may still say so."""
+        for words in ("Unreleased", "not released"):
+            text = TOP.format("0.0.2").replace("[0.0.2]", f"[0.0.2] - {words}") + TWO
+            with self.assertRaisesRegex(SystemExit, "Give it its day"):
+                self.notes(text, SAID)
+            self.assertIn("* **Fast**: it", self.notes(text))
+
     def test_a_trial_says_that_it_is_one(self) -> None:
         """It may take what has no version yet. A release may not."""
         self.assertIn("a trial of tool 0.0.2", self.notes(TOP.format("Unreleased") + TWO))

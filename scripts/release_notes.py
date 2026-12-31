@@ -20,6 +20,8 @@ from pathlib import Path
 def highlights(changelog: str, version: str, trial: bool) -> list[str]:
     """The highlights of this version. A trial also takes those that have no version yet."""
     wanted = [version] + ["Unreleased"] * trial
+    if not trial and re.search(rf"^## \[{re.escape(version)}\].*released", changelog, re.MULTILINE | re.IGNORECASE):
+        raise SystemExit(f"CHANGELOG.md: the heading of {version} still says that it is not released. Give it its day.")
     parts = dict(re.findall(r"^## \[([^]]+)\][^\n]*\n(.*?)(?=^## |\Z)", changelog, re.MULTILINE | re.DOTALL))
     section = next((parts[name] for name in wanted if "### Highlights\n" in parts.get(name, "")), "")
     found = re.findall(r"^\* \*\*[^*]+\*\*: .+$", section.partition("### Highlights\n")[2].partition("\n#")[0], re.MULTILINE)
