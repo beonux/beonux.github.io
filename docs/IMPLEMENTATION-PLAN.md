@@ -48,6 +48,18 @@ Every text now has a contrast of 7 to 1, light and dark, on the screen and on pa
 
 The Architecture page now says which parts of Beonux are written in Rust, and which are not.
 
+During the day the site became a part of the system it describes:
+
+- **Search is the launcher.** It looks and behaves like the one on the desktop. It finds pages, apps and every part of Beonux.
+- **What Beonux is made of** lists each part with its licence and source. The list comes from the image itself. A new repository, `beonux-inventory`, holds the search, and the desktop will use the same one.
+- **Fifteen pages more** describe the apps and parts we make.
+- **The opening is one row of windows** through a laptop and a display. The owner approved it, and it goes online only when Beonux does this on two real screens. The system can do it since `beonux-makiniri` `cb5a60a`, tried on two simulated screens only.
+- **The fold wallpaper left the pages.** It is still inside the pictures of both computers, until they are taken again.
+- **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
+- **216 packages instead of 374.** Our own script starts Lighthouse, so Lighthouse CI is gone.
+
+The handbook will live at docs.beonux.com and has 13 manuals of our apps and parts. The owner has not seen their names and lead lines yet.
+
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
 | Release | None | `git tag`; `gh release list` |
