@@ -79,4 +79,6 @@ recovery_link: "See how it works"
 <section class="question"><h3><a data-guide-question="" href="/go-back/">Can I go back to Windows or macOS?</a></h3><p>Yes. After trying Beonux from USB, take out the stick and restart. That’s it.</p></section>
 <section class="question"><h3><a data-guide-question="" href="/windows-10/">I’m still on Windows 10. What now?</a></h3><p>Microsoft has ended its support. You have four good choices, and we compare them for you.</p></section>
 <section class="question"><h3><a data-guide-question="" href="/release/#support">Can I rely on it?</a></h3><p>Not as your only computer. It’s new, and we haven’t set a support period yet.</p></section>
-</div></section>
+</div>
+<p class="rust-line">Key parts of Beonux are <a href="/platform/#rust">written in Rust</a>, a language that prevents many memory errors.</p>
+</section>

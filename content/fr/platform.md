@@ -62,7 +62,7 @@ chapter_anchor: "update"
 chapter_cta: "Voir comment se passe une mise à jour"
 ---
 
-<nav class="chapter-nav" aria-label="Sur cette page"><a href="#update">Mises à jour du système</a><a href="#daily">Système en lecture seule</a><a href="#storage">Stockage</a><a href="#processors">Versions par processeur</a><a href="#ssh">SSH post-quantique</a><a href="#inspect">Examinez votre machine</a></nav>
+<nav class="chapter-nav" aria-label="Sur cette page"><a href="#update">Mises à jour du système</a><a href="#daily">Système en lecture seule</a><a href="#storage">Stockage</a><a href="#processors">Versions par processeur</a><a href="#ssh">SSH post-quantique</a><a href="#rust">Écrit en Rust</a><a href="#inspect">Examinez votre machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>Mises à jour du système</h2>
@@ -167,6 +167,26 @@ Toutes deux utilisent le noyau de CachyOS. Le noyau est le cœur du système : i
 SSH permet de travailler sur un autre ordinateur à distance. Quand cet ordinateur le permet, Beonux choisit un échange de clés conçu pour résister aux futurs ordinateurs quantiques. Il protège vos connexions SSH sortantes, et rien d’autre.
 
 Pour les spécialistes : la méthode est `mlkem768x25519-sha256`.
+
+</div>
+</section>
+
+<section class="guide-row" id="rust">
+<h2>Écrit en Rust</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Moins de risques d’erreur.</p>
+
+Rust est un langage de programmation. Il évite beaucoup d’erreurs de mémoire, des fautes que les pirates exploitent souvent. Nous écrivons donc des parties clés de Beonux en Rust :
+
+- Le gestionnaire de fenêtres
+- L’installation et les mises à jour
+- Paramètres système et Aperçu
+- Lecteur audio et Lecteur vidéo
+
+Des outils de base viennent d’autres projets Rust. `sudo-rs` gère les droits d’administrateur, `ntpd-rs` règle l’heure et uutils fournit les commandes courantes.
+
+Tout n’est pas en Rust. Le noyau Linux, les panneaux et beaucoup d’apps utilisent d’autres langages.
 
 </div>
 </section>

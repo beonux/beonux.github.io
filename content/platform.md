@@ -62,7 +62,7 @@ chapter_anchor: "update"
 chapter_cta: "See how an update works"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#update">System updates</a><a href="#daily">Read-only system</a><a href="#storage">Storage</a><a href="#processors">Processor builds</a><a href="#ssh">Post-quantum SSH</a><a href="#inspect">Inspect your machine</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#update">System updates</a><a href="#daily">Read-only system</a><a href="#storage">Storage</a><a href="#processors">Processor builds</a><a href="#ssh">Post-quantum SSH</a><a href="#rust">Built with Rust</a><a href="#inspect">Inspect your machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>System updates</h2>
@@ -167,6 +167,26 @@ Both use the kernel from CachyOS. The kernel is the core of the system: it share
 SSH is a way to work on another computer from a distance. When the other computer supports it, Beonux picks a key exchange designed to resist future quantum computers. It covers outgoing SSH connections, and nothing else.
 
 For specialists: the method is `mlkem768x25519-sha256`.
+
+</div>
+</section>
+
+<section class="guide-row" id="rust">
+<h2>Built with Rust</h2>
+<div class="chapter-copy article-body">
+
+<p class="tagline">Fewer ways to go wrong.</p>
+
+Rust is a programming language. It prevents many memory errors, a kind of mistake that attackers often use. So we write key parts of Beonux in it:
+
+- The window manager
+- The installer and the updater
+- System Settings and Preview
+- Audio Player and Video Player
+
+Some basic tools come from other Rust projects: `sudo-rs` for administrator rights, `ntpd-rs` for the clock, and uutils for everyday commands.
+
+Not everything is Rust. The Linux kernel, the panels and many apps use other languages.
 
 </div>
 </section>

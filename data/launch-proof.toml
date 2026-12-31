@@ -204,3 +204,10 @@ page = "privacy"
 en = "**Lyrics:** they stay off until you turn them on in the settings."
 fr = "**Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages."
 needs = "a record of the connections of the released image, once with lyrics off and once with them on, that names these six services and no other (so far read in the source of the shell only)"
+
+[[statement]]
+id = "rust-tools"
+page = "platform"
+en = "Some basic tools come from other Rust projects: `sudo-rs` for administrator rights, `ntpd-rs` for the clock, and uutils for everyday commands."
+fr = "Des outils de base viennent d’autres projets Rust. `sudo-rs` gère les droits d’administrateur, `ntpd-rs` règle l’heure et uutils fournit les commandes courantes."
+needs = "the released image, where sudo, the service that sets the clock, and ls in a terminal answer as these three programs (so far read in the package list of beonux-core only)"

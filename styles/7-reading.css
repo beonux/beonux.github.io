@@ -34,6 +34,9 @@ body { line-height:var(--reading-leading); }
 .start-guide { padding-block: var(--edition-pad); border-bottom: 1px solid var(--line-soft); }
 .question-list { margin: 1.618rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .236rem var(--edition-gap); }
 .start-guide a { display: block; padding-block: .786rem; color: var(--accent); text-underline-offset: .2em; }
+/* The line on Rust is a sentence with a link in it, not a list of links. */
+.start-guide .rust-line { margin: 1.618rem 0 0; }
+.start-guide .rust-line a { display: inline; padding: 0; text-decoration: underline; }
 
 .home-film { width: var(--edition-width); margin-inline: auto; padding-block: var(--edition-pad) 0; }
 .home-film h2 { scroll-margin-top: calc(var(--masthead) + 1.25rem); }

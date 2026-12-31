@@ -79,4 +79,6 @@ recovery_link: "Voir comment ça marche"
 <section class="question"><h3><a data-guide-question="" href="/fr/go-back/">Puis-je revenir à Windows ou à macOS ?</a></h3><p>Oui. Après un essai sur clé USB, retirez la clé et redémarrez. C’est tout.</p></section>
 <section class="question"><h3><a data-guide-question="" href="/fr/windows-10/">Je suis encore sous Windows 10. Que faire ?</a></h3><p>Microsoft a arrêté son suivi. Quatre choix s’offrent à vous, et nous les comparons.</p></section>
 <section class="question"><h3><a data-guide-question="" href="/fr/release/#support">Puis-je compter dessus ?</a></h3><p>Pas comme seul ordinateur. Il est tout neuf, et sa durée de suivi n’est pas encore fixée.</p></section>
-</div></section>
+</div>
+<p class="rust-line">Des parties clés de Beonux sont <a href="/fr/platform/#rust">écrites en Rust</a>, un langage qui évite beaucoup d’erreurs de mémoire.</p>
+</section>
