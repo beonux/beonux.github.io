@@ -34,18 +34,18 @@ main .edition-frame.home-story .prologue .lead { font-weight: 400; font-family: 
 .pane { position: absolute; overflow: hidden; }
 .display .pane { left: 1.847%; top: 2.489%; width: 96.306%; height: 71.772%; }
 .laptop .pane { left: 7.182%; top: 3.478%; width: 85.635%; height: 84.275%; }
-/* Each screen has its own row of windows. The film ends the laptop's row, or begins the display's.
+/* Each screen has its own row of windows. The film ends the laptop's row. On the display it lands to the right of
+   Files, the window in use there, and the photos make room: Beonux does the same (beonux-core, decision 0014).
    --u is one unit of the screen, and --from is where the view rests on its row once the film is on the display. */
 .pane { container-type: inline-size; }
 /* One unit is one point of the desktop. The windows stand where they stand on the real one. */
 .laptop .pane { --u: calc(100cqi / 1728); --from: 527; }
-.display .pane { --u: calc(100cqi / 1920); --from: 0; }
+.display .pane { --u: calc(100cqi / 1920); --from: 528; }
 .row { position: absolute; inset: 0; will-change: transform; }
 .win { --x: 13; --w: 1047; position: absolute; left: calc((var(--x) - var(--from)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); aspect-ratio: var(--w) / 960; }
 .win.songs { --x: 1077; --w: 1165; }
-.win.film { --w: 1358; }
+.win.film { --x: 1077; --w: 1358; }
 .laptop .win.film { --x: 2259; }
-.win.files { --x: 1388; }
 .win.photo { --x: 2452; }
 /* Beonux rings every window, and the one in use more brightly. Never thinner than the eye can follow at this size. */
 .win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(13 * var(--u)); pointer-events: none; }
@@ -151,15 +151,19 @@ main .edition-frame.home-story .gallery-heading h2 { margin: 0; font: 600 1.25re
   /* A film plays on the laptop. Control, Option, Command and right arrow take its window to the display, left arrow brings
      it back. Both rows make the same step of 1375 units, the window and its gap, at the same time: so the film leaves
      one screen as it enters the other. On a real Beonux a window crosses the same way, at the edge between the screens. */
-  .moving .row { animation: cross 15s cubic-bezier(.45,0,.1,1) infinite; }
-  @keyframes cross { 0%, 21% { transform: translateX(calc(-1375 * var(--u))); } 29%, 79% { transform: none; } 87%, 100% { transform: translateX(calc(-1375 * var(--u))); } }
+  .moving :is(.row, .display .win:not(.files)) { animation: cross 15s cubic-bezier(.45,0,.1,1) infinite; }
+  .row { --off: -1375; }
+  .display .row { --off: 528; }
+  .display .film { --off: -2457; z-index: 1; }
+  .display .photo { --off: -1375; }
+  @keyframes cross { 0%, 21%, 87%, 100% { transform: translateX(calc(var(--off) * var(--u))); } 29%, 79% { transform: none; } }
   .moving .press kbd { animation: press 15s ease-out infinite; }
   @keyframes press { 0%, 19%, 23%, 77%, 81%, 100% { transform: none; box-shadow: 0 3px 0 var(--line); color: var(--ink); } 20%, 22%, 78%, 80% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } }
   .moving .press span { animation: turn 15s step-end infinite; }
   @keyframes turn { 0%, 90% { opacity: 1; } 50% { opacity: 0; } }
   .moving .press .back { animation-name: turn-back; }
   @keyframes turn-back { 0%, 90% { opacity: 0; } 50% { opacity: 1; } }
-  .paused :is(.row, .press kbd, .press span) { animation-play-state: paused; }
+  .paused :is(.row, .win, .press kbd, .press span) { animation-play-state: paused; }
   .machine.laptop { animation: step-in 1100ms cubic-bezier(.2,.8,.2,1) both; }
   @keyframes step-in { from { opacity: 0; transform: translateX(-9cqi); } }
   /* The display arrives from its own side at the same pace. It is never fully clear, so it still counts as the first picture. */

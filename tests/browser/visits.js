@@ -11,7 +11,7 @@ window.visits = (() => {
     target.dispatchEvent(new KeyboardEvent('keydown', {key: name, bubbles: true, cancelable: true, ...more}));
   const centre = element => element.scrollIntoView({behavior: 'instant', block: 'center'});
 
-  // Move the rows of the opening on to a moment: the film is on the laptop at first, and after six seconds on the display.
+  // Move the rows of the opening on to a moment: the film is on the laptop at first, after six seconds on the display, and then it comes back.
   const goTo = (stage, moment) => stage.getAnimations({subtree: true}).forEach(motion => {
     if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = moment;
   });
@@ -23,16 +23,22 @@ window.visits = (() => {
     await until(() => !stage.classList.contains('paused'), 'the opening does not move');
     const [display, laptop] = stage.querySelectorAll('video');
     const plays = () => !display.paused || !laptop.paused;
-    await until(() => !laptop.paused, 'the film does not play on the laptop');
-    must(display.paused, 'the film plays on the display before its window is there');
+    must(!plays(), 'the film loads before its window crosses');
     const places = () => [...stage.querySelectorAll('.row')].map(row => new DOMMatrix(getComputedStyle(row).transform).e);
-    laptop.currentTime = 5;
     const before = places();
     goTo(stage, 3700);
-    must(places().every((place, at) => place > before[at] && place < 0), 'one computer stands still while the other moves');
+    must(places().every((place, at) => Math.abs(place) < Math.abs(before[at]) && place), 'one computer stands still while the other moves');
+    await until(() => !display.paused && !laptop.paused, 'the film does not play while it crosses');
     goTo(stage, 6000);
     await until(() => !display.paused && laptop.paused, 'the film does not cross to the display');
-    must(display.currentTime === 5, 'the film starts again on the display');
+    const [files, film, photo] = [...stage.querySelectorAll('.display .win')].map(win => win.getBoundingClientRect());
+    const pane = one('.display .pane', stage).getBoundingClientRect();
+    must(film.left > files.right && film.right < photo.left, 'the film does not land between the files and the photo');
+    must(film.left > pane.left && film.right < pane.right, 'the film is not seen whole on the display');
+    display.currentTime = 5;
+    goTo(stage, 12500);
+    await until(() => !laptop.paused, 'the film does not come back to the laptop');
+    must(laptop.currentTime === 5, 'the film starts again on the laptop');
     must(one('.site-header').classList.contains('on-stage') || scrollY > 0, 'the header does not know it is over the film');
     button.click();
     must(stage.classList.contains('paused') && !plays(), 'the pause button does not pause');
