@@ -173,6 +173,14 @@ class TestPages(SmallSite):
         self.assertEqual(evidence.broken_links(documents["/"], documents, self.public, "/"), ["/fr/#gone", "/gone/", "/no.png"])
         self.assertEqual(evidence.broken_links(documents["/fr/"], documents, self.public, "/fr/"), [])
 
+    def test_an_address_may_ask_for_a_search(self):
+        """Only on a page that has this choice, with a value that the choice offers."""
+        form = '<form><select name="kind"><option value="app">Apps</option></select></form>'
+        links = '<a href="/#kind=app">a</a><a href="/#kind=toy">b</a><a href="/#size=big">c</a>'
+        (self.public / "index.html").write_text(page("/", form + links))
+        documents = {"/": evidence.Document(page("/", form + links))}
+        self.assertEqual(evidence.broken_links(documents["/"], documents, self.public, "/"), ["/#kind=toy", "/#size=big"])
+
 
 class TestLighthouse(unittest.TestCase):
     """Read the raw Lighthouse files."""

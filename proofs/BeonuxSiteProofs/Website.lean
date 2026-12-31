@@ -216,12 +216,20 @@ def unsupportedTypes : List String := ["SoftwareApplication", "Product", "Review
 
 def homeRoute (route : String) : Bool := route == "/" || route == "/fr/"
 
+/-- A page of one app or part stands below the list of all parts, and its trail names that step. -/
+def belowTheList (route : String) : Bool :=
+  let path := if route.startsWith "/fr/" then (route.drop 3).toString else route
+  path.startsWith "/apps/" || (path.startsWith "/made-of/" && path != "/made-of/")
+
 def Discovery.trailOK (d : Discovery) (route : String) : Bool :=
   if homeRoute route || route.endsWith "/404/" then d.crumbs.isEmpty && d.visibleTrail == "" else
   let home := "https://beonux.com" ++ (if route.startsWith "/fr/" then "/fr/" else "/")
   match d.crumbs with
-  | [a, b] => a == ⟨1, "Beonux", home⟩ && b.position == 2 && b.url == "https://beonux.com" ++ canonicalPath route &&
-      d.visibleTrail == "Beonux / " ++ b.name
+  | [a, b] => !(belowTheList route) && a == ⟨1, "Beonux", home⟩ && b.position == 2 &&
+      b.url == "https://beonux.com" ++ canonicalPath route && d.visibleTrail == "Beonux / " ++ b.name
+  | [a, m, b] => belowTheList route && a == ⟨1, "Beonux", home⟩ && m.position == 2 && m.url.startsWith (home ++ "made-of/") &&
+      b.position == 3 && b.url == "https://beonux.com" ++ canonicalPath route &&
+      d.visibleTrail == "Beonux / " ++ m.name ++ " / " ++ b.name
   | _ => false
 
 def Discovery.schemaOK (d : Discovery) (route : String) : Bool :=

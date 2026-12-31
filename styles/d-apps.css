@@ -11,9 +11,12 @@
 .app-facts dt { color: var(--ink-soft); }
 .app-facts dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
 .app-facts a { display: inline-block; min-height: 44px; padding-block: 8px; }
+.app-others { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: 13px var(--edition-gap); align-items: baseline; padding-block: 34px; }
+.app-others ul { display: flex; flex-wrap: wrap; gap: 0 21px; margin: 0; padding: 0; list-style: none; }
+.app-others a { display: inline-block; min-height: 44px; padding-block: 8px; }
 .launcher-row > img { flex: none; width: 34px; height: 34px; }
 @media (max-width: 55rem) {
   .app-details { grid-template-columns: 1fr; }
-  .app-facts { grid-template-columns: 1fr; gap: 5px; }
+  .app-facts, .app-others { grid-template-columns: 1fr; gap: 5px; }
   .app-facts dd { margin-block-end: 8px; }
 }

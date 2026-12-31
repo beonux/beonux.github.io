@@ -39,7 +39,7 @@ class TestPartsPage(unittest.TestCase):
         for source in [*(ROOT / "content").rglob("apps/*.md"), *(ROOT / "content").rglob("made-of/*.md")]:
             page = self.public / source.relative_to(ROOT / "content").with_suffix("") / "index.html"
             page.parent.mkdir(parents=True)
-            page.write_text(app_pages.PLACE)
+            page.write_text(app_pages.PLACE + app_pages.OTHERS)
 
     def run_main(self) -> None:
         """Fill the site as the build does."""
@@ -81,7 +81,7 @@ class TestPartsPage(unittest.TestCase):
         """The words of other projects are words, whatever they hold."""
         words = parts_page.read_words()["en"]
         part = dict.fromkeys(("why", "what", "licence", "version", "source"), '"><script>') | {"name": "<b>", "foreign": True}
-        row = parts_page.fallback(part, words)
+        row = parts_page.fallback(part, words, "Read more")
         self.assertNotIn("<script>", row)
         self.assertNotIn("<b>", row)
 

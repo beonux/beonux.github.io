@@ -88,6 +88,7 @@ class CheckJsTests(unittest.TestCase):
             ("( a + b ) * c", 2 / 2 * 4 / 4),
             ("g ( ! a . b ( c ) )", 1 / 2),
             ("g ( a )", 0),
+            ("g ( a ++ )", 1 / 2),
         ):
             with self.subTest(source=source):
                 self.assertEqual(JS.difficulty(source.split(" ")), expected)

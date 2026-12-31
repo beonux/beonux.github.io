@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 from cdn_assets import BASE as IMAGES
 
@@ -94,10 +95,15 @@ def add_questions(head, questions, canonical):
 
 def add_breadcrumbs(head, body, home, canonical):
     """Describe the visible trail from the home page as a BreadcrumbList."""
-    trail = re.search(r'<nav class="crumbs".*?<span aria-current="page">(.*?)</span></nav>', body, re.DOTALL)
+    trail = re.search(r'<nav class="crumbs"(.*?)<span aria-current="page">(.*?)</span></nav>', body, re.DOTALL)
     if not trail:
         return head
-    names = ((home, "Beonux"), (canonical, unescape(trail[1])))
+    between = re.findall(r'<a href="([^"]*)">([^<]*)</a>', trail[1])[1:]
+    names = (
+        (home, "Beonux"),
+        *((urljoin(home, unescape(address)), unescape(name)) for address, name in between),
+        (canonical, unescape(trail[2])),
+    )
     return extend_graph(
         head,
         {

@@ -103,6 +103,27 @@ class TestBuiltPages(unittest.TestCase):
             {},
         )
 
+    def test_search_results_show_the_whole_description(self):
+        """A shorter one says too little, and a longer one is cut."""
+        for name, root in self.pages.items():
+            with self.subTest(page=name):
+                self.assertTrue(0 < len(root.find("title")[0].text()) <= 60)
+                self.assertTrue(110 <= len(contract.contents(root, "description")[0]) <= 160)
+
+    def test_every_link_says_where_it_leads(self):
+        """Also those of the footer, on every page."""
+        self.assertEqual({name: found for name, root in self.pages.items() if (found := contract.unnamed_links(root))}, {})
+
+    def test_three_other_pages_lead_to_each_page(self):
+        """Only the error page and the old address of a page stand alone."""
+        home = "https://beonux.com/"
+        links = {name: contract.page_links(root, f"{home}{name}/") for name, root in self.pages.items()}
+        for name in self.pages:
+            if name.split("/")[-1] not in ("404", "pricing"):
+                address = home + (f"{name}/" if name != "." else "")
+                with self.subTest(page=name):
+                    self.assertGreaterEqual(sum(address in found for other, found in links.items() if other != name), 3)
+
     def test_section_names_stay_short(self):
         """A name has one to eight words, and its tagline one to fourteen in at most three beats."""
         for name, root in self.pages.items():
@@ -182,6 +203,13 @@ class TestSearchMetadata(unittest.TestCase):
         head = page_rewrites.add_breadcrumbs(self.HEAD, trail, "https://beonux.com/", "https://beonux.com/a/")
         self.assertIn('"name": "Mac & PC", "item": "https://beonux.com/a/"', head)
         self.assertEqual(page_rewrites.add_breadcrumbs(self.HEAD, "", "h", "c"), self.HEAD)
+
+    def test_each_step_of_the_trail_is_structured_data(self):
+        """An app stands below the list of all parts, and a search result says so."""
+        trail = '<nav class="crumbs"><a href="/">Beonux</a><a href="/m/#k=a&amp;b=c">Apps</a><span aria-current="page">Clock</span></nav>'
+        head = page_rewrites.add_breadcrumbs(self.HEAD, trail, "https://beonux.com/", "https://beonux.com/a/")
+        for step in ('"position": 2, "name": "Apps", "item": "https://beonux.com/m/#k=a&b=c"', '"position": 3, "name": "Clock"'):
+            self.assertIn(step, head)
 
     def test_search_facts_name_each_mistake(self):
         """Read the tags by either attribute, and list plain http links and images without words."""

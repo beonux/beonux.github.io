@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = "<div data-app-facts></div>"
+OTHERS = "<nav data-app-others></nav>"
 OURS = ("https://github.com/beonux/", "https://github.com/sebastienrousseau/")
 ICON = "https://cloudcdn.pro/beonux/v1/images/apps/{}-0.0.1.svg"
 FIELD = re.compile(r'^(app_id|app_slug|headline|lead): "(.*)"$', re.MULTILINE)
@@ -61,6 +62,19 @@ def built_with(part: dict, entries: list[dict], folder: str, messages: dict) -> 
     return count and f'<a href="/{folder}made-of/#q={quote(part["name"])}">{escape(said)}</a>'
 
 
+def source_link(address: str, said: str) -> str:
+    """The way to the project, as plain text where its own website has no safe connection."""
+    return f'<a href="{escape(address)}">{escape(said)}</a>' if address.startswith("https://") else escape(said)
+
+
+def neighbours(part: dict, entries: list[dict], label: str) -> str:
+    """The way to the other pages of the same kind, so that each page can be reached without a search."""
+    kind = part["page"].split("/")[-3]
+    pages = [(other["page"], other["name"]) for other in entries if other.get("page", "//").split("/")[-3] == kind and other is not part]
+    links = "".join(f'<li><a href="{page}">{escape(name)}</a></li>' for page, name in pages)
+    return f'<nav class="app-others" aria-label="{escape(label)}"><strong>{escape(label)}</strong><ul role="list">{links}</ul></nav>'
+
+
 def facts(part: dict, words: dict, built: tuple[str, str]) -> str:
     """What the inventory knows about one part."""
     source = part["source"]
@@ -68,7 +82,7 @@ def facts(part: dict, words: dict, built: tuple[str, str]) -> str:
         (words["why"], escape(part["why"])),
         (words["version"], escape(part["version"])),
         (words["licence"], escape(part["licence"])),
-        (words["source"], source and f'<a href="{escape(source)}">{escape(source.split("://")[1])}</a>'),
+        (words["source"], source and source_link(source, source.split("://")[1])),
         built,
     )
     return '<dl class="app-facts">' + "".join(f"<dt>{escape(label)}</dt><dd>{said}</dd>" for label, said in rows if said) + "</dl>"
@@ -82,7 +96,8 @@ def fill(public: Path, entries: list[dict], words: dict, folder: str) -> None:
             continue
         page = public / part["page"].strip("/") / "index.html"
         text = page.read_text(encoding="utf-8")
-        if text.count(PLACE) != 1:
+        if (text.count(PLACE), text.count(OTHERS)) != (1, 1):
             raise ValueError(f"{page} has no place for the facts")
         built = (messages["built"], built_with(part, entries, folder, messages))
-        page.write_text(text.replace(PLACE, facts(part, words, built)), encoding="utf-8")
+        others = neighbours(part, entries, messages["apps" if "/apps/" in part["page"] else "parts"])
+        page.write_text(text.replace(PLACE, facts(part, words, built)).replace(OTHERS, others), encoding="utf-8")

@@ -79,7 +79,7 @@
     add(text.licence, part.licence);
     add(text.maker, named('maker', part.maker));
     if (part.author) add(text.author, part.author);
-    if (part.source) add(text.source, link(short(part.source), part.source));
+    if (part.source) add(text.source, part.source.startsWith('https:') ? link(short(part.source), part.source) : part.source);
     if (part.package && part.package !== part.source) add(text.package, link(short(part.package), part.package));
     if (part.inside.length) add(text.inside, ...part.inside.map(wordButton));
     if (part.needed_by.length) add(text.needed, ...part.needed_by.map(wordButton));

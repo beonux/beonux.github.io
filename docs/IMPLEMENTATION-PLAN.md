@@ -20,7 +20,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch
 | Figure | Value | Source |
 | --- | --- | --- |
 | Website average | 7.7 / 10 | section 5, 15 categories, scored 2026-12-27 |
-| Pages reachable at beonux.com | 0 of 22 | `curl -q -sI`, 2026-12-26 |
+| Pages reachable at beonux.com | 0 of 64 | `curl -q -sI`, 2026-12-26; `public/sitemap.xml`, 2026-12-31 |
 | Lowest Lighthouse performance score | 99 | 108 reports, GitHub run 52732957430 on `52624ba`, 2026-12-30 |
 
 **Engineering Scorecard:**
@@ -58,6 +58,9 @@ During the day the site became a part of the system it describes:
 - **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
 - **216 packages instead of 374.** Our own script starts Lighthouse, so Lighthouse CI is gone.
 
+- **The JavaScript has limits too.** `scripts/check_js.py` holds it to the same complexity as the Python code. The page scripts were split, and gave the same results before and after.
+- **The tests run on a Mac too.** Until now CI had only Ubuntu.
+
 The handbook will live at docs.beonux.com and has 13 manuals of our apps and parts. The owner approved their names and lead lines, and they go online with the release.
 
 | Measure | Value | How It Was Measured |
@@ -72,13 +75,13 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | Lighthouse, 36 pages, 108 runs | Performance 99 or 100 in every run, with 56 pictures still missing. Best practices is below 100 only on pages that wait for those pictures | GitHub run 52732957430 on `52624ba` |
 | Accessibility | 144 axe runs without a violation, light and dark | The same run |
 | Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it is switched on; its first run on GitHub is still to come | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
-| Search titles and descriptions | 22 pages: titles up to 57 characters, descriptions 122 to 159 | Built pages in `public/` |
+| Search titles and descriptions | 64 pages: titles up to 57 characters, descriptions up to 160 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 94 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
+| Images | 124 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 94 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 124 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 52732957430 passed on `52624ba`, 2026-12-30 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
@@ -91,7 +94,7 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 | P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 17 statements, 2026-12-30 (F26) | Read each source again within 90 days |
 
-The pages are written for launch day. `data/launch-proof.toml` lists the 30 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
+The pages are written for launch day. `data/launch-proof.toml` lists the 32 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
@@ -397,7 +400,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 94 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 124 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
@@ -439,7 +442,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P0.2 Pass the whole release check on the final site | Modified | Partial | Run `make verify-website` on the real tree, with real image addresses, from start to finish | Exit 0, with `result.json` showing 26 routes, 78 browser layouts, 104 accessibility runs and 78 Lighthouse runs |
 | P0.3 Commit and push the finished work | Added | Done | Split the working tree into reviewable signed commits on `feat/v0.0.1` and update pull request 7 | `git status --short` is empty, every new commit shows `G` for `%G?`, and all checks on pull request 7 pass |
 | P0.4 Turn on the preview deployment | Modified | Partial | Create the `preview` and `production` environments, each with a scoped token and the account ID | Pull request 7 publishes a `workers.dev` preview that answers 200 and carries `X-Robots-Tag: noindex, nofollow` |
-| P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
+| P0.5 Point beonux.com at the site | Added | Blocked | On launch day, merge pull request 7, deploy the production Worker and remove the redirect that catches every path | Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 64 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package |
 | P0.6 Review both languages and sign off | Added | Done | A person reads all 24 content files, corrects them and records the result; then the pending sentence comes out | `docs/CONTENT-SCORECARD.md` names the reviewer and date for English and for French, and the sentence is gone from both pages |
 | P0.7 Test with a screen reader and a real reading mode | Added | Partial | Follow a short written script in VoiceOver with Safari, NVDA with Firefox, Safari Reader and Firefox Reader View | Six tasks pass in each tool in both languages: find the release status, search, change theme, use the window demo, read the comparison table, open a page in reading mode |
 | P0.8 Offer one way to hear about the first image | Added | Done | Add a "Tell me when it is ready" action to the opening, release and USB pages | The action is on all six pages, works without JavaScript, and announces the image within a day of its release |
@@ -555,7 +558,7 @@ gh api repos/beonux/beonux.github.io/environments --jq '[.environments[].name]'
 - **Files:** Cloudflare zone rules for beonux.com; `docs/RUNBOOK.md`; `wrangler` production route.
 - **Interface:** `https://beonux.com/*` starts to serve the site. `www` moves to the apex in one 301.
 - **Test first:** Answers `302` with `location: https://sebastienrousseau.com/`.
-- **Done when:** Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 22 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package.
+- **Done when:** Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 64 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package.
 - **Gate:** P1.8 live check, daily.
 - **Breaking:** Yes: visitors who used beonux.com to reach the personal site stop being redirected.
 - **Rollback:** Restore the redirect rule; the previous state returns at once.
@@ -663,7 +666,7 @@ gh release view v0.0.1 -R beonux/beonux.github.io --json name,assets
 - **Files:** `docs/RUNBOOK.md`; the three consoles.
 - **Interface:** One submitted address: `https://beonux.com/sitemap.xml`.
 - **Test first:** No console has a sitemap for this site that can be fetched: the address redirects.
-- **Done when:** Google and Bing report the sitemap read with 22 pages and no error; Ahrefs reports no error; counts are in the runbook.
+- **Done when:** Google and Bing report the sitemap read with 64 pages and no error; Ahrefs reports no error; counts are in the runbook.
 - **Gate:** Counts re-read at each release and logged in the runbook.
 - **Breaking:** None.
 - **Rollback:** Remove the sitemap from the console.
@@ -1082,3 +1085,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-29, evening | Six open decisions made (D1, D5, D8, D9, D10, D11), D22 opened, diagrams live, figures measured again |
 | 1 | 2026-12-30 | Status refreshed after the green release check; Documentation scored again; review by section 19 begun |
 | 1 | 2026-12-31 | Status refreshed: contrast of 7 to 1 everywhere, launch files counted again. No score changed |
+| 1 | 2026-12-31, evening | Pages, pictures and statements counted again; complexity of the JavaScript and tests on a Mac added. No score changed |

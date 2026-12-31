@@ -52,7 +52,7 @@ class TestAppPages(unittest.TestCase):
             page = Path(room, "fr/apps/a/index.html")
             page.parent.mkdir(parents=True)
             for count, said in ((0, None), (1, "1 travail d’une autre personne"), (2, "2 travaux d’autres personnes")):
-                page.write_text(app_pages.PLACE, encoding="utf-8")
+                page.write_text(app_pages.PLACE + app_pages.OTHERS, encoding="utf-8")
                 app_pages.fill(Path(room), [app, *others[:count]], words, "fr/")
                 text = page.read_text(encoding="utf-8")
                 self.assertIn("<dd>1 &lt; 2</dd>", text)
@@ -61,6 +61,18 @@ class TestAppPages(unittest.TestCase):
                 self.assertIn(said or "github.com/beonux/a", text)
             with self.assertRaisesRegex(ValueError, "no place for the facts"):
                 app_pages.fill(Path(room), [app], words, "fr/")
+
+    def test_each_page_leads_to_the_others_of_its_kind(self) -> None:
+        """A page that only the search can find is lost to a visitor without a script, and to a search engine."""
+        pages = [{"page": f"/fr/{place}/", "name": place} for place in ("apps/a", "apps/b", "made-of/c")]
+        said = app_pages.neighbours(pages[0], [*pages, {"name": "Files"}], "Applications")
+        self.assertIn('<a href="/fr/apps/b/">apps/b</a>', said)
+        self.assertEqual(said.count("<a "), 1)
+
+    def test_an_address_without_a_safe_connection_is_plain_text(self) -> None:
+        """A reader can still see and copy it."""
+        self.assertEqual(app_pages.source_link("http://a.test/", "a.test/"), "a.test/")
+        self.assertEqual(app_pages.source_link("https://a.test/", "a.test/"), '<a href="https://a.test/">a.test/</a>')
 
     def test_every_icon_has_its_drawing(self) -> None:
         """An icon without a file would be an empty square in the search."""

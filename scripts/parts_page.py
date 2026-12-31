@@ -53,16 +53,15 @@ def controls(entries: list[dict], words: dict) -> str:
     )
 
 
-def fallback(part: dict, words: dict) -> str:
+def fallback(part: dict, words: dict, about: str) -> str:
     """One part as it stands on the page before any script runs."""
     foreign = ' lang="en"' if part["foreign"] else ""
     why = f"<dt>{escape(words['why'])}</dt><dd>{escape(part['why'])}</dd>" if part["why"] else ""
-    source = (
-        part["source"] and f'<dt>{escape(words["source"])}</dt><dd><a href="{escape(part["source"])}">{escape(part["source"])}</a></dd>'
-    )
+    page = f'<dt>{escape(about)}</dt><dd><a href="{part["page"]}">{escape(part["name"])}</a></dd>' if "page" in part else ""
+    source = part["source"] and f"<dt>{escape(words['source'])}</dt><dd>{app_pages.source_link(part['source'], part['source'])}</dd>"
     return (
         f'<li><details><summary><strong>{escape(part["name"])}</strong><span class="part-what"{foreign}>{escape(part["what"])}</span>'
-        f'<span class="part-licence">{escape(part["licence"])}</span></summary><dl>{why}'
+        f'<span class="part-licence">{escape(part["licence"])}</span></summary><dl>{page}{why}'
         f"<dt>{escape(words['version'])}</dt><dd>{escape(part['version'] or words['unknown'])}</dd>{source}</dl></details></li>"
     )
 
@@ -71,8 +70,9 @@ def section(entries: list[dict], words: dict, address: str, language: str) -> st
     """The whole component for one page."""
     said = ("found", "none", "failed", "why", "version", "licence", "maker", "author", "source", "package", "inside", "needed", "unknown")
     data = "".join(f' data-{name}="{escape(words[name])}"' for name in said)
-    data += f' data-page="{escape(app_pages.read_messages(language)["about"])}"'
-    rows = "".join(fallback(part, words) for part in entries if part["direct"])
+    about = app_pages.read_messages(language)["about"]
+    data += f' data-page="{escape(about)}"'
+    rows = "".join(fallback(part, words, about) for part in entries if part["direct"])
     return (
         f'<section id="parts" class="parts" data-parts data-list="{address}"{data}>{controls(entries, words)}'
         f'<p role="status" class="parts-status"></p><ul class="parts-list" role="list">{rows}</ul>'

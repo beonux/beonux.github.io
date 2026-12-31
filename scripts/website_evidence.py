@@ -9,6 +9,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 from cdn_assets import BASE, PLANNED
+from check_page_links import fits
 from page_contract import inbound_counts, page_contract, site_files
 
 ORIGIN = "https://beonux.com"
@@ -59,6 +60,11 @@ class Document(HTMLParser):
             self.title += data
 
 
+def has_place(page, target, fragment):
+    """Whether a page has the place an address names, or the search it asks for."""
+    return unquote(fragment) in page.ids or ("=" in fragment and fits(target, fragment))
+
+
 def broken_links(doc, pages, public, route):
     """Identify dangling local files and missing fragment identifiers."""
     broken = []
@@ -70,7 +76,7 @@ def broken_links(doc, pages, public, route):
         target = public / path.lstrip("/")
         if target.is_dir():
             target = target / "index.html"
-        if not target.is_file() or (url.fragment and path in pages and unquote(url.fragment) not in pages[path].ids):
+        if not target.is_file() or (url.fragment and path in pages and not has_place(pages[path], target, url.fragment)):
             broken.append(value)
     return sorted(set(broken))
 

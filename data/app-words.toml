@@ -4,9 +4,13 @@ about = "Read more"
 built = "Built with"
 inside = "{n} works of other people"
 inside_one = "1 work of other people"
+apps = "Applications"
+parts = "All parts"
 
 [fr]
 about = "En savoir plus"
 built = "Bâti sur"
 inside = "{n} travaux d’autres personnes"
 inside_one = "1 travail d’une autre personne"
+apps = "Applications"
+parts = "Composants"
