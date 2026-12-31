@@ -42,9 +42,11 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-30, for the first time since the homepage was rewritten. The site is not live: beonux.com still redirects to another site, and the preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
-In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures on the site now are trials from CI run 52824704711 of `beonux-core`. The final ones come from the image of this night and wait for the owner's yes. This work is on `night/2026-12-31`, unsigned.
+In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures come from CI run 52901243040 of `beonux-core` at `e4597cb`, which passed all its tests. They wait for the owner's yes. In the French one with three windows, Notepad shows two tabs too many. This work is on `night/2026-12-31`, unsigned.
 
-Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner has not seen the darker accent and grey yet.
+Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner approved the darker accent and grey on 2026-12-31.
+
+The Architecture page now says which parts of Beonux are written in Rust, and which are not.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -77,7 +79,7 @@ Every text now has a contrast of 7 to 1, light and dark, on the screen and on pa
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 | P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 17 statements, 2026-12-30 (F26) | Read each source again within 90 days |
 
-The pages are written for launch day. `data/launch-proof.toml` lists the 29 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
+The pages are written for launch day. `data/launch-proof.toml` lists the 30 statements that still wait for evidence, and the production build stops until each has it (P1.1, P1.2).
 
 **Next:** the signed image (P1.1), then release 0.0.1 when the signed image is ready, following `docs/LAUNCH-DAY.md`. The Windows screen reader test (P0.7) follows the launch (D18).
 
