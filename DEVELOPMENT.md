@@ -16,7 +16,7 @@ Edit styles in `styles/`. The build joins the files in name order into `_layouts
 
 The checks run on Ubuntu alone. The result is a folder of files that is the same wherever it is made, and Cloudflare serves it. What differs between computers is the browser, so CI looks at each page in Chrome at several widths. No check looks at them in Firefox or Safari. A person went through them in Safari, as `docs/ACCESSIBILITY-RECORD.md` says.
 
-`scripts/check_complexity.py` measures the Python code. The JavaScript is not measured for complexity, because Node.js brings no program that reads its own language.
+`scripts/check_complexity.py` measures the Python code. `scripts/check_js.py` holds the JavaScript to the same limits. It reads the language itself, because Node.js brings no program that does. Code that it cannot read is a fault.
 
 ## In a container
 

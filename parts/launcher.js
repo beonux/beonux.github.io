@@ -123,10 +123,12 @@
     const groups = new Map();
     const seen = new Set();
     if (question && !words.length) return groups;
-    const order = question ? rank(words).sort((one, two) => two[1] - one[1] || late(entries[one[0]]) - late(entries[two[0]])) : rank(words);
+    const asked = mode ? MODES[mode] : KINDS.filter(kind => question || kind !== 'part');
+    const order = rank(words);
+    if (question) order.sort((one, two) => two[1] - one[1] || late(entries[one[0]]) - late(entries[two[0]]));
     for (const [at] of order) {
       const entry = entries[at];
-      if (seen.has(entry.url) || entry.type === 'other' || (mode ? !MODES[mode].includes(entry.type) : !question && entry.type === 'part')) continue;
+      if (seen.has(entry.url) || !asked.includes(entry.type)) continue;
       seen.add(entry.url);
       if (!groups.has(entry.type)) groups.set(entry.type, []);
       groups.get(entry.type).push(entry);

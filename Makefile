@@ -23,6 +23,7 @@ check-files: build
 	@python3 -I scripts/check_snippets.py
 	@python3 -I scripts/check_spelling.py
 	@python3 -I scripts/check_complexity.py
+	@python3 -I scripts/check_js.py
 	@python3 -I scripts/make_opening.py check
 	@python3 -I scripts/check_versions.py
 	@python3 -I scripts/check_dependencies.py

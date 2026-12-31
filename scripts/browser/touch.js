@@ -83,16 +83,12 @@
     const down = Math.max(one.top, other.top) - Math.min(one.bottom, other.bottom);
     return (across >= 0) === (down >= 0) ? AIR : Math.max(across, down);
   };
-  const tight = [];
   const buttons = [...document.querySelectorAll('button, .btn, .chip, select, textarea, input:not([type=radio], [type=checkbox], [type=hidden])')].filter(shown);
   const words = [...document.querySelectorAll('h1, h2, h3, p, label, output')].filter(part => shown(part) && !part.querySelector('button, select, input, .btn'));
-  for (const button of buttons.filter(framed)) {
-    for (const part of [...buttons, ...words]) {
-      if (part.contains(button) || button.contains(part)) continue;
-      const air = away(button.getBoundingClientRect(), part.getBoundingClientRect());
-      if (air < AIR - .5) tight.push(`${name(button)} ${air.toFixed(1)} from ${name(part)}`);
-    }
-  }
+  const crowd = button => [...buttons, ...words].filter(part => !part.contains(button) && !button.contains(part))
+    .map(part => [part, away(button.getBoundingClientRect(), part.getBoundingClientRect())])
+    .filter(([, air]) => air < AIR - .5).map(([part, air]) => `${name(button)} ${air.toFixed(1)} from ${name(part)}`);
+  const tight = buttons.filter(framed).flatMap(crowd);
   look('');
   // A menu moves into view once the browser reports that it is open. A busy computer reports late, so wait for that.
   const closed = [...document.querySelectorAll('details:not([open])')];
@@ -101,14 +97,15 @@
   await Promise.all(reports);
   await settle();
   look(' (opened)');
-  for (const opener of document.querySelectorAll('button[aria-expanded=false], button[aria-haspopup]')) {
-    if (!shown(opener)) continue;
+  const openAndLook = async opener => {
+    if (!shown(opener)) return;
     opener.click();
     await settle();
     look(' (opened)');
     document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
     if (opener.getAttribute('aria-expanded') === 'true') opener.click();
-  }
+  };
+  for (const opener of document.querySelectorAll('button[aria-expanded=false], button[aria-haspopup]')) await openAndLook(opener);
   // A style that reveals something under the pointer must also do it on focus.
   const hoverOnly = [];
   const visit = rules => {
@@ -125,9 +122,9 @@
   // A word that a narrow column cuts in two. File names and addresses may break.
   const broken = new Set();
   const texts = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
-  for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+  const readWords = text => {
     const holder = text.parentElement;
-    if (!shown(holder) || holder.closest('pre, code, svg')) continue;
+    if (!shown(holder) || holder.closest('pre, code, svg')) return;
     for (const word of text.data.matchAll(/(?<![^\s(«“"‘])\p{L}{4,}(?![^\s.,;:!?)»”"’…]|\.\p{L})/gu)) {
       const range = document.createRange();
       range.setStart(text, word.index);
@@ -135,7 +132,8 @@
       const lines = [...range.getClientRects()];
       if (lines.some(line => line.top > lines[0].top + lines[0].height / 2)) broken.add(word[0]);
     }
-  }
+  };
+  while (texts.nextNode()) readWords(texts.currentNode);
   scrollTo(0, 0);
   return {checked, tight, small: [...small.values()], hoverOnly, endless, broken: [...broken], cut: [...cut],
           sideways: document.documentElement.scrollWidth > innerWidth + 1};

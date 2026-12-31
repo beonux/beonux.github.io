@@ -169,7 +169,8 @@ window.visits = (() => {
     must(!box.open, 'a click outside does not close the languages');
   }
 
-  async function search() {
+  // What the visits of the search look at and press.
+  const searchBox = () => {
     const box = one('#site-search');
     const field = one('input[role=combobox]', box);
     const button = one('#ssg-search-btn');
@@ -177,6 +178,13 @@ window.visits = (() => {
     const chosen = () => one('[aria-selected=true]', box);
     const look = words => { field.value = words; field.dispatchEvent(new Event('input')); };
     const press = (name, more) => key(field, name, more);
+    const choose = kind => one(`input[value="${kind}"]`, box).click();
+    return {box, field, button, links, chosen, look, press, choose};
+  };
+
+  // Before the index comes, and before a word is typed.
+  async function search() {
+    const {box, links, chosen, look, press, button} = searchBox();
     look('usb');
     must(!links().length, 'there are results before the index comes');
     press('Enter');
@@ -187,16 +195,23 @@ window.visits = (() => {
     must(links().length > 9 && chosen() === links()[0], 'nothing to choose from before a word is typed');
     must(chosen().pathname === '/apps/audio-player/' && one('img', chosen()), 'the apps do not come first, with their icons');
     must(!links().some(link => link.pathname === '/made-of/' && link.hash), 'parts are listed before anyone asks');
+  }
+
+  // What a question finds, and what it leaves out.
+  async function searchAnswers() {
+    const {box, button, links, chosen, look, press, choose} = searchBox();
+    button.click();
+    await until(() => links().length, 'the search finds nothing');
     look('preview');
     must(chosen().pathname === '/apps/preview/' && one('.launcher-heading', box).textContent === box.dataset.app, 'Preview is no application');
     look('serde');
     must(links().length === 1 && links()[0].hash === '#q=serde', 'the work of others crowds the answers');
-    one('input[value=app]', box).click();
+    choose('app');
     must(!links().length, 'the choice of apps shows something else');
-    one('input[value=page]', box).click();
+    choose('page');
     look('usb');
     must(links().length > 5 && links().every(link => !link.pathname.startsWith('/apps/')), 'the pages and answers are not together');
-    one('input[value=""]', box).click();
+    choose('');
     look('the');
     must(!links().length, 'a word that says nothing finds pages');
     look('qzxqzx');
@@ -208,6 +223,13 @@ window.visits = (() => {
     must(links()[0].textContent.includes('Windows 10'), 'the best answer does not lead');
     look('mit');
     must(links().at(-1).hash === '#q=mit' || links().some(link => link.hash === '#q=mit'), 'there is no way to all the parts');
+  }
+
+  // Every key that moves the choice.
+  async function searchKeys() {
+    const {box, field, button, links, chosen, look, press} = searchBox();
+    button.click();
+    await until(() => links().length, 'the search finds nothing');
     look('usb');
     must(new Set(links().map(link => link.href)).size === links().length && links().length > 5, 'USB finds too little, or a place twice');
     press('a');
@@ -228,14 +250,20 @@ window.visits = (() => {
     links()[2].dispatchEvent(new PointerEvent('pointermove', {bubbles: true}));
     one('.launcher-heading', box).dispatchEvent(new PointerEvent('pointermove', {bubbles: true}));
     must(chosen() === links()[2], 'the pointer does not choose');
-    const parts = one('input[value=part]', box);
-    parts.click();
+  }
+
+  // What opens a result, and what closes the search.
+  async function searchOpens() {
+    const {box, field, button, links, look, press, choose} = searchBox();
+    button.click();
+    await until(() => links().length, 'the search finds nothing');
+    choose('part');
     look('wallpaper');
     must(links().length > 1 && links().every(link => link.pathname.startsWith('/made-of/')), 'the parts are not alone');
     must(links()[0].pathname === '/made-of/wallpapers/', 'the wallpapers do not open their page');
     one('.launcher-clear', box).click();
     must(!field.value && document.activeElement === field, 'the field does not empty');
-    one('input[value=""]', box).click();
+    choose('');
     look('usb');
     let tab = '';
     window.open = address => { tab = address; };
@@ -378,6 +406,6 @@ window.visits = (() => {
     must(!one('.ap-lang') && !one('dialog'), 'this page is not empty');
   }
 
-  return {homepage, reel, still, lostPicture, gallery, menu, menuGrows, theme, savedTheme, noStorage, language, search,
+  return {homepage, reel, still, lostPicture, gallery, menu, menuGrows, theme, savedTheme, noStorage, language, search, searchAnswers, searchKeys, searchOpens,
     searchFails, parts, partsByAddress, partsInFrench, partsFail, specimen, onPc, onMac, onAppleChip, bare, empty};
 })();

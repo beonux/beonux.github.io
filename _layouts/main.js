@@ -40,6 +40,15 @@
     })).then(function () { stage.classList.add('moving'); });
   }
 
+  function whenTouched(track, act) {
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (name) {
+      track.addEventListener(name, function (event) {
+        /* Scrolling down the page is not a touch of the reel. */
+        if (name !== 'wheel' || Math.abs(event.deltaX) > Math.abs(event.deltaY)) act();
+      }, { passive: true });
+    });
+  }
+
   function enableReel(reel, still) {
     var track = reel.querySelector('.reel-track');
     var cards = Array.from(track.children);
@@ -72,20 +81,17 @@
     });
     controls.hidden = false;
     mark(0);
-    if (still) toggle.hidden = true; else pauseButton(toggle, hold);
-    ['pointerdown', 'wheel', 'keydown'].forEach(function (name) {
-      track.addEventListener(name, function (event) {
-        /* Scrolling down the page is not a touch of the reel. */
-        if (name !== 'wheel' || Math.abs(event.deltaX) > Math.abs(event.deltaY)) hold(true);
-      }, { passive: true });
-    });
+    whenTouched(track, function () { hold(true); });
     track.addEventListener('scroll', function () {
       var middle = track.scrollLeft + track.clientWidth / 2;
       var index = cards.findIndex(function (card) { return card.offsetLeft + card.offsetWidth + 20 > middle; });
       if (index >= 0 && index !== current) mark(index);
     }, { passive: true });
     new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }, { threshold: .5 }).observe(track);
-    if (!still) setInterval(function () { if (seen && !held) show((current + 1) % cards.length); }, 6500);
+    toggle.hidden = still;
+    if (still) return;
+    pauseButton(toggle, hold);
+    setInterval(function () { if (seen && !held) show((current + 1) % cards.length); }, 6500);
   }
 
   function enableHomepage() {
@@ -111,9 +117,7 @@
     });
   }
 
-  ready(function () {
-    var root = document.documentElement;
-
+  function enableHeader() {
     var edge = document.querySelector('.header-edge');
     var header = document.querySelector('.site-header');
     if (edge && header && 'IntersectionObserver' in window) {
@@ -121,165 +125,169 @@
         header.classList.toggle('over-content', !entries[0].isIntersecting);
       }).observe(edge);
     }
+  }
 
-    if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      var entrances = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('chapter-arrived');
-          entrances.unobserve(entry.target);
-        });
+  /* A chapter arrives once, when the reader reaches it. */
+  function enableArrivals() {
+    if (!('IntersectionObserver' in window) || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    var entrances = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('chapter-arrived');
+        entrances.unobserve(entry.target);
       });
-      document.querySelectorAll('.guide-row, .tour-chapter > h2, .study-copy, .task-route li, .field-links article').forEach(function (el) {
-        entrances.observe(el);
+    });
+    document.querySelectorAll('.guide-row, .tour-chapter > h2, .study-copy, .task-route li, .field-links article').forEach(function (el) {
+      entrances.observe(el);
+    });
+  }
+
+  /* Bring the next card, or the one before, to the edge where the scroll snaps. */
+  function stepGallery(track, direction) {
+    var cards = Array.from(track.children);
+    var left = track.getBoundingClientRect().left;
+    var ordered = direction > 0 ? cards : cards.reverse();
+    var target = ordered.find(function (card) {
+      return direction * (card.getBoundingClientRect().left - left) > 6;
+    });
+    if (target) track.scrollBy({
+      left: target.getBoundingClientRect().left - left,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  function enableGallery(track) {
+    var controls = document.querySelector('.gallery-controls');
+    var previous = controls.querySelector('[data-direction="-1"]');
+    var next = controls.querySelector('[data-direction="1"]');
+    function updateGallery() {
+      /* The first card rests a few pixels in, where the scroll snaps. */
+      previous.disabled = track.scrollLeft <= 6;
+      next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 2;
+    }
+    controls.hidden = false;
+    controls.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (button) stepGallery(track, Number(button.dataset.direction));
+    });
+    track.addEventListener('scroll', updateGallery, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
+    updateGallery();
+  }
+
+  /* ---------------- navigation disclosure ---------------- */
+  function enableMenu(navToggle, navMenu) {
+    var setNav = function (open) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navMenu.setAttribute('data-open', String(open));
+    };
+
+    setNav(false);
+
+    navToggle.addEventListener('click', function () {
+      setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    /* Escape closes the menu and returns focus to the control that
+       opened it, so keyboard users are never stranded inside it. */
+    navMenu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setNav(false);
+    });
+
+    navMenu.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (
+        navToggle.getAttribute('aria-expanded') === 'true' &&
+        !navMenu.contains(event.target) &&
+        !navToggle.contains(event.target)
+      ) {
+        setNav(false);
+      }
+    });
+
+    /* Re-opening the desktop layout must not leave the menu in the
+       collapsed state the small-screen rules depend on. */
+    var wide = window.matchMedia('(min-width: 75rem)');
+    var syncWidth = function (mq) {
+      if (mq.matches) {
+        setNav(false);
+      }
+    };
+    if (typeof wide.addEventListener === 'function') {
+      wide.addEventListener('change', syncWidth);
+    }
+  }
+
+  /* "system" is kept as nothing at all: no attribute, and no stored value. */
+  function keepTheme(next) {
+    var root = document.documentElement;
+    if (next === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+    try {
+      if (next === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', next);
+    } catch (e) {
+      /* Storage unavailable: the choice applies for this page only. */
+    }
+  }
+
+  /* ---------------- theme mode (system / light / dark) ---------------- */
+  /* Three states, not two. A two-way switch gives no way back to following
+     the operating system once it has been touched: the first click stamps
+     `data-theme` and nothing ever removes it. "system" is therefore part of
+     the cycle, represented by the *absence* of the attribute and of the
+     stored value -- exactly what theme-init.js already expects. */
+  function enableTheme(mode, modeState) {
+    var root = document.documentElement;
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var order = ['system', 'light', 'dark'];
+    var labels = {
+      system: modeState.textContent.trim(),
+      light: mode.getAttribute('data-label-light'),
+      dark: mode.getAttribute('data-label-dark')
+    };
+
+    var current = function () {
+      var set = root.getAttribute('data-theme');
+      return set === 'light' || set === 'dark' ? set : 'system';
+    };
+
+    modeState.textContent = labels[current()];
+
+    mode.addEventListener('click', function () {
+      var next = order[(order.indexOf(current()) + 1) % order.length];
+      keepTheme(next);
+      modeState.textContent = labels[next];
+    });
+
+    /* While the visitor is following the OS, reflect its changes. */
+    if (typeof prefersDark.addEventListener === 'function') {
+      prefersDark.addEventListener('change', function () {
+        if (!root.hasAttribute('data-theme')) {
+          modeState.textContent = labels.system;
+        }
       });
     }
+  }
 
+  /* Start a part of the page with its elements, where the page has all of them. */
+  function start(enable) {
+    var elements = Array.from(arguments).slice(1).map(function (id) { return document.getElementById(id); });
+    if (elements.every(Boolean)) enable.apply(null, elements);
+  }
+
+  ready(function () {
+    enableHeader();
+    enableArrivals();
     enableHomepage();
-    var mac = document.getElementById('machine-mac');
-    if (mac) enablePicker(mac, document.getElementById('machine-arm'));
-
-    var track = document.getElementById('desktop-gallery');
-    if (track) {
-      var controls = document.querySelector('.gallery-controls');
-      var previous = controls.querySelector('[data-direction="-1"]');
-      var next = controls.querySelector('[data-direction="1"]');
-      function updateGallery() {
-        /* The first card rests a few pixels in, where the scroll snaps. */
-        previous.disabled = track.scrollLeft <= 6;
-        next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 2;
-      }
-      controls.hidden = false;
-      controls.addEventListener('click', function (event) {
-        var button = event.target.closest('button');
-        if (!button) return;
-        var direction = Number(button.dataset.direction);
-        var cards = Array.from(track.children);
-        var left = track.getBoundingClientRect().left;
-        var ordered = direction > 0 ? cards : cards.reverse();
-        var target = ordered.find(function (card) {
-          return direction * (card.getBoundingClientRect().left - left) > 6;
-        });
-        if (target) track.scrollBy({
-          left: target.getBoundingClientRect().left - left,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-        });
-      });
-      track.addEventListener('scroll', updateGallery, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
-      updateGallery();
-    }
-
-    /* ---------------- navigation disclosure ---------------- */
-    var navToggle = document.getElementById('navToggle');
-    var navMenu = document.getElementById('navMenu');
-
-    if (navToggle && navMenu) {
-      var setNav = function (open) {
-        navToggle.setAttribute('aria-expanded', String(open));
-        navMenu.setAttribute('data-open', String(open));
-      };
-
-      setNav(false);
-
-      navToggle.addEventListener('click', function () {
-        setNav(navToggle.getAttribute('aria-expanded') !== 'true');
-      });
-
-      /* Escape closes the menu and returns focus to the control that
-         opened it, so keyboard users are never stranded inside it. */
-      navMenu.addEventListener('click', function (event) {
-        if (event.target.closest('a')) setNav(false);
-      });
-
-      navMenu.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          setNav(false);
-          navToggle.focus();
-        }
-      });
-
-      document.addEventListener('click', function (event) {
-        if (
-          navToggle.getAttribute('aria-expanded') === 'true' &&
-          !navMenu.contains(event.target) &&
-          !navToggle.contains(event.target)
-        ) {
-          setNav(false);
-        }
-      });
-
-      /* Re-opening the desktop layout must not leave the menu in the
-         collapsed state the small-screen rules depend on. */
-      var wide = window.matchMedia('(min-width: 75rem)');
-      var syncWidth = function (mq) {
-        if (mq.matches) {
-          setNav(false);
-        }
-      };
-      if (typeof wide.addEventListener === 'function') {
-        wide.addEventListener('change', syncWidth);
-      }
-    }
-
-    /* ---------------- theme mode (system / light / dark) ---------------- */
-    /* Three states, not two. A two-way switch gives no way back to following
-       the operating system once it has been touched: the first click stamps
-       `data-theme` and nothing ever removes it. "system" is therefore part of
-       the cycle, represented by the *absence* of the attribute and of the
-       stored value -- exactly what theme-init.js already expects. */
-    var mode = document.getElementById('mode-toggle');
-    var modeState = document.getElementById('mode-state');
-
-    if (mode && modeState) {
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-      var order = ['system', 'light', 'dark'];
-      var labels = {
-        system: modeState.textContent.trim(),
-        light: mode.getAttribute('data-label-light'),
-        dark: mode.getAttribute('data-label-dark')
-      };
-
-      var current = function () {
-        var set = root.getAttribute('data-theme');
-        return set === 'light' || set === 'dark' ? set : 'system';
-      };
-
-      var apply = function (next) {
-        if (next === 'system') {
-          root.removeAttribute('data-theme');
-          try {
-            localStorage.removeItem('theme');
-          } catch (e) {
-            /* Storage unavailable: the choice applies for this page only. */
-          }
-        } else {
-          root.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {
-            /* Storage unavailable: the choice applies for this page only. */
-          }
-        }
-        modeState.textContent = labels[next];
-      };
-
-      modeState.textContent = labels[current()];
-
-      mode.addEventListener('click', function () {
-        apply(order[(order.indexOf(current()) + 1) % order.length]);
-      });
-
-      /* While the visitor is following the OS, reflect its changes. */
-      if (typeof prefersDark.addEventListener === 'function') {
-        prefersDark.addEventListener('change', function () {
-          if (!root.hasAttribute('data-theme')) {
-            modeState.textContent = labels.system;
-          }
-        });
-      }
-    }
-
+    start(enablePicker, 'machine-mac', 'machine-arm');
+    start(enableGallery, 'desktop-gallery');
+    start(enableMenu, 'navToggle', 'navMenu');
+    start(enableTheme, 'mode-toggle', 'mode-state');
   });
 })();
 
