@@ -326,6 +326,11 @@ window.visits = (() => {
       await until(() => one('dl', rows()[0]), 'a part does not open');
       one('summary', rows()[0]).click();
     }
+    look('bluez');
+    one('summary', rows()[0]).click();
+    await until(() => one('dl', rows()[0]), 'a part does not open');
+    must(one('dl', rows()[0]).textContent.includes('http://'), 'the address of a website without a safe connection is missing');
+    must(!one('a[href^="http:"]', rows()[0]), 'a website without a safe connection is linked');
     look('poppler-rs');
     one('summary', rows()[0]).click();
     await until(() => one('.part-name', page), 'a part does not say what it is inside');
