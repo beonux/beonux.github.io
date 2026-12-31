@@ -1,0 +1,28 @@
+# The container for editors is built and used, so that it works for the next person who opens it.
+name: Dev container
+
+on:
+  push:
+    branches: ["main", "feat/*", "night/**"]
+    paths: [".devcontainer/**", ".github/workflows/devcontainer.yml"]
+  pull_request:
+    paths: [".devcontainer/**", ".github/workflows/devcontainer.yml"]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    name: make build check release inside the container
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag dev .devcontainer
+      - name: Build and check a copy of the repository
+        run: docker run --rm --volume "$PWD:/source:ro" dev bash -c 'cp -r /source ~/work && cd ~/work && make build check release'

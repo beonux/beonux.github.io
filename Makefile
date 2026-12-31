@@ -17,6 +17,9 @@ check: build
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@python3 -I scripts/check_markdown_links.py --except content
+	@python3 -I scripts/check_form.py --except content --except assets --except faq
+	@python3 -I scripts/check_spelling.py
+	@python3 -I scripts/check_complexity.py
 	@python3 -I scripts/check_versions.py
 	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check-diagrams.py
@@ -90,3 +93,8 @@ verify-images: build
 .PHONY: planned-images
 planned-images: build
 	@python3 scripts/cdn_assets.py planned
+
+# Every file of a release, made twice and compared. It sends nothing.
+.PHONY: release
+release:
+	@python3 scripts/release.py try

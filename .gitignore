@@ -10,3 +10,4 @@ tools/node_modules/
 
 # What GitHub says about downloads. The workflow writes it.
 /downloads.json
+dist/

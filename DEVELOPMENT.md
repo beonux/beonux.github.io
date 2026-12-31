@@ -11,3 +11,7 @@ See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).
 Edit styles in `styles/`. The build joins the files in name order into `_layouts/styles.css`, which is not committed. After adding a symbol to a page, run `uv run --no-project --with fonttools --with brotli python scripts/subset-fonts.py` if the font test reports it as missing.
 
 `make tools` installs Lighthouse, axe and Wrangler from `tools/package-lock.json`.
+
+## In a container
+
+An editor that knows dev containers opens this repository with everything that `make build check release` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it. The tests that look at the pages in a browser are not part of it, because Ubuntu has no Chromium package outside of Snap. CI runs them.

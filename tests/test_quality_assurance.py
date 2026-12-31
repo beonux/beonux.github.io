@@ -18,6 +18,15 @@ import fuzz_i18n_and_manifest
 import i18n_catalog
 
 
+def undocumented(code: str) -> list[str]:
+    """What has no sentence of its own in one file."""
+    tree = ast.parse(code)
+    kinds = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    named = [node for node in ast.walk(tree) if isinstance(node, kinds) and not node.name.startswith("_")]
+    found = [] if ast.get_docstring(tree) else ["<module>"]
+    return found + [node.name for node in named if (ast.get_docstring(node) or f"`{node.name}`.").endswith(f"`{node.name}`.")]
+
+
 class TestQualityAssurance(unittest.TestCase):
     """Verify localization accuracy, fuzz invariants, Lean 4 proofs, CI pinning, and 100% docs."""
 
@@ -86,24 +95,9 @@ class TestQualityAssurance(unittest.TestCase):
                 self.assertRegex(m.group(1), sha_re, f"unpinned action {m.group(1)} in {wf}")
 
     def test_every_module_class_and_public_function_has_a_docstring(self):
-        """Verify every module, class, and public function in scripts/, tests/, and fuzz/ has a docstring."""
-        missing = []
-        for folder in ("scripts", "tests", "fuzz"):
-            d = ROOT / folder
-            if not d.is_dir():
-                continue
-            for p in sorted(d.glob("*.py")):
-                rel = p.relative_to(ROOT).as_posix()
-                tree = ast.parse(p.read_text(encoding="utf-8"), filename=rel)
-                if not ast.get_docstring(tree):
-                    missing.append(f"{rel}:<module>")
-                for node in ast.walk(tree):
-                    if (
-                        isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
-                        and not node.name.startswith("_")
-                        and (ast.get_docstring(node) or f"`{node.name}`.").endswith(f"`{node.name}`.")
-                    ):
-                        missing.append(f"{rel}:{node.name}")
+        """Also in the tests. One that only repeats the name does not count."""
+        pages = [page for folder in ("scripts", "tests", "fuzz") for page in sorted((ROOT / folder).glob("*.py"))]
+        missing = [f"{page.relative_to(ROOT)}:{name}" for page in pages for name in undocumented(page.read_text(encoding="utf-8"))]
         self.assertEqual(missing, [], f"Missing Python docstrings: {missing}")
 
 

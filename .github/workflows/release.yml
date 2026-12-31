@@ -1,0 +1,104 @@
+# A signed tag makes a draft of a release, and the owner publishes it. Started by hand, or by a change of
+# these files, this is a trial: the same files, kept for a week with the run, and nothing else.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+    branches: ["night/**"]
+    paths: [".github/workflows/release.yml", "release.toml", "scripts/release.py", "scripts/release_notes.py", "scripts/sbom.py", "scripts/cyclonedx.py"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "release.toml", "scripts/release.py", "scripts/release_notes.py", "scripts/sbom.py", "scripts/cyclonedx.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Each series is named after a band; every title carries it. The rule is in AGENTS.md of beonux-core.
+  SERIES: Prodigy
+
+jobs:
+  gate:
+    name: The tag is right
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # to ask how the checks of this commit ended
+      security-events: read # to ask whether CodeQL has an open finding
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every file names the same version
+        run: python3 -I scripts/check_versions.py
+      - name: The tag is signed and names that version, all checks of its commit passed, and CodeQL found nothing
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repository="repos/$GITHUB_REPOSITORY"
+          test "$GITHUB_REF_NAME" = "v$(python3 -I scripts/check_versions.py --print)"
+          tag=$(gh api "$repository/git/ref/tags/$GITHUB_REF_NAME" --jq 'select(.object.type == "tag").object.sha')
+          test "$(gh api "$repository/git/tags/$tag" --jq .verification.verified)" = true
+          for workflow in ci.yml codeql.yml; do
+            runs=$(gh api "$repository/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
+            test "$runs" -gt 0
+          done
+          test "$(gh api "$repository/code-scanning/alerts?state=open&tool_name=CodeQL" --jq length)" = 0
+
+  files:
+    name: Files of the release
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the site generator
+        run: cargo install --locked --version 0.0.77 ssg
+      - name: Make everything twice from the packed source, and compare
+        run: python3 scripts/release.py try
+      - run: python3 scripts/release.py files
+      - name: What the page of the release will say
+        run: python3 scripts/release.py notes >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: dist/
+          retention-days: 7
+
+  draft:
+    name: Draft of the release
+    if: github.ref_type == 'tag'
+    needs: files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the draft
+      id-token: write # who built the files
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist/
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f "tag_name=$GITHUB_REF_NAME" --jq .body > "$RUNNER_TEMP/changes.md"
+          python3 scripts/release.py notes "$RUNNER_TEMP/changes.md" > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "beonux.github.io ${GITHUB_REF_NAME#v} ($SERIES)" --notes-file "$RUNNER_TEMP/notes.md" dist/*

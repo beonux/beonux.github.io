@@ -5,15 +5,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 SPDX_VERSION = "SPDX-2.3"
 SCHEMA_VERSION = "beonux.sbom.v1"
 REPO_NAME = "beonux.github.io"
-NAMESPACE_BASE = "https://beonux.org/spdx"
+# A name that belongs to us and to this repository. Nothing has to stand at that address.
+NAMESPACE_BASE = "https://github.com/beonux"
 
 
 def list_tracked_files(root: Path) -> list[Path]:
@@ -31,6 +34,15 @@ def list_tracked_files(root: Path) -> list[Path]:
             return [f for f in files if not f.is_symlink()]
     out = [p for p in sorted(root.rglob("*")) if p.is_file() and not p.is_symlink() and ".git" not in p.parts]
     return out
+
+
+def moment(root: Path) -> str:
+    """The time of the last commit, or the one that SOURCE_DATE_EPOCH names. Without both it is 1970."""
+    said = os.environ.get("SOURCE_DATE_EPOCH")
+    if said is None:
+        call = ["git", "-C", str(root), "log", "-1", "--format=%ct"]
+        said = subprocess.run(call, capture_output=True, text=True, check=False).stdout  # noqa: S603
+    return datetime.fromtimestamp(int(said.strip() or 0), UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def sha256_file(path: Path) -> str:
@@ -64,9 +76,9 @@ def build_spdx_document(root: Path) -> dict[str, object]:
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
         "name": f"beonux-{REPO_NAME}",
-        "documentNamespace": f"{NAMESPACE_BASE}/{REPO_NAME}/{tree_hash[:16]}",
+        "documentNamespace": f"{NAMESPACE_BASE}/{REPO_NAME}/spdx/{tree_hash[:16]}",
         "creationInfo": {
-            "created": "2026-01-01T00:00:00Z",
+            "created": moment(root),
             "creators": ["Tool: beonux-sbom-0.0.1"],
         },
         "beonuxSchema": SCHEMA_VERSION,

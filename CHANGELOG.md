@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+### Highlights
+
+* **See the desktop before you try it**: one row of windows runs through a laptop and a display.
+* **What Beonux is made of**: every part with its reason, licence and source, and a search that forgives mistakes.
+* **Two languages**: every page is there in English and French.
+
+### Changes
+
 - Add the page "What Beonux is made of": every part with its reason, licence, version and source, and a search that forgives mistakes.
 - Give each app that we make a page of its own, with its window, what it is good at, and its facts from the list of parts.
 - Give the desktop, makiniri, the fonts, the wallpapers, the dotfiles and the updater such a page too.

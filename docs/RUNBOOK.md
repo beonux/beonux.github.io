@@ -47,8 +47,7 @@ verifies double-run byte identity via `--verify`.
 2. **Supply-Chain Alert:** Rotate credentials if needed, audit workflow SHAs
    via `python3 scripts/observability.py`, regenerate and compare SPDX SBOM
    digests via `python3 scripts/sbom.py --verify`.
-3. **Runtime / Boot Regression (OS Components):** Rely on automatic A/B
-   rollback to the last known-good verified slot and inspect health telemetry.
+3. **Wrong page online:** The first two steps take time. If readers see something false or harmful, roll back first: Cloudflare, Workers, Deployments, the version before.
 
 ## Website launch on beonux.com
 

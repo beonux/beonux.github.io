@@ -35,6 +35,7 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 
 | Action | Why it is here |
 | --- | --- |
+| `actions/attest-build-provenance` | Signs who built the files of a release. |
 | `actions/checkout` | Brings the code of the commit into the job. |
 | `actions/download-artifact` | Takes that package in the job that publishes it. |
 | `actions/upload-artifact` | Hands the tested package from one job to the next. |
@@ -50,3 +51,7 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 ## For fuzzing only
 
 The fuzzers run on the Python image of OSS-Fuzz, fixed by its digest, with Atheris. Both are approved for every repository of the owner.
+
+## For the container only
+
+`.devcontainer/` starts from the official image `ubuntu:26.04`, held by its checksum. The owner approved it on 30 December 2026. It adds `build-essential`, `ca-certificates`, `git`, `make`, `python3`, `rustup` from Ubuntu, and builds `ssg` with them. Nothing of it is in a release.
