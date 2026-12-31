@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 - Move both computers of the opening together: a film crosses from the laptop to the display and back, as a window does in Beonux.
 - Give the website the launcher of Beonux as its search. The words stay in the field, the arrows choose, Return opens, Escape closes.
 - Give every control the sizes, colours and states of the ones in Beonux, on a sheet that the four websites share.
+- Name the handbook by its address, docs.beonux.com, and prepare that name in the launch steps.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files and between the finished pages in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.
