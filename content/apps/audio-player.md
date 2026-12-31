@@ -59,6 +59,8 @@ en_path: "/apps/audio-player/"
 fr_path: "/fr/apps/audio-player/"
 app_id: "package/beonux-music"
 app_slug: "audio-player"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-songs"
 app_window_language: ""
 app_window_shows: "Audio Player shows six albums and the song that plays."
@@ -82,6 +84,7 @@ app_window_shows: "Audio Player shows six albums and the song that plays."
 <section class="guide-row" id="facts">
 <h2>The facts</h2>
 <div class="chapter-copy">
+<p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
 <p><strong>Good to know</strong> It plays the music you have. No account is needed, and there is no shop.</p>
 </div>

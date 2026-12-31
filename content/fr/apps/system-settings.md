@@ -59,6 +59,8 @@ en_path: "/apps/system-settings/"
 fr_path: "/fr/apps/system-settings/"
 app_id: "package/beonux-system-settings"
 app_slug: "system-settings"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-settings"
 app_window_language: "-fr"
 app_window_shows: "Paramètres système montre la page Apparence."
@@ -82,6 +84,7 @@ app_window_shows: "Paramètres système montre la page Apparence."
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Ce qui touche tout l’ordinateur demande le mot de passe d’un administrateur.</p>
 </div>

@@ -36,7 +36,7 @@ class TestPartsPage(unittest.TestCase):
         for folder in ("made-of", "fr/made-of"):
             (self.public / folder).mkdir(parents=True)
             (self.public / folder / "index.html").write_text(f'{parts_page.PLACE}<script src="/parts/parts.js" defer></script>')
-        for source in (ROOT / "content").rglob("apps/*.md"):
+        for source in [*(ROOT / "content").rglob("apps/*.md"), *(ROOT / "content").rglob("made-of/*.md")]:
             page = self.public / source.relative_to(ROOT / "content").with_suffix("") / "index.html"
             page.parent.mkdir(parents=True)
             page.write_text(app_pages.PLACE)

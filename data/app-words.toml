@@ -1,0 +1,12 @@
+# What scripts/app_pages.py says on the page of an app and in the list of parts. The templates have their own words in i18n.
+[en]
+about = "Read more"
+built = "Built with"
+inside = "{n} works of other people"
+inside_one = "1 work of other people"
+
+[fr]
+about = "En savoir plus"
+built = "Bâti sur"
+inside = "{n} travaux d’autres personnes"
+inside_one = "1 travail d’une autre personne"

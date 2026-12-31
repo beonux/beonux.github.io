@@ -59,6 +59,8 @@ en_path: "/apps/video-player/"
 fr_path: "/fr/apps/video-player/"
 app_id: "package/beonux-video"
 app_slug: "video-player"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-film"
 app_window_language: "-fr"
 app_window_shows: "Lecteur vidéo montre un film : une personne et un chien dans une barque sur un lac."
@@ -82,6 +84,7 @@ app_window_shows: "Lecteur vidéo montre un film : une personne et un chien dans
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Les sous-titres en images, comme sur un DVD, ne s’affichent pas encore.</p>
 </div>

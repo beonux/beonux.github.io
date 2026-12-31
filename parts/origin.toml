@@ -1,7 +1,7 @@
 # These files are copies. Change them in the repository below, never here, then name the new commit.
 # The number of a file is the one Git gives it: git rev-parse <commit>:web/search.js
 repository = "https://github.com/beonux/beonux-inventory"
-commit = "a5140203f953a00473e447b60df7f8279c4dec6f"
+commit = "214a211b79ef7da3a3cf9533f266405202c0fe1b"
 
 [files]
 "parts_list.py" = "d22165a256b6a52ca62ba68064c9d6ada46345e6"
@@ -10,4 +10,4 @@ commit = "a5140203f953a00473e447b60df7f8279c4dec6f"
 
 [inventory]
 # Until a release brings its own list, data/inventory.json is the test list of the same commit.
-"inventory.json" = "a24ed19b61ddc381b82b85d248baed354e4d5e40"
+"inventory.json" = "7f42aeb4aa200af28e09104b385f5b3821355385"

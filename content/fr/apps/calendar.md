@@ -59,6 +59,7 @@ en_path: "/apps/calendar/"
 fr_path: "/fr/apps/calendar/"
 app_id: "package/beonux-calendar"
 app_slug: "calendar"
+app_is: "app"
 app_symbol: "true"
 ---
 
@@ -80,6 +81,7 @@ app_symbol: "true"
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Il n’a pas encore de rappels et ne partage rien avec un téléphone.</p>
 </div>

@@ -7,7 +7,7 @@
 .app-details > section { display: grid; align-content: start; gap: 13px; }
 .edition-frame .app-details h2 { font-size: 1.618rem; line-height: 1.272; }
 .app-details p { margin: 0; color: var(--ink-soft); line-height: 1.618; }
-.app-facts { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 55fr); gap: 13px 21px; align-items: baseline; margin: 0; }
+.app-facts { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 55fr); gap: 13px 21px; align-items: baseline; margin: 21px 0 0; }
 .app-facts dt { color: var(--ink-soft); }
 .app-facts dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
 .app-facts a { display: inline-block; min-height: 44px; padding-block: 8px; }

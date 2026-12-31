@@ -33,7 +33,7 @@
     const pages = index.entries.filter(page => !apps.has(page.url)).map(page => ({...blank, type: 'page', name: short(page.title), what: page.description, needed_by: [page.content], url: page.url}));
     const names = new Map(pages.map(page => [page.url, page.name]));
     const answers = index.questions.map(({title, url}) => ({...blank, type: 'answer', name: title, what: names.get(url.split('#')[0]) || '', url}));
-    const parts = list.parts.map(part => ({...part, type: part.page ? 'app' : part.own ? 'part' : 'other',
+    const parts = list.parts.map(part => ({...part, type: part.page && part.kind === 'app' ? 'app' : part.own ? 'part' : 'other',
       url: part.page || `${text.made}#${new URLSearchParams({q: part.name, id: part.id})}`}));
     return [...parts.filter(part => part.page), ...answers, ...pages, ...parts.filter(part => !part.page)];
   }

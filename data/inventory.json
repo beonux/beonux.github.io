@@ -2,7 +2,7 @@
  "format": 1,
  "version": "0.0.1-dev.259",
  "date": "2026-12-31",
- "count": 72,
+ "count": 73,
  "parts": [
   {
    "id": "package/amd-ucode",
@@ -235,6 +235,42 @@
    "names": {
     "en": "beonux",
     "fr": "beonux"
+   }
+  },
+  {
+   "id": "package/beonux-dotfiles",
+   "name": "Beonux dotfiles",
+   "version": "0.0.1-1",
+   "kind": "tool",
+   "what": {
+    "en": "Gives the terminal its colours, short commands and keys in a new account.",
+    "fr": "Donne au terminal d’un nouveau compte ses couleurs, ses raccourcis et ses commandes courtes."
+   },
+   "licence": "MIT OR Apache-2.0",
+   "licence_known": true,
+   "source": "https://github.com/sebastienrousseau/dotfiles",
+   "maker": "beonux",
+   "ours": true,
+   "direct": true,
+   "needed_by": [],
+   "size": 43927255,
+   "texts": [
+    "beonux-dotfiles/LICENSE-APACHE",
+    "beonux-dotfiles/LICENSE-MIT",
+    "spdx/Apache-2.0.txt"
+   ],
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-dotfiles",
+   "why": {
+    "en": "The terminal is pleasant from the first line.",
+    "fr": "Le terminal est agréable dès la première ligne."
+   },
+   "words": {
+    "en": "terminal colours aliases dot",
+    "fr": "terminal couleurs alias raccourcis"
+   },
+   "names": {
+    "en": "Beonux dotfiles",
+    "fr": "Beonux dotfiles"
    }
   },
   {

@@ -59,6 +59,8 @@ en_path: "/apps/video-player/"
 fr_path: "/fr/apps/video-player/"
 app_id: "package/beonux-video"
 app_slug: "video-player"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-film"
 app_window_language: ""
 app_window_shows: "Video Player shows a film: a person and a dog in a boat on a lake."
@@ -82,6 +84,7 @@ app_window_shows: "Video Player shows a film: a person and a dog in a boat on a 
 <section class="guide-row" id="facts">
 <h2>The facts</h2>
 <div class="chapter-copy">
+<p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
 <p><strong>Good to know</strong> Subtitles that are pictures, as on a DVD, do not show yet.</p>
 </div>

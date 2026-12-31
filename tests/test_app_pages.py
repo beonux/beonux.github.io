@@ -29,7 +29,9 @@ class TestAppPages(unittest.TestCase):
         self.assertEqual(joined["package/beonux-preview"]["page"], "/apps/preview/")
         for other in ("package/nautilus", "package/bazaar", "package/mise"):
             self.assertFalse({"page", "icon", "own"} & joined[other].keys(), other)
-        self.assertTrue(joined["package/beonux-shell"]["own"])
+        self.assertTrue(joined["package/beonux-ctl"]["own"])
+        self.assertNotIn("page", joined["package/beonux-ctl"])
+        self.assertEqual(joined["package/beonux-shell"]["page"], "/made-of/shell/")
 
     def test_page_and_list_must_agree(self) -> None:
         """A missing app, another sentence or a missing translation stops the build."""

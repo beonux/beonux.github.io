@@ -59,6 +59,8 @@ en_path: "/apps/preview/"
 fr_path: "/fr/apps/preview/"
 app_id: "package/beonux-preview"
 app_slug: "preview"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-photo"
 app_window_language: ""
 app_window_shows: "Preview shows a photo of a peacock."
@@ -82,6 +84,7 @@ app_window_shows: "Preview shows a photo of a peacock."
 <section class="guide-row" id="facts">
 <h2>The facts</h2>
 <div class="chapter-copy">
+<p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
 <p><strong>Good to know</strong> Preview leaves your files as they are. It does not fill in forms.</p>
 </div>

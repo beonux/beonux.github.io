@@ -129,7 +129,6 @@ support = "Beonux est un bureau Linux gratuit, à la place de Windows ou de macO
 shown_display = "Un écran avec Beonux"
 shown_laptop = "Un portable avec Beonux"
 shown_photo = "Une photo dans Aperçu"
-shown_settings = "La fenêtre Paramètres système"
 shown_photos = "Un dossier de photos dans Fichiers"
 shown_video = "Un film dans le Lecteur vidéo"
 shown_guide = "Un programme de week-end dans Aperçu"
@@ -167,10 +166,8 @@ check_download_availability = "Vérifier les téléchargements"
 
 [apps]
 group = "Applications"
-about = "À propos de l’app"
-built = "Bâti sur"
-inside = "{n} travaux d’autres personnes"
-inside_one = "1 travail d’une autre personne"
+made_of = "Composants"
+symbol = "Symbole :"
 
 [search]
 js_results = "Résultats"

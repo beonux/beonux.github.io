@@ -59,6 +59,8 @@ en_path: "/apps/system-settings/"
 fr_path: "/fr/apps/system-settings/"
 app_id: "package/beonux-system-settings"
 app_slug: "system-settings"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-settings"
 app_window_language: ""
 app_window_shows: "System Settings shows the page Appearance."
@@ -82,6 +84,7 @@ app_window_shows: "System Settings shows the page Appearance."
 <section class="guide-row" id="facts">
 <h2>The facts</h2>
 <div class="chapter-copy">
+<p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
 <p><strong>Good to know</strong> Changes for the whole computer ask for the password of an administrator.</p>
 </div>

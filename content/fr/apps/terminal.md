@@ -59,6 +59,7 @@ en_path: "/apps/terminal/"
 fr_path: "/fr/apps/terminal/"
 app_id: "package/beonux-terminal"
 app_slug: "terminal"
+app_is: "app"
 app_symbol: "true"
 ---
 
@@ -80,6 +81,7 @@ app_symbol: "true"
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Terminal n’affiche pas encore les images.</p>
 </div>

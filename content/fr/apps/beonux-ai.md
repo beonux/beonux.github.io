@@ -59,6 +59,7 @@ en_path: "/apps/beonux-ai/"
 fr_path: "/fr/apps/beonux-ai/"
 app_id: "package/beonux-ai"
 app_slug: "beonux-ai"
+app_is: "app"
 app_symbol: "true"
 ---
 
@@ -80,6 +81,7 @@ app_symbol: "true"
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Un petit modèle se trompe. Ne comptez pas sur lui pour la santé, le droit ou l’argent.</p>
 </div>

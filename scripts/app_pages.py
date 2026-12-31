@@ -1,5 +1,7 @@
 """One page for each app that we make: the inventory gives the facts, content/apps gives the words.
 
+Other things of ours, such as the desktop and the fonts, may have a page too, in content/made-of.
+
 What others make has no page here. The page of an app counts it, and the list of all parts names it.
 An app of ours without a page, a page without its app, or a page that calls it something else stops the build.
 """
@@ -18,33 +20,38 @@ FIELD = re.compile(r'^(app_id|app_slug|headline|lead): "(.*)"$', re.MULTILINE)
 
 
 def written_pages(folder: str) -> dict[str, dict]:
-    """The pages of the apps in one language, by the part that each is about."""
-    fields = [dict(FIELD.findall(path.read_text(encoding="utf-8"))) for path in sorted((ROOT / "content" / folder / "apps").glob("*.md"))]
-    return {page["app_id"]: page for page in fields}
+    """The pages in one language, by the part that each is about."""
+    pages = {}
+    for place in ("apps", "made-of"):
+        for path in sorted((ROOT / "content" / folder / place).glob("*.md")):
+            page = dict(FIELD.findall(path.read_text(encoding="utf-8")))
+            pages[page["app_id"]] = page | {"address": f"/{folder}{place}/{page['app_slug']}/"}
+    return pages
 
 
 def join(entries: list[dict], folder: str) -> list[dict]:
-    """The parts, where each app has its page, its icon and the name that people read."""
+    """The parts, where each app and what else we describe has its page, its icon and the name that people read."""
     pages = written_pages(folder)
-    apps = {part["id"] for part in entries if part["kind"] == "app" and part["source"].startswith(OURS)}
-    if apps != pages.keys():
-        raise ValueError(f"content/{folder}apps: page and app do not match for {sorted(apps ^ pages.keys())}")
+    ours = {part["id"] for part in entries if part["source"].startswith(OURS)}
+    apps = {part["id"] for part in entries if part["kind"] == "app" and part["id"] in ours}
+    wrong = (apps - pages.keys()) | (pages.keys() - ours)
+    if wrong:
+        raise ValueError(f"content/{folder}: page and part do not match for {sorted(wrong)}")
     joined = []
     for part in entries:
         page = pages.get(part["id"])
         if page and (page["headline"], page["lead"]) != (part["name"], part["what"]):
-            raise ValueError(f"content/{folder}apps/{page['app_slug']}.md: the list says “{part['name']}: {part['what']}”")
-        ours = part["source"].startswith(OURS)
-        if ours and part["foreign"]:
+            raise ValueError(f"content{page['address']}: the list says “{part['name']}: {part['what']}”")
+        if part["id"] in ours and part["foreign"]:
             raise ValueError(f"{part['id']}: what we make says what it does in both languages")
-        address = {"page": f"/{folder}apps/{page['app_slug']}/", "icon": ICON.format(page["app_slug"])} if page else {}
-        joined.append(part | address | ({"own": True} if ours else {}))
+        address = {"page": page["address"], "icon": ICON.format(page["app_slug"])} if page else {}
+        joined.append(part | address | ({"own": True} if part["id"] in ours else {}))
     return joined
 
 
 def read_messages(language: str) -> dict:
     """What the website itself says about apps."""
-    return tomllib.loads((ROOT / "i18n" / f"{language}.toml").read_text(encoding="utf-8"))["apps"]
+    return tomllib.loads((ROOT / "data/app-words.toml").read_text(encoding="utf-8"))[language]
 
 
 def built_with(part: dict, entries: list[dict], folder: str, messages: dict) -> str:
@@ -55,7 +62,7 @@ def built_with(part: dict, entries: list[dict], folder: str, messages: dict) -> 
 
 
 def facts(part: dict, words: dict, built: tuple[str, str]) -> str:
-    """What the inventory knows about one app."""
+    """What the inventory knows about one part."""
     source = part["source"]
     rows = (
         (words["why"], escape(part["why"])),
@@ -68,7 +75,7 @@ def facts(part: dict, words: dict, built: tuple[str, str]) -> str:
 
 
 def fill(public: Path, entries: list[dict], words: dict, folder: str) -> None:
-    """Put the facts of each app into its page."""
+    """Put the facts of each part into its page."""
     messages = read_messages(folder.strip("/") or "en")
     for part in entries:
         if "page" not in part:

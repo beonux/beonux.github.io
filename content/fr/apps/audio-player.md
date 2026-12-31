@@ -59,6 +59,8 @@ en_path: "/apps/audio-player/"
 fr_path: "/fr/apps/audio-player/"
 app_id: "package/beonux-music"
 app_slug: "audio-player"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-songs"
 app_window_language: "-fr"
 app_window_shows: "Lecteur audio montre six albums et le morceau en cours."
@@ -82,6 +84,7 @@ app_window_shows: "Lecteur audio montre six albums et le morceau en cours."
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Il lit la musique que vous avez. Aucun compte à créer, aucune boutique.</p>
 </div>

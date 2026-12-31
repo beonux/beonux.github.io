@@ -59,6 +59,7 @@ en_path: "/apps/terminal/"
 fr_path: "/fr/apps/terminal/"
 app_id: "package/beonux-terminal"
 app_slug: "terminal"
+app_is: "app"
 app_symbol: "true"
 ---
 
@@ -80,6 +81,7 @@ app_symbol: "true"
 <section class="guide-row" id="facts">
 <h2>The facts</h2>
 <div class="chapter-copy">
+<p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
 <p><strong>Good to know</strong> Terminal does not show pictures yet.</p>
 </div>

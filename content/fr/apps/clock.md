@@ -59,6 +59,7 @@ en_path: "/apps/clock/"
 fr_path: "/fr/apps/clock/"
 app_id: "package/beonux-clock"
 app_slug: "clock"
+app_is: "app"
 app_symbol: "true"
 ---
 
@@ -80,6 +81,7 @@ app_symbol: "true"
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Un ordinateur en veille ne sonne pas. Horloge vous dit ensuite ce que vous avez manqué.</p>
 </div>

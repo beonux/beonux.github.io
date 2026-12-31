@@ -129,7 +129,6 @@ support = "Beonux is a free Linux desktop, used in place of Windows or macOS. Ke
 shown_display = "A display that runs Beonux"
 shown_laptop = "A laptop that runs Beonux"
 shown_photo = "A photo in Preview"
-shown_settings = "The System Settings window"
 shown_photos = "A folder of photos in Files"
 shown_video = "A film in Video Player"
 shown_guide = "A plan for the weekend in Preview"
@@ -167,10 +166,8 @@ check_download_availability = "Check download availability"
 
 [apps]
 group = "Applications"
-about = "About this app"
-built = "Built with"
-inside = "{n} works of other people"
-inside_one = "1 work of other people"
+made_of = "All parts"
+symbol = "Symbol:"
 
 [search]
 js_results = "Results"

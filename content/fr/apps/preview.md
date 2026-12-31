@@ -59,6 +59,8 @@ en_path: "/apps/preview/"
 fr_path: "/fr/apps/preview/"
 app_id: "package/beonux-preview"
 app_slug: "preview"
+app_is: "app"
+app_small_icon: "true"
 app_window: "window-photo"
 app_window_language: "-fr"
 app_window_shows: "Aperçu montre la photo d’un paon."
@@ -82,6 +84,7 @@ app_window_shows: "Aperçu montre la photo d’un paon."
 <section class="guide-row" id="facts">
 <h2>En bref</h2>
 <div class="chapter-copy">
+<p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
 <p><strong>Bon à savoir</strong> Aperçu laisse vos fichiers tels quels. Il ne remplit pas les formulaires.</p>
 </div>
