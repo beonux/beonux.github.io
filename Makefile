@@ -45,11 +45,16 @@ check-files: build
 	@echo "[check] the files are right. make check looks at them in a browser as well."
 
 check: check-files
-	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
+	@python3 scripts/check-readability-and-layout.py --public public --kept docs/QUALITY-BASELINE.md
 	@python3 scripts/check_touch.py public
 	@python3 scripts/check_fit.py public
 	@python3 scripts/check_weight.py public
 	@echo "[check] beonux.github.io checks passed."
+
+# Write the report on every page again, after a change of its words.
+.PHONY: quality
+quality: build
+	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 
 preview: build
 	@xdg-open public/index.html >/dev/null 2>&1 &

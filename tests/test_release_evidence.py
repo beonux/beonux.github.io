@@ -14,6 +14,17 @@ SPEC = importlib.util.spec_from_file_location("verify_website", ROOT / "scripts/
 VERIFY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VERIFY)
 
+GOOD = {
+    "performance": 100,
+    "lcpMs": 1053,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "clsMillionths": 0,
+    "blockingMs": 0,
+    "failedSeoAudits": [],
+    "awaitedPictures": [],
+}
+
 
 class TestEvidence(unittest.TestCase):
     """The workflow can only upload evidence it was told about."""
@@ -35,8 +46,15 @@ class TestEvidence(unittest.TestCase):
 
     def test_speed_table_names_each_page_and_run(self):
         """The log shows which page was slow and by how much."""
-        runs = [{"performance": 98, "lcpMs": 2366}, {"performance": 100, "lcpMs": 1053}]
-        self.assertRegex(VERIFY.speed_table([{"route": "/tour/", "runs": runs}]), r"/tour/ +98  2366 ms  100  1053 ms")
+        runs = [GOOD | {"performance": 98, "lcpMs": 2366}, GOOD]
+        self.assertRegex(VERIFY.speed_table([{"route": "/tour/", "runs": runs}]), r"/tour/ +98  2366 ms  100  1053 ms$")
+
+    def test_speed_table_names_what_else_falls_short(self):
+        """A drawing with a new name was not online. The log said 100 for speed, and nothing else."""
+        self.assertEqual(VERIFY.shortfalls(GOOD | {"bestPractices": 96}), " (practices 96)")
+        self.assertEqual(VERIFY.shortfalls(GOOD | {"bestPractices": 96, "awaitedPictures": ["a.svg"]}), " (practices 96, awaited)")
+        bad = {"accessibility": 97, "clsMillionths": 120000, "blockingMs": 201, "failedSeoAudits": ["a", "b"]}
+        self.assertEqual(VERIFY.shortfalls(GOOD | bad), " (access 97, shift 0.120, blocked 201 ms, search: a, b)")
 
 
 if __name__ == "__main__":

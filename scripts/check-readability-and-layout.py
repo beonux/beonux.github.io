@@ -6,7 +6,8 @@ Standard library only (Python 3.12+) plus any local Chromium/Chrome binary for
 real headless phone (390x844), desktop (1440x900), and no-JS verification.
 
 Usage:
-    python3 scripts/check-readability-and-layout.py [--public public] [--baseline docs/QUALITY-BASELINE.md] [--no-fail]
+    python3 scripts/check-readability-and-layout.py [--public public] [--no-fail]
+        [--baseline docs/QUALITY-BASELINE.md | --kept docs/QUALITY-BASELINE.md]
 """
 
 from __future__ import annotations
@@ -183,6 +184,27 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def out_of_date(rows: list[dict], kept: Path) -> list[str]:
+    """The pages whose words the kept report no longer describes. Where the title stands differs between computers, so it does not count."""
+    then = {}
+    for line in kept.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| `/"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            then[cells[0].strip("`")] = cells[1:7]
+    now = {
+        r["route"]: [
+            r["lang"].upper(),
+            str(r["reading_ease"]),
+            f"{r['max_sentence']}w",
+            str(r["max_para_sents"]),
+            f"{r['opening_words']}w",
+            f"{r['passive_pct']}%",
+        ]
+        for r in rows
+    }
+    return sorted(route for route in now.keys() | then.keys() if now.get(route) != then.get(route))
+
+
 def main() -> int:
     """Measure every page. The answer is 1 when one fails."""
     parser = argparse.ArgumentParser(description="Check Beonux Website EN/FR reading ease & browser layout.")
@@ -190,6 +212,7 @@ def main() -> int:
     parser.add_argument("--evidence", type=Path, help="Write individual browser measurements as JSON")
     parser.add_argument("--axe", type=Path, help="Run axe-core from this local script in both themes")
     parser.add_argument("--baseline", help="Write Markdown baseline report to this path")
+    parser.add_argument("--kept", help="Fail when this report no longer describes the pages")
     parser.add_argument("--no-fail", action="store_true", help="Exit 0 even when failures are found (for baseline capture)")
     args = parser.parse_args()
 
@@ -217,9 +240,10 @@ def main() -> int:
             print(f"       -> {'; '.join(r['failures'])}  [responsible: {', '.join(r['responsible'])}]")
 
     print(f"\nSummary: {len(rows) - len(failing)}/{len(rows)} pages passed, {len(failing)} failing.")
-    if failing and not args.no_fail:
-        return 1
-    return 0
+    old = out_of_date(rows, ROOT / args.kept) if args.kept else []
+    if old:
+        print(f"{Path(args.kept).name} is out of date for: {', '.join(old)}. Run: make quality")
+    return int(bool(old) or (bool(failing) and not args.no_fail))
 
 
 if __name__ == "__main__":

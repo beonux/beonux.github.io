@@ -79,11 +79,11 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it passes on GitHub | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
 | Search titles and descriptions | 64 pages: titles up to 57 characters, descriptions up to 160 | Built pages in `public/` |
 | Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
-| Images | 124 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
+| Images | 130 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 124 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
+| P0.1 Publish the images on cloudcdn.pro | Partial | `data/launch-images.txt`: 130 files wait, 2026-12-31 (F2) | The final pictures and films from the release image, then the owner's yes to publish them |
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 53010646556 on `aad819a` passed, 2026-12-31 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
@@ -91,7 +91,7 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
-| P0.9 Make the checks compulsory on main | Open | `gh api .../branches/main/protection`: Branch not protected (F13) | The owner switches the rule on after the launch (D8) |
+| P0.9 Make the checks compulsory on main | Partial | Ruleset `main` is active since 2026-12-30: signed commits, a pull request, seven checks, no force-push (F13) | One of the seven, "Verify Lean 4 Proofs (beonux.github.io)", is made by no workflow, so nothing can be merged. The owner takes it off the list |
 | P0.10 Publish the first tagged release | Open | `git tag` is empty; `main` is an empty commit until the launch merge (F16) | The whole item; needs P0.5 |
 | P0.11 Register the site with Google, Bing and Ahrefs | Open | `dig TXT beonux.com`, 2026-12-26 (F17) | The whole item; needs P0.5 |
 | P2.1 Keep every claim tied to its source | Done | `python3 scripts/check-claims.py`: 17 statements, 2026-12-30 (F26) | Read each source again within 90 days |
@@ -404,7 +404,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
-| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 124 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
+| F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 130 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
 | F5 | High | Security and Supply Chain | The environments that the deploy job needs did not exist; `preview` and `production` now do. | `gh api .../environments`, 2026-12-27 | Verified | P0.4 |
@@ -415,7 +415,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 | F10 | Medium | Product, DX and Observability | An interested reader had no way to be told when an image is ready. Fixed on 2026-12-27. | Opening, release and USB pages in `public/` | Read | P0.8 |
 | F11 | High | Product, DX and Observability | No page says how the project is paid for. Sponsorship was chosen on 2026-12-29 (D5). | No sponsor, support or partner route in `content/` or `_layouts/` | Read | P1.3 |
 | F12 | Medium | Architecture and Features | The stylesheet had 2,106 lines, four times the size limit. Ten files replace it, the longest with 318 lines. | `wc -l styles/*.css`, 2026-12-30 | Verified | P1.4 |
-| F13 | High | Verification and Reliability | `main` is not protected, so no check is compulsory. | `gh api .../branches/main/protection`: Branch not protected | Verified | P0.9 |
+| F13 | High | Verification and Reliability | `main` asks for a check that no workflow makes, so no pull request can be merged. | `gh api .../rulesets/30911413`, 2026-12-31 | Verified | P0.9 |
 | F14 | Medium | Security and Supply Chain | A workflow token has broader permission than it needs; the fix is on `feat/v0.0.1` but not merged. | Code-scanning alert `TokenPermissionsID`; `cflite-pr.yml` | Verified | P0.3 |
 | F15 | Low | Architecture and Features | Headers are set in the repository, where the website standard asks for a zone rule. `wrangler.jsonc` replaced `wrangler.toml`. | `assets/worker-headers`, against `WEBSITE-STANDARD.md` sections 1 to 3 | Read | P1.5 |
 | F16 | Medium | Product, DX and Observability | There is no tag or release, and `main` is an empty commit. | `git tag` is empty; `gh api repos/beonux/beonux.github.io/commits/main`: `07c5b44`, 2026-12-30 | Verified | P0.10 |
@@ -629,12 +629,12 @@ rg -n 'releases.atom' public/index.html public/release/index.html
 
 #### P0.9. Make the checks compulsory on main
 
-- **Problem:** F13. `main` is not protected and no check is required, so every score that rests on a check can be bypassed. The scorecard caps such scores at 8.
-- **Change:** Protect `main`: the site build, CI, Lean and CodeQL must pass; no force-push or deletion.
+- **Problem:** F13. A ruleset protects `main` since 2026-12-30, and asks for seven checks. No workflow makes "Verify Lean 4 Proofs (beonux.github.io)", so nothing can be merged.
+- **Change:** Take that name off the list. The proofs run in "build" and in "The whole release check".
 - **Files:** GitHub repository settings.
 - **Interface:** Direct pushes to `main` are refused.
-- **Test first:** Answers `Branch not protected`.
-- **Done when:** The command lists the required checks, and Scorecard's Branch-Protection check rises above 0.
+- **Test first:** The list names a check that `gh pr checks 7` does not show.
+- **Done when:** Each name on the list is a check of pull request 7, and Scorecard's Branch-Protection check rises above 0.
 - **Gate:** OpenSSF Scorecard, weekly.
 - **Breaking:** Yes: no direct push to `main`.
 - **Rollback:** Remove the rule.
@@ -642,7 +642,7 @@ rg -n 'releases.atom' public/index.html public/release/index.html
 - **Effort:** S · **Depends on:** D8 · **Owner:** Sebastien Rousseau
 
 ```sh
-gh api repos/beonux/beonux.github.io/branches/main/protection
+gh api repos/beonux/beonux.github.io/rulesets/30911413
 ```
 
 #### P0.10. Publish the first tagged release

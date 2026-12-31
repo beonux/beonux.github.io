@@ -21,6 +21,6 @@ Examples of behavior that contributes to a positive environment include:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported via [GitHub Security Advisories](https://github.com/beonux/.github/security)
-or to the maintainers listed in `.github/CODEOWNERS`.
+Report abusive, harassing, or otherwise unacceptable behavior in private.
+[beonux.com/contact](https://beonux.com/contact/) has our addresses. Please write
+an email: the form on that page opens a report that everybody can read.

@@ -13,4 +13,4 @@ After the launch, every check must pass before a change reaches `main`. Force-pu
 
 ## Consequences
 
-Nothing changes before launch. The owner switches the rule on. A second review is added when a second maintainer joins.
+Nothing changes before launch. The owner switches the rule on. The owner did so early, on 2026-12-30: a ruleset on `main` asks for signed commits, a pull request and seven checks. A second review is added when a second maintainer joins.

@@ -79,9 +79,21 @@ def announce_evidence(run_dir):
             actions.write(f"evidence={run_dir.relative_to(ROOT)}\n")
 
 
+def shortfalls(run):
+    """What else holds a run back, by name: a picture that is missing online shows only here."""
+    found = [f"{name} {run[key]}" for key, name in (("accessibility", "access"), ("bestPractices", "practices")) if run[key] < 100]
+    found += [f"shift {run['clsMillionths'] / 1e6:.3f}"] * (run["clsMillionths"] > 100000)
+    found += [f"blocked {run['blockingMs']} ms"] * (run["blockingMs"] > 200)
+    found += [f"search: {', '.join(run['failedSeoAudits'])}"] * bool(run["failedSeoAudits"])
+    return " (" + ", ".join(found) + (", awaited" if run["awaitedPictures"] else "") + ")" if found else ""
+
+
 def speed_table(pages):
-    """List each page's performance score and largest paint, run by run."""
-    rows = [f"{page['route']:<18}" + "  ".join(f"{r['performance']:>3} {r['lcpMs']:>5} ms" for r in page["runs"]) for page in pages]
+    """List each page's performance score and largest paint, run by run, and what else falls short."""
+    rows = [
+        f"{page['route']:<18}" + "  ".join(f"{r['performance']:>3} {r['lcpMs']:>5} ms{shortfalls(r)}" for r in page["runs"])
+        for page in pages
+    ]
     return "\n".join(["Speed: performance score and largest paint, three runs", *rows])
 
 

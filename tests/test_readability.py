@@ -1,6 +1,11 @@
 """Check the scores that decide whether a page is easy to read."""
 
+import contextlib
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from support import load
 
@@ -138,6 +143,30 @@ class TestWritingBudget(unittest.TestCase):
         """Two main headings and two main landmarks are two faults."""
         page = read("<h1>A</h1><h1>B</h1></main><main>")
         self.assertEqual([message for message, _source in AUDIT.structure_failures(page)], ["main-count=2", "h1-count=2"])
+
+    def test_a_kept_report_that_is_out_of_date_fails(self):
+        """The check used to write the report again itself, so nobody saw an old one. Pixels differ between computers, and do not count."""
+        row = {"route": "/", "lang": "en", "layout": "a", "failures": [], "responsible": [], "long_sents": [], "browser": {}}
+        row |= {"reading_ease": 80.1, "max_sentence": 9, "max_para_sents": 2, "opening_words": 5, "passive_pct": 0.0}
+        with tempfile.TemporaryDirectory() as folder:
+            report = Path(folder, "report.md")
+
+            def answer(option, ease):
+                """The status and the words of the command, for a page that is this easy to read."""
+                said = io.StringIO()
+                with (
+                    mock.patch.object(AUDIT, "audit_pages", return_value=[row | {"reading_ease": ease}]),
+                    mock.patch("sys.argv", ["check", "--public", folder, option, str(report)]),
+                    contextlib.redirect_stdout(said),
+                ):
+                    return AUDIT.main(), said.getvalue()
+
+            self.assertEqual(answer("--baseline", 80.1)[0], 0)
+            report.write_text(report.read_text(encoding="utf-8").replace("| n/a |", "| y=1..2 |"), encoding="utf-8")
+            self.assertEqual(answer("--kept", 80.1)[0], 0)
+            status, said = answer("--kept", 79.0)
+        self.assertEqual(status, 1)
+        self.assertIn("report.md is out of date for: /. Run: make quality", said)
 
 
 if __name__ == "__main__":
