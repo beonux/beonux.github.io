@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Take the style rules out that no page used, and name the next one in `make check`.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Run every test, and every line of our scripts, on each push. Until now only a pull request did.
 - Add the page "What Beonux is made of": every part with its reason, licence, version and source, and a search that forgives mistakes.

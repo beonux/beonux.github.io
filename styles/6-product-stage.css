@@ -63,7 +63,6 @@
   @keyframes reveal-result { from { transform: translateY(5px); } }
 
 }
-.paper-app img { vertical-align: middle; margin-inline-end: .382rem; }
 
 /* Website type roles follow the Beonux design guide at both reading distances. */
 :root {
@@ -76,7 +75,7 @@
 @media (max-width: 50rem) {
   :root { --headline-size: 2rem; --headline-line: 2.25rem; --reading-size: 1rem; --reading-line: 1.625rem; }
 }
-body, .edition-frame :is(.lead, .chapter-copy, .study-copy p, .story-copy p, .release-path p, .tour-chapter > p, .movement-notes p, .boot-study > p, .task-route p, .machine-result p) {
+body, .edition-frame :is(.lead, .chapter-copy, .study-copy p, .tour-chapter > p, .movement-notes p, .boot-study > p, .task-route p, .machine-result p) {
   font: 400 var(--reading-size)/var(--reading-line) var(--font-sans);
 }
 main .edition-frame :is(h1, h2):not(.pilot-sheet h2) {
@@ -142,7 +141,7 @@ main .edition-frame :is(figcaption, .machine-caption, .product-label) { font-fam
 .site-footer h2 { font-weight: 600; }
 @media (max-width: 74.999rem) { .site-nav .nav-link { font-family: "Beonux Sans Compact", var(--font-sans); } }
 
-.home-story { --masthead: 4.0625rem; --stage-height: calc(100svh - var(--masthead)); }
+.home-story { --masthead: 4.0625rem; }
 main:has(.home-story) { overflow-x: clip; }
 .home-story .closer-look { background-color: var(--bg-soft); color: var(--ink); }
 .detail-gallery { width: var(--edition-width); margin-inline: auto; padding-block: var(--edition-pad); }
@@ -160,14 +159,9 @@ main:has(.home-story) { overflow-x: clip; }
   main:has(.home-story) { container-type: inline-size; }
   .home-story .closer-look { margin-inline: calc((100% - 100cqi) / 2); }
 }
-@media (max-width: 74.999rem) { .home-story { --masthead: 3.8125rem; --portrait-zoom: 1.03; } }
+@media (max-width: 74.999rem) { .home-story { --masthead: 3.8125rem; } }
 @media (max-width: 50rem) {
   .detail-card { flex-basis: 87%; }
-}
-@media screen and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes approach-desktop { from { transform: scale(1); } to { transform: scale(var(--portrait-zoom, 1.12)); } }
-  }
 }
 @media print {
   .gallery-controls { display: none !important; }
@@ -178,7 +172,6 @@ main:has(.home-story) { overflow-x: clip; }
 .no-js #ssg-search-btn { display:none; }
 .brand-symbol { display:inline-block; width: 3rem; height:3rem; background: center/contain no-repeat; }
 .symbol-laptop { background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/laptop-0.0.1.svg"); }
-.symbol-terminal { width:1.5rem; height:1.5rem; background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/terminal-0.0.1.svg"); }
 @font-face { font-family: "Beonux Display X"; src: url("/fonts/beonux-display-x.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+58, U+78, U+1E8A-1E8D; }
 @font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
 @font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
@@ -190,12 +183,11 @@ main:has(.home-story) { overflow-x: clip; }
 .symbol-settings { background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/settings-0.0.1.svg"); }
 .symbol-files { background-image:url("https://cloudcdn.pro/beonux/v1/images/beonux/files-0.0.1.svg"); }
 .task-route .brand-symbol { width:1.5rem; height:1.5rem; }
-.paper-app .brand-symbol { vertical-align:middle; margin-inline-end:.35rem; }
 .tour-film { display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--edition-radius); background:var(--bg); }
 .brand-wordmark { display:block; width:clamp(90px,9vw,112px); aspect-ratio:112/23; background:var(--ink); mask:url("https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg") center/contain no-repeat; }
 @media (forced-colors:active) { .brand-wordmark { background:CanvasText; forced-color-adjust:none; } }
 /* Diagrams after DIAGRAM-STANDARD.md: one tint behind each, no inner frame, 7:1 text in both themes. */
-.mermaid-figure { --tint:#FDFBF7; --words:#0F172A; --ingress:#1D4ED8; --control:#9A4A00; --security:#166534; --storage:#334155; --alert:#B42318; --rule:#475569;
+.mermaid-figure { --tint:#FDFBF7; --words:#0F172A; --ingress:#1D4ED8; --control:#9A4A00; --security:#166534; --storage:#334155; --rule:#475569;
   grid-column:-2/-1; margin:1.618rem 0 0; padding:2.618rem 2.058rem 1.618rem; border-radius:var(--edition-radius); background:var(--tint); color:var(--words); }
 .mermaid-figure img { display:block; max-width:100%; height:auto; margin:0 auto; }
 .mermaid-figure .for-dark { display:none; }
@@ -213,11 +205,11 @@ main:has(.home-story) { overflow-x: clip; }
 .swatch.dotted { border-top-style:dotted; }
 @media (max-width:40rem) { .mermaid-figure { padding:1.618rem 1rem 1.272rem; } }
 @media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --alert:#F5978E; --rule:#B6C2D2; }
+  :root:not([data-theme="light"]) .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --rule:#B6C2D2; }
   :root:not([data-theme="light"]) .mermaid-figure .for-light { display:none; }
   :root:not([data-theme="light"]) .mermaid-figure .for-dark { display:block; }
 }
-:root[data-theme="dark"] .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --alert:#F5978E; --rule:#B6C2D2; }
+:root[data-theme="dark"] .mermaid-figure { --tint:#111526; --words:#F8FAFC; --ingress:#8AB0FA; --control:#E8AE66; --security:#6BCB97; --storage:#A5B3C6; --rule:#B6C2D2; }
 :root[data-theme="dark"] .mermaid-figure .for-light { display:none; }
 :root[data-theme="dark"] .mermaid-figure .for-dark { display:block; }
 .type-specimen section { padding-block:clamp(2.058rem,5vw,5.388rem); border-top:1px solid var(--line); }

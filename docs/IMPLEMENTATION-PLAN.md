@@ -211,7 +211,7 @@ Editorial grades come from `docs/CONTENT-SCORECARD.md`, reviewed on 2026-12-26 b
 
 | Category | Score | Primary Bottleneck | Key Unlock to 10 |
 | --- | --- | --- | --- |
-| Architecture and Features | 8/10 | No live images; dead style rules not yet removed | P0.1, P1.4 |
+| Architecture and Features | 8/10 | No live images | P0.1, P1.4 |
 | Performance and Resources | 8/10 | Lab figures only, with local images | P0.2, P1.9 |
 | Security and Supply Chain | 7/10 | The token's right to use beonux.com is untested | P0.4 |
 | Verification and Reliability | 8/10 | No compulsory check | P0.2, P0.9 |
@@ -454,7 +454,7 @@ Every item is Added, because this is the first website plan. The Partial items i
 | P1.1 Offer a signed image | Added | Blocked | Replace the status note with a real download once `beonux-core` publishes one: size, version, checksum, signature and instructions | A person on macOS and one on Windows each follow the page from download to a verified USB stick without help |
 | P1.2 Publish results from real machines | Added | Blocked | Test at least three machines and show what worked, what did not and on which build | Three machines, one of them an Intel Mac, each with ten checks, a build number, a date and a tester |
 | P1.3 State how the project pays its way | Added | Partial | Write the chosen model into the plan and, if public, one plain page | The model, its first measurable target and its date are in section 4, and any public offer has a working next step |
-| P1.4 Split the stylesheet and remove dead rules | Added | Partial | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
+| P1.4 Split the stylesheet and remove dead rules | Added | Done | Divide `styles.css` by purpose into files of at most 500 lines, joined at build time, and delete rules no page uses | Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before |
 | P1.5 Use one hosting file and one source of headers | Added | Partial | Move `wrangler.toml` to `wrangler.jsonc`, and keep security headers in one agreed place | A dry run lists the same routes and assets as before, and each security header appears exactly once on the live site |
 | P1.6 Lock the audit tools | Added | Done | Give Lighthouse, axe and Wrangler a committed lockfile and install from it | No `npx --yes` remains, installs use the lockfile, and `npm audit` is clean |
 | P1.7 Make the typeface pages lighter | Added | Done | Load the full font files only when a reader uses the specimen | Every page is under 700 KB on first load and the specimen still shows every style |
@@ -736,7 +736,8 @@ make check
 - **Interface:** None for visitors.
 - **Test first:** A test that caps each source file at 500 lines fails at 2,106.
 - **Done when:** Every source file is within 500 lines, and screenshots of 26 pages at three sizes match those taken before.
-- **Gate:** Line-limit test; screenshot comparison during the change.
+- **Done on 2026-12-31:** Ten files, none over 500 lines. `scripts/check_styles.py` names a rule, a variable or a movement that no page uses, and is part of `make check`. Every computed style of 72 pages at two sizes was compared before and after; what differed also differed between two runs of the old pages.
+- **Gate:** Line-limit test; `scripts/check_styles.py`.
 - **Breaking:** None.
 - **Rollback:** Revert the commit.
 - **Website categories lifted:** Code quality; Performance.

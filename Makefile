@@ -32,6 +32,7 @@ check-files: build
 	@python3 scripts/cdn_assets.py check
 	@test -f public/index.html
 	@python3 -I scripts/check_page_links.py public
+	@python3 -I scripts/check_styles.py public
 	@test -f public/fr/index.html
 	@test -f public/press/index.html
 	@test -f public/sitemap.xml

@@ -52,16 +52,10 @@
     --accent-ink: #FFFFFF;
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(253, 251, 247, 0.84);
-    --on-accent-soft: var(--accent);
     --line: #85776B;
     --line-soft: rgba(74, 58, 46, 0.18);
     --focus: var(--accent);
-    --wash: var(--surface);
-    --wash-soft: var(--bg-soft);
-    --wash-solid: var(--surface);
-    --wash-solid-strong: var(--accent-fill);
     --shadow-sm: 0 1px 4px var(--line-soft);
-    --shadow-md: 0 10px 30px -12px var(--line);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
@@ -79,16 +73,10 @@
     --accent-ink: #0D0D18;
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(30, 32, 54, 0.78);
-    --on-accent-soft: var(--accent);
     --line: #7E80A8;
     --line-soft: rgba(168, 172, 230, 0.18);
     --focus: var(--accent);
-    --wash: var(--surface);
-    --wash-soft: var(--bg-soft);
-    --wash-solid: var(--surface);
-    --wash-solid-strong: var(--accent-fill);
     --shadow-sm: 0 1px 4px var(--line-soft);
-    --shadow-md: 0 10px 30px -12px var(--line);
     color-scheme: dark;
     }
   }
@@ -106,16 +94,10 @@
     --accent-ink: #0D0D18;
     --accent-hover: var(--accent-fill);
     --accent-soft: rgba(30, 32, 54, 0.78);
-    --on-accent-soft: var(--accent);
     --line: #7E80A8;
     --line-soft: rgba(168, 172, 230, 0.18);
     --focus: var(--accent);
-    --wash: var(--surface);
-    --wash-soft: var(--bg-soft);
-    --wash-solid: var(--surface);
-    --wash-solid-strong: var(--accent-fill);
     --shadow-sm: 0 1px 4px var(--line-soft);
-    --shadow-md: 0 10px 30px -12px var(--line);
     color-scheme: dark;
   }
   :root {
@@ -123,11 +105,9 @@
     --step--1: clamp(0.86rem, 0.83rem + 0.16vw, 0.95rem);
     --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.128rem);
     --step-1: clamp(1.272rem, 1.18rem + 0.4vw, 1.435rem);
-    --step-2: clamp(1.618rem, 1.46rem + 0.8vw, 2.058rem);
     --step-3: clamp(2.058rem, 1.76rem + 1.5vw, 2.952rem);
     --step-4: clamp(2.618rem, 2.1rem + 2.6vw, 4.236rem);
 
-    --measure: 68ch;
     --radius: 14px;
     --radius-lg: 24px;
     --gap: clamp(1rem, 0.8rem + 1vw, 1.618rem);
