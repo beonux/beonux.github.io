@@ -44,6 +44,8 @@ The site is written in English and French and signed on `feat/v0.0.1`. The whole
 
 In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. Since 2027-01-01 every picture and both films come from one image, `beonux-core` `98af67d`, run 53045080238. They wait for the owner's yes to be published. This work is on `night/2026-12-31`, unsigned.
 
+**NVIDIA cards are not supported in 0.0.1**, and every page that names a computer says so, in both languages (D26). The release day was read through as a stranger on 2027-01-01. It takes about seven hours, and `docs/LAUNCH-DAY.md` was corrected. One blocker came out: three statements about updates ask for a newer version, which does not exist on that day (D28).
+
 **0.0.1 is one file.** The pages offered a second one for Zen 4 that the release does not hold. A reader found it on 2026-12-31, and a test keeps it out.
 
 Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner approved the darker accent and grey on 2026-12-31.
@@ -117,7 +119,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| None | Every decision is made | n/a | n/a | n/a |
+| D28 | How can the site promise "you can go back" on the day of 0.0.1, when no newer version exists to try it with? | (a) Sign a second version for tests only and never publish it; (b) leave the three sentences out until 0.0.2 | (a): this promise matters most to a beginner, so a person should see it work once on a real computer | P0.5 |
 
 ### Made
 
@@ -147,6 +149,8 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 | D23 | wrangler 4.173.1, with a lock file, publishes the handbook and the press room | 2026-12-29 | Both have their hosting files; `docs/adr/0001-publish-on-cloudflare.md` in each repository |
 | D24 | Pages of one app or part need 100 words, and the list of all parts four paragraphs | 2026-12-31 | P0.2 can pass with the new pages; `docs/adr/0020-short-pages-for-apps.md` |
 | D25 | One quiet page may stand on beonux.com before the launch | 2026-12-31 | An exception to D3 for this page only; `docs/adr/0021-a-quiet-page-before-launch.md` |
+| D26 | 0.0.1 has no NVIDIA driver, and the site and the list of computers say so | 2027-01-01 | Done on all four sites; `tests/` holds the sentence |
+| D27 | Every known fault is repaired in 0.0.1, and no new feature comes in. The image is frozen when the repairs pass | 2027-01-01 | The pictures that change are taken again (P0.1) |
 | D22 | Sponsors cover the yearly running costs within six months of launch | 2026-12-30 | P1.3 has its target; the owner adds up the costs, then the amount goes here; `docs/adr/0016-sponsorship.md` |
 
 ## 3. Snapshot
@@ -1093,3 +1097,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-31 | Status refreshed: contrast of 7 to 1 everywhere, launch files counted again. No score changed |
 | 1 | 2026-12-31, evening | Pages, pictures and statements counted again; complexity of the JavaScript and tests on a Mac added. No score changed |
 | 1 | 2027-01-01 | The small page is public; final pictures; one image instead of two; the full parts list rehearsed. No score changed |
+| 1 | 2027-01-01, night | D26 and D27 added, D28 opened; the launch day read as a stranger. No score changed |
