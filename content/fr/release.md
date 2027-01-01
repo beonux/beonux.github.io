@@ -80,6 +80,10 @@ Les cartes NVIDIA ne sont pas encore prises en charge.
 
 [Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v0.0.1.raw.xz). Prenez aussi [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS). Il contient le code de chaque fichier, pour vérifier le vôtre.
 
+Votre machine virtuelle demande un .iso ? Prenez plutôt `beonux-v0.0.1.iso.xz` : c’est le même fichier sous un autre nom.
+
+Décompressez-le : vous obtenez un seul fichier, `beonux-v0.0.1.iso`. Choisissez-le comme image disque, et choisissez UEFI. Ce que vous y changez disparaît quand vous éteignez la machine.
+
 Un doute sur votre ordinateur ? [Voyez ce qu’il lui faut](/fr/live-usb/#hardware).
 
 </div>

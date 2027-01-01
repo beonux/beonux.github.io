@@ -248,10 +248,10 @@ class TestDownloadCheck(unittest.TestCase):
         """Both languages use the final names, and no page speaks of the old ISO or its script."""
         for folder in ("content", "content/fr"):
             steps = (ROOT / folder / "release.md").read_text()
-            for name in ("SHA256SUMS.asc", "beonux-release.pub", "gpg --verify"):
+            for name in ("SHA256SUMS.asc", "beonux-release.pub", "gpg --verify", "`beonux-v0.0.1.iso.xz`"):
                 self.assertIn(name, steps)
         for page in (ROOT / "content").rglob("*.md"):
-            self.assertNotRegex(page.read_text(), r"verify-iso|beonux-iso|\.iso\b|\bISO\b(?! \d)", page)
+            self.assertNotRegex(page.read_text(), r"verify-iso|beonux-iso|(?<!beonux-v0\.0\.1)(?<!\s)\.iso\b|\bISO\b(?! \d)", page)
 
 
 class TestReleaseNotice(unittest.TestCase):

@@ -44,7 +44,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/press/` | FR | 88.5 | 17w | 4 | 20w | 2.1% | y=290..456 | **PASS** | none |
 | `/fr/pricing/` | FR | 82.5 | 18w | 4 | 27w | 3.1% | y=290..482 | **PASS** | none |
 | `/fr/privacy/` | FR | 89.0 | 17w | 4 | 26w | 0.0% | y=290..456 | **PASS** | none |
-| `/fr/release/` | FR | 95.6 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | none |
+| `/fr/release/` | FR | 94.0 | 19w | 4 | 15w | 1.8% | y=290..394 | **PASS** | none |
 | `/fr/scrolling-windows/` | FR | 86.5 | 18w | 3 | 27w | 4.3% | y=290..482 | **PASS** | none |
 | `/fr/solutions/` | FR | 86.8 | 18w | 4 | 20w | 4.4% | y=290..456 | **PASS** | none |
 | `/fr/tour/` | FR | 98.4 | 15w | 4 | 10w | 2.9% | y=326..487 | **PASS** | none |
@@ -66,7 +66,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/press/` | EN | 88.6 | 18w | 4 | 21w | 0.0% | y=290..420 | **PASS** | none |
 | `/pricing/` | EN | 86.4 | 18w | 4 | 31w | 1.6% | y=290..482 | **PASS** | none |
 | `/privacy/` | EN | 85.7 | 19w | 4 | 24w | 0.0% | y=290..456 | **PASS** | none |
-| `/release/` | EN | 92.9 | 17w | 4 | 16w | 2.0% | y=290..394 | **PASS** | none |
+| `/release/` | EN | 92.8 | 17w | 4 | 16w | 1.8% | y=290..394 | **PASS** | none |
 | `/scrolling-windows/` | EN | 85.3 | 19w | 3 | 23w | 4.3% | y=290..456 | **PASS** | none |
 | `/solutions/` | EN | 86.0 | 18w | 4 | 19w | 2.3% | y=290..456 | **PASS** | none |
 | `/tour/` | EN | 93.1 | 18w | 3 | 12w | 2.9% | y=326..443 | **PASS** | none |

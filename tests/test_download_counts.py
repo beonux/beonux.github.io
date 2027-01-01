@@ -71,6 +71,11 @@ class DownloadCounts(unittest.TestCase):
         pages = [[release({IMAGE: 2, **parts}), release({IMAGE: 30}, draft=True), release({IMAGE: 60}, prerelease=True)]]
         self.assertEqual(tool.downloads(pages), 2)
 
+    def test_the_disc_image_counts_as_a_download_too(self) -> None:
+        """The same file has a second name for virtual machines, and a test version of it does not count."""
+        discs = {"beonux-v0.0.1.iso.xz": 5, "beonux-v0.0.1-dev.9.iso.xz": 40, "beonux-v0.0.1.iso.xz.sig": 70}
+        self.assertEqual(tool.downloads([[release({IMAGE: 2, **discs})]]), 7)
+
     def test_nothing_is_said_without_a_download(self) -> None:
         """Before the release, and at zero, the pages stay as they are."""
         for answer in ("[[]]", json.dumps([[release({IMAGE: 0})]])):

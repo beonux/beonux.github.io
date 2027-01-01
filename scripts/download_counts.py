@@ -16,8 +16,9 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 PAGES = ("release/index.html", "fr/release/index.html")
-# A whole image. The parts of an update, the lists of codes and test versions have other names.
-IMAGE = re.compile(r"beonux-v\d+\.\d+\.\d+\.raw\.xz")
+# A whole image, for a stick or, under its second name, for a virtual machine.
+# The parts of an update, the lists of codes and test versions have other names.
+IMAGE = re.compile(r"beonux-v\d+\.\d+\.\d+\.(raw|iso)\.xz")
 PLACE = re.compile(
     r'<p>\s*<a [^>]*href="?https://github\.com/beonux/beonux-core/releases/download/[^">\s]+\.raw\.xz"?[^>]*>.*?</p>', re.DOTALL
 )
