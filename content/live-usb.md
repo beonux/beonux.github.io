@@ -152,7 +152,7 @@ The download is the whole system in one file. A USB writing tool puts it on a st
 
 On a PC with Windows, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) before step 1. Keep it somewhere else, because Windows may ask for it.
 
-1. **On a PC, add the Beonux key once.** Secure Boot refuses the stick without it. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/installation.md#add-the-beonux-key-once).
+1. **On a PC, add the Beonux key once.** Secure Boot refuses the stick without it. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/installation.md#add-the-beonux-key-once).
 2. **Choose the stick as you switch on.** Press F12, F11, F9 or Escape at once. It depends on the maker. On an Intel Mac, hold Option.
 3. **Type the password `beonux`.** Then choose a new one, twice. It is for the stick only.
 
@@ -209,7 +209,7 @@ The installer takes over an entire drive and erases what’s on it. It can’t s
 3. Read the drive’s name and size twice before you confirm.
 4. Write the recovery key on paper, with its dashes. It opens your drive if you forget the passphrase.
 
-When it finishes, take out the stick and restart. Type the passphrase, then the password `beonux` once more, and choose your own. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/installation.md#run-the-installer).
+When it finishes, take out the stick and restart. Type the passphrase, then the password `beonux` once more, and choose your own. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/installation.md#run-the-installer).
 
 <p class="page-links"><a href="/platform/#update">See how updates work</a> <a href="/contact/">Report your results</a></p>
 
@@ -224,7 +224,7 @@ When it finishes, take out the stick and restart. Type the passphrase, then the 
 
 <h3>After a USB trial</h3>
 
-Shut down, pull out the stick and start your computer. Windows or macOS opens as before. The Beonux key may stay, or you can [take it out](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/installation.md#add-the-beonux-key-once).
+Shut down, pull out the stick and start your computer. Windows or macOS opens as before. The Beonux key may stay, or you can [take it out](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/installation.md#add-the-beonux-key-once).
 
 <h3>After installing on a spare drive</h3>
 

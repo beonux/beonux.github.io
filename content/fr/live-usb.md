@@ -152,7 +152,7 @@ Le téléchargement est le système entier, dans un seul fichier. Un outil le co
 
 Sur un PC avec Windows, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) avant l’étape 1. Gardez-la ailleurs, car Windows peut la demander.
 
-1. **Sur un PC, ajoutez une fois la clé de Beonux.** Sans elle, Secure Boot refuse la clé USB. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
+1. **Sur un PC, ajoutez une fois la clé de Beonux.** Sans elle, Secure Boot refuse la clé USB. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
 2. **Choisissez la clé USB à l’allumage.** Appuyez aussitôt sur F12, F11, F9 ou Échap, selon la marque. Sur un Mac Intel, maintenez Option.
 3. **Tapez le mot de passe `beonux`.** Choisissez-en ensuite un nouveau, deux fois. Il ne sert que pour la clé USB.
 
@@ -211,7 +211,7 @@ L’installateur prend tout un disque et efface son contenu. Il ne peut pas le p
 3. Relisez deux fois le nom et la taille du disque avant de confirmer.
 4. Notez la clé de récupération sur papier, avec ses tirets. Elle ouvre le disque si vous oubliez la phrase secrète.
 
-À la fin, retirez la clé USB et redémarrez. Tapez la phrase secrète, puis encore le mot de passe `beonux`, et choisissez le vôtre. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/fr/installation.md#lancer-linstallateur).
+À la fin, retirez la clé USB et redémarrez. Tapez la phrase secrète, puis encore le mot de passe `beonux`, et choisissez le vôtre. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/fr/installation.md#lancer-linstallateur).
 
 <p class="page-links"><a href="/fr/platform/#update">Voir comment se passent les mises à jour</a> <a href="/fr/contact/">Transmettre un résultat</a></p>
 
@@ -226,7 +226,7 @@ L’installateur prend tout un disque et efface son contenu. Il ne peut pas le p
 
 <h3>Après un essai sur clé USB</h3>
 
-Éteignez, retirez la clé USB et rallumez. Windows ou macOS s’ouvre comme avant. La clé de Beonux peut rester, ou vous pouvez [la retirer](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
+Éteignez, retirez la clé USB et rallumez. Windows ou macOS s’ouvre comme avant. La clé de Beonux peut rester, ou vous pouvez [la retirer](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
 
 <h3>Après une installation sur un disque de rechange</h3>
 
