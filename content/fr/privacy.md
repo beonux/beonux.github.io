@@ -3,7 +3,7 @@ name: "Beonux"
 short_name: "BX"
 author: "Beonux"
 date: "2026-12-20"
-updated: "2026-12-28"
+updated: "2027-01-01"
 news_publication_date: "2026-12-20"
 language: "fr"
 lang_code: "FR"
@@ -130,7 +130,7 @@ Cette page parle du site. Le bureau va aussi en ligne.
 - **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
 - **Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages. Le titre, l’artiste, l’album et la durée du morceau peuvent alors partir vers six services. Ce sont Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou et YouTube Music. Vous pouvez désactiver chacun d’eux.
-- **Apps :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque app a ses propres connexions.
+- **Apps :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque app a ses propres connexions. Dès qu’une app est installée, Beonux demande une fois par jour à Flathub s’il existe une mise à jour.
 
 Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des apps, leurs images venaient du site imgproxy.flathub.org.
 

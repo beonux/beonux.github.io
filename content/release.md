@@ -113,7 +113,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-The answer to the second line names a key. Its fingerprint must be this one, which our [handbook](https://github.com/beonux/beonux-wiki/blob/57a09638b93a32e15da80e3bfbdb177f3049438f/content/installation.md) shows too:
+The answer to the second line names a key. Its fingerprint must be this one, which our [handbook](https://github.com/beonux/beonux-wiki/blob/4da6a84930268b0c8223dd5693be0703d56d78ed/content/installation.md) shows too:
 
 ```text
 E6A8 C8FD EBD4 A081 C22C
