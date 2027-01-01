@@ -151,7 +151,7 @@ This protects the system, not your documents. Keep a backup of those. For specia
 
 <p class="tagline">One version. Nothing to choose.</p>
 
-Beonux comes in one version. It is made for Intel Core chips from 2013 on and for AMD Ryzen.
+Beonux comes in one version. It is made for Intel Core chips from 2013 on and for AMD Ryzen. NVIDIA cards are not supported yet.
 
 It uses the kernel from CachyOS. The kernel is the core of the system: it shares out processor time between your apps. We make no speed claim, because we haven’t published a test.
 

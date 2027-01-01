@@ -79,6 +79,7 @@ chapter_cta: "Voir s’il vous convient"
 <h3>Attendez si</h3>
 
 - Il vous faut un suivi garanti pendant des années. Nous n’avons pas encore fixé de durée.
+- Votre PC a besoin de sa carte NVIDIA. Les cartes NVIDIA ne sont pas encore prises en charge.
 - Vous partagez votre écran en visio. [Beonux ne le permet pas encore](#work).
 - Vous jouez sur Steam. [Steam ne marche pas ici](#games).
 - Votre Mac a une puce Apple, comme la M1.

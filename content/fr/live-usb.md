@@ -88,7 +88,7 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <thead><tr><th scope="col">Élément</th><th scope="col">Il vous faut</th></tr></thead>
 <tbody>
 <tr><th scope="row">Processeur</th><td>Intel Core de 2013 ou plus récent, ou AMD Ryzen.</td></tr>
-<tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Le pilote de NVIDIA n’est pas encore inclus.</td></tr>
+<tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Les cartes NVIDIA ne sont pas encore prises en charge.</td></tr>
 <tr><th scope="row">Mémoire</th><td>8 Go conseillés. Nous testons avec 4 Go, dans une machine virtuelle.</td></tr>
 <tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Ajoutez la clé de Beonux dans le même menu.</td></tr>
 <tr><th scope="row">Clé USB</th><td>16 Go ou plus</td></tr>

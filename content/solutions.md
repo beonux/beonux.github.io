@@ -79,6 +79,7 @@ chapter_cta: "See if it suits you"
 <h3>Wait if</h3>
 
 - You need years of promised support. We haven’t set a period yet.
+- Your PC needs its NVIDIA card. NVIDIA cards are not supported yet.
 - You share your screen in calls. [Beonux can’t do that yet](#work).
 - You play games on Steam. [Steam doesn’t run here](#games).
 - Your Mac has an Apple chip, such as an M1.

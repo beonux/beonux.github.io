@@ -88,7 +88,7 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <thead><tr><th scope="col">Part</th><th scope="col">You need</th></tr></thead>
 <tbody>
 <tr><th scope="row">Processor</th><td>Intel Core from 2013 or later, or AMD Ryzen.</td></tr>
-<tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA’s own driver is not included yet.</td></tr>
+<tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA cards are not supported yet.</td></tr>
 <tr><th scope="row">Memory</th><td>8 GB advised. We test with 4 GB, in a virtual machine.</td></tr>
 <tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Add the Beonux key in the same menu.</td></tr>
 <tr><th scope="row">USB stick</th><td>16 GB or more</td></tr>

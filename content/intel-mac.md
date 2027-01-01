@@ -73,7 +73,7 @@ Beonux should run on the Macs in this table, but we haven’t tried one yet. Sta
 
 Open the Apple menu and choose About This Mac. If you see an Intel processor, read on. If you see an M-series chip, [take the tour in your browser](/tour/) instead.
 
-Then find the model and year. If yours is in the last column, see [which setting to change](#t2).
+Then find the model and year. If yours is in the last column, see [which setting to change](#t2). Some older models have an NVIDIA card. NVIDIA cards are not supported yet.
 
 <table>
 <caption>Intel Macs by model and year</caption>

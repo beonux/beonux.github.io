@@ -73,7 +73,7 @@ Beonux devrait marcher sur les Mac de ce tableau, mais nous n’en avons encore 
 
 Dans le menu Apple, choisissez À propos de ce Mac. Avec un processeur Intel, continuez. Avec une puce M, faites plutôt la [visite dans votre navigateur](/fr/tour/).
 
-Cherchez ensuite le modèle et l’année. Si le vôtre est dans la dernière colonne, voyez [quel réglage changer](#t2).
+Cherchez ensuite le modèle et l’année. Si le vôtre est dans la dernière colonne, voyez [quel réglage changer](#t2). Certains modèles plus anciens ont une carte NVIDIA. Les cartes NVIDIA ne sont pas encore prises en charge.
 
 <table>
 <caption>Les Mac Intel par modèle et par année</caption>

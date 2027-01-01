@@ -76,6 +76,8 @@ The file is `beonux-v3_0.0.1.raw.zst`. It is made for:
 - PCs with an AMD Ryzen
 - [Intel Macs](/intel-mac/) from late 2013 or later (not tried yet)
 
+NVIDIA cards are not supported yet.
+
 [Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Take `SHA256SUMS` too. It holds the code of every file, so you can check yours.
 
 Not sure about your computer? [See what it needs](/live-usb/#hardware).

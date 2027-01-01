@@ -151,7 +151,7 @@ Cela protège le système, pas vos documents. Gardez-en une sauvegarde. Pour les
 
 <p class="tagline">Une seule version. Rien à choisir.</p>
 
-Beonux existe en une seule version. Elle est faite pour les puces Intel Core à partir de 2013 et pour les AMD Ryzen.
+Beonux existe en une seule version. Elle est faite pour les puces Intel Core à partir de 2013 et pour les AMD Ryzen. Les cartes NVIDIA ne sont pas encore prises en charge.
 
 Elle utilise le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos apps. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
 
