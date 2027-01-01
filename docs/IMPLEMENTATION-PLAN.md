@@ -46,6 +46,8 @@ In the night every drawn window left the site. The opening, "Your windows", the 
 
 **NVIDIA cards are not supported in 0.0.1**, and every page that names a computer says so, in both languages (D26). The release day was read through as a stranger on 2027-01-01. It takes about seven hours, and `docs/LAUNCH-DAY.md` was corrected. One blocker came out: three statements about updates ask for a newer version, which does not exist on that day (D28).
 
+The first hour was walked through as a stranger too, from the download to the installed computer: 19 steps, of which the USB guide named 12 and now names 18. **The image is published as `.raw.xz`, not `.raw.zst`.** Fedora Media Writer 5.3.2 and balenaEtcher 2.1.12 do not unpack `.zst`, as their source shows, so the USB guide could not have worked. No real stick has been written yet. A keyboard choice at the sign-in of the stick waits for 0.0.2.
+
 **0.0.1 is one file.** The pages offered a second one for Zen 4 that the release does not hold. A reader found it on 2026-12-31, and a test keeps it out.
 
 Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner approved the darker accent and grey on 2026-12-31.
