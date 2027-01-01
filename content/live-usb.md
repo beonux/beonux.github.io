@@ -113,10 +113,10 @@ On Windows, open Settings, System, then About to read the name of your processor
 <caption>What Beonux supports</caption>
 <thead><tr><th scope="col">Device</th><th scope="col">What to expect</th></tr></thead>
 <tbody>
-<tr><th scope="row">Printer</th><td>Modern printers work over USB or the network, with no driver to install.</td></tr>
+<tr><th scope="row">Printer</th><td>Modern printers should work over USB or the network, with no driver to install.</td></tr>
 <tr><th scope="row">Wi-Fi and Bluetooth</th><td>Built in for the most common makes. A Mac with a T2 chip needs <a href="/intel-mac/#t2">files from its own macOS</a>.</td></tr>
 <tr><th scope="row">Sound and microphone</th><td>Built in for laptops, desktop PCs and Intel Macs</td></tr>
-<tr><th scope="row">Webcam</th><td>Most USB and laptop cameras</td></tr>
+<tr><th scope="row">Webcam</th><td>Drivers for most USB and laptop cameras</td></tr>
 <tr><th scope="row">Sleep</th><td>The screen locks before the computer sleeps.</td></tr>
 <tr><th scope="row">Disk encryption</th><td>The installer always encrypts the disk. You choose the passphrase.</td></tr>
 </tbody>

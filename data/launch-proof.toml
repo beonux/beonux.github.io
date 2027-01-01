@@ -54,15 +54,15 @@ needs = "Wi-Fi and Bluetooth on named Intel and AMD computers (beonux-core P1.39
 [[statement]]
 id = "printing"
 page = "live-usb"
-en = "Modern printers work over USB or the network, with no driver to install."
-fr = "Les imprimantes récentes marchent en USB ou par le réseau, sans pilote à installer."
+en = "Modern printers should work over USB or the network, with no driver to install."
+fr = "Les imprimantes récentes devraient marcher en USB ou par le réseau, sans pilote à installer."
 needs = "one real page printed over USB and one over the network, with the printer named (beonux-core P1.39, test 6)"
 
 [[statement]]
 id = "webcam"
 page = "live-usb"
-en = "Most USB and laptop cameras"
-fr = "La plupart des caméras USB et de portable"
+en = "Drivers for most USB and laptop cameras"
+fr = "Des pilotes pour la plupart des caméras USB et de portable"
 needs = "a USB camera and a laptop camera, each in a call (beonux-core P1.39, test 4)"
 
 [[statement]]

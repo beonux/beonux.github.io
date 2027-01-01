@@ -127,9 +127,10 @@ Cette page parle du site. Le bureau va aussi en ligne.
 - **Heure :** il la demande à Cloudflare et à deux services publics, en Allemagne et en Suède.
 - **Noms des sites :** votre box cherche leurs adresses. Pour une recherche chiffrée chez Cloudflare, activez « DNS privé » dans Paramètres système. Coupez-le pour la page de connexion du Wi-Fi d’un hôtel.
 - **Mises à jour :** il les cherche sur GitHub peu après le démarrage, puis une fois par jour. Il n’installe rien sans votre accord. GitHub est aussi contacté quand vous cherchez une liste de composants plus récente.
-- **Météo :** elle vient d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
+- **Météo :** elle reste éteinte tant que vous ne l’activez pas. Elle vient alors d’Open-Meteo, pour la ville de votre fuseau horaire ou le lieu que vous choisissez. D’autres services trouvent votre lieu sur la carte.
 - **Musique :** la carte du lecteur peut prendre les pochettes chez Apple Music, iTunes et YouTube.
 - **Paroles :** elles restent éteintes tant que vous ne les activez pas dans les réglages. Le titre, l’artiste, l’album et la durée du morceau peuvent alors partir vers six services. Ce sont Better Lyrics, Unison, LyricsPlus, LRCLIB, KuGou et YouTube Music. Vous pouvez désactiver chacun d’eux.
+- **Liste des apps :** une fois installé, Beonux prend la liste des apps sur Flathub à votre première session, environ 54 Mo. La boutique l’a donc déjà quand vous l’ouvrez.
 - **Apps :** Bazaar les prend sur Flathub, avec leurs images. Il contacte aussi son propre site, usebazaar.org. Chaque app a ses propres connexions. Dès qu’une app est installée, Beonux demande une fois par jour à Flathub s’il existe une mise à jour.
 
 Nous avons aussi enregistré deux versions d’essai, environ une heure chacune. Elles ont contacté les services d’heure, Open-Meteo et GitHub. La boutique ouverte, elles ont aussi contacté Flathub et usebazaar.org. Quand nous y avons regardé des apps, leurs images venaient du site imgproxy.flathub.org.

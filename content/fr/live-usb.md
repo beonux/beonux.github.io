@@ -113,10 +113,10 @@ Sous Windows, ouvrez Paramètres, Système, puis Informations système pour lire
 <caption>Ce que Beonux prend en charge</caption>
 <thead><tr><th scope="col">Appareil</th><th scope="col">À quoi s’attendre</th></tr></thead>
 <tbody>
-<tr><th scope="row">Imprimante</th><td>Les imprimantes récentes marchent en USB ou par le réseau, sans pilote à installer.</td></tr>
+<tr><th scope="row">Imprimante</th><td>Les imprimantes récentes devraient marcher en USB ou par le réseau, sans pilote à installer.</td></tr>
 <tr><th scope="row">Wi-Fi et Bluetooth</th><td>Inclus pour les marques les plus courantes. Un Mac à puce T2 a besoin de <a href="/fr/intel-mac/#t2">fichiers de son propre macOS</a>.</td></tr>
 <tr><th scope="row">Son et micro</th><td>Inclus pour les portables, les PC de bureau et les Mac Intel</td></tr>
-<tr><th scope="row">Webcam</th><td>La plupart des caméras USB et de portable</td></tr>
+<tr><th scope="row">Webcam</th><td>Des pilotes pour la plupart des caméras USB et de portable</td></tr>
 <tr><th scope="row">Veille</th><td>L’écran se verrouille avant la mise en veille.</td></tr>
 <tr><th scope="row">Chiffrement du disque</th><td>L’installateur chiffre toujours le disque. Vous choisissez la phrase secrète.</td></tr>
 </tbody>
