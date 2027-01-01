@@ -13,10 +13,12 @@ apps/terminal-0.0.1.svg
 apps/update-and-recovery-0.0.1.svg
 apps/video-player-0.0.1.svg
 apps/wallpapers-0.0.1.svg
-diagrams/5e409408c68e6a56-dark.svg
-diagrams/5e409408c68e6a56-light.svg
+diagrams/1d79c7f39e2ce3d4-dark.svg
+diagrams/1d79c7f39e2ce3d4-light.svg
 diagrams/7a67e31805481957-dark.svg
 diagrams/7a67e31805481957-light.svg
+diagrams/90ac4c48d5d8a156-dark.svg
+diagrams/90ac4c48d5d8a156-light.svg
 diagrams/da7017f657a93c28-dark.svg
 diagrams/da7017f657a93c28-light.svg
 diagrams/f03a81b583172831-dark.svg
