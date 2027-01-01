@@ -83,6 +83,6 @@ app_symbol: "true"
 <div class="chapter-copy">
 <p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
-<p><strong>Good to know</strong> Terminal does not show pictures yet.</p>
+<p><strong>Good to know</strong> Terminal shows no moving pictures yet.</p>
 </div>
 </section>

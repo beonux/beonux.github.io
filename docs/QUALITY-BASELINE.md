@@ -12,7 +12,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/apps/clock/` | EN | 92.5 | 12w | 2 | 12w | 0.0% | y=290..394 | **PASS** | none |
 | `/apps/preview/` | EN | 91.4 | 10w | 2 | 5w | 0.0% | y=395..473 | **PASS** | none |
 | `/apps/system-settings/` | EN | 86.8 | 15w | 2 | 6w | 0.0% | y=395..473 | **PASS** | none |
-| `/apps/terminal/` | EN | 93.3 | 15w | 2 | 7w | 0.0% | y=290..368 | **PASS** | none |
+| `/apps/terminal/` | EN | 92.0 | 15w | 2 | 7w | 0.0% | y=290..368 | **PASS** | none |
 | `/apps/video-player/` | EN | 99.1 | 15w | 2 | 4w | 0.0% | y=395..473 | **PASS** | none |
 | `/contact/` | EN | 77.5 | 15w | 3 | 31w | 5.6% | y=290..446 | **PASS** | none |
 | `/everyday-problems/` | EN | 91.5 | 18w | 3 | 25w | 0.0% | y=290..456 | **PASS** | none |
@@ -24,7 +24,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/apps/clock/` | FR | 90.9 | 12w | 2 | 11w | 0.0% | y=290..394 | **PASS** | none |
 | `/fr/apps/preview/` | FR | 99.2 | 10w | 2 | 7w | 0.0% | y=395..473 | **PASS** | none |
 | `/fr/apps/system-settings/` | FR | 88.5 | 15w | 2 | 7w | 0.0% | y=395..499 | **PASS** | none |
-| `/fr/apps/terminal/` | FR | 89.3 | 13w | 2 | 7w | 0.0% | y=290..368 | **PASS** | none |
+| `/fr/apps/terminal/` | FR | 87.2 | 13w | 2 | 7w | 0.0% | y=290..368 | **PASS** | none |
 | `/fr/apps/video-player/` | FR | 98.5 | 15w | 2 | 6w | 0.0% | y=395..473 | **PASS** | none |
 | `/fr/contact/` | FR | 80.3 | 16w | 3 | 28w | 0.0% | y=290..446 | **PASS** | none |
 | `/fr/everyday-problems/` | FR | 91.6 | 17w | 3 | 25w | 0.0% | y=290..456 | **PASS** | none |

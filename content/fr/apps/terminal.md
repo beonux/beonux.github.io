@@ -83,6 +83,6 @@ app_symbol: "true"
 <div class="chapter-copy">
 <p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
-<p><strong>Bon à savoir</strong> Terminal n’affiche pas encore les images.</p>
+<p><strong>Bon à savoir</strong> Terminal n’affiche pas encore les images animées.</p>
 </div>
 </section>
