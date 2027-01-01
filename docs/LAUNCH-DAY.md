@@ -14,7 +14,7 @@ This page takes beonux.com from its temporary redirect to the website, and back 
 ## Before launch day
 
 1. Done on 28 December 2026: the owner read both languages, written for launch day, and signed off (P0.6).
-2. Every check on pull request 7 passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
+2. The release pull request from `release/0.0.1` is open. It is made on the day and takes the place of pull request 7, which `main` cannot take, because it takes signed commits only. Every check on it passes, and the preview matches the package its run tested. Use the commands of step 4 with that run's number, and add `--preview --origin https://beonux-website-preview.team-rousseau-account.workers.dev` to the last one.
 
 3. Done on 27 December 2026: in Cloudflare, under beonux.com, Rules, Redirect Rules, three rules sit **below** the temporary one, each a 301 that keeps the query string. The first match wins, so HTTPS visitors see no change yet. Plain HTTP already reaches the rules, and all three were tested that way.
 
@@ -49,7 +49,7 @@ The page "What Beonux is made of" needs the list of the released image: the file
 
 | Step | Who | What | How to know it worked | How to undo it |
 | --- | --- | --- | --- | --- |
-| 1 | Owner | Merge pull request 7 with a merge commit, which keeps the signed commits | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
+| 1 | Owner | Merge the release pull request with a merge commit, which keeps the signed commit | `main` contains the branch | Nothing is public yet. Revert the merge in a new commit |
 | 2 | GitHub | Test and deploy to production, in about 30 minutes. The website takes the place of the quiet page, and with the rule off visitors see it now | The `deploy` job passes, and Workers Routes lists `beonux.com/*` for `beonux-website` | Roll back to the quiet page in Workers, `beonux-website`, Deployments |
 | 3 | Owner | First check that Workers Routes also lists `docs.beonux.com/*`: without it, that address stops answering. Then turn off the temporary redirect rule, if it is still on. Do not delete it | `https://beonux.com/` shows the website, and `https://docs.beonux.com/` shows the handbook, not the personal site | **Turn the rule on again** |
 | 4 | Claude | Run the live check below | It reports no fault | Step 3's undo, then fix |
