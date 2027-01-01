@@ -207,7 +207,7 @@ The installer takes over an entire drive and erases what’s on it. It can’t s
 1. Copy your files to another disk, and open one to check the copy.
 2. Start from the stick, and press **Install Beonux** in the welcome window.
 3. Read the drive’s name and size twice before you confirm.
-4. Write the recovery key on paper. It opens your drive if you forget the passphrase.
+4. Write the recovery key on paper, with its dashes. It opens your drive if you forget the passphrase.
 
 When it finishes, take out the stick and restart. Type the passphrase, then the password `beonux` once more, and choose your own. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/installation.md#run-the-installer).
 

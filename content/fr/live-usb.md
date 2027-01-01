@@ -209,7 +209,7 @@ L’installateur prend tout un disque et efface son contenu. Il ne peut pas le p
 1. Copiez vos fichiers sur un autre disque, et ouvrez-en un pour vérifier la copie.
 2. Démarrez sur la clé USB et choisissez **Installer Beonux** dans la fenêtre d’accueil.
 3. Relisez deux fois le nom et la taille du disque avant de confirmer.
-4. Notez la clé de récupération sur papier. Elle ouvre le disque si vous oubliez la phrase secrète.
+4. Notez la clé de récupération sur papier, avec ses tirets. Elle ouvre le disque si vous oubliez la phrase secrète.
 
 À la fin, retirez la clé USB et redémarrez. Tapez la phrase secrète, puis encore le mot de passe `beonux`, et choisissez le vôtre. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/fr/installation.md#lancer-linstallateur).
 
