@@ -62,7 +62,7 @@ chapter_anchor: "hardware"
 chapter_cta: "Vérifier votre matériel"
 ---
 
-<nav class="chapter-nav" aria-label="Sur cette page"><a href="#test">Par où commencer</a><a href="#hardware">Configuration requise</a><a href="#works">Imprimante, son et Wi-Fi</a><a href="#usb">La clé USB</a><a href="#desktop">Votre première session live</a><a href="#install">Installer</a><a href="#return">Revenir</a></nav>
+<nav class="chapter-nav" aria-label="Sur cette page"><a href="#test">Par où commencer</a><a href="#hardware">Configuration requise</a><a href="#works">Imprimante, son et Wi-Fi</a><a href="#usb">La clé USB</a><a href="#desktop">Démarrer sur la clé USB</a><a href="#install">Installer</a><a href="#return">Revenir</a></nav>
 
 <section class="guide-row" id="test">
 <h2>Par où commencer</h2>
@@ -90,15 +90,13 @@ Cela vous plaît ? Il vous faut une clé USB de rechange, une copie des fichier
 <tr><th scope="row">Processeur</th><td>Intel Core de 2013 ou plus récent, ou AMD Ryzen.</td></tr>
 <tr><th scope="row">Carte graphique</th><td>Intel ou AMD. Les cartes NVIDIA ne sont pas encore prises en charge.</td></tr>
 <tr><th scope="row">Mémoire</th><td>8 Go conseillés. Nous testons avec 4 Go, dans une machine virtuelle.</td></tr>
-<tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013. Ajoutez la clé de Beonux dans le même menu.</td></tr>
+<tr><th scope="row">Démarrage</th><td>UEFI, présent sur presque tous les PC depuis 2013.</td></tr>
 <tr><th scope="row">Clé USB</th><td>16 Go ou plus</td></tr>
 <tr><th scope="row">Disque, pour installer</th><td>Au moins 30 Go, sur un disque que vous pouvez effacer</td></tr>
 <tr><th scope="row"><a href="/fr/intel-mac/">Mac Intel</a></th><td>Devrait marcher sur la plupart des modèles de fin 2013 à 2020. Nous n’en avons encore essayé aucun.</td></tr>
 <tr><th scope="row">Mac à puce Apple</th><td>Pas de version aujourd’hui : les puces Apple sont un autre type de processeur</td></tr>
 </tbody>
 </table>
-
-Avant d’ajouter la clé de Beonux, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Gardez-la ailleurs que sur ce PC, car Windows peut la demander au démarrage suivant. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/84792a09f7d6580b50fee72c98e92ee80ec323eb/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
 
 Sous Windows, ouvrez Paramètres, Système, puis Informations système pour lire le nom du processeur. Sur Mac, ouvrez le menu Apple, puis À propos de ce Mac.
 
@@ -120,7 +118,7 @@ Sous Windows, ouvrez Paramètres, Système, puis Informations système pour lire
 <tr><th scope="row">Son et micro</th><td>Inclus pour les portables, les PC de bureau et les Mac Intel</td></tr>
 <tr><th scope="row">Webcam</th><td>La plupart des caméras USB et de portable</td></tr>
 <tr><th scope="row">Veille</th><td>L’écran se verrouille avant la mise en veille.</td></tr>
-<tr><th scope="row">Chiffrement du disque</th><td>L’installateur peut protéger le disque par une phrase secrète.</td></tr>
+<tr><th scope="row">Chiffrement du disque</th><td>L’installateur chiffre toujours le disque. Vous choisissez la phrase secrète.</td></tr>
 </tbody>
 </table>
 
@@ -138,7 +136,7 @@ Linux ne peut pas promettre chaque appareil. C’est pourquoi la clé USB vient 
 Le téléchargement est le système entier, dans un seul fichier. Un outil le copie sur une clé, et votre ordinateur peut démarrer dessus. Cette opération efface toute la clé.
 
 1. <a class="page-link" href="/fr/release/#media">Téléchargez Beonux</a>
-2. [Vérifiez sa signature](/fr/release/#verify) pour savoir qu’elle vient de nous.
+2. [Vérifiez le fichier](/fr/release/#verify) pour savoir qu’il est entier et qu’il vient de nous.
 3. Débranchez vos autres disques. Dans Fedora Media Writer, choisissez le fichier, puis votre clé d’après sa taille.
 
 <p class="page-links"><a href="/fr/release/#notify">Suivre les nouvelles versions</a></p>
@@ -147,14 +145,22 @@ Le téléchargement est le système entier, dans un seul fichier. Un outil le co
 </section>
 
 <section class="guide-row" id="desktop">
-<h2>Votre première session live</h2>
+<h2>Démarrer sur la clé USB</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Rien n’est installé. Explorez.</p>
 
-Choisissez la clé dans le menu de démarrage. Entrez le mot de passe `beonux`, puis choisissez-en un nouveau. Ouvrez une app, lancez un morceau, baissez la lumière.
+Sur un PC avec Windows, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) avant l’étape 1. Gardez-la ailleurs, car Windows peut la demander.
 
-Ce que vous enregistrez sur la clé n’est pas chiffré : n’y laissez rien de privé. N’ouvrez pas les disques de votre ordinateur. Beonux contient un contrôle du son, du Wi-Fi, de la luminosité et de la veille. Notez ce qui manque.
+1. **Sur un PC, ajoutez une fois la clé de Beonux.** Sans elle, Secure Boot refuse la clé USB. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
+2. **Choisissez la clé USB à l’allumage.** Appuyez aussitôt sur F12, F11, F9 ou Échap, selon la marque. Sur un Mac Intel, maintenez Option.
+3. **Tapez le mot de passe `beonux`.** Choisissez-en ensuite un nouveau, deux fois. Il ne sert que pour la clé USB.
+
+Beonux démarre en anglais, avec un clavier américain. Dans ce premier mot de passe, évitez donc A, Q, Z, W, M et les chiffres.
+
+Pour passer au français, ouvrez System Settings. Choisissez Layout sous Keyboard, et Language sous General. La langue change à la prochaine connexion.
+
+Ouvrez maintenant une app, lancez un morceau, baissez la lumière. Ce que vous enregistrez sur la clé USB n’est pas chiffré : n’y laissez rien de privé.
 
 </div>
 
@@ -171,11 +177,11 @@ flowchart TB
     classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
 
-Figure 1. La première session live - démarrez sur la clé, essayez le bureau et notez ce qui manque.
+Figure 1. Le premier démarrage - démarrez sur la clé, essayez le bureau et notez ce qui manque.
 
 **Légende :** bleu : le point de départ; ambre : ce que vous faites; gris : ce que vous gardez; trait plein : l’ordre.
 
-**Termes et unités :** Live : un système qui tourne depuis la clé. Wi-Fi : votre réseau sans fil.
+**Termes et unités :** USB : la clé qui démarre votre ordinateur. Wi-Fi : votre réseau sans fil.
 
 </section>
 
@@ -201,10 +207,11 @@ Sur un portable, débranchez le chargeur. Fermez le capot, prenez un café, rouv
 L’installateur prend tout un disque et efface son contenu. Il ne peut pas le partager avec Windows ou macOS. Utilisez un disque de rechange ou un second ordinateur.
 
 1. Copiez vos fichiers sur un autre disque, et ouvrez-en un pour vérifier la copie.
-2. Démarrez sur la clé USB et ouvrez l’installateur.
+2. Démarrez sur la clé USB et choisissez **Installer Beonux** dans la fenêtre d’accueil.
 3. Relisez deux fois le nom et la taille du disque avant de confirmer.
+4. Notez la clé de récupération sur papier. Elle ouvre le disque si vous oubliez la phrase secrète.
 
-À la fin, retirez la clé et redémarrez.
+À la fin, retirez la clé USB et redémarrez. Tapez la phrase secrète, puis encore le mot de passe `beonux`, et choisissez le vôtre. Notre manuel montre [chaque étape](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/fr/installation.md#lancer-linstallateur).
 
 <p class="page-links"><a href="/fr/platform/#update">Voir comment se passent les mises à jour</a> <a href="/fr/contact/">Transmettre un résultat</a></p>
 
@@ -219,7 +226,7 @@ L’installateur prend tout un disque et efface son contenu. Il ne peut pas le p
 
 <h3>Après un essai sur clé USB</h3>
 
-Éteignez, retirez la clé et rallumez. Windows ou macOS s’ouvre comme avant.
+Éteignez, retirez la clé USB et rallumez. Windows ou macOS s’ouvre comme avant. La clé de Beonux peut rester, ou vous pouvez [la retirer](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/fr/installation.md#ajoutez-la-clé-de-beonux-une-seule-fois).
 
 <h3>Après une installation sur un disque de rechange</h3>
 

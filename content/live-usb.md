@@ -62,7 +62,7 @@ chapter_anchor: "hardware"
 chapter_cta: "Check your hardware"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#test">Where to start</a><a href="#hardware">Hardware requirements</a><a href="#works">Printer, sound and Wi-Fi</a><a href="#usb">The USB stick</a><a href="#desktop">Your first live session</a><a href="#install">Install</a><a href="#return">Go back</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#test">Where to start</a><a href="#hardware">Hardware requirements</a><a href="#works">Printer, sound and Wi-Fi</a><a href="#usb">The USB stick</a><a href="#desktop">Start from the stick</a><a href="#install">Install</a><a href="#return">Go back</a></nav>
 
 <section class="guide-row" id="test">
 <h2>Where to start</h2>
@@ -90,15 +90,13 @@ Like what you see? You need a spare USB stick, a copy of the files you care abou
 <tr><th scope="row">Processor</th><td>Intel Core from 2013 or later, or AMD Ryzen.</td></tr>
 <tr><th scope="row">Graphics</th><td>Intel or AMD. NVIDIA cards are not supported yet.</td></tr>
 <tr><th scope="row">Memory</th><td>8 GB advised. We test with 4 GB, in a virtual machine.</td></tr>
-<tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has. Add the Beonux key in the same menu.</td></tr>
+<tr><th scope="row">Startup</th><td>UEFI, which almost every PC since 2013 has.</td></tr>
 <tr><th scope="row">USB stick</th><td>16 GB or more</td></tr>
 <tr><th scope="row">Disk, to install</th><td>At least 30 GB, on a drive you can erase</td></tr>
 <tr><th scope="row"><a href="/intel-mac/">Intel Mac</a></th><td>Should run on most models from late 2013 to 2020. We haven’t tried one yet.</td></tr>
 <tr><th scope="row">Apple silicon Mac</th><td>No version today: Apple chips are a different kind of processor</td></tr>
 </tbody>
 </table>
-
-Before you add the Beonux key, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Keep it somewhere other than this PC, because Windows may ask for it at its next start. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/84792a09f7d6580b50fee72c98e92ee80ec323eb/content/installation.md#add-the-beonux-key-once).
 
 On Windows, open Settings, System, then About to read the name of your processor. On a Mac, open the Apple menu, then About This Mac.
 
@@ -120,7 +118,7 @@ On Windows, open Settings, System, then About to read the name of your processor
 <tr><th scope="row">Sound and microphone</th><td>Built in for laptops, desktop PCs and Intel Macs</td></tr>
 <tr><th scope="row">Webcam</th><td>Most USB and laptop cameras</td></tr>
 <tr><th scope="row">Sleep</th><td>The screen locks before the computer sleeps.</td></tr>
-<tr><th scope="row">Disk encryption</th><td>The installer can protect your disk with a passphrase.</td></tr>
+<tr><th scope="row">Disk encryption</th><td>The installer always encrypts the disk. You choose the passphrase.</td></tr>
 </tbody>
 </table>
 
@@ -138,7 +136,7 @@ Linux can’t promise every device. That is why the USB stick comes first: try y
 The download is the whole system in one file. A USB writing tool puts it on a stick that your computer can start from. That erases everything on the stick.
 
 1. <a class="page-link" href="/release/#media">Download Beonux</a>
-2. [Check its signature](/release/#verify), so you know it is ours.
+2. [Check the file](/release/#verify), so you know it is whole and ours.
 3. Unplug your other drives. In Fedora Media Writer, choose the file and pick your stick by its size.
 
 <p class="page-links"><a href="/release/#notify">Hear about new versions</a></p>
@@ -147,14 +145,20 @@ The download is the whole system in one file. A USB writing tool puts it on a st
 </section>
 
 <section class="guide-row" id="desktop">
-<h2>Your first live session</h2>
+<h2>Start from the stick</h2>
 <div class="chapter-copy article-body">
 
 <p class="tagline">Nothing is installed. Look around.</p>
 
-Choose the stick in your computer’s startup menu. Sign in with the password `beonux`, then choose a new one. Open an app, play a song, dim the screen.
+On a PC with Windows, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) before step 1. Keep it somewhere else, because Windows may ask for it.
 
-What you save on the stick is not encrypted, so keep private files off it. Don’t open your computer’s own drives. Beonux includes a hardware check for sound, Wi-Fi, brightness and sleep. Write down anything it misses.
+1. **On a PC, add the Beonux key once.** Secure Boot refuses the stick without it. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/installation.md#add-the-beonux-key-once).
+2. **Choose the stick as you switch on.** Press F12, F11, F9 or Escape at once. It depends on the maker. On an Intel Mac, hold Option.
+3. **Type the password `beonux`.** Then choose a new one, twice. It is for the stick only.
+
+The stick starts in English, with a US keyboard. To change that, open System Settings. Layout is under Keyboard, and Language under General.
+
+Now open an app, play a song, dim the screen. What you save on the stick is not encrypted, so keep private files off it.
 
 </div>
 
@@ -171,7 +175,7 @@ flowchart TB
     classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
 ```
 
-Figure 1. The first live session - start from the stick, try the desktop and write down what is missing.
+Figure 1. The first start - begin from the stick, try the desktop and write down what is missing.
 
 **Legend:** blue: where you start; amber: what you do; grey: what you keep; solid line: the order.
 
@@ -201,10 +205,11 @@ On a laptop, pull out the charger. Close the lid, make a coffee and open it agai
 The installer takes over an entire drive and erases what’s on it. It can’t share a drive with Windows or macOS. Use a spare drive or a second computer.
 
 1. Copy your files to another disk, and open one to check the copy.
-2. Start from the USB stick and open the installer.
+2. Start from the stick, and press **Install Beonux** in the welcome window.
 3. Read the drive’s name and size twice before you confirm.
+4. Write the recovery key on paper. It opens your drive if you forget the passphrase.
 
-When it finishes, take out the stick and restart.
+When it finishes, take out the stick and restart. Type the passphrase, then the password `beonux` once more, and choose your own. Our handbook shows [each step](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/installation.md#run-the-installer).
 
 <p class="page-links"><a href="/platform/#update">See how updates work</a> <a href="/contact/">Report your results</a></p>
 
@@ -219,7 +224,7 @@ When it finishes, take out the stick and restart.
 
 <h3>After a USB trial</h3>
 
-Shut down, pull out the stick and start your computer. Windows or macOS opens as before.
+Shut down, pull out the stick and start your computer. Windows or macOS opens as before. The Beonux key may stay, or you can [take it out](https://github.com/beonux/beonux-wiki/blob/74c3f2b4c7687b6913dfe005b57294f04f155759/content/installation.md#add-the-beonux-key-once).
 
 <h3>After installing on a spare drive</h3>
 

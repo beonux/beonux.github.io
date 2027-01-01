@@ -31,7 +31,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/go-back/` | FR | 82.1 | 18w | 4 | 26w | 0.0% | y=290..456 | **PASS** | none |
 | `/fr/` | FR | 97.5 | 18w | 4 | 4w | 3.5% | y=251..454 | **PASS** | none |
 | `/fr/intel-mac/` | FR | 83.8 | 19w | 4 | 31w | 0.0% | y=290..508 | **PASS** | none |
-| `/fr/live-usb/` | FR | 82.9 | 18w | 4 | 27w | 3.1% | y=290..482 | **PASS** | none |
+| `/fr/live-usb/` | FR | 83.1 | 18w | 4 | 27w | 3.0% | y=290..482 | **PASS** | none |
 | `/fr/made-of/dotfiles/` | FR | 95.2 | 16w | 2 | 14w | 0.0% | y=290..420 | **PASS** | none |
 | `/fr/made-of/fonts/` | FR | 95.2 | 18w | 2 | 18w | 11.1% | y=290..420 | **PASS** | none |
 | `/fr/made-of/` | FR | 89.9 | 16w | 3 | 20w | 12.5% | y=290..420 | **PASS** | none |
@@ -42,7 +42,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/news/` | FR | 92.4 | 13w | 4 | 16w | 0.0% | y=290..430 | **PASS** | none |
 | `/fr/platform/` | FR | 89.4 | 19w | 4 | 31w | 1.4% | y=290..482 | **PASS** | none |
 | `/fr/press/` | FR | 88.9 | 17w | 4 | 20w | 2.1% | y=290..456 | **PASS** | none |
-| `/fr/pricing/` | FR | 82.9 | 18w | 4 | 27w | 3.1% | y=290..482 | **PASS** | none |
+| `/fr/pricing/` | FR | 83.1 | 18w | 4 | 27w | 3.0% | y=290..482 | **PASS** | none |
 | `/fr/privacy/` | FR | 89.0 | 17w | 4 | 26w | 0.0% | y=290..456 | **PASS** | none |
 | `/fr/release/` | FR | 95.3 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | none |
 | `/fr/scrolling-windows/` | FR | 86.5 | 18w | 3 | 27w | 4.3% | y=290..482 | **PASS** | none |
@@ -53,7 +53,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/go-back/` | EN | 82.9 | 19w | 4 | 25w | 0.0% | y=290..456 | **PASS** | none |
 | `/` | EN | 94.3 | 18w | 4 | 4w | 0.9% | y=251..454 | **PASS** | none |
 | `/intel-mac/` | EN | 84.3 | 18w | 4 | 28w | 0.0% | y=290..482 | **PASS** | none |
-| `/live-usb/` | EN | 85.9 | 18w | 4 | 31w | 1.5% | y=290..482 | **PASS** | none |
+| `/live-usb/` | EN | 86.3 | 18w | 4 | 31w | 1.5% | y=290..482 | **PASS** | none |
 | `/made-of/dotfiles/` | EN | 89.4 | 16w | 2 | 13w | 0.0% | y=290..394 | **PASS** | none |
 | `/made-of/fonts/` | EN | 81.3 | 15w | 2 | 15w | 0.0% | y=290..420 | **PASS** | none |
 | `/made-of/` | EN | 97.3 | 16w | 3 | 24w | 0.0% | y=290..420 | **PASS** | none |
@@ -64,7 +64,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/news/` | EN | 92.7 | 14w | 4 | 14w | 4.5% | y=290..394 | **PASS** | none |
 | `/platform/` | EN | 79.9 | 19w | 4 | 28w | 3.0% | y=290..482 | **PASS** | none |
 | `/press/` | EN | 88.6 | 18w | 4 | 21w | 0.0% | y=290..420 | **PASS** | none |
-| `/pricing/` | EN | 85.9 | 18w | 4 | 31w | 1.5% | y=290..482 | **PASS** | none |
+| `/pricing/` | EN | 86.3 | 18w | 4 | 31w | 1.5% | y=290..482 | **PASS** | none |
 | `/privacy/` | EN | 85.7 | 19w | 4 | 24w | 0.0% | y=290..456 | **PASS** | none |
 | `/release/` | EN | 92.9 | 17w | 4 | 16w | 2.0% | y=290..394 | **PASS** | none |
 | `/scrolling-windows/` | EN | 85.3 | 19w | 3 | 23w | 4.3% | y=290..456 | **PASS** | none |
