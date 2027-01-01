@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SAID = {"en": "NVIDIA cards are not supported yet.", "fr": "Les cartes NVIDIA ne sont pas encore prises en charge."}
 # What a computer reads and not a person: code, tags, addresses and the names of places on a page.
 QUIET = re.compile(
-    r"```.*?```|`[^`\n]*`|</?[a-z][^>\n]*>|\]\([^)\n]*\)|https?://[^\s)]+|^(?:\w+_id|slug\w*|url|canonical) *:[^\n]*$", re.S | re.M
+    r"```.*?```|`[^`\n]*`|</?[a-z][^>\n]*>|\]\([^)\n]*\)|https?://[^\s)]+|^(?:\w+_id|slug\w*|url|canonical) *:[^\n]*$",
+    re.DOTALL | re.MULTILINE,
 )
 STRAIGHT = re.compile(r"[^\W\d_]'[^\W\d_]")
 
