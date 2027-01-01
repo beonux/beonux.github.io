@@ -20,7 +20,7 @@ tool = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tool)
 
 LINK = '<p><a href="https://github.com/beonux/beonux-core/releases/latest">Get it</a>. Take it.</p>'
-IMAGE = "beonux-v3_0.0.1.raw.zst"
+IMAGE = "beonux-v3_0.0.1.raw.xz"
 
 
 def release(downloads: dict[str, int], **more: bool) -> dict:
@@ -58,7 +58,7 @@ class DownloadCounts(unittest.TestCase):
 
     def test_both_pages_say_the_number_and_its_day(self) -> None:
         """The sentence follows the download link, in the language of the page."""
-        result, _, english, french = self.run_with(json.dumps([[release({IMAGE: 1200})], [release({"beonux-znver4_0.0.2.raw.zst": 34})]]))
+        result, _, english, french = self.run_with(json.dumps([[release({IMAGE: 1200})], [release({"beonux-znver4_0.0.2.raw.xz": 34})]]))
         self.assertEqual(result, 0)
         self.assertIn(f"{LINK}<p>Downloaded 1,234 times by 1 January 2027. GitHub counts files, not people.</p><p>After", english)
         self.assertIn(
@@ -67,7 +67,7 @@ class DownloadCounts(unittest.TestCase):
 
     def test_only_whole_images_of_real_releases_count(self) -> None:
         """An update, a list of codes, a draft and a test version are no download of Beonux."""
-        parts = {"beonux-v3_0.0.1.usr-x86-64.raw.zst": 500, "SHA256SUMS": 90, "beonux-v3_0.0.1.efi": 7, "beonux-v3_0.0.1-dev.9.raw.zst": 4}
+        parts = {"beonux-v3_0.0.1.usr-x86-64.raw.zst": 500, "SHA256SUMS": 90, "beonux-v3_0.0.1.efi": 7, "beonux-v3_0.0.1-dev.9.raw.xz": 4}
         pages = [[release({IMAGE: 2, **parts}), release({IMAGE: 30}, draft=True), release({IMAGE: 60}, prerelease=True)]]
         self.assertEqual(tool.downloads(pages), 2)
 

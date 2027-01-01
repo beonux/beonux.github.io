@@ -70,7 +70,7 @@ chapter_cta: "Obtenir le fichier"
 
 <p class="tagline">Un seul fichier. Rien à choisir.</p>
 
-Le fichier est `beonux-v3_0.0.1.raw.zst`. Il est fait pour :
+Le fichier est `beonux-v3_0.0.1.raw.xz`. Il est fait pour :
 
 - les PC avec une puce Intel Core de 2013 ou plus récente
 - les PC avec un AMD Ryzen
