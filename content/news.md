@@ -75,7 +75,7 @@ They stand side by side in one long row. Open another and the rest keep their wi
 
 ### Updates wait for you
 
-A new version arrives beside the one you use. Try it when you like. If you don’t like it, go back. [See how updates work](/platform/).
+A new version arrives beside the one you use. Beonux installs it only when you ask. [See how updates work](/platform/).
 
 ### Your files stay yours
 

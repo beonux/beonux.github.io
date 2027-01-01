@@ -9,7 +9,7 @@
 /* A button with words. One on each page is the main one, and it alone has the accent as its ground. */
 :root .btn { min-height: 44px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
 :root .btn.btn-primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
-:root :is(.chip, .copy-btn, .find, .part-name, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span) { border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
+:root :is(.chip, .copy-btn, .find, .part-name, .choice-input + label, .movement label, .launcher-foot label span) { border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
 :root :is(.chip, .part-name) { gap: 8px; min-height: 44px; padding-inline: 13px; border: 1px solid var(--line); }
 .doc-actions { gap: 8px; }
 @media (max-width: 30rem) { .masthead-tools, .header-inner .site-nav { gap: 0; } }
@@ -38,16 +38,16 @@ main select {
 :root .ap-lang[open] > .ap-lang-toggle { background: var(--raised); }
 
 /* Chosen: the accent is the ground, and the words have the colour made for it. */
-:root :is(.choice-input:checked + label, .movement input:checked + label, .boot-study input:checked + label, .launcher-foot input:checked + span) { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); }
+:root :is(.choice-input:checked + label, .movement input:checked + label, .launcher-foot input:checked + span) { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); }
 
 /* A press shows at once: the ground changes, the line has the accent, and nothing moves. */
-:root :is(.btn, .chip, .copy-btn, .part-name, .gallery-controls button, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span):active { border-color: var(--accent); background: var(--card); color: var(--ink); box-shadow: var(--pressed); }
+:root :is(.btn, .chip, .copy-btn, .part-name, .gallery-controls button, .choice-input + label, .movement label, .launcher-foot label span):active { border-color: var(--accent); background: var(--card); color: var(--ink); box-shadow: var(--pressed); }
 :root .btn.btn-primary:active { border-color: var(--accent-ink); background: var(--accent-fill); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent-ink); }
 :root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn, .launcher-clear):active { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* Reached with the keyboard: a line of 2 in the colour of the text. */
 :root :is(a, button, .btn, summary, select, .switch input):focus-visible,
-:root :is(.choice-input, .movement input, .boot-study input):focus-visible + label,
+:root :is(.choice-input, .movement input):focus-visible + label,
 :root .launcher-foot input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 :root main :is(input[type="text"], input[type="search"]):focus-visible { border-color: var(--accent); outline: none; box-shadow: var(--pressed); }
 

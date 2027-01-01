@@ -61,7 +61,7 @@ main .edition-frame :is(.guide-row, .tour-chapter, .study-copy, .start-guide) > 
 .edition-frame p.tagline { max-width: 22ch; font-size: clamp(1.618rem, 3.2vw, 3.33rem); line-height: 1.12; }
 .edition-frame .detail-card figcaption { max-width: none; background: none; }
 .edition-frame .detail-card h4 { font-size: 1.618rem; letter-spacing: -.02em; }
-.detail-card figcaption p, .movement-notes p, .boot-study > p { max-width: 72ch; text-wrap: pretty; }
+.detail-card figcaption p, .movement-notes p { max-width: 72ch; text-wrap: pretty; }
 .window-study > .study-copy { grid-template-columns: minmax(0, 1fr); }
 .window-study > .study-copy > * { grid-column: 1; }
 .window-study > .study-copy > p:not(.tagline) { max-width: 72ch; text-wrap: pretty; }

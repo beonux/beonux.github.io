@@ -28,7 +28,6 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 
 4. The signed image is published, and the pages offer it with its size, checksum and signature (P1.1). The owner reads the changed text in both languages.
 5. Every statement in `data/launch-proof.toml` has a link to its evidence and a date. Until then the production build stops at its first step. See what is missing with `python3 scripts/check-launch-proof.py --production`.
-6. Three of those statements, `fallback`, `go-back` and `update-settings`, ask for a real newer version, and on the day of 0.0.1 there is none. The owner decides before launch day: sign a second version for tests only, or leave these sentences out until 0.0.2.
 
 ## The handbook and the press room
 

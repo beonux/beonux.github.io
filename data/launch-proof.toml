@@ -5,8 +5,8 @@
 [[statement]]
 id = "download"
 page = "release"
-en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz)"
-fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz)"
+en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v0.0.1.raw.xz)"
+fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v0.0.1.raw.xz)"
 needs = "a published, signed image at this address (a draft answers 404 there), in both versions, with SHA256SUMS, SHA256SUMS.asc and beonux-release.pub (beonux-core P0.7)"
 
 [[statement]]
@@ -94,20 +94,6 @@ fr = "L’installateur prend tout un disque et efface son contenu."
 needs = "an installation from the published image to a real computer’s own disk, then a start from it (beonux-core P1.39, test 1)"
 
 [[statement]]
-id = "fallback"
-page = "platform"
-en = "Beonux then starts the old version, with your files as they were."
-fr = "Beonux lance alors l’ancienne, avec vos fichiers intacts."
-needs = "an update that can’t start, tried with --try-once on a real computer, then the old version after switching off and on, with the files unchanged (beonux-core P1.39, test 7)"
-
-[[statement]]
-id = "go-back"
-page = "platform"
-en = "If not, restart and you are back where you were."
-fr = "Sinon, redémarrez : vous retrouvez la version d’avant."
-needs = "an update tried once, kept, refused and undone with these commands on a real computer (beonux-core P1.39, test 7)"
-
-[[statement]]
 id = "test-list"
 page = "release"
 en = "list every test of this version, with the ones still open."
@@ -169,13 +155,6 @@ page = "privacy"
 en = "We also recorded two test versions, for about an hour each."
 fr = "Nous avons aussi enregistré deux versions d’essai, environ une heure chacune."
 needs = "the recording repeated on the final image, with the store closed, open and in use"
-
-[[statement]]
-id = "update-settings"
-page = "platform"
-en = "Open System Settings, General, then Updates."
-fr = "Ouvrez Paramètres système, Général, puis Mises à jour."
-needs = "a person installs, tries, keeps and undoes a real new version from System Settings (unit tests cover the buttons and an image test the command, but no version has been released yet)"
 
 [[statement]]
 id = "wallpapers"

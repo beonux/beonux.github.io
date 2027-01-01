@@ -141,7 +141,7 @@ Figure 1. Plan a pilot - one person tries one daily task, and you write down whe
 
 Before you give Beonux to a team, test it on your exact hardware. This is a first release, and it has no support period yet.
 
-Then test the thing that matters most. Save a file, install an update, go back and open the file again. The [release checklist](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) covers each step.
+Then test the thing that matters most. Save a file, restart and open the file again. The [release checklist](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) covers each step.
 
 </div>
 </section>

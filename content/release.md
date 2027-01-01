@@ -70,7 +70,7 @@ chapter_cta: "Get the file"
 
 <p class="tagline">One file. Nothing to choose.</p>
 
-The file is `beonux-v3_0.0.1.raw.xz`. It is made for:
+The file is `beonux-v0.0.1.raw.xz`. It is made for:
 
 - PCs with an Intel Core chip from 2013 or later
 - PCs with an AMD Ryzen
@@ -78,7 +78,7 @@ The file is `beonux-v3_0.0.1.raw.xz`. It is made for:
 
 NVIDIA cards are not supported yet.
 
-[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz). Take [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS) too. It holds the code of every file, so you can check yours.
+[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v0.0.1.raw.xz). Take [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS) too. It holds the code of every file, so you can check yours.
 
 Not sure about your computer? [See what it needs](/live-usb/#hardware).
 
@@ -113,7 +113,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-The answer to the second line names a key. Its fingerprint must be this one, which our [handbook](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/installation.md) shows too:
+The answer to the second line names a key. Its fingerprint must be this one, which our [handbook](https://github.com/beonux/beonux-wiki/blob/57a09638b93a32e15da80e3bfbdb177f3049438f/content/installation.md) shows too:
 
 ```text
 E6A8 C8FD EBD4 A081 C22C

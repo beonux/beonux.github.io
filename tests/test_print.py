@@ -39,7 +39,7 @@ class TestPaper(unittest.TestCase):
         hidden = re.search(r":is\(#paper,(.*?)\) \{ display: none !important; \}", CSS, re.DOTALL)
         self.assertIsNotNone(hidden)
         names = {name.strip() for name in hidden.group(1).split(",")}
-        self.assertLessEqual({".site-footer", ".chapter-nav", ".movement", ".boot-study", ".btn", "main form", "main button"}, names)
+        self.assertLessEqual({".site-footer", ".chapter-nav", ".movement", ".btn", "main form", "main button"}, names)
 
     def test_nothing_is_cut(self) -> None:
         """Rows, figures and commands stay whole, and a title never ends a page."""

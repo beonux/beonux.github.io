@@ -73,7 +73,7 @@ chapter_cta: "Voir s’il vous convient"
 <h3>Essayez-le si</h3>
 
 - Vous passez d’une fenêtre à l’autre toute la journée.
-- Vous voulez pouvoir annuler une mise à jour.
+- Vous voulez des mises à jour qui vous attendent.
 - Vous avez un PC ou un Mac Intel, et un autre ordinateur en secours.
 
 <h3>Attendez si</h3>
@@ -114,9 +114,9 @@ Beonux arrive sans navigateur web, et sa fenêtre d’accueil propose d’instal
 
 Ouvrez une troisième app : la rangée s’allonge sur le côté. Votre texte et vos notes restent aussi larges qu’avant. [Comprendre les fenêtres défilantes](/fr/scrolling-windows/).
 
-<h3>Vous pouvez revenir en arrière.</h3>
+<h3>Les mises à jour vous attendent.</h3>
 
-Chaque mise à jour s’installe dans une copie de rechange du système. Essayez-la une fois, puis gardez-la ou revenez. [Voir comment revenir en arrière](/fr/platform/#update).
+Chaque mise à jour s’installe dans une copie de rechange du système. Beonux n’en installe une que si vous le demandez. [Voir comment marchent les mises à jour](/fr/platform/#update).
 
 <h3>Le système est difficile à casser.</h3>
 
@@ -211,12 +211,12 @@ Sur ces systèmes, Steam lance de nombreux jeux Windows grâce à Proton. L’an
 <caption>Ce qui distingue Beonux de douze bureaux Linux</caption>
 <thead><tr><th scope="col">Système</th><th scope="col">Ce que Beonux fait autrement</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable change peu d’une version à l’autre. Beonux évolue plus vite, mais vous pouvez annuler une mise à jour.</td></tr>
+<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable change peu d’une version à l’autre. Beonux évolue plus vite.</td></tr>
 <tr><th scope="row"><a href="https://ubuntu.com/download/desktop">Ubuntu</a></th><td>Ubuntu LTS offre des années de mises à jour et des portables certifiés. Beonux offre un cœur en lecture seule et des fenêtres qui défilent sans rétrécir.</td></tr>
 <tr><th scope="row"><a href="https://linuxmint.com/">Linux Mint</a></th><td>Mint affiche un menu et un panneau familiers. Beonux part d’un dock et d’un lanceur, puis donne sa colonne à chaque nouvelle fenêtre.</td></tr>
 <tr><th scope="row"><a href="https://zorin.com/os/">Zorin OS</a></th><td>Zorin propose des dispositions proches du système que vous quittez. Beonux propose la sienne, autour d’une rangée de fenêtres.</td></tr>
 <tr><th scope="row"><a href="https://fedoraproject.org/workstation/">Fedora</a></th><td>Fedora Workstation associe GNOME à des outils récents. Beonux garde vos fenêtres ouvertes à leur taille.</td></tr>
-<tr><th scope="row"><a href="https://fedoraproject.org/atomic-desktops/silverblue/">Silverblue</a></th><td>Silverblue est le plus proche, avec un système protégé et un retour possible. Beonux y associe des fenêtres défilantes et des outils Arch.</td></tr>
+<tr><th scope="row"><a href="https://fedoraproject.org/atomic-desktops/silverblue/">Silverblue</a></th><td>Silverblue est le plus proche, avec un système protégé et un retour possible. Beonux protège aussi le sien, et ajoute des fenêtres défilantes et des outils Arch.</td></tr>
 <tr><th scope="row"><a href="https://cachyos.org/">CachyOS</a></th><td>CachyOS adapte les paquets Arch à votre processeur. Il propose aussi des fenêtres défilantes, grâce à niri. Beonux reprend son noyau et ajoute un système en lecture seule.</td></tr>
 <tr><th scope="row"><a href="https://archlinux.org/about/">Arch Linux</a></th><td>Arch vous laisse assembler chaque partie. Beonux arrive assemblé et garde un espace Arch dans Distrobox pour vos outils.</td></tr>
 <tr><th scope="row"><a href="https://system76.com/pop">Pop!_OS</a></th><td>Pop!_OS range les fenêtres en mosaïque dans l’écran. Beonux laisse la rangée dépasser le bord, et votre éditeur garde sa largeur.</td></tr>

@@ -44,7 +44,7 @@ The site is written in English and French and signed on `feat/v0.0.1`. The whole
 
 In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. Since 2027-01-01 every picture and both films come from one image, `beonux-core` `98af67d`, run 53045080238. They wait for the owner's yes to be published. This work is on `night/2026-12-31`, unsigned.
 
-**NVIDIA cards are not supported in 0.0.1**, and every page that names a computer says so, in both languages (D26). The release day was read through as a stranger on 2027-01-01. It takes about seven hours, and `docs/LAUNCH-DAY.md` was corrected. One blocker came out: three statements about updates ask for a newer version, which does not exist on that day (D28).
+**NVIDIA cards are not supported in 0.0.1**, and every page that names a computer says so, in both languages (D26). The release day was read through as a stranger on 2027-01-01. It takes about seven hours, and `docs/LAUNCH-DAY.md` was corrected. One blocker came out and is solved: three statements about updates asked for a newer version, and they wait for 0.0.2 (D28).
 
 The first hour was walked through as a stranger too, from the download to the installed computer: 19 steps, of which the USB guide named 12 and now names 18. **The image is published as `.raw.xz`, not `.raw.zst`.** Fedora Media Writer 5.3.2 and balenaEtcher 2.1.12 do not unpack `.zst`, as their source shows, so the USB guide could not have worked. No real stick has been written yet. A keyboard choice at the sign-in of the stick waits for 0.0.2.
 
@@ -121,7 +121,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| D28 | How can the site promise "you can go back" on the day of 0.0.1, when no newer version exists to try it with? | (a) Sign a second version for tests only and never publish it; (b) leave the three sentences out until 0.0.2 | (a): this promise matters most to a beginner, so a person should see it work once on a real computer | P0.5 |
+| None | | | | |
 
 ### Made
 
@@ -153,6 +153,9 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 | D25 | One quiet page may stand on beonux.com before the launch | 2026-12-31 | An exception to D3 for this page only; `docs/adr/0021-a-quiet-page-before-launch.md` |
 | D26 | 0.0.1 has no NVIDIA driver, and the site and the list of computers say so | 2027-01-01 | Done on all four sites; `tests/` holds the sentence |
 | D27 | Every known fault is repaired in 0.0.1, and no new feature comes in. The image is frozen when the repairs pass | 2027-01-01 | The pictures that change are taken again (P0.1) |
+| D28 | No text of 0.0.1 says that an update can be taken back. The sentences wait for 0.0.2 | 2027-01-01 | They are out of all four sites, and so are the three statements that asked for a newer version (P0.5) |
+| D29 | The image for the USB stick is called `beonux-v0.0.1.raw.xz` | 2027-01-01 | All four sites and the count of downloads use the name (P0.5) |
+| D30 | The handbook has no list of what Beonux cannot do yet. The website does not say that only virtual computers ran it | 2027-01-01 | The list is out; each page keeps its own limits |
 | D22 | Sponsors cover the yearly running costs within six months of launch | 2026-12-30 | P1.3 has its target; the owner adds up the costs, then the amount goes here; `docs/adr/0016-sponsorship.md` |
 
 ## 3. Snapshot
@@ -1099,4 +1102,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-31 | Status refreshed: contrast of 7 to 1 everywhere, launch files counted again. No score changed |
 | 1 | 2026-12-31, evening | Pages, pictures and statements counted again; complexity of the JavaScript and tests on a Mac added. No score changed |
 | 1 | 2027-01-01 | The small page is public; final pictures; one image instead of two; the full parts list rehearsed. No score changed |
-| 1 | 2027-01-01, night | D26 and D27 added, D28 opened; the launch day read as a stranger. No score changed |
+| 1 | 2027-01-01, night | D26 to D30 added; the launch day read as a stranger. No score changed |

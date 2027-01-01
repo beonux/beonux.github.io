@@ -75,7 +75,7 @@ Elles se tiennent côte à côte, en une longue rangée. Ouvrez-en une autre : l
 
 ### Les mises à jour vous attendent
 
-Une nouvelle version arrive à côté de la vôtre. Essayez-la quand vous voulez. Si elle ne vous plaît pas, revenez en arrière. [Voir comment marchent les mises à jour](/fr/platform/).
+Une nouvelle version arrive à côté de la vôtre. Beonux ne l’installe que si vous le demandez. [Voir comment marchent les mises à jour](/fr/platform/).
 
 ### Vos fichiers restent à vous
 

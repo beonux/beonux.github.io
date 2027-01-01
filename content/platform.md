@@ -53,8 +53,8 @@ description: "See how Beonux keeps system files read-only, prepares each update 
 layout: "page"
 nav_platform: "true"
 eyebrow: "System architecture"
-headline: "Change your mind. Your system won’t mind."
-lead: "Beonux keeps its own files read-only and puts each update in a second copy. If an update goes wrong, you go back. Your documents stay where they are."
+headline: "Your files here. The system there."
+lead: "Beonux keeps its own files read-only and puts each update in a second copy. Your documents stay where they are."
 tour_label: "Desktop tour"
 en_path: "/platform/"
 fr_path: "/fr/platform/"
@@ -68,54 +68,13 @@ chapter_cta: "See how an update works"
 <h2>System updates</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Don’t like the update? Go back.</p>
+<p class="tagline">Nothing changes until you ask.</p>
 
 An update goes beside the version you use now, and nothing changes until you restart. Beonux installs one only when you ask.
 
-1. Open System Settings, General, then Updates. Choose Look now, then Install. Restart to try the new version.
-2. Open a real file, play a song and close the lid.
-3. Happy? In the same place, choose Keep it. If not, restart and you are back where you were.
-
-If the new version can’t start, turn the computer off and on. Beonux then starts the old version, with your files as they were. Beonux can’t check your sound or your screens, so listen and look before you keep an update.
-
-Changed your mind after keeping it? Choose Go back in the same place.
-
-Prefer a terminal? `beonux-update --try-once` tries the new version, `--keep` keeps it and `--return-previous` goes back.
-
-This undoes a Beonux update. To leave Beonux altogether, see [how to go back to Windows or macOS](/go-back/).
+Version 0.0.1 is the first one, so there is no update yet.
 
 </div>
-
-
-```mermaid
-stateDiagram-v2
-    accTitle: An update on trial
-    state "<b>New version</b><br/>In the spare slot" as spare
-    state "<b>Trial start</b><br/>It starts once" as trial
-    state "<b>New version stays</b><br/>Your next starts use it" as kept
-    state "<b>Known version</b><br/>As it was before" as back
-    state check <<choice>>
-    [*] --> spare
-    spare --> trial: You restart
-    trial --> check: You try it
-    check --> kept: You keep it
-    check --> back: If not
-    kept --> [*]
-    back --> [*]
-    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
-    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
-    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
-    class spare control
-    class trial control
-    class kept security
-    class back storage
-```
-
-Figure 1. An update on trial - the new version waits beside the one you know, and you decide after the trial.
-
-**Legend:** amber: a version on trial; green: your choice, and the version you keep; grey: the version you had before; solid line: what comes next.
-
-**Terms & units:** Slot: one of two places that hold a system version.
 
 </section>
 

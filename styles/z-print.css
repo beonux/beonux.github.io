@@ -12,7 +12,7 @@
   :root, :root[data-theme] { --ink: #000; --ink-soft: #333; --hair: .5pt solid #b9bbc8; color-scheme: light; }
   *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
   /* The unused #paper gives this list more weight than any rule below. */
-  :is(#paper, .site-footer, .crumbs, .chapter-nav, .contact-routes, .intro-actions, .gallery-controls, .reel-controls, .machines, .stage-note, .movement, .boot-study, .home-film, .tour-film,
+  :is(#paper, .site-footer, .crumbs, .chapter-nav, .contact-routes, .intro-actions, .gallery-controls, .reel-controls, .machines, .stage-note, .movement, .home-film, .tour-film,
     dialog, main form, main button, main select, main input, .device-scene > label, .type-specimen > section:has(.controls), .text-action, .btn, .brand-symbol, .reel-card > img, .small-thing .keys,
     .day-night .night, .capture-disclosure > summary) { display: none !important; }
 

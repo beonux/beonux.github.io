@@ -1,19 +1,6 @@
 # Interface text for the English pages. Templates refer to it as [[section.key]].
 # Values are HTML. Every language file holds the same keys.
 
-[boot_study]
-follow_a_file_through_a = "Try it here"
-before = "Today"
-trial_boot = "Try it"
-return = "Go back"
-slot = "Version"
-known_system = "The one you know"
-update_target = "The new one"
-your_test_notes = "Your notes"
-start_in_a_and_save = "Everything works, and your notes are safe in their own place."
-try_the_candidate_in_b = "Start the new version once. Open your notes, play some music, see how it feels."
-boot_a_again_changes_you = "Not for you? Go back. Your notes are still there, with every change you made."
-
 [device_scene]
 choose_a_beonux_screen = "Choose a Beonux screen"
 find_an_app = "Find an app"
@@ -96,7 +83,7 @@ preview_link = "Download"
 try_action = "Try Beonux free"
 notify_link = "Hear about new versions"
 highlight_recovery = "Updates wait for you."
-highlight_recovery_text = "You choose the moment. If you don’t like the new version, go back to the one you had."
+highlight_recovery_text = "You choose the moment. Nothing changes until you ask."
 highlight_windows = "Open one more. And another."
 highlight_windows_text = "Nothing gets covered. Nothing gets squeezed. Every window stays the size you made it."
 questions = "Questions and answers"

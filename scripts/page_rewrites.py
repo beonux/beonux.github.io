@@ -11,7 +11,7 @@ from urllib.parse import urljoin
 from cdn_assets import BASE as IMAGES
 
 ROOT = Path(__file__).resolve().parents[1]
-DIAGRAM_GUIDES = {"release", "privacy", "live-usb", "intel-mac", "platform", "solutions", "press", "tour"}
+DIAGRAM_GUIDES = {"release", "privacy", "live-usb", "intel-mac", "solutions", "press", "tour"}
 
 
 class SearchText(HTMLParser):

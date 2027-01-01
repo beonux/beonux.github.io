@@ -61,7 +61,7 @@ chapter_anchor: "files"
 chapter_cta: "Save your files first"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#files">Your files first</a><a href="#usb">After a USB trial</a><a href="#drive">After installing on a second drive</a><a href="#windows">Install Windows again</a><a href="#macos">Install macOS again</a><a href="#update">If only an update went wrong</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#files">Your files first</a><a href="#usb">After a USB trial</a><a href="#drive">After installing on a second drive</a><a href="#windows">Install Windows again</a><a href="#macos">Install macOS again</a></nav>
 
 <section class="guide-row" id="files">
 <h2>Your files first</h2>
@@ -135,13 +135,3 @@ Installing Beonux on your only drive erased Windows, so you need a new copy.
 </div>
 </section>
 
-<section class="guide-row" id="update">
-<h2>If only an update went wrong</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">You don’t have to leave.</p>
-
-Beonux keeps the version before. [See how to undo an update](/platform/#update).
-
-</div>
-</section>

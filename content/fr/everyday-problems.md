@@ -122,7 +122,7 @@ Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et
 
 ### Des mises à jour au mauvais moment
 
-Vous lancez la mise à jour vous-même, vous l’essayez une fois, puis vous la gardez ou non. Cela se fait [dans Paramètres système](/fr/platform/#update).
+Vous lancez la mise à jour vous-même, quand cela vous convient. [Voir comment marchent les mises à jour](/fr/platform/#update).
 
 ### Des alertes sans arrêt
 

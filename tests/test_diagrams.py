@@ -60,7 +60,7 @@ class TestDrawings(unittest.TestCase):
         """Each page diagram has two files without embedded HTML, and none is left over."""
         drawings = sorted((ROOT / "images/diagrams").glob("*.svg"))
         pages = "".join(page.read_text() for page in (ROOT / "public").rglob("index.html"))
-        self.assertEqual(len(drawings), 32)
+        self.assertEqual(len(drawings), 28)
         for drawing in drawings:
             with self.subTest(drawing=drawing.name):
                 self.assertIn(drawing.name, pages)
@@ -85,7 +85,7 @@ class TestFigures(unittest.TestCase):
 
     def test_guides_carry_complete_figures(self):
         """Both languages have the same figures, and the text alternative holds words only."""
-        for guide in ("release", "privacy", "live-usb", "intel-mac", "platform", "solutions", "press", "tour"):
+        for guide in ("release", "privacy", "live-usb", "intel-mac", "solutions", "press", "tour"):
             for language, terms in (("", "Terms &amp; units:"), ("fr/", "Termes et unités")):
                 with self.subTest(page=language + guide):
                     figures = FIGURE.findall((ROOT / "public" / language / guide / "index.html").read_text())

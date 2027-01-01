@@ -61,7 +61,7 @@ chapter_anchor: "files"
 chapter_cta: "Sauvegarder d’abord vos fichiers"
 ---
 
-<nav class="chapter-nav" aria-label="Sur cette page"><a href="#files">Vos fichiers d’abord</a><a href="#usb">Après un essai sur clé USB</a><a href="#drive">Après une installation sur un second disque</a><a href="#windows">Réinstaller Windows</a><a href="#macos">Réinstaller macOS</a><a href="#update">Si une mise à jour a mal tourné</a></nav>
+<nav class="chapter-nav" aria-label="Sur cette page"><a href="#files">Vos fichiers d’abord</a><a href="#usb">Après un essai sur clé USB</a><a href="#drive">Après une installation sur un second disque</a><a href="#windows">Réinstaller Windows</a><a href="#macos">Réinstaller macOS</a></nav>
 
 <section class="guide-row" id="files">
 <h2>Vos fichiers d’abord</h2>
@@ -135,13 +135,3 @@ Installer Beonux sur votre seul disque a effacé Windows. Il vous en faut une no
 </div>
 </section>
 
-<section class="guide-row" id="update">
-<h2>Si une mise à jour a mal tourné</h2>
-<div class="chapter-copy article-body">
-
-<p class="tagline">Pas besoin de partir.</p>
-
-Beonux garde la version d’avant. [Voir comment annuler une mise à jour](/fr/platform/#update).
-
-</div>
-</section>

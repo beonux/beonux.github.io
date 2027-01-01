@@ -75,7 +75,7 @@
 @media (max-width: 50rem) {
   :root { --headline-size: 2rem; --headline-line: 2.25rem; --reading-size: 1rem; --reading-line: 1.625rem; }
 }
-body, .edition-frame :is(.lead, .chapter-copy, .study-copy p, .tour-chapter > p, .movement-notes p, .boot-study > p, .task-route p, .machine-result p) {
+body, .edition-frame :is(.lead, .chapter-copy, .study-copy p, .tour-chapter > p, .movement-notes p, .task-route p, .machine-result p) {
   font: 400 var(--reading-size)/var(--reading-line) var(--font-sans);
 }
 main .edition-frame :is(h1, h2):not(.pilot-sheet h2) {

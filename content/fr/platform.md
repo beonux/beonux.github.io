@@ -53,8 +53,8 @@ description: "Découvrez comment Beonux protège les fichiers du système, prép
 layout: "page"
 nav_platform: "true"
 eyebrow: "Architecture système"
-headline: "Changez d’avis. Le système suivra."
-lead: "Beonux garde ses fichiers en lecture seule et installe chaque mise à jour dans une seconde copie. Si elle se passe mal, vous revenez en arrière. Vos documents ne bougent pas."
+headline: "Vos fichiers ici. Le système là."
+lead: "Beonux garde ses fichiers en lecture seule et installe chaque mise à jour dans une seconde copie. Vos documents ne bougent pas."
 tour_label: "Visite guidée"
 en_path: "/platform/"
 fr_path: "/fr/platform/"
@@ -68,54 +68,13 @@ chapter_cta: "Voir comment se passe une mise à jour"
 <h2>Mises à jour du système</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">La mise à jour ne vous plaît pas ? Revenez.</p>
+<p class="tagline">Rien ne change sans vous.</p>
 
 La mise à jour s’installe à côté de la version que vous utilisez. Rien ne change avant le redémarrage. Beonux n’en installe une que si vous le demandez.
 
-1. Ouvrez Paramètres système, Général, puis Mises à jour. Choisissez Chercher maintenant, puis Installer. Redémarrez pour essayer la nouvelle version.
-2. Ouvrez un vrai fichier, lancez un morceau et fermez le capot.
-3. Tout va bien ? Au même endroit, choisissez La garder. Sinon, redémarrez : vous retrouvez la version d’avant.
-
-Si la nouvelle version ne démarre pas, éteignez puis rallumez l’ordinateur. Beonux lance alors l’ancienne, avec vos fichiers intacts. Il ne contrôle ni le son ni les écrans : écoutez et regardez avant de garder une mise à jour.
-
-Vous changez d’avis après l’avoir gardée ? Choisissez Revenir en arrière au même endroit.
-
-Vous préférez un terminal ? `beonux-update --try-once` essaie la nouvelle version, `--keep` la garde et `--return-previous` revient à l’ancienne.
-
-Cela annule une mise à jour de Beonux. Pour quitter Beonux, voyez [comment revenir à Windows ou à macOS](/fr/go-back/).
+La version 0.0.1 est la première : il n’y a pas encore de mise à jour.
 
 </div>
-
-
-```mermaid
-stateDiagram-v2
-    accTitle: Une mise à jour à l’essai
-    state "<b>Nouvelle version</b><br/>À côté de l’actuelle" as spare
-    state "<b>Démarrage d’essai</b><br/>Un seul démarrage" as trial
-    state "<b>Elle reste</b><br/>Pour vos démarrages" as kept
-    state "<b>Version connue</b><br/>Celle d’avant l’essai" as back
-    state check <<choice>>
-    [*] --> spare
-    spare --> trial: Vous redémarrez
-    trial --> check: Vous l’essayez
-    check --> kept: Vous la gardez
-    check --> back: Sinon
-    kept --> [*]
-    back --> [*]
-    classDef control fill:#FEF3E2,stroke:#9A4A00,stroke-width:2px,color:#0F172A
-    classDef security fill:#E7F6EC,stroke:#166534,stroke-width:2px,color:#0F172A
-    classDef storage fill:#EEF2F6,stroke:#334155,stroke-width:2px,color:#0F172A
-    class spare control
-    class trial control
-    class kept security
-    class back storage
-```
-
-Figure 1. Une mise à jour à l’essai - la nouvelle version attend à côté de l’ancienne, et vous décidez ensuite.
-
-**Légende :** ambre : une version à l’essai; vert : votre choix, et la version gardée; gris : la version d’avant; trait plein : la suite.
-
-**Termes et unités :** Version : une copie complète du système.
 
 </section>
 

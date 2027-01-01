@@ -1,19 +1,6 @@
 # Interface text for the French pages. Templates refer to it as [[section.key]].
 # Values are HTML. Every language file holds the same keys.
 
-[boot_study]
-follow_a_file_through_a = "Essayez ici"
-before = "Aujourd’hui"
-trial_boot = "À l’essai"
-return = "Retour"
-slot = "Version"
-known_system = "Celle que vous connaissez"
-update_target = "La nouvelle"
-your_test_notes = "Vos notes"
-start_in_a_and_save = "Tout marche, et vos notes sont à l’abri, dans leur propre espace."
-try_the_candidate_in_b = "Lancez la nouvelle version une fois. Ouvrez vos notes, mettez de la musique, voyez si elle vous plaît."
-boot_a_again_changes_you = "Elle ne vous plaît pas ? Revenez. Vos notes sont toujours là, avec tous vos changements."
-
 [device_scene]
 choose_a_beonux_screen = "Choisir une vue du bureau"
 find_an_app = "Trouver une app"
@@ -96,7 +83,7 @@ preview_link = "Télécharger"
 try_action = "Essayer gratuitement"
 notify_link = "Suivre les nouvelles versions"
 highlight_recovery = "Les mises à jour vous attendent."
-highlight_recovery_text = "Vous choisissez le moment. La nouvelle version ne vous plaît pas ? Reprenez celle d’avant."
+highlight_recovery_text = "Vous choisissez le moment. Rien ne change sans vous."
 highlight_windows = "Ouvrez-en une. Puis une autre."
 highlight_windows_text = "Rien n’est caché. Rien n’est écrasé. Chaque fenêtre garde la taille que vous lui avez donnée."
 questions = "Questions et réponses"

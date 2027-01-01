@@ -73,7 +73,7 @@ chapter_cta: "See if it suits you"
 <h3>Try it if</h3>
 
 - You go back and forth between several windows all day.
-- You want updates you can undo.
+- You want updates that wait for you.
 - You have a PC or an Intel Mac, and another computer to fall back on.
 
 <h3>Wait if</h3>
@@ -114,9 +114,9 @@ Beonux comes without a web browser, and its welcome window offers to install Chr
 
 Open a third app and the row grows sideways. Your text and your notes stay exactly as wide as you left them. [See how scrolling windows work](/scrolling-windows/).
 
-<h3>You can go back.</h3>
+<h3>Updates wait for you.</h3>
 
-Each update goes into a spare copy of the system. Try it once, then keep it or return. [See how going back works](/platform/#update).
+Each update goes into a spare copy of the system. Beonux installs one only when you ask. [See how updates work](/platform/#update).
 
 <h3>The system is hard to break.</h3>
 
@@ -211,12 +211,12 @@ On those systems, Steam runs many Windows games through Proton. Some online game
 <caption>How Beonux differs from twelve Linux desktops</caption>
 <thead><tr><th scope="col">System</th><th scope="col">How Beonux differs</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable changes little between releases. Beonux changes faster, and lets you undo an update.</td></tr>
+<tr><th scope="row"><a href="https://www.debian.org/intro/why_debian">Debian</a></th><td>Debian Stable changes little between releases. Beonux changes faster.</td></tr>
 <tr><th scope="row"><a href="https://ubuntu.com/download/desktop">Ubuntu</a></th><td>Ubuntu LTS brings years of updates and certified laptops. Beonux brings a read-only core and windows that scroll instead of shrinking.</td></tr>
 <tr><th scope="row"><a href="https://linuxmint.com/">Linux Mint</a></th><td>Mint puts a familiar menu and panel on screen. Beonux starts from a dock and a launcher, then gives each new window its own column.</td></tr>
 <tr><th scope="row"><a href="https://zorin.com/os/">Zorin OS</a></th><td>Zorin offers layouts that feel like the system you left. Beonux offers one of its own, built around a row of windows.</td></tr>
 <tr><th scope="row"><a href="https://fedoraproject.org/workstation/">Fedora</a></th><td>Fedora Workstation pairs GNOME with current tools. Beonux leaves your open windows at their size.</td></tr>
-<tr><th scope="row"><a href="https://fedoraproject.org/atomic-desktops/silverblue/">Silverblue</a></th><td>Silverblue is the closest in spirit, with a protected system and a way back. Beonux pairs that idea with scrolling windows and Arch tools.</td></tr>
+<tr><th scope="row"><a href="https://fedoraproject.org/atomic-desktops/silverblue/">Silverblue</a></th><td>Silverblue is the closest in spirit, with a protected system and a way back. Beonux protects its system too, and adds scrolling windows and Arch tools.</td></tr>
 <tr><th scope="row"><a href="https://cachyos.org/">CachyOS</a></th><td>CachyOS tunes Arch packages for your processor. It also offers scrolling windows through niri. Beonux uses its kernel and adds a read-only system.</td></tr>
 <tr><th scope="row"><a href="https://archlinux.org/about/">Arch Linux</a></th><td>Arch lets you assemble each part. Beonux comes assembled and keeps an Arch workspace in Distrobox for your tools.</td></tr>
 <tr><th scope="row"><a href="https://system76.com/pop">Pop!_OS</a></th><td>Pop!_OS tiles windows to fit the screen. Beonux lets the row run past the edge, so your editor keeps its width.</td></tr>

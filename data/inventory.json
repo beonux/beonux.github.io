@@ -542,8 +542,8 @@
    "version": "0.0.1-1",
    "kind": "system",
    "what": {
-    "en": "Updates Beonux, goes back to the version before, and helps when it does not start.",
-    "fr": "Met Beonux à jour, revient à la version précédente et aide quand il ne démarre pas."
+    "en": "Updates Beonux when you ask, and helps when it does not start.",
+    "fr": "Met Beonux à jour quand vous le demandez, et aide quand il ne démarre pas."
    },
    "licence": "MIT OR Apache-2.0",
    "licence_known": false,

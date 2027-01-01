@@ -17,7 +17,7 @@ from pathlib import Path
 
 PAGES = ("release/index.html", "fr/release/index.html")
 # A whole image. The parts of an update, the lists of codes and test versions have other names.
-IMAGE = re.compile(r"beonux-[a-z0-9-]+_\d+\.\d+\.\d+\.raw\.xz")
+IMAGE = re.compile(r"beonux-v\d+\.\d+\.\d+\.raw\.xz")
 PLACE = re.compile(
     r'<p>\s*<a [^>]*href="?https://github\.com/beonux/beonux-core/releases/download/[^">\s]+\.raw\.xz"?[^>]*>.*?</p>', re.DOTALL
 )

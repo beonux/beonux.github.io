@@ -60,8 +60,8 @@ tour_label: "Visite guidée"
 en_path: "/"
 fr_path: "/fr/"
 recovery_title: "Mises à jour"
-recovery_tagline: "Elle ne vous plaît pas ? Revenez."
-recovery_intro: "Une mise à jour ne devrait jamais vous coûter l’après-midi. Beonux garde la version que vous connaissez à côté de la nouvelle. Essayez-la une fois, puis choisissez. Cela se fait en un clic, dans Paramètres système."
+recovery_tagline: "Rien ne change sans vous."
+recovery_intro: "Une nouvelle version s’installe à côté de celle que vous utilisez. Beonux ne l’installe que si vous le demandez, et vos documents ne bougent pas."
 recovery_link: "Voir comment ça marche"
 ---
 

@@ -122,7 +122,7 @@ Beonux has an assistant, but it waits for you. You download it yourself, and it 
 
 ### Updates at a bad time
 
-You start an update yourself, try it once, then keep it or go back. You do that [in System Settings](/platform/#update).
+You start an update yourself, when it suits you. [See how updates work](/platform/#update).
 
 ### Constant alerts
 

@@ -70,7 +70,7 @@ chapter_cta: "Obtenir le fichier"
 
 <p class="tagline">Un seul fichier. Rien à choisir.</p>
 
-Le fichier est `beonux-v3_0.0.1.raw.xz`. Il est fait pour :
+Le fichier est `beonux-v0.0.1.raw.xz`. Il est fait pour :
 
 - les PC avec une puce Intel Core de 2013 ou plus récente
 - les PC avec un AMD Ryzen
@@ -78,7 +78,7 @@ Le fichier est `beonux-v3_0.0.1.raw.xz`. Il est fait pour :
 
 Les cartes NVIDIA ne sont pas encore prises en charge.
 
-[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz). Prenez aussi [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS). Il contient le code de chaque fichier, pour vérifier le vôtre.
+[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v0.0.1.raw.xz). Prenez aussi [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS). Il contient le code de chaque fichier, pour vérifier le vôtre.
 
 Un doute sur votre ordinateur ? [Voyez ce qu’il lui faut](/fr/live-usb/#hardware).
 
@@ -113,7 +113,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-La réponse à la deuxième ligne nomme une clé. Son empreinte doit être celle-ci, que notre [manuel](https://github.com/beonux/beonux-wiki/blob/ffcb3b96804e9093d1f18a7139f2958d300f2e3b/content/fr/installation.md) montre aussi :
+La réponse à la deuxième ligne nomme une clé. Son empreinte doit être celle-ci, que notre [manuel](https://github.com/beonux/beonux-wiki/blob/57a09638b93a32e15da80e3bfbdb177f3049438f/content/fr/installation.md) montre aussi :
 
 ```text
 E6A8 C8FD EBD4 A081 C22C

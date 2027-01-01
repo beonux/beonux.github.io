@@ -60,8 +60,8 @@ tour_label: "Desktop tour"
 en_path: "/"
 fr_path: "/fr/"
 recovery_title: "Updates"
-recovery_tagline: "Don’t like it? Go back."
-recovery_intro: "An update should never cost you your afternoon. Beonux keeps the version you know beside the new one. Try the new one once, then choose. You do it in System Settings, with a click."
+recovery_tagline: "Nothing changes until you ask."
+recovery_intro: "A new version goes beside the one you use. Beonux installs it only when you ask, and your documents stay where they are."
 recovery_link: "See how it works"
 ---
 
