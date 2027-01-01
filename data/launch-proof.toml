@@ -75,8 +75,8 @@ needs = "sleep and wake on named computers, with the lock seen first (beonux-cor
 [[statement]]
 id = "encryption"
 page = "live-usb"
-en = "The installer can protect your disk with a passphrase."
-fr = "L’installateur peut protéger le disque par une phrase secrète."
+en = "The installer always encrypts the disk. You choose the passphrase."
+fr = "L’installateur chiffre toujours le disque. Vous choisissez la phrase secrète."
 needs = "an encrypted disk on a named computer, opened with the passphrase and with the recovery key, after the start screen shows its question (beonux-core P0.6 and P1.39, test 8)"
 
 [[statement]]
