@@ -21,10 +21,10 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 - [x] CAA. Five authorities listed (2026-12-26).
 - [ ] Full (strict), TLS >= 1.2, TLS 1.3, Always HTTPS, HTTPS rewrites. TLS 1.0 and 1.1 are refused and http redirects to https (2026-12-26). Owner: confirm the SSL mode and rewrites.
 - [ ] HSTS 12 months, includeSubDomains, preload; preload list submitted. The header is present (2026-12-26). Owner: decide on the preload list after launch.
-- [ ] Redirect 1: retired paths (`/pricing/`, `/fr/pricing/`), ordered first. Published in `_redirects`; the zone sends every path to another site until launch.
-- [ ] Redirect 2: www to apex, one hop, both schemes. The rule exists and works over http (2026-12-27); https follows when the temporary redirect goes off.
-- [ ] Redirect 3: /index.html to directory. As redirect 2.
-- [ ] Redirect 4: trailing slash. As redirect 2.
+- [ ] Redirect 1: retired paths (`/pricing/`, `/fr/pricing/`), ordered first. Published in `_redirects`; they answer once the website is deployed.
+- [x] Redirect 2: www to apex, one hop, both schemes. `curl -q -sI` on `http://www.beonux.com/fr/` and `https://www.beonux.com/`: 301 to beonux.com (2027-01-01).
+- [x] Redirect 3: /index.html to directory. `https://beonux.com/index.html`: 301 to `/` (2027-01-01).
+- [x] Redirect 4: trailing slash. `https://beonux.com/fr`: 301 to `/fr/` (2027-01-01).
 - [ ] Security headers rule, CSP covering every third-party host. The repository sets these in `_headers` (`docs/adr/0013-headers-in-the-repository.md`); the live check is left.
 - [ ] Cache rule for fingerprinted assets. Owner.
 - [ ] WAF managed rules and the scanner/method block rule. Owner.
@@ -67,3 +67,4 @@ The site is not live. A ticked line was checked on the date shown. An open line 
 ## Log
 
 - 2026-12-26: images published on cloudcdn.pro and compared. `beonux.com` and `www` still answer 302 to another site, as intended before launch.
+- 2027-01-01: the temporary redirect is off, and `beonux.com` shows the small page in English and French. Checked at 23:56 on 31 December and at 00:00: no fault.

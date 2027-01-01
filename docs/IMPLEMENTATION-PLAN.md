@@ -1,17 +1,17 @@
 # beonux.github.io - Plan
 
-**The website is well built and nobody can visit it: launch, proof from real machines and a business decision stand between it and 10, not more polish.**
+**The website is well built, and visitors see only a small page in its place: launch, proof from real machines and a business decision stand between it and 10, not more polish.**
 
-This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch on top of it, as they stood on 2026-12-31. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.7 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
+This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch on top of it, as they stood on 2027-01-01. It averages 7.0 on the five engineering categories, 6.4 on the Repository Standard and 7.7 on the 15 website categories. Every category has a route to 10 below. Some points need a person, a machine or a decision, and each of those is marked.
 
 | Field | Value |
 | --- | --- |
 | Status | Draft, for the owner's review |
-| As of | 2026-12-31 |
+| As of | 2027-01-01 |
 | Baseline | `beonux/beonux.github.io` at `bbe4a8a` on `feat/v0.0.1`; no release |
 | Family | Beonux; this plan covers the website only (D1) |
 | Owner | Sebastien Rousseau |
-| Next review | 2027-01-02 |
+| Next review | 2027-01-03 |
 | Plan version | 1 (history in section 14) |
 | View | https://claude.ai/artifact/FswQFC6UxeSqM7g27qokeT |
 
@@ -20,7 +20,7 @@ This plan covers `beonux/beonux.github.io` on `feat/v0.0.1` and the night branch
 | Figure | Value | Source |
 | --- | --- | --- |
 | Website average | 7.7 / 10 | section 5, 15 categories, scored 2026-12-27 |
-| Pages reachable at beonux.com | 0 of 64 | `curl -q -sI`, 2026-12-26; `public/sitemap.xml`, 2026-12-31 |
+| Pages of the website at beonux.com | 0 of 68; one small page in two languages stands there | `curl -q -s`, 2027-01-01, 00:00 |
 | Lowest Lighthouse performance score | 99 | 204 reports, GitHub run 53034093450 on `9ce575c`, 2026-12-31 |
 
 **Engineering Scorecard:**
@@ -38,11 +38,13 @@ Scored by Claude on 2026-12-26, who also did much of the work being scored. Not 
 
 ## 1. Status
 
-### Status on 2026-12-31
+### Status on 2027-01-01
 
-The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-31, on all 68 pages, and now runs on every push to a night branch. The site is not live: beonux.com still redirects to another site, and the preview answers 404. Since 2026-12-31 a quiet page waits behind that redirect (D25). The launch waits for the signed image and has no date (D3, 2026-12-28).
+The site is written in English and French and signed on `feat/v0.0.1`. The whole release check passed on GitHub on 2026-12-31, on all 68 pages, and now runs on every push to a night branch. The site is not live. Since 2026-12-31, 23:56, beonux.com shows the small page of D25 in English and French: the owner switched the redirect off, and a check at 00:00 found no fault. From now on a production deployment is public at once. The preview answers 404. The launch waits for the signed image and has no date (D3, 2026-12-28).
 
-In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. The pictures come from CI run 52901243040 of `beonux-core` at `e4597cb`, which passed all its tests. They wait for the owner's yes. In the French one with three windows, Notepad shows two tabs too many. This work is on `night/2026-12-31`, unsigned.
+In the night every drawn window left the site. The opening, "Your windows", the film, the tour, the share picture and the press room now show pictures of the real desktop, in English and French. The handbook and the press room carry the same opening. The owner approved the opening and every new sentence. Since 2027-01-01 every picture and both films come from one image, `beonux-core` `98af67d`, run 53045080238. They wait for the owner's yes to be published. This work is on `night/2026-12-31`, unsigned.
+
+**0.0.1 is one file.** The pages offered a second one for Zen 4 that the release does not hold. A reader found it on 2026-12-31, and a test keeps it out.
 
 Every text now has a contrast of 7 to 1, light and dark, on the screen and on paper (WCAG AAA). The lowest value was 5.5 before. The owner approved the darker accent and grey on 2026-12-31.
 
@@ -54,7 +56,8 @@ During the day the site became a part of the system it describes:
 - **What Beonux is made of** lists each part with its licence and source. The list comes from the image itself. A new repository, `beonux-inventory`, holds the search, and the desktop will use the same one.
 - **Fifteen pages more** describe the apps and parts we make.
 - **The opening is one row of ten windows** that glides through a laptop and a display and back. New windows open with a small pop. The owner chose the movement on 2026-12-31; `scripts/make_opening.py` holds its numbers, and beonux-core builds the same into the system. It goes online only when Beonux does this on two real screens. The system can do it since `beonux-makiniri` `cb5a60a`, tried on two simulated screens only.
-- **The fold wallpaper left the pages.** It is still inside the pictures of both computers, until they are taken again.
+- **The fold wallpaper left the pages**, and the pictures of both computers.
+- **The full parts list was rehearsed.** All 932 parts of image dev.283 load in 76 KB, and a search answers within 4 ms on this Mac. The site keeps its small test list until a release brings the real one.
 - **The text stands still while a page loads.** The first release check of the new pages found 14 whose text jumped (run 53004051881). Each picture and the search now have their room from the start, and a test compares the sizes with the files.
 - **The pages have the darker indigo and the lighter grey of the desktop**, as beonux-core image `96bdd56` shows them.
 - **A release is rehearsed.** `make release` makes every file twice and compares. It publishes nothing.
@@ -78,7 +81,7 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | Accessibility | 272 axe runs without a violation, light and dark, with the rule for a contrast of 7 to 1 | The same run |
 | Contrast of text | 7 to 1 or more on every page in both looks, measured in the browser on this Mac. The axe rule for it passes on GitHub | `tests/test_controls.py`, `tests/test_print.py`, `scripts/browser/accessibility.js`, 2026-12-31 |
 | Search titles and descriptions | 64 pages: titles up to 57 characters, descriptions up to 160 | Built pages in `public/` |
-| Domain | 302 to another site; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
+| Domain | 200, the small page; `www`, `http` and `/index.html` lead there with a 301; DNSSEC valid; SPF and DMARC set; Google mail in use; three Google verification records | `curl`, `dig` |
 | Images | 130 files are planned for launch day and not on cloudcdn.pro yet | `data/launch-images.txt`, 2026-12-31 |
 
 | Item | State | Evidence | What Is Left |
@@ -87,7 +90,7 @@ The handbook will live at docs.beonux.com and has 13 manuals of our apps and par
 | P0.2 Pass the whole release check on the final site | Partial | GitHub run 53034093450 on `9ce575c` passed, 2026-12-31 (F3) | The same run with every picture live, once P0.1 is done |
 | P0.3 Commit and push the finished work | Done | `gh pr checks 7`: all 12 pass on `12b1109`, 2026-12-26; its description is current (F4) | Nothing |
 | P0.4 Turn on the preview deployment | Partial | The preview answered 200 on 2026-12-26 and answers 404 since 2026-12-29, Cloudflare error 1042: no such Worker (F5) | The last deployment was on 2026-12-28. Who or what removed the Worker is not known. The next deployment creates it again and needs P0.1 |
-| P0.5 Point beonux.com at the site | Blocked | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 (F1) | The whole item; waits for the signed image (P1.1, D3) |
+| P0.5 Point beonux.com at the site | Blocked | `curl -q -s https://beonux.com/`: 200, the small page; `/tour/` answers 404, 2027-01-01 (F1) | The website in place of the small page; waits for the signed image (P1.1, D3) |
 | P0.6 Review both languages and sign off | Done | `docs/CONTENT-SCORECARD.md`: Sebastien Rousseau, both languages, 2026-12-28; `TestEditorialSignOff` (F8) | Nothing |
 | P0.7 Test with a screen reader and a real reading mode | Partial | `docs/ACCESSIBILITY-RECORD.md`: six tasks pass in both languages with VoiceOver and Safari, 2026-12-27 (F9) | NVDA with Firefox, and Firefox Reader View; after launch (D18) |
 | P0.8 Offer one way to hear about the first image | Done | `TestReleaseNotice` in `tests/test_page_contract.py`, 2026-12-27 (F10) | Nothing |
@@ -160,7 +163,7 @@ The pages are written for launch day. `data/launch-proof.toml` lists the 32 stat
 
 | Plan Says | Code or Repository Says | Action |
 | --- | --- | --- |
-| First audit: beonux.com serves a copy of the personal site | It answers 302; there is no duplicate page | Resolved: corrected in F1 |
+| First audit: beonux.com serves a copy of the personal site | It answered 302; there is no duplicate page | Resolved: corrected in F1 |
 | First audit: about 290 self-hosted images | 52 image tags in the source; none left | Resolved: addresses now use cloudcdn.pro |
 | First audit: no motion or video | A film existed and is now on the homepage | Resolved |
 | First audit: add software and FAQ markup | The software type needs a rating or price | Resolved: wrong premise, F30 |
@@ -402,7 +405,7 @@ The average is 7.7. `docs/SITE-COMPARISON.md` compares the site with Apple, Goog
 
 | ID | Severity | Category | Finding | Evidence | Provenance | Fixed By |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Critical | Product, DX and Observability | Every address on beonux.com redirects to a personal website, so the site cannot be visited or indexed at its own domain. | `curl -q -sI https://beonux.com/tour/`: 302, `location: https://sebastienrousseau.com/`, 2026-12-26 | Verified | P0.5 |
+| F1 | Critical | Product, DX and Observability | beonux.com shows one small page and not the website, so the site cannot be visited or indexed at its own domain. | `curl -q -s -o /dev/null -w '%{http_code}' https://beonux.com/tour/`: 404, 2027-01-01 | Verified | P0.5 |
 | F2 | High | Architecture and Features | No website image was live at the first audit. The first 56 went live on 2026-12-26; 130 newer files, made from the real desktop, wait for the release image. | `data/launch-images.txt`, 2026-12-31 | Verified | P0.1 |
 | F3 | High | Verification and Reliability | No single run of the release check had passed on the final content. One passed on 2026-12-26; the content has changed since. | GitHub run 52001593603 on `12b1109`, 2026-12-26: passed | Verified | P0.2 |
 | F4 | High | Verification and Reliability | The finished site was uncommitted; it is now pushed and passes every check on pull request 7. | `gh pr checks 7`, 2026-12-26 | Verified | P0.3 |
@@ -556,11 +559,11 @@ gh api repos/beonux/beonux.github.io/environments --jq '[.environments[].name]'
 
 #### P0.5. Point beonux.com at the site
 
-- **Problem:** F1. `https://beonux.com/` and every path under it answer 302 to `sebastienrousseau.com`. Nothing on this site can be crawled, ranked or visited at its own address.
+- **Problem:** F1. `https://beonux.com/` shows one small page, and the paths of the website answer 404 (2027-01-01). Nothing on this site can be crawled, ranked or visited at its own address.
 - **Change:** On launch day, once the signed image is offered (P1.1), merge pull request 7, deploy the production Worker and turn off the redirect that catches every path. `docs/LAUNCH-DAY.md` gives the order.
 - **Files:** Cloudflare zone rules for beonux.com; `docs/RUNBOOK.md`; `wrangler` production route.
 - **Interface:** `https://beonux.com/*` starts to serve the site. `www` moves to the apex in one 301.
-- **Test first:** Answers `302` with `location: https://sebastienrousseau.com/`.
+- **Test first:** Answers `404` today, as only the small page is there.
 - **Done when:** Every check in section 7 of `WEBSITE-STANDARD.md` passes on the live domain: 200 on all 64 public pages, one-hop 301s, a real 404, HSTS, and files identical to the tested package.
 - **Gate:** P1.8 live check, daily.
 - **Breaking:** Yes: visitors who used beonux.com to reach the personal site stop being redirected.
@@ -814,7 +817,7 @@ make verify-website
 - **Change:** `scripts/check_live.py` compares the live files, redirects and headers with the tested build; `scripts/check_links.py` reads the certificate and outbound links. `.github/workflows/live.yml` runs both and the image check every day, and starts by itself when it reaches `main`. Still to do after launch: a deliberate fault, and 28 days without one.
 - **Files:** `scripts/check_live.py`, `scripts/check_links.py`, `.github/workflows/live.yml`, `docs/RUNBOOK.md`.
 - **Interface:** None.
-- **Test first:** The script reports the 302 on every page today.
+- **Test first:** The script reports every page but the first as missing today.
 - **Done when:** It passes for 28 days, and a deliberate fault on the preview opens one issue.
 - **Gate:** The scheduled workflow itself, with one issue per fault.
 - **Breaking:** None.
@@ -1089,3 +1092,4 @@ Repository facts were read on 2026-12-26 with git, gh, curl and dig.
 | 1 | 2026-12-30 | Status refreshed after the green release check; Documentation scored again; review by section 19 begun |
 | 1 | 2026-12-31 | Status refreshed: contrast of 7 to 1 everywhere, launch files counted again. No score changed |
 | 1 | 2026-12-31, evening | Pages, pictures and statements counted again; complexity of the JavaScript and tests on a Mac added. No score changed |
+| 1 | 2027-01-01 | The small page is public; final pictures; one image instead of two; the full parts list rehearsed. No score changed |

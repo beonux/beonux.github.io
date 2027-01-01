@@ -4,10 +4,10 @@ This page takes beonux.com from its temporary redirect to the website, and back 
 
 ## How things stand before launch
 
-- One Cloudflare redirect rule, "Temporary redirect for unlaunched domain to sebastienrousseau.com", sends every HTTPS address on the domain to the personal site with a 302.
-- `beonux.com` points to a placeholder (192.0.2.1). Only the website's Worker can answer there, so **the redirect must stay on until the Worker is deployed**.
+- One Cloudflare redirect rule, "Temporary redirect for unlaunched domain to sebastienrousseau.com", sent every HTTPS address on the domain to the personal site with a 302. The owner switched it off on 31 December 2026, before 23:56. It is kept, as a way back.
+- `beonux.com` points to a placeholder (192.0.2.1). Only the website's Worker can answer there, so **the rule may be off only while the Worker is deployed**.
 - Since 31 December 2026, 16:27, the Worker `beonux-website` holds one quiet page in English and French, and the route `beonux.com/*` exists ([decision 21](adr/0021-a-quiet-page-before-launch.md)). Its version is `1e12dd0c-f577-4935-8492-18043ece506b`.
-- The owner may switch off the temporary rule to show that page. **From then on, a production deployment is public at once.** See which state holds with `curl -q -sI https://beonux.com/`: 302 is the rule, 200 is the page.
+- That page is public now. **A production deployment is public at once.** See which state holds with `curl -q -sI https://beonux.com/`: 302 is the rule, 200 is the page.
 - While the rule is off, `docs.beonux.com` and `media.beonux.com` do not answer, until their own Workers are deployed. No public page linked to them on 31 December 2026.
 - The rule also covers other names. After launch, `calendar`, `docs`, `drive`, `groups`, `mail`, `sites` and `start` go to Google again. `doc` points to the placeholder, so rule A below covers it.
 
@@ -42,6 +42,8 @@ Rule C leaves four retired addresses to the Worker, which sends each to its repl
 The README shows the picture of the old desktop until launch day. Change it to `home/share-0.0.1.jpg` once that file is live.
 
 Both show the pictures and films that `data/launch-images.txt` names, which wait for the signed image: the target live-pictures in their own Makefiles stops the production build until they are on cloudcdn.pro. To undo a launch, delete the DNS record.
+
+The page "What Beonux is made of" needs the list of the released image: the file `beonux-v3_0.0.1.inventory.json` of the release takes the place of `data/inventory.json`. Until then the page holds a small test list, and `tests/test_parts_page.py` accepts no other. The list of image dev.283, with 932 parts, was tried in a copy on 1 January 2027.
 
 ## On launch day
 
