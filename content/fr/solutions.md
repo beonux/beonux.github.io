@@ -73,7 +73,7 @@ chapter_cta: "Voir s’il vous convient"
 <h3>Essayez-le si</h3>
 
 - Vous passez d’une fenêtre à l’autre toute la journée.
-- Vous voulez des mises à jour qui vous attendent.
+- Vous voulez choisir vous-même quand mettre à jour.
 - Vous avez un PC ou un Mac Intel, et un autre ordinateur en secours.
 
 <h3>Attendez si</h3>
@@ -114,7 +114,7 @@ Beonux arrive sans navigateur web, et sa fenêtre d’accueil propose d’instal
 
 Ouvrez une troisième app : la rangée s’allonge sur le côté. Votre texte et vos notes restent aussi larges qu’avant. [Comprendre les fenêtres défilantes](/fr/scrolling-windows/).
 
-<h3>Les mises à jour vous attendent.</h3>
+<h3>Vous choisissez quand mettre à jour.</h3>
 
 Chaque mise à jour s’installe dans une copie de rechange du système. Beonux n’en installe une que si vous le demandez. [Voir comment marchent les mises à jour](/fr/platform/#update).
 

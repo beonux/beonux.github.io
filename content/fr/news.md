@@ -73,7 +73,7 @@ Nous avons fait Beonux pour ceux qui gardent beaucoup de choses ouvertes. Cette 
 
 Elles se tiennent côte à côte, en une longue rangée. Ouvrez-en une autre : les premières gardent leur largeur. [Voir comment marchent les fenêtres défilantes](/fr/scrolling-windows/).
 
-### Les mises à jour vous attendent
+### Vous choisissez quand mettre à jour
 
 Une nouvelle version arrive à côté de la vôtre. Beonux ne l’installe que si vous le demandez. [Voir comment marchent les mises à jour](/fr/platform/).
 

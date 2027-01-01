@@ -70,7 +70,7 @@ chapter_cta: "See how an update works"
 
 <p class="tagline">Nothing changes until you ask.</p>
 
-An update goes beside the version you use now, and nothing changes until you restart. Beonux installs one only when you ask.
+An update goes beside the version you use now, and nothing changes until you restart. Beonux installs an update only when you ask.
 
 Version 0.0.1 is the first one, so there is no update yet.
 

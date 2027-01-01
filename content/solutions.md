@@ -116,7 +116,7 @@ Open a third app and the row grows sideways. Your text and your notes stay exact
 
 <h3>Updates wait for you.</h3>
 
-Each update goes into a spare copy of the system. Beonux installs one only when you ask. [See how updates work](/platform/#update).
+Each update goes into a spare copy of the system. Beonux installs an update only when you ask. [See how updates work](/platform/#update).
 
 <h3>The system is hard to break.</h3>
 

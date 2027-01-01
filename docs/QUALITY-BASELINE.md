@@ -47,7 +47,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/release/` | FR | 95.6 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | none |
 | `/fr/scrolling-windows/` | FR | 86.5 | 18w | 3 | 27w | 4.3% | y=290..482 | **PASS** | none |
 | `/fr/solutions/` | FR | 86.8 | 18w | 4 | 20w | 4.4% | y=290..456 | **PASS** | none |
-| `/fr/tour/` | FR | 98.6 | 15w | 4 | 10w | 2.9% | y=326..487 | **PASS** | none |
+| `/fr/tour/` | FR | 98.4 | 15w | 4 | 10w | 2.9% | y=326..487 | **PASS** | none |
 | `/fr/typeface/` | FR | 85.5 | 15w | 3 | 26w | 3.8% | y=290..446 | **PASS** | none |
 | `/fr/windows-10/` | FR | 91.7 | 14w | 3 | 28w | 0.0% | y=290..482 | **PASS** | none |
 | `/go-back/` | EN | 81.9 | 19w | 4 | 25w | 0.0% | y=290..456 | **PASS** | none |
@@ -62,13 +62,13 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/made-of/update-and-recovery/` | EN | 90.3 | 13w | 2 | 12w | 0.0% | y=290..394 | **PASS** | none |
 | `/made-of/wallpapers/` | EN | 96.3 | 16w | 2 | 12w | 0.0% | y=395..499 | **PASS** | none |
 | `/news/` | EN | 90.3 | 14w | 3 | 14w | 4.8% | y=290..394 | **PASS** | none |
-| `/platform/` | EN | 75.7 | 19w | 4 | 20w | 4.3% | y=290..456 | **PASS** | none |
+| `/platform/` | EN | 75.5 | 19w | 4 | 20w | 4.3% | y=290..456 | **PASS** | none |
 | `/press/` | EN | 88.6 | 18w | 4 | 21w | 0.0% | y=290..420 | **PASS** | none |
 | `/pricing/` | EN | 86.4 | 18w | 4 | 31w | 1.6% | y=290..482 | **PASS** | none |
 | `/privacy/` | EN | 85.7 | 19w | 4 | 24w | 0.0% | y=290..456 | **PASS** | none |
 | `/release/` | EN | 92.9 | 17w | 4 | 16w | 2.0% | y=290..394 | **PASS** | none |
 | `/scrolling-windows/` | EN | 85.3 | 19w | 3 | 23w | 4.3% | y=290..456 | **PASS** | none |
-| `/solutions/` | EN | 86.1 | 18w | 4 | 19w | 2.3% | y=290..456 | **PASS** | none |
+| `/solutions/` | EN | 86.0 | 18w | 4 | 19w | 2.3% | y=290..456 | **PASS** | none |
 | `/tour/` | EN | 93.1 | 18w | 3 | 12w | 2.9% | y=326..443 | **PASS** | none |
 | `/typeface/` | EN | 83.4 | 16w | 3 | 24w | 3.8% | y=290..420 | **PASS** | none |
 | `/windows-10/` | EN | 93.3 | 16w | 3 | 28w | 6.2% | y=290..482 | **PASS** | none |
