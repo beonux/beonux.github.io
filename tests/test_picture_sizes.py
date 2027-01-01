@@ -7,7 +7,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PICTURE = re.compile(r'<img[^>]*?src="https://cloudcdn\.pro/beonux/v1/images/([\w/-]+)-0\.0\.1\.webp"[^>]*?width="(\d+)" height="(\d+)"')
+PICTURE = re.compile(
+    r'<img[^>]*?src="https://cloudcdn\.pro/beonux/v1/images/([\w/-]+?(?:\[\[home\.row_suffix\]\])?)-0\.0\.1\.webp"[^>]*?width="(\d+)" height="(\d+)"'
+)
 
 
 def size(path: Path) -> tuple[int, int]:
@@ -44,10 +46,12 @@ class TestPictureSizes(unittest.TestCase):
                     self.assertIn(f'[width="{words["app_window_width"]}"] {{ --shape: {words["app_window_width"]} / 960; }}', style)
 
     def test_every_other_picture_has_the_shape_of_its_file(self) -> None:
-        """A page may show a picture smaller than it is, but never in another shape."""
+        """A page may show a picture smaller than it is, but never in another shape. The opening has one name for two languages."""
         seen = 0
-        for path in [*(ROOT / "content").rglob("*.md"), *(ROOT / "_layouts").glob("*.html")]:
-            for name, width, height in PICTURE.findall(path.read_text(encoding="utf-8")):
+        for path in [*(ROOT / "content").rglob("*.md"), *(ROOT / "_layouts").rglob("*.html")]:
+            found = PICTURE.findall(path.read_text(encoding="utf-8"))
+            both = [(name.replace("[[home.row_suffix]]", tail), *shape) for name, *shape in found for tail in ("", "-fr")]
+            for name, width, height in dict.fromkeys(both):
                 file = ROOT / "images" / f"{name}.webp"
                 if not file.is_file():
                     continue
@@ -55,7 +59,7 @@ class TestPictureSizes(unittest.TestCase):
                 with self.subTest(page=str(path.relative_to(ROOT)), picture=name):
                     real = size(file)
                     self.assertAlmostEqual(int(width) / int(height), real[0] / real[1], delta=0.01)
-        self.assertGreater(seen, 10)
+        self.assertGreater(seen, 50)
 
     def test_a_file_of_another_kind_is_refused(self) -> None:
         """The reader must not guess a size from bytes that mean something else."""

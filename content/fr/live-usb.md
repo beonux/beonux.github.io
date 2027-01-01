@@ -137,7 +137,7 @@ Linux ne peut pas promettre chaque appareil. C’est pourquoi la clé USB vient 
 
 Le téléchargement est le système entier, dans un seul fichier. Un outil le copie sur une clé, et votre ordinateur peut démarrer dessus. Cette opération efface toute la clé.
 
-1. <a class="page-link" href="/fr/release/#media">Téléchargez la version de votre processeur</a>
+1. <a class="page-link" href="/fr/release/#media">Téléchargez Beonux</a>
 2. [Vérifiez sa signature](/fr/release/#verify) pour savoir qu’elle vient de nous.
 3. Débranchez vos autres disques. Dans Fedora Media Writer, choisissez le fichier, puis votre clé d’après sa taille.
 

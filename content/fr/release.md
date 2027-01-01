@@ -49,39 +49,36 @@ slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Télécharger Beonux 0.0.1 | Bureau Linux gratuit"
-description: "Téléchargez Beonux 0.0.1, un bureau Linux gratuit pour PC et Mac Intel. Choisissez votre version, vérifiez sa signature et essayez-la sur clé USB."
+description: "Téléchargez Beonux 0.0.1, un bureau Linux gratuit pour PC et Mac Intel. Un seul fichier : vérifiez sa signature et essayez-le sur clé USB."
 software: "true"
 layout: "page"
 nav_release: "true"
 nav_platform: ""
 eyebrow: "Version 0.0.1 (Prodigy)"
 headline: "Téléchargez Beonux."
-lead: "C’est gratuit. Choisissez la version de votre processeur, vérifiez que le fichier vient de nous, puis écrivez-le sur une clé USB."
+lead: "C’est gratuit. Vérifiez que le fichier vient de nous, puis écrivez-le sur une clé USB."
 tour_label: "Visite guidée"
 en_path: "/release/"
 fr_path: "/fr/release/"
 chapter_anchor: "media"
-chapter_cta: "Choisir ma version"
+chapter_cta: "Obtenir le fichier"
 ---
 
-<section class="guide-row comparison" id="media">
-<h2>Choisir ma version</h2>
+<section class="guide-row" id="media">
+<h2>Obtenir le fichier</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Deux fichiers. Votre processeur décide.</p>
+<p class="tagline">Un seul fichier. Rien à choisir.</p>
 
-<table>
-<caption>Quel fichier télécharger</caption>
-<thead><tr><th scope="col">Version</th><th scope="col">À choisir pour</th></tr></thead>
-<tbody>
-<tr><th scope="row">x86-64-v3</th><td>Un PC avec une puce Intel Core de 2013 ou plus récente, un PC avec un AMD Ryzen, ou un <a href="/fr/intel-mac/">Mac Intel</a> de fin 2013 ou plus récent (pas encore essayé)</td></tr>
-<tr><th scope="row">znver4</th><td>Un PC avec une puce AMD Zen 4 ou Zen 5</td></tr>
-</tbody>
-</table>
+Le fichier est `beonux-v3_0.0.1.raw.zst`. Il est fait pour :
+
+- les PC avec une puce Intel Core de 2013 ou plus récente
+- les PC avec un AMD Ryzen
+- les [Mac Intel](/fr/intel-mac/) de fin 2013 ou plus récents (pas encore essayés)
 
 [Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest). Prenez aussi `SHA256SUMS`. Il contient le code de chaque fichier, pour vérifier le vôtre.
 
-Un doute sur votre puce AMD ? La version x86-64-v3 marche dans les deux cas. [Voyez ce qu’il faut à votre ordinateur](/fr/live-usb/#hardware).
+Un doute sur votre ordinateur ? [Voyez ce qu’il lui faut](/fr/live-usb/#hardware).
 
 </div>
 </section>

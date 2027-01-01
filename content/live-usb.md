@@ -137,7 +137,7 @@ Linux can’t promise every device. That is why the USB stick comes first: try y
 
 The download is the whole system in one file. A USB writing tool puts it on a stick that your computer can start from. That erases everything on the stick.
 
-1. <a class="page-link" href="/release/#media">Download the version for your processor</a>
+1. <a class="page-link" href="/release/#media">Download Beonux</a>
 2. [Check its signature](/release/#verify), so you know it is ours.
 3. Unplug your other drives. In Fedora Media Writer, choose the file and pick your stick by its size.
 

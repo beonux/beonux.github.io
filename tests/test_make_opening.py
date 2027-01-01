@@ -41,7 +41,7 @@ class MakeOpeningTests(unittest.TestCase):
             sheet = Path(folder) / "r-row.css"
             self.assertEqual(self.run_script(sheet)[0], 0)
             self.assertEqual(self.run_script(sheet, "check")[0], 0)
-            sheet.write_text(sheet.read_text(encoding="utf-8").replace("844", "845"), encoding="utf-8")
+            sheet.write_text(sheet.read_text(encoding="utf-8").replace("845", "846"), encoding="utf-8")
             code, said = self.run_script(sheet, "check")
         self.assertEqual(code, 1)
         self.assertIn("run the script", said)
@@ -65,12 +65,12 @@ class MakeOpeningTests(unittest.TestCase):
         self.assertLessEqual(left + OPENING.ROW["calendar"], OPENING.RIGHT)
 
     def test_each_hidden_window_opens_once_on_the_way(self):
-        """Five windows open on the display, and the other five on the laptop as the row comes back."""
+        """Five windows open on the display. The six that had left the laptop open there as the row comes back."""
         there, back = OPENING.pops(END)
         self.assertEqual(list(there), ["plan", "calculator", "balloon", "files", "settings"])
         self.assertEqual(sorted(there.values()), list(there.values()))
         self.assertLess(there["settings"], OPENING.ARRIVES)
-        self.assertEqual(list(back), ["notes", "songs", "film", "calendar", "photo"])
+        self.assertEqual(list(back), ["notes", "songs", "film", "calendar", "photo", "plan"])
         self.assertLessEqual(max(back.values()) + OPENING.POP, OPENING.LENGTH)
 
     def test_the_make_opening_program_ends_without_a_fault(self):

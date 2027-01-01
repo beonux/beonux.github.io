@@ -62,7 +62,7 @@ chapter_anchor: "update"
 chapter_cta: "Voir comment se passe une mise à jour"
 ---
 
-<nav class="chapter-nav" aria-label="Sur cette page"><a href="#update">Mises à jour du système</a><a href="#daily">Système en lecture seule</a><a href="#storage">Stockage</a><a href="#processors">Versions par processeur</a><a href="#ssh">SSH post-quantique</a><a href="#rust">Écrit en Rust</a><a href="#inspect">Examinez votre machine</a></nav>
+<nav class="chapter-nav" aria-label="Sur cette page"><a href="#update">Mises à jour du système</a><a href="#daily">Système en lecture seule</a><a href="#storage">Stockage</a><a href="#processors">Votre processeur</a><a href="#ssh">SSH post-quantique</a><a href="#rust">Écrit en Rust</a><a href="#inspect">Examinez votre machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>Mises à jour du système</h2>
@@ -146,14 +146,14 @@ Cela protège le système, pas vos documents. Gardez-en une sauvegarde. Pour les
 </section>
 
 <section class="guide-row" id="processors">
-<h2>Versions par processeur</h2>
+<h2>Votre processeur</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Une version pour votre processeur.</p>
+<p class="tagline">Une seule version. Rien à choisir.</p>
 
-Beonux existe en deux versions. La version standard, x86-64-v3, convient aux puces Intel Core à partir de 2013 et aux AMD Ryzen. L’autre, znver4, est faite pour AMD Zen 4 et Zen 5.
+Beonux existe en une seule version. Elle est faite pour les puces Intel Core à partir de 2013 et pour les AMD Ryzen.
 
-Toutes deux utilisent le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos apps. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
+Elle utilise le noyau de CachyOS. Le noyau est le cœur du système : il partage le temps du processeur entre vos apps. Nous ne promettons aucun gain de vitesse, car nous n’avons pas publié de test.
 
 </div>
 </section>

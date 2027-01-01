@@ -16,7 +16,7 @@ from itertools import accumulate, pairwise
 from pathlib import Path
 
 SHEET = Path(__file__).resolve().parents[1] / "styles" / "r-row.css"
-QUARTER, HALF, WIDE = 416, 844, 1037
+QUARTER, HALF, WIDE = 433, 845, 1102  # Measured inside the ring, on the pictures of 31 December 2026.
 ROW = {
     "notes": QUARTER,
     "songs": HALF,

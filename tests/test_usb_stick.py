@@ -27,3 +27,9 @@ class TestUsbStick(unittest.TestCase):
         for folder in ("content", "content/fr"):
             text = (ROOT / folder / "live-usb.md").read_text(encoding="utf-8")
             self.assertTrue("`beonux`" in text, folder)
+
+    def test_every_page_speaks_of_one_image_only(self):
+        """A reader who looks for a second file finds none: 0.0.1 holds the image for x86-64-v3 and no other."""
+        pages = sorted((ROOT / "content").rglob("*.md"))
+        self.assertGreater(len(pages), 50)
+        self.assertEqual([str(page.relative_to(ROOT)) for page in pages if "znver4" in page.read_text(encoding="utf-8")], [])

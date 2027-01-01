@@ -49,39 +49,36 @@ slug_solutions: "solutions"
 slug_pricing: "live-usb"
 slug_contact: "contact"
 title: "Download Beonux 0.0.1 | Free Linux desktop for USB"
-description: "Download Beonux 0.0.1, a free Linux desktop for PCs and Intel Macs. Choose the version for your processor, check its signature and try it from USB."
+description: "Download Beonux 0.0.1, a free Linux desktop for PCs and Intel Macs. It is one file: check its signature and try it from USB."
 software: "true"
 layout: "page"
 nav_release: "true"
 nav_platform: ""
 eyebrow: "Version 0.0.1 (Prodigy)"
 headline: "Download Beonux."
-lead: "It is free. Choose the version for your processor and check that the file is ours. Then write it to a USB stick."
+lead: "It is free. Check that the file is ours, then write it to a USB stick."
 tour_label: "Desktop tour"
 en_path: "/release/"
 fr_path: "/fr/release/"
 chapter_anchor: "media"
-chapter_cta: "Choose your version"
+chapter_cta: "Get the file"
 ---
 
-<section class="guide-row comparison" id="media">
-<h2>Choose your version</h2>
+<section class="guide-row" id="media">
+<h2>Get the file</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">Two files. Your processor decides.</p>
+<p class="tagline">One file. Nothing to choose.</p>
 
-<table>
-<caption>Which file to download</caption>
-<thead><tr><th scope="col">Version</th><th scope="col">Choose it for</th></tr></thead>
-<tbody>
-<tr><th scope="row">x86-64-v3</th><td>A PC with an Intel Core chip from 2013 or later, a PC with an AMD Ryzen, or an <a href="/intel-mac/">Intel Mac</a> from late 2013 or later (not tried yet)</td></tr>
-<tr><th scope="row">znver4</th><td>A PC with an AMD Zen 4 or Zen 5 chip</td></tr>
-</tbody>
-</table>
+The file is `beonux-v3_0.0.1.raw.zst`. It is made for:
+
+- PCs with an Intel Core chip from 2013 or later
+- PCs with an AMD Ryzen
+- [Intel Macs](/intel-mac/) from late 2013 or later (not tried yet)
 
 [Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Take `SHA256SUMS` too. It holds the code of every file, so you can check yours.
 
-Not sure which AMD chip you have? The x86-64-v3 version works on both. [See what your computer needs](/live-usb/#hardware).
+Not sure about your computer? [See what it needs](/live-usb/#hardware).
 
 </div>
 </section>

@@ -62,7 +62,7 @@ chapter_anchor: "update"
 chapter_cta: "See how an update works"
 ---
 
-<nav class="chapter-nav" aria-label="On this page"><a href="#update">System updates</a><a href="#daily">Read-only system</a><a href="#storage">Storage</a><a href="#processors">Processor builds</a><a href="#ssh">Post-quantum SSH</a><a href="#rust">Built with Rust</a><a href="#inspect">Inspect your machine</a></nav>
+<nav class="chapter-nav" aria-label="On this page"><a href="#update">System updates</a><a href="#daily">Read-only system</a><a href="#storage">Storage</a><a href="#processors">Your processor</a><a href="#ssh">Post-quantum SSH</a><a href="#rust">Built with Rust</a><a href="#inspect">Inspect your machine</a></nav>
 
 <section class="guide-row" id="update">
 <h2>System updates</h2>
@@ -146,14 +146,14 @@ This protects the system, not your documents. Keep a backup of those. For specia
 </section>
 
 <section class="guide-row" id="processors">
-<h2>Processor builds</h2>
+<h2>Your processor</h2>
 <div class="chapter-copy article-body">
 
-<p class="tagline">One made for your processor.</p>
+<p class="tagline">One version. Nothing to choose.</p>
 
-Beonux comes in two versions. The standard one, x86-64-v3, is for Intel Core chips from 2013 on and for AMD Ryzen. The other, znver4, is for AMD Zen 4 and Zen 5.
+Beonux comes in one version. It is made for Intel Core chips from 2013 on and for AMD Ryzen.
 
-Both use the kernel from CachyOS. The kernel is the core of the system: it shares out processor time between your apps. We make no speed claim, because we haven’t published a test.
+It uses the kernel from CachyOS. The kernel is the core of the system: it shares out processor time between your apps. We make no speed claim, because we haven’t published a test.
 
 </div>
 </section>

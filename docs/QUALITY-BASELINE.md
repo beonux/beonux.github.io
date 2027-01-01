@@ -40,11 +40,11 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/made-of/update-and-recovery/` | FR | 93.6 | 16w | 2 | 16w | 0.0% | y=290..394 | **PASS** | — |
 | `/fr/made-of/wallpapers/` | FR | 101.5 | 15w | 2 | 13w | 0.0% | y=395..499 | **PASS** | — |
 | `/fr/news/` | FR | 92.4 | 13w | 4 | 16w | 0.0% | y=290..430 | **PASS** | — |
-| `/fr/platform/` | FR | 89.3 | 19w | 4 | 31w | 1.4% | y=290..482 | **PASS** | — |
+| `/fr/platform/` | FR | 89.1 | 19w | 4 | 31w | 1.4% | y=290..482 | **PASS** | — |
 | `/fr/press/` | FR | 88.9 | 17w | 4 | 20w | 2.1% | y=290..456 | **PASS** | — |
 | `/fr/pricing/` | FR | 82.9 | 18w | 4 | 27w | 3.1% | y=290..482 | **PASS** | — |
 | `/fr/privacy/` | FR | 89.0 | 17w | 4 | 26w | 0.0% | y=290..456 | **PASS** | — |
-| `/fr/release/` | FR | 94.0 | 19w | 4 | 21w | 2.1% | y=290..420 | **PASS** | — |
+| `/fr/release/` | FR | 94.9 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | — |
 | `/fr/scrolling-windows/` | FR | 86.5 | 18w | 3 | 27w | 4.3% | y=290..482 | **PASS** | — |
 | `/fr/solutions/` | FR | 86.2 | 18w | 4 | 20w | 4.4% | y=290..456 | **PASS** | — |
 | `/fr/tour/` | FR | 98.6 | 15w | 4 | 10w | 2.8% | y=326..487 | **PASS** | — |
@@ -62,11 +62,11 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/made-of/update-and-recovery/` | EN | 88.7 | 15w | 2 | 15w | 0.0% | y=290..394 | **PASS** | — |
 | `/made-of/wallpapers/` | EN | 96.3 | 16w | 2 | 12w | 0.0% | y=395..499 | **PASS** | — |
 | `/news/` | EN | 92.7 | 14w | 4 | 14w | 4.5% | y=290..394 | **PASS** | — |
-| `/platform/` | EN | 80.4 | 19w | 4 | 28w | 1.5% | y=290..482 | **PASS** | — |
+| `/platform/` | EN | 79.8 | 19w | 4 | 28w | 3.0% | y=290..482 | **PASS** | — |
 | `/press/` | EN | 88.6 | 18w | 4 | 21w | 0.0% | y=290..420 | **PASS** | — |
 | `/pricing/` | EN | 85.9 | 18w | 4 | 31w | 1.5% | y=290..482 | **PASS** | — |
 | `/privacy/` | EN | 85.7 | 19w | 4 | 24w | 0.0% | y=290..456 | **PASS** | — |
-| `/release/` | EN | 92.4 | 17w | 4 | 23w | 0.0% | y=290..420 | **PASS** | — |
+| `/release/` | EN | 93.0 | 17w | 4 | 16w | 2.0% | y=290..394 | **PASS** | — |
 | `/scrolling-windows/` | EN | 85.3 | 19w | 3 | 23w | 4.3% | y=290..456 | **PASS** | — |
 | `/solutions/` | EN | 86.4 | 18w | 4 | 19w | 2.3% | y=290..456 | **PASS** | — |
 | `/tour/` | EN | 93.9 | 18w | 3 | 12w | 2.9% | y=326..443 | **PASS** | — |
