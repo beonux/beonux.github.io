@@ -18,7 +18,9 @@ from pathlib import Path
 PAGES = ("release/index.html", "fr/release/index.html")
 # A whole image. The parts of an update, the lists of codes and test versions have other names.
 IMAGE = re.compile(r"beonux-[a-z0-9-]+_\d+\.\d+\.\d+\.raw\.xz")
-PLACE = re.compile(r'<p>\s*<a [^>]*href="?https://github\.com/beonux/beonux-core/releases/download/[^">\s]+\.raw\.xz"?[^>]*>.*?</p>', re.DOTALL)
+PLACE = re.compile(
+    r'<p>\s*<a [^>]*href="?https://github\.com/beonux/beonux-core/releases/download/[^">\s]+\.raw\.xz"?[^>]*>.*?</p>', re.DOTALL
+)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
