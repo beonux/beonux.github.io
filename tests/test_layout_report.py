@@ -129,7 +129,7 @@ class TestReport(unittest.TestCase):
         report = baseline.read_text()
         self.assertIn("Measured **3** built pages (2 EN, 1 FR). Failing pages: **1**.", report)
         self.assertIn(f"Long sentence (26w): _{LONG}_", report)
-        self.assertIn("y=100..300 | **PASS** | —", report)
+        self.assertIn("y=100..300 | **PASS** | none", report)
 
     def test_faults_can_be_recorded_without_failing(self):
         """The baseline run ends well. A site that passes does too."""

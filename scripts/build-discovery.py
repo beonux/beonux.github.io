@@ -122,7 +122,7 @@ def write_llms_files(by_language):
     outline = ["# Beonux OS", "", "Official guides for the Beonux Linux desktop."]
     for language, pages in by_language.items():
         outline.extend(["", "## " + ("Français" if language == "fr" else "English"), ""])
-        outline.extend(f"- [{page['title']}]({ORIGIN}{page['url']}) — {page['description']}" for page in pages)
+        outline.extend(f"- [{page['title']}]({ORIGIN}{page['url']}): {page['description']}" for page in pages)
     (PUBLIC / "llms.txt").write_text("\n".join(outline) + "\n")
     full_text = [f"# {page['title']}\n\n{ORIGIN}{page['url']}\n\n{page['content']}" for pages in by_language.values() for page in pages]
     (PUBLIC / "llms-full.txt").write_text("\n\n".join(full_text) + "\n")

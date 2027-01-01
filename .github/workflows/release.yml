@@ -46,6 +46,9 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$(python3 -I scripts/check_versions.py --print)"
           tag=$(gh api "$repository/git/ref/tags/$GITHUB_REF_NAME" --jq 'select(.object.type == "tag").object.sha')
           test "$(gh api "$repository/git/tags/$tag" --jq .verification.verified)" = true
+          # A tag on a commit that is not on main must not become a release.
+          place="$(gh api "$repository/compare/main...$GITHUB_SHA" --jq .status)"
+          case "$place" in identical | behind) ;; *) echo "The tag is not on main: $place" >&2; exit 1 ;; esac
           for workflow in ci.yml codeql.yml; do
             runs=$(gh api "$repository/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
             test "$runs" -gt 0

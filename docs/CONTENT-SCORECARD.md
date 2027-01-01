@@ -15,11 +15,11 @@ The owner approved the English and French text of every page on 29 December 2026
 
 The editorial grades are judgments of the linked entry pages and their immediate paths. They use five equally weighted criteria. A 10 answers the question in specific, usable terms with evidence. An 8 gives a clear answer but leaves a material question for another guide or a test. A 6 leaves the reader to infer a step. The mean is out of ten. Operating-system quality, market share and brand reputation carry no weight.
 
-- **Audience** — Can readers recognise their machine, existing system or reason for visiting?
-- **Benefit** — Can readers picture a task becoming easier and explain how?
-- **Decision** — Can readers tell when the product fits, where it has limits and what to test?
-- **Evidence** — Can readers inspect the demonstration, compatibility record or release detail behind the claim?
-- **Next step** — Is there a suitable action for both the intended reader and the current release state?
+- **Audience**: Can readers recognise their machine, existing system or reason for visiting?
+- **Benefit**: Can readers picture a task becoming easier and explain how?
+- **Decision**: Can readers tell when the product fits, where it has limits and what to test?
+- **Evidence**: Can readers inspect the demonstration, compatibility record or release detail behind the claim?
+- **Next step**: Is there a suitable action for both the intended reader and the current release state?
 
 ## Editorial comparison
 

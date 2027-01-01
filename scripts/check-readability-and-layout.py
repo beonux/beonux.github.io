@@ -169,7 +169,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
         b = r["browser"].get("mobile_nojs") or r["browser"].get("mobile") or {}
         fold = f"y={pixel_coordinate(b, 'h1Top')}..{pixel_coordinate(b, 'leadBottom')}" if b else "n/a"
         status = "PASS" if not r["failures"] else "FAIL"
-        resp = ", ".join(r["responsible"]) if r["responsible"] else "—"
+        resp = ", ".join(r["responsible"]) if r["responsible"] else "none"
         lines.append(
             f"| `{r['route']}` | {r['lang'].upper()} | {r['reading_ease']} | {r['max_sentence']}w | "
             f"{r['max_para_sents']} | {r['opening_words']}w | {r['passive_pct']}% | {fold} | **{status}** | {resp} |"

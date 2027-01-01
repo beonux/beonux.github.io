@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - Keep the room of a picture and of the search free while they load. The text on 14 pages no longer jumps.
 - Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
 - Run the whole release check on night branches too, and allow short pages for apps and parts.
@@ -38,7 +39,6 @@ All notable changes to this project will be documented in this file.
 - Hold the format of the Python code in CI, next to its style. A function whose description only repeats its name no longer passes.
 - Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Name the script that copies the Wi-Fi files from macOS.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
-- Initial `v0.0.1` release, code name Prodigy.
 - Set the spaces and the sizes of titles in the golden ratio, held by a test. The header, the opening and small text keep their places.
 - Keep every program within 500 lines and every function within 60, held by a test.
 - Say on the release page how often Beonux was downloaded, with the day of the count, once there is a release.
@@ -54,7 +54,6 @@ All notable changes to this project will be documented in this file.
 - Name the pictures planned for launch day in the picture check, and publish nothing until all are there.
 - Describe every picture, keep whole pages in reading modes, and measure the contrast of every gallery text.
 - Show pictures of the real desktop everywhere: in the opening, the film, the tour and “Your windows”. No window is drawn any more.
-- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Call System Settings by one French name, the one that the system shows.
 - Open the homepage with “Out of space? Just scroll.”, a summary of Beonux, a laptop with its display, and a one-minute film.
 - Rewrite every page in English and French around what a person can do, using only features found in the source.
@@ -115,7 +114,6 @@ All notable changes to this project will be documented in this file.
 - Keep French signs such as : and ? on the line of their word. The generator had made their no-break spaces plain.
 - Say what Beonux does about ten everyday computer problems, and what it does not solve yet.
 - Print every page on A4, in the golden ratio, without menus, buttons or demonstrations. The homepage takes 4 sheets instead of 16.
-- Say that Beonux should run on most Intel Macs, and that nobody has tried one yet.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
 - Show the page for lost visitors in French below `/fr/`.
 - Send the three remaining security headers that the website standard asks for.

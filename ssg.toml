@@ -1,5 +1,5 @@
 site_name = "Beonux"
-site_title = "Beonux OS — Room for every window."
+site_title = "Beonux OS: Room for every window."
 site_description = "A scrollable Linux desktop with a read-only system built around the CachyOS kernel and space for your own apps."
 base_url = "https://beonux.com"
 language = "en-GB"
