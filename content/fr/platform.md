@@ -199,7 +199,7 @@ Tout n’est pas en Rust. Le noyau Linux, les panneaux et beaucoup d’apps util
 
 Deux commandes le montrent. Ouvrez un terminal dans Beonux. `findmnt /usr` montre que le système est en lecture seule. `ss -tulnp` liste tous les services à l’écoute.
 
-La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) dit ce que nous testons avant une sortie, et ce que chaque test doit montrer.
+La [liste des tests](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) dit ce que nous testons avant une sortie, et ce que chaque test doit montrer.
 
 </div>
 </section>

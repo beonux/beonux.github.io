@@ -78,7 +78,7 @@ The file is `beonux-v3_0.0.1.raw.xz`. It is made for:
 
 NVIDIA cards are not supported yet.
 
-[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest). Take `SHA256SUMS` too. It holds the code of every file, so you can check yours.
+[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz). Take [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS) too. It holds the code of every file, so you can check yours.
 
 Not sure about your computer? [See what it needs](/live-usb/#hardware).
 
@@ -103,7 +103,7 @@ Windows shows the letters as capitals, a Mac does not. That makes no difference.
 
 <h3>Did we make it?</h3>
 
-The code can’t tell you that. Our signature can. You need the free program GnuPG, which most Linux systems have. From the download page, take `SHA256SUMS.asc` and [our key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub) as well.
+The code can’t tell you that. Our signature can. You need the free program GnuPG, which most Linux systems have. Take [`SHA256SUMS.asc`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS.asc) and [our key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub) as well.
 
 Put all the files in one folder. On Linux, open a terminal there and type:
 
@@ -180,7 +180,7 @@ If something doesn’t work, [tell us](/contact/). If you want to leave, see [ho
 
 <p class="tagline">See what passed, and what is still open.</p>
 
-The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) list every test of this version, with the ones still open.
+The [release checks](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) list every test of this version, with the ones still open.
 
 The windows on the homepage and in the film are real pictures of Beonux. The film moves them.
 

@@ -44,7 +44,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/press/` | FR | 88.9 | 17w | 4 | 20w | 2.1% | y=290..456 | **PASS** | none |
 | `/fr/pricing/` | FR | 83.1 | 18w | 4 | 27w | 3.0% | y=290..482 | **PASS** | none |
 | `/fr/privacy/` | FR | 89.0 | 17w | 4 | 26w | 0.0% | y=290..456 | **PASS** | none |
-| `/fr/release/` | FR | 95.3 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | none |
+| `/fr/release/` | FR | 95.6 | 19w | 4 | 15w | 2.0% | y=290..394 | **PASS** | none |
 | `/fr/scrolling-windows/` | FR | 86.5 | 18w | 3 | 27w | 4.3% | y=290..482 | **PASS** | none |
 | `/fr/solutions/` | FR | 86.2 | 18w | 4 | 20w | 4.4% | y=290..456 | **PASS** | none |
 | `/fr/tour/` | FR | 98.6 | 15w | 4 | 10w | 2.8% | y=326..487 | **PASS** | none |

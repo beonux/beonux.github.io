@@ -5,9 +5,9 @@
 [[statement]]
 id = "download"
 page = "release"
-en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/latest)"
-fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest)"
-needs = "a published, signed image at this address (a preview release does not appear there), in both versions, with SHA256SUMS, SHA256SUMS.asc and beonux-release.pub (beonux-core P0.7)"
+en = "[Download from GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz)"
+fr = "[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz)"
+needs = "a published, signed image at this address (a draft answers 404 there), in both versions, with SHA256SUMS, SHA256SUMS.asc and beonux-release.pub (beonux-core P0.7)"
 
 [[statement]]
 id = "signature"

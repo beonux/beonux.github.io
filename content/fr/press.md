@@ -141,7 +141,7 @@ Figure 1. Préparer un essai - une personne essaie une tâche de tous les jours,
 
 Avant de confier Beonux à une équipe, testez-le sur votre matériel exact. C’est une première version, sans durée de suivi pour l’instant.
 
-Testez ensuite l’essentiel. Enregistrez un fichier, faites la mise à jour, revenez en arrière et rouvrez-le. La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) détaille chaque étape.
+Testez ensuite l’essentiel. Enregistrez un fichier, faites la mise à jour, revenez en arrière et rouvrez-le. La [liste des tests](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) détaille chaque étape.
 
 </div>
 </section>

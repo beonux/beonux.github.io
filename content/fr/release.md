@@ -78,7 +78,7 @@ Le fichier est `beonux-v3_0.0.1.raw.xz`. Il est fait pour :
 
 Les cartes NVIDIA ne sont pas encore prises en charge.
 
-[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/latest). Prenez aussi `SHA256SUMS`. Il contient le code de chaque fichier, pour vérifier le vôtre.
+[Télécharger depuis GitHub](https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz). Prenez aussi [`SHA256SUMS`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS). Il contient le code de chaque fichier, pour vérifier le vôtre.
 
 Un doute sur votre ordinateur ? [Voyez ce qu’il lui faut](/fr/live-usb/#hardware).
 
@@ -103,7 +103,7 @@ Windows écrit les lettres en majuscules, le Mac non. Cela ne change rien.
 
 <h3>Vient-il de nous ?</h3>
 
-Le code ne le dit pas. Notre signature, si. Il vous faut GnuPG, un logiciel gratuit présent sur la plupart des Linux. Sur la page de téléchargement, prenez aussi `SHA256SUMS.asc` et [notre clé](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
+Le code ne le dit pas. Notre signature, si. Il vous faut GnuPG, un logiciel gratuit présent sur la plupart des Linux. Prenez aussi [`SHA256SUMS.asc`](https://github.com/beonux/beonux-core/releases/download/v0.0.1/SHA256SUMS.asc) et [notre clé](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub).
 
 Mettez tous les fichiers dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
 
@@ -180,7 +180,7 @@ Si quelque chose ne marche pas, [dites-le-nous](/fr/contact/). Pour partir, voye
 
 <p class="tagline">Voyez ce qui a réussi, et ce qui reste ouvert.</p>
 
-La [liste des tests](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) montre chaque test de cette version, et ceux qui restent ouverts.
+La [liste des tests](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) montre chaque test de cette version, et ceux qui restent ouverts.
 
 Les fenêtres de l’accueil et du film sont de vraies images de Beonux. Le film les anime.
 

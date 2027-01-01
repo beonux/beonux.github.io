@@ -19,7 +19,7 @@ SPEC = importlib.util.spec_from_file_location("download_counts", PROGRAM)
 tool = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tool)
 
-LINK = '<p><a href="https://github.com/beonux/beonux-core/releases/latest">Get it</a>. Take it.</p>'
+LINK = '<p><a href="https://github.com/beonux/beonux-core/releases/download/v0.0.1/beonux-v3_0.0.1.raw.xz">Get it</a>. Take it.</p>'
 IMAGE = "beonux-v3_0.0.1.raw.xz"
 
 

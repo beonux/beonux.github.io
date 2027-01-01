@@ -199,7 +199,7 @@ Not everything is Rust. The Linux kernel, the panels and many apps use other lan
 
 Two commands show it. Open a terminal in Beonux. `findmnt /usr` shows that the system is read-only. `ss -tulnp` lists every service that is listening.
 
-The [release checks](https://github.com/beonux/beonux-core/blob/88be0aaef9320ac90161ae40ec1121b2537fba55/docs/RELEASE-CHECKS.md) list what we test before a release, and what each test must show.
+The [release checks](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/RELEASE-CHECKS.md) list what we test before a release, and what each test must show.
 
 </div>
 </section>
