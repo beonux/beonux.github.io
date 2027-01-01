@@ -1,7 +1,7 @@
 """The same words on every page: NVIDIA cards, and the apostrophe."""
 
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
 
 import re
 import unittest
