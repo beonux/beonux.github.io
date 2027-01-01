@@ -113,7 +113,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-La réponse à la deuxième ligne nomme une clé. Son empreinte doit être celle-ci, que notre [manuel](https://github.com/beonux/beonux-wiki/blob/f969c2bca2d00b011956ddea13c65821b1d0b789/content/fr/installation.md) montre aussi :
+La réponse à la deuxième ligne nomme une clé. Son empreinte doit être celle-ci, que notre [manuel](https://github.com/beonux/beonux-wiki/blob/ae7d83acabbc26c4458e37691bee966d3a6acd80/content/fr/installation.md) montre aussi :
 
 ```text
 E6A8 C8FD EBD4 A081 C22C
