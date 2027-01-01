@@ -65,16 +65,16 @@ app_symbol: "true"
 
 <div class="app-details">
 <section>
+<h2>It finds the time.</h2>
+<p>Type “2 hours for the report by Friday”. Calendar proposes a free time. You say yes or no.</p>
+</section>
+<section>
 <h2>Your days stay with you.</h2>
 <p>No account, no server. Your events are one file on your computer.</p>
 </section>
 <section>
 <h2>Every week, except this one.</h2>
 <p>Change all days of an event that repeats, or only one.</p>
-</section>
-<section>
-<h2>Nine stays nine.</h2>
-<p>An event at 9:00 stays at 9:00 when you travel.</p>
 </section>
 </div>
 
@@ -83,6 +83,6 @@ app_symbol: "true"
 <div class="chapter-copy">
 <p class="tagline">As the list of parts has them.</p>
 <div data-app-facts></div>
-<p><strong>Good to know</strong> It has no reminders yet, and it does not share events with a phone.</p>
+<p><strong>Good to know</strong> A task shows a card when it begins. Events have no reminders yet, and nothing is shared with a phone.</p>
 </div>
 </section>

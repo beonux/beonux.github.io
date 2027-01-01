@@ -65,16 +65,16 @@ app_symbol: "true"
 
 <div class="app-details">
 <section>
+<h2>Il trouve le temps.</h2>
+<p>Tapez « 2 heures pour le rapport d’ici vendredi ». Calendrier propose un créneau. Vous dites oui ou non.</p>
+</section>
+<section>
 <h2>Vos journées restent à vous.</h2>
 <p>Ni compte ni serveur. Vos rendez-vous sont un fichier sur votre ordinateur.</p>
 </section>
 <section>
 <h2>Chaque semaine, sauf celle-ci.</h2>
 <p>Changez tous les jours d’un rendez-vous répété, ou un seul.</p>
-</section>
-<section>
-<h2>Neuf heures reste neuf heures.</h2>
-<p>Un rendez-vous à 9 h reste à 9 h quand vous voyagez.</p>
 </section>
 </div>
 
@@ -83,6 +83,6 @@ app_symbol: "true"
 <div class="chapter-copy">
 <p class="tagline">Ce que dit la liste des composants.</p>
 <div data-app-facts></div>
-<p><strong>Bon à savoir</strong> Il n’a pas encore de rappels et ne partage rien avec un téléphone.</p>
+<p><strong>Bon à savoir</strong> Une tâche affiche une carte quand elle commence. Les rendez-vous n’ont pas encore de rappels, et rien n’est partagé avec un téléphone.</p>
 </div>
 </section>

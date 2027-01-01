@@ -8,7 +8,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/apps/audio-player/` | EN | 99.2 | 12w | 2 | 6w | 12.5% | y=395..473 | **PASS** | none |
 | `/apps/beonux-ai/` | EN | 79.9 | 11w | 2 | 15w | 11.1% | y=290..394 | **PASS** | none |
 | `/apps/calculator/` | EN | 98.3 | 17w | 1 | 16w | 0.0% | y=290..394 | **PASS** | none |
-| `/apps/calendar/` | EN | 96.1 | 17w | 2 | 8w | 0.0% | y=290..368 | **PASS** | none |
+| `/apps/calendar/` | EN | 91.7 | 12w | 3 | 8w | 10.0% | y=290..368 | **PASS** | none |
 | `/apps/clock/` | EN | 92.5 | 12w | 2 | 12w | 0.0% | y=290..394 | **PASS** | none |
 | `/apps/preview/` | EN | 91.4 | 10w | 2 | 5w | 0.0% | y=395..473 | **PASS** | none |
 | `/apps/system-settings/` | EN | 86.8 | 15w | 2 | 6w | 0.0% | y=395..473 | **PASS** | none |
@@ -20,7 +20,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/apps/audio-player/` | FR | 89.5 | 12w | 2 | 6w | 0.0% | y=395..473 | **PASS** | none |
 | `/fr/apps/beonux-ai/` | FR | 93.5 | 12w | 2 | 14w | 11.1% | y=290..394 | **PASS** | none |
 | `/fr/apps/calculator/` | FR | 93.1 | 14w | 2 | 13w | 0.0% | y=290..394 | **PASS** | none |
-| `/fr/apps/calendar/` | FR | 92.6 | 16w | 2 | 9w | 0.0% | y=290..394 | **PASS** | none |
+| `/fr/apps/calendar/` | FR | 88.5 | 14w | 3 | 9w | 10.0% | y=290..394 | **PASS** | none |
 | `/fr/apps/clock/` | FR | 90.9 | 12w | 2 | 11w | 0.0% | y=290..394 | **PASS** | none |
 | `/fr/apps/preview/` | FR | 99.2 | 10w | 2 | 7w | 0.0% | y=395..473 | **PASS** | none |
 | `/fr/apps/system-settings/` | FR | 88.5 | 15w | 2 | 7w | 0.0% | y=395..499 | **PASS** | none |
